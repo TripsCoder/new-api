@@ -176,19 +176,24 @@ func TestTaskArtifactFetchSourceRequiresOptInAndOriginalAuthorizedToken(t *testi
 	cases := []struct {
 		name, tokenSetting, include string
 		user, token                 int
-		want                        bool
+		polled, want                bool
 	}{
-		{"opted in", "31", "fetch_source", 7, 31, true},
-		{"default off", "", "fetch_source", 7, 31, false},
-		{"without query", "31", "", 7, 31, false},
-		{"different owner", "31", "fetch_source", 8, 31, false},
-		{"different token of owner", "32", "fetch_source", 7, 32, false},
-		{"token outside configured scope", "32", "fetch_source", 7, 31, false},
-		{"without relay authentication", "31", "fetch_source", 7, 0, false},
+		{"opted in", "31", "fetch_source", 7, 31, false, true},
+		{"default off", "", "fetch_source", 7, 31, false, false},
+		{"without query", "31", "", 7, 31, false, false},
+		{"different owner", "31", "fetch_source", 8, 31, false, false},
+		{"different token of owner", "32", "fetch_source", 7, 32, false, false},
+		{"token outside configured scope", "32", "fetch_source", 7, 31, false, false},
+		{"without relay authentication", "31", "fetch_source", 7, 0, false, false},
+		{"direct polled and original token", "", "upstream_link", 7, 31, true, true},
+		{"direct polled with a different token", "", "upstream_link", 7, 32, true, false},
+		{"direct without poll evidence", "", "upstream_link", 7, 31, false, false},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Setenv("TASK_ARTIFACT_FETCH_SOURCE_TOKEN_ID", tc.tokenSetting)
+			task.PrivateData.ProviderPollCompleted = tc.polled
+			require.NoError(t, model.DB.Save(task).Error)
 			recorder := httptest.NewRecorder()
 			c, _ := gin.CreateTestContext(recorder)
 			c.Params = gin.Params{{Key: "key", Value: task.TaskID}}
@@ -1093,6 +1098,40 @@ func TestRequestedTaskResponseRetrieveRejectsMismatchBeforeProjection(t *testing
 				assert.Contains(t, recorder.Body.String(), "requested channel does not match task")
 			} else {
 				assert.Equal(t, http.StatusNotFound, recorder.Code)
+			}
+		})
+	}
+}
+
+func TestGetTaskProviderPollEvidence(t *testing.T) {
+	task := setupGenericTaskTest(t)
+	for _, tc := range []struct {
+		name            string
+		status          model.TaskStatus
+		completed, want bool
+	}{
+		{"synchronous or old task", model.TaskStatusSuccess, false, false},
+		{"actual upstream poll", model.TaskStatusSuccess, true, true},
+		{"nonterminal", model.TaskStatusInProgress, true, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			task.Status = tc.status
+			task.PrivateData.ProviderPollCompleted = tc.completed
+			require.NoError(t, model.DB.Save(task).Error)
+			recorder := httptest.NewRecorder()
+			c, _ := gin.CreateTestContext(recorder)
+			c.Set("id", task.UserId)
+			c.Params = gin.Params{{Key: "key", Value: task.TaskID}}
+			c.Request = httptest.NewRequest(http.MethodGet, "/v1/tasks/"+task.TaskID, nil)
+			GetTask(c)
+			require.Equal(t, http.StatusOK, recorder.Code)
+			var response map[string]any
+			require.NoError(t, common.Unmarshal(recorder.Body.Bytes(), &response))
+			if tc.want {
+				assert.Equal(t, true, response["provider_poll_completed"])
+				assert.Equal(t, "private, no-store", recorder.Header().Get("Cache-Control"))
+			} else {
+				assert.NotContains(t, response, "provider_poll_completed")
 			}
 		})
 	}

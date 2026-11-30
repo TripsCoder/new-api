@@ -73,6 +73,10 @@ func GetTask(c *gin.Context) {
 		"created_at":  createdAt,
 		"finished_at": task.FinishTime,
 	}
+	if task.Status == model.TaskStatusSuccess && task.PrivateData.ProviderPollCompleted {
+		c.Header("Cache-Control", "private, no-store")
+		response["provider_poll_completed"] = true
+	}
 	if sources := taskVideoFetchSources(c.Request.Context(), task); len(sources) != 0 {
 		c.Header("Cache-Control", "private, no-store")
 		response["video_sources"] = sources
@@ -165,8 +169,10 @@ func writeTaskArtifacts(c *gin.Context, task *model.Task, dashboard bool) {
 	}
 	items := make([]taskArtifactResponse, 0, len(artifacts))
 	includeFetchSource := !dashboard && canReadTaskArtifactFetchSource(c, task)
+	includeUpstreamLink := !dashboard && c.Query("include") == "upstream_link" &&
+		task.PrivateData.ProviderPollCompleted && taskArtifactSourceOwner(c, task)
 	var sourceProvider relaychannel.TaskContentRequestProvider
-	if includeFetchSource && len(artifacts) > 0 {
+	if (includeFetchSource || includeUpstreamLink) && len(artifacts) > 0 {
 		if adaptor, err := initTaskArtifactAdaptor(task); err == nil {
 			sourceProvider, _ = adaptor.(relaychannel.TaskContentRequestProvider)
 		}
@@ -183,8 +189,11 @@ func writeTaskArtifacts(c *gin.Context, task *model.Task, dashboard bool) {
 			MimeType:   artifact.MimeType,
 			ContentURL: contentURL,
 		}
-		if includeFetchSource {
+		if includeFetchSource || includeUpstreamLink {
 			upstreamURL, fetchSource := resolveTaskArtifactSources(c.Request.Context(), sourceProvider, task, artifact.Key)
+			if includeUpstreamLink {
+				upstreamURL = fetchSource
+			}
 			item.UpstreamURL = &upstreamURL
 			item.FetchSource = &fetchSource
 		}
@@ -201,15 +210,19 @@ func writeTaskArtifacts(c *gin.Context, task *model.Task, dashboard bool) {
 			return
 		}
 		response["legacy_content_url"] = legacyContentURL
-		if includeFetchSource {
+		if includeFetchSource || includeUpstreamLink {
 			source := task.GetResultURL()
 			if source == taskcommon.BuildProxyURL(task.TaskID) || !validArtifactUpstreamURL(source) {
 				source = ""
 			}
-			response["legacy_upstream_url"] = source
-			response["legacy_fetch_source"] = credentiallessArtifactFetchSource(&relaychannel.TaskContentRequest{
+			fetchSource := credentiallessArtifactFetchSource(&relaychannel.TaskContentRequest{
 				URL: source, Method: http.MethodGet, Credentialless: true,
 			})
+			if includeUpstreamLink {
+				source = fetchSource
+			}
+			response["legacy_upstream_url"] = source
+			response["legacy_fetch_source"] = fetchSource
 		}
 	}
 	if dashboard {
@@ -219,14 +232,17 @@ func writeTaskArtifacts(c *gin.Context, task *model.Task, dashboard bool) {
 	c.JSON(http.StatusOK, response)
 }
 
+func taskArtifactSourceOwner(c *gin.Context, task *model.Task) bool {
+	tokenID := c.GetInt("token_id")
+	return task.Status == model.TaskStatusSuccess && task.ResultRetrievable() &&
+		tokenID > 0 && tokenID == task.PrivateData.TokenId && c.GetInt("id") == task.UserId
+}
+
 func canReadTaskArtifactFetchSource(c *gin.Context, task *model.Task) bool {
-	if c.Query("include") != "fetch_source" || task.Status != model.TaskStatusSuccess || !task.ResultRetrievable() {
+	if c.Query("include") != "fetch_source" || !taskArtifactSourceOwner(c, task) {
 		return false
 	}
 	tokenID := c.GetInt("token_id")
-	if tokenID <= 0 || tokenID != task.PrivateData.TokenId || c.GetInt("id") != task.UserId {
-		return false
-	}
 	if tokenID == common.GetEnvOrDefault("TASK_ARTIFACT_FETCH_SOURCE_TOKEN_ID", 0) {
 		return true
 	}

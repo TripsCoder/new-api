@@ -162,6 +162,10 @@ func serveTaskPluginImageProtocol(c *gin.Context, pinned pluginruntime.PinnedEnd
 			item["b64_json"] = encoded
 		}
 	}
+	if task.PrivateData.ProviderPollCompleted && c.GetHeader("X-StarAI-Upstream-Delivery") == "1" {
+		c.Header("X-NewAPI-Provider-Poll-Completed", "true")
+		c.Header("Cache-Control", "private, no-store")
+	}
 	c.JSON(http.StatusOK, response)
 }
 

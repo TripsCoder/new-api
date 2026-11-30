@@ -543,7 +543,8 @@ func updateVideoSingleTask(ctx context.Context, adaptor TaskPollingAdaptor, ch *
 	taskResult := &relaycommon.TaskInfo{}
 	// try parse as New API response format
 	var responseItems taskdto.TaskResponse[model.Task]
-	if err = common.Unmarshal(responseBody, &responseItems); err == nil && responseItems.IsSuccess() {
+	nestedGatewayResponse := common.Unmarshal(responseBody, &responseItems) == nil && responseItems.IsSuccess()
+	if nestedGatewayResponse {
 		logger.LogDebug(ctx, "updateVideoSingleTask parsed as new api response format: %+v", responseItems)
 		t := responseItems.Data
 		taskResult.TaskID = t.TaskID
@@ -589,6 +590,12 @@ func updateVideoSingleTask(ctx context.Context, adaptor TaskPollingAdaptor, ch *
 			task.StartTime = now
 		}
 	case model.TaskStatusSuccess:
+		// A host task ID by itself is also used for synchronous submissions.
+		if !nestedGatewayResponse && ch.Type != constant.ChannelTypeNewAPI && isNonTerminalPollStatus(snap.Status) &&
+			task.PrivateData.UpstreamTaskID != "" && task.PrivateData.UpstreamTaskID != task.TaskID &&
+			resp.StatusCode >= 200 && resp.StatusCode < 300 {
+			task.PrivateData.ProviderPollCompleted = true
+		}
 		task.Progress = taskcommon.ProgressComplete
 		if task.FinishTime == 0 {
 			task.FinishTime = now
