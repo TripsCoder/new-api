@@ -657,6 +657,260 @@ func testXiaoxiaoVideoChannelWorkflow(t *testing.T, modelName, fixture, primaryM
 	assert.Equal(t, clip, stored)
 }
 
+func TestJianweiVideoChannelWorkflow(t *testing.T) {
+	db := setupTaskPluginDiscoveryTestDB(t)
+	tlsVerify := common.TLSInsecureSkipVerify
+	common.TLSInsecureSkipVerify = true
+	t.Cleanup(func() {
+		common.TLSInsecureSkipVerify = tlsVerify
+		service.InitHttpClient()
+	})
+	allowPrivateTaskMediaTest(t)
+	require.NoError(t, db.AutoMigrate(&model.Task{}, &model.TaskPlugin{}, &model.ChannelModelConfiguration{}, &model.Option{}))
+	const provider, name, key = "jianwei_video", "seedance_v2.5", "jianwei-fixture-key"
+	const upstreamID, taskID = "vid_jianwei_fixture", "task_jianwei_fixture"
+	const imageRef, videoRef, audioRef = "https://media.example/i.png?sig=example", "https://media.example/v.mp4", "https://media.example/a.mp3"
+	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "jianwei-video", "dist", provider+".plugin.js"))
+	require.NoError(t, err)
+	plugin, err := jsplugin.DefaultRegistry.Register(string(source), jsplugin.Options{Key: provider})
+	require.NoError(t, err)
+	require.NoError(t, db.Create(&model.TaskPlugin{Key: provider, Version: plugin.Meta.Version, APIVersion: 1,
+		Enabled: true, Active: true, Source: model.LongText(source), SourceHash: plugin.SourceSHA256}).Error)
+	clip, err := os.ReadFile(filepath.Join("testdata", "xiaoxiao_video_sample.mp4"))
+	require.NoError(t, err)
+	cdn := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		assert.Empty(t, r.Header.Get("Authorization"))
+		if r.URL.Path == "/download" {
+			http.Redirect(w, r, "/result.mp4?signature=fresh", http.StatusFound)
+			return
+		}
+		assert.Equal(t, "/result.mp4", r.URL.Path)
+		assert.Equal(t, "fresh", r.URL.Query().Get("signature"))
+		w.Header().Set("Content-Type", "video/mp4")
+		_, _ = w.Write(clip)
+	}))
+	defer cdn.Close()
+
+	var submittedKeys []string
+	polls := 0
+	wantBody := map[string]any{"model": name, "prompt": "参考@图片1和@视频1", "seconds": float64(10),
+		"ratio": "16:9", "resolution": "1080p", "face_privacy": false, "billing_mode": "per_video", "max_cost": float64(0),
+		"files": []any{map[string]any{"url": imageRef}, map[string]any{"url": videoRef}, map[string]any{"url": audioRef}}}
+	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		assert.Equal(t, "Bearer "+key, r.Header.Get("Authorization"))
+		w.Header().Set("Content-Type", "application/json")
+		switch r.Method + " " + r.URL.Path {
+		case "GET /v1/models":
+			fmt.Fprint(w, `{"data":[{"id":"seedance_v2.5","default_seconds":30,"resolutions":["720p","1080p"],"supported_seconds":[10,30],"prices":{"1080p":{"per_video":2,"per_second":null}}},{"id":"seedance_v2.5_full"},{"id":"seedance_v2.0_fast"},{"id":"fh-magi2"},{"id":"vm-magi2"},{"id":"unreviewed-video"}]}`)
+		case "POST /v1/videos":
+			submittedKeys = append(submittedKeys, r.Header.Get("Idempotency-Key"))
+			assert.Equal(t, "application/json", r.Header.Get("Content-Type"))
+			var body map[string]any
+			if assert.NoError(t, common.DecodeJson(r.Body, &body)) {
+				assert.Equal(t, wantBody, body)
+			}
+			w.WriteHeader(http.StatusAccepted)
+			fmt.Fprintf(w, `{"id":%q,"status":"processing","requested_seconds":10}`, upstreamID)
+		case "GET /v1/videos/" + upstreamID:
+			polls++
+			switch polls {
+			case 1:
+				fmt.Fprintf(w, `{"id":%q,"status":"processing"}`, upstreamID)
+			case 2:
+				fmt.Fprintf(w, `{"id":%q,"status":"completed","seconds":8,"content_url":%q}`, upstreamID, cdn.URL+"/result.mp4?signature=stale")
+			default:
+				fmt.Fprintf(w, `{"id":%q,"status":"completed","seconds":8,"content_url":%q}`, upstreamID, cdn.URL+"/download")
+			}
+		default:
+			t.Errorf("unexpected upstream request: %s %s", r.Method, r.URL.Path)
+			http.NotFound(w, r)
+		}
+	}))
+	defer upstream.Close()
+	channel := &model.Channel{Type: constant.ChannelTypeTaskPlugin, Name: "Jianwei fixture", Key: key, BaseURL: &upstream.URL,
+		Group: "default", Status: common.ChannelStatusManuallyDisabled}
+	channel.SetSetting(dto.ChannelSettings{TaskPluginKey: provider})
+	require.NoError(t, db.Create(channel).Error)
+	call := func(handler gin.HandlerFunc, method, path string, payload []byte) []byte {
+		t.Helper()
+		recorder := httptest.NewRecorder()
+		c, _ := gin.CreateTestContext(recorder)
+		c.Params = gin.Params{{Key: "id", Value: fmt.Sprint(channel.Id)}}
+		c.Set("id", 1)
+		c.Request = httptest.NewRequest(method, path, bytes.NewReader(payload))
+		c.Request.Header.Set("Content-Type", "application/json")
+		handler(c)
+		assert.NotContains(t, recorder.Body.String(), key)
+		return recorder.Body.Bytes()
+	}
+	var discovery struct {
+		Success   bool `json:"success"`
+		Discovery struct {
+			Source string `json:"source"`
+			Models []struct {
+				ID      string `json:"id"`
+				Adapted bool   `json:"adapted"`
+			} `json:"models"`
+		} `json:"discovery"`
+	}
+	listed := call(FetchUpstreamModels, http.MethodGet, "/api/channel/fetch_models/1", nil)
+	require.NoError(t, common.Unmarshal(listed, &discovery))
+	require.True(t, discovery.Success, string(listed))
+	assert.Equal(t, "upstream", discovery.Discovery.Source)
+	require.Len(t, discovery.Discovery.Models, 6)
+	for _, item := range discovery.Discovery.Models {
+		assert.Equal(t, item.ID != "unreviewed-video", item.Adapted, item.ID)
+	}
+	const configPath = "/api/channel/1/model-configuration"
+	payload, err := os.ReadFile(filepath.Join("testdata", "jianwei_video_ui_save.json"))
+	require.NoError(t, err)
+	require.Contains(t, string(call(SaveChannelModelConfiguration, http.MethodPut, configPath, payload)), `"success":true`)
+	var configuration struct {
+		Success bool `json:"success"`
+		Data    struct {
+			Configuration modelconfig.Document `json:"configuration"`
+			ChannelModels string               `json:"channelModels"`
+		} `json:"data"`
+	}
+	reopened := call(GetChannelModelConfiguration, http.MethodGet, configPath, nil)
+	require.NoError(t, common.Unmarshal(reopened, &configuration))
+	require.True(t, configuration.Success, string(reopened))
+	readback := configuration.Data.Configuration
+	assert.Equal(t, int64(1), readback.Revision)
+	assert.Equal(t, name, configuration.Data.ChannelModels)
+	binding := readback.Bindings[name]["mixed_ref"]
+	require.NotNil(t, binding.Protocol)
+	assert.True(t, binding.Protocol.Confirmed)
+	assert.Nil(t, binding.Billing)
+	shared := readback.Groups[binding.GroupID].Modes["mixed_ref"]
+	assert.Equal(t, "resolution", shared.Mapping["resolution"])
+	assert.Equal(t, "max_cost", shared.Mapping["max_cost"])
+	assert.Equal(t, []any{"720p", "1080p", "2k", "4k"}, shared.Parameters["resolution"].Definition["enum"])
+	assert.Equal(t, "boolean", shared.Parameters["face_privacy"].Definition["type"])
+	var route model.Ability
+	require.NoError(t, db.Where("channel_id = ?", channel.Id).First(&route).Error)
+	assert.Equal(t, name, route.Model)
+	assert.False(t, route.Enabled)
+
+	var rejected channelConfigurationSave
+	require.NoError(t, common.Unmarshal(payload, &rejected))
+	rejected.AddModels = nil
+	rejected.ExpectedModels = name
+	rejected.ExpectedRevision = readback.Revision
+	textMode := rejected.Configuration.Bindings[name]["text_video"]
+	delete(rejected.Configuration.Groups[textMode.GroupID].Modes["text_video"].Parameters, "prompt")
+	rejectedPayload, err := common.Marshal(rejected)
+	require.NoError(t, err)
+	assert.Contains(t, string(call(SaveChannelModelConfiguration, http.MethodPut, configPath, rejectedPayload)), "required document rules must be retained")
+	require.NoError(t, common.Unmarshal(call(GetChannelModelConfiguration, http.MethodGet, configPath, nil), &configuration))
+	assert.Equal(t, readback.Revision, configuration.Data.Configuration.Revision)
+	require.NoError(t, db.Where("channel_id = ? AND model = ?", channel.Id, name).First(&route).Error)
+	assert.False(t, route.Enabled)
+
+	input := gin.H{"prompt": "参考@图片1和@视频1", "duration": 10, "aspect_ratio": "16:9",
+		"input_reference": imageRef, "reference_video": videoRef, "reference_audio": audioRef,
+		"face_privacy": false, "resolution": "1080p", "max_cost": 0}
+	check, err := common.Marshal(gin.H{"configuration": readback, "model": name, "mode": "mixed_ref", "input": input})
+	require.NoError(t, err)
+	var preview struct {
+		Success bool `json:"success"`
+		Data    struct {
+			ActualCall bool `json:"actualCall"`
+			Request    struct {
+				URL  string         `json:"url"`
+				Body map[string]any `json:"body"`
+			} `json:"request"`
+		} `json:"data"`
+	}
+	checked := call(CheckChannelModelConfiguration, http.MethodPost, configPath+"/check", check)
+	require.NoError(t, common.Unmarshal(checked, &preview))
+	require.True(t, preview.Success, string(checked))
+	assert.False(t, preview.Data.ActualCall)
+	assert.Equal(t, upstream.URL+"/v1/videos", preview.Data.Request.URL)
+	assert.Equal(t, wantBody, preview.Data.Request.Body)
+
+	for _, scenario := range []struct {
+		seconds     int
+		billingMode string
+		rejection   string
+	}{
+		{seconds: 9, rejection: "当前密钥允许的时长"},
+		{seconds: 10, billingMode: "per_second", rejection: "未开放该分辨率的 per_second"},
+		{seconds: 10},
+	} {
+		adaptor := taskplugin.New(plugin)
+		info := &relaycommon.RelayInfo{OriginModelName: name, ChannelMeta: &relaycommon.ChannelMeta{
+			ChannelType: channel.Type, ChannelId: channel.Id, ChannelBaseUrl: upstream.URL, ApiKey: key,
+			UpstreamModelName: name, ChannelSetting: channel.GetSetting(),
+		}, TaskRelayInfo: &relaycommon.TaskRelayInfo{Action: "video_generate", PublicTaskID: taskID}}
+		adaptor.Init(info)
+		ctx, _ := gin.CreateTestContext(httptest.NewRecorder())
+		ctx.Request = httptest.NewRequest(http.MethodPost, "/v1/videos", nil)
+		ctx.Request.Header.Set("Content-Type", "application/json")
+		var intent struct {
+			RequestBody map[string]any `json:"requestBody"`
+		}
+		requestInput := maps.Clone(input)
+		requestInput["duration"] = scenario.seconds
+		if scenario.billingMode != "" {
+			requestInput["billing_mode"] = scenario.billingMode
+		}
+		require.NoError(t, plugin.Engine.CallPathInto(t.Context(), &intent, "protocols", []string{"openai_video", "decodeRequest"}, gin.H{
+			"model": name, "body": gin.H{"kind": "json", "value": requestInput},
+		}))
+		ctx.Set("task_request", intent.RequestBody)
+		validation := adaptor.ValidateRequestAndSetAction(ctx, info)
+		if scenario.rejection != "" {
+			require.NotNil(t, validation)
+			assert.Contains(t, validation.Message, scenario.rejection)
+			continue
+		}
+		require.Nil(t, validation)
+		body, err := adaptor.BuildRequestBody(ctx, info)
+		require.NoError(t, err)
+		response, err := adaptor.DoRequest(ctx, info, body)
+		require.NoError(t, err)
+		submitted, relayError := adaptor.ParseResponse(ctx, response, info)
+		response.Body.Close()
+		require.Nil(t, relayError)
+		require.Equal(t, upstreamID, submitted.UpstreamTaskID)
+
+		owner := model.User{Id: 11, Username: "jianwei-fixture", Status: common.UserStatusEnabled, Group: "default"}
+		require.NoError(t, db.Create(&owner).Error)
+		task := &model.Task{TaskID: taskID, UserId: owner.Id, ChannelId: channel.Id, Platform: constant.TaskPlatform(provider),
+			Action: "video_generate", Status: model.TaskStatusQueued, Data: submitted.TaskData, SubmitTime: common.GetTimestamp(),
+			Properties: model.Properties{OriginModelName: name, UpstreamModelName: name},
+			PrivateData: model.TaskPrivateData{UpstreamTaskID: upstreamID, Key: key, PluginState: submitted.PluginState, Execution: &model.TaskExecutionSnapshot{
+				TaskPlugin: &model.TaskPluginSnapshot{Key: provider, Version: plugin.Meta.Version, APIVersion: 1, SourceSHA256: plugin.SourceSHA256},
+			}},
+		}
+		require.NoError(t, db.Create(task).Error)
+		oldGetter := service.GetTaskAdaptorFunc
+		service.GetTaskAdaptorFunc = func(constant.TaskPlatform) service.TaskPollingAdaptor { return taskplugin.New(plugin) }
+		t.Cleanup(func() { service.GetTaskAdaptorFunc = oldGetter })
+		for _, status := range []model.TaskStatus{model.TaskStatusInProgress, model.TaskStatusSuccess} {
+			require.NoError(t, service.UpdateVideoTasks(t.Context(), task.Platform,
+				map[int][]string{channel.Id: {upstreamID}}, map[string]*model.Task{upstreamID: task}))
+			require.NoError(t, db.First(task, task.ID).Error)
+			require.Equal(t, status, task.Status)
+		}
+		content := httptest.NewRecorder()
+		artifactCtx, _ := gin.CreateTestContext(content)
+		artifactCtx.Set(middleware.TaskArtifactAccessContextKey, true)
+		artifactCtx.Params = gin.Params{{Key: "key", Value: taskID}, {Key: "artifact_key", Value: "video"}}
+		artifactCtx.Request = httptest.NewRequest(http.MethodGet, "/v1/tasks/"+taskID+"/artifacts/video/content", nil)
+		TaskArtifactContent(artifactCtx)
+		require.Equal(t, http.StatusOK, content.Code, content.Body.String())
+		assert.Equal(t, "video/mp4", content.Header().Get("Content-Type"))
+		download := filepath.Join(t.TempDir(), "result.mp4")
+		require.NoError(t, os.WriteFile(download, content.Body.Bytes(), 0600))
+		stored, err := os.ReadFile(download)
+		require.NoError(t, err)
+		assert.Equal(t, clip, stored)
+	}
+	assert.Equal(t, []string{taskID}, submittedKeys)
+}
+
 func TestReviewedVideoUIModelConfigurationSave(t *testing.T) {
 	testReviewedVideoUIModelConfigurationSave(t, false)
 }

@@ -1,0 +1,12 @@
+{
+  "key": "jianwei_video",
+  "version": "2.1.1",
+  "interface": "interface:7bf834aac5fcd0a0",
+  "file": "jianwei_video.plugin.js",
+  "sha256": "92f7f090d3d8a59a1fbee0f92a5c8b434e27af0d78b019c2f3dc346800e4bcf9",
+  "inputs": {
+    "build.mjs": "b4ad2121c221eabfd5f6a235196e6a7a424332b84cf3a4d632be3bfeb8c25b79",
+    "plugin.js": "d84315ac1738b6cc350b1d01f064838a05f6534de27337e9662b199553a49bab",
+    "evidence/video-20261203.json": "46166f772c46dd1c0c7a757b5a895c07b2cd92026c90c136c046f2c199ba09ed"
+  }
+}

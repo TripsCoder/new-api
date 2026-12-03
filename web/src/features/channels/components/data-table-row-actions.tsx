@@ -432,6 +432,7 @@ function canEditConfiguration(type: number, key: string): boolean {
       'kuaizi_video',
       'xiaoxiao_video',
       'monkeyapi_image',
+      'jianwei_video',
     ].includes(key)
   )
 }

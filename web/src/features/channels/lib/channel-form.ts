@@ -305,6 +305,7 @@ export const channelFormSchema = z
         'kuaizi_video',
         'xiaoxiao_video',
         'monkeyapi_image',
+        'jianwei_video',
       ].includes(data.task_plugin_key ?? '') &&
       data.status !== 1
     if (data.models.length === 0 && !isReviewedPluginDraft) {

@@ -1,0 +1,33 @@
+{
+  "configuration": "common",
+  "sources": [
+    {
+      "url": "https://transefr.api.g7zy.com/docs/videos",
+      "sha256": "5fa04818a8fd1aa5f0caf7b2db209755d34e7b1e34a4519e3d01d2264e9ba7b4",
+      "readAt": "2026-12-03",
+      "scope": "dd 视频 API",
+      "status": "reviewed-document-extract",
+      "evidence": "evidence/video-20261203.json",
+      "evidenceSha256": "46166f772c46dd1c0c7a757b5a895c07b2cd92026c90c136c046f2c199ba09ed",
+      "publishedAsset": "https://transefr.api.g7zy.com/assets/DocsView-DVrrp0oh.js"
+    }
+  ],
+  "publicCatalog": {
+    "url": "https://transefr.api.g7zy.com/api/v1/public/video-prices?all=1",
+    "updatedAt": "2026-12-03T14:31:34.462868089Z",
+    "observedBillingMode": "per_video"
+  },
+  "discovery": {
+    "path": "/v1/models",
+    "unauthenticatedStatus": 401,
+    "durationField": "supported_seconds",
+    "authenticated": false
+  },
+  "deferred": [
+    "multipart",
+    "base64",
+    "file_id",
+    "text_references",
+    "cancel"
+  ]
+}

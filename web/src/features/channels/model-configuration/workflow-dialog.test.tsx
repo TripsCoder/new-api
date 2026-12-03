@@ -528,6 +528,7 @@ describe('actual channel workflow dialog', () => {
     ['xiaoxiao_video', 'magi-2'],
     ['monkeyapi_image', 'gpt-image-1'],
     ['monkeyapi_image', 'gpt-image-2.6-flare-超分'],
+    ['jianwei_video', 'seedance_v2.5'],
   ])(
     'opens the complete %s/%s configuration workflow with its generated catalog',
     async (provider, model) => {
@@ -535,6 +536,7 @@ describe('actual channel workflow dialog', () => {
       const xiaoxiao = provider === 'xiaoxiao_video'
       const unifiedXiaoxiao = xiaoxiao && ['H3满血版', 'magi-2'].includes(model)
       const monkeyapi = provider === 'monkeyapi_image'
+      const jianwei = provider === 'jianwei_video'
       const monkeyapiUpscale = monkeyapi && model.endsWith('-超分')
       const framesOnly = model === 'h3-video-frames'
       if (xiaoxiao) {
@@ -550,6 +552,14 @@ describe('actual channel workflow dialog', () => {
       if (monkeyapi) {
         mocks.discovered.mockReturnValue([model, 'dall-e-3'])
       }
+      const jianweiModels = [
+        'fh-magi2',
+        'vm-magi2',
+        'seedance_v2.5',
+        'seedance_v2.5_full',
+        'seedance_v2.0_fast',
+      ]
+      if (jianwei) mocks.discovered.mockReturnValue(jianweiModels)
       const actual = JSON.parse(
         readFileSync(
           path.resolve('..', 'pkg/modelconfig', `${provider}.catalog.json`),
@@ -560,6 +570,7 @@ describe('actual channel workflow dialog', () => {
         kuaizi_video: '2.1.2',
         xiaoxiao_video: '2.1.4',
         monkeyapi_image: '2.0.1',
+        jianwei_video: '2.1.1',
       }
       mocks.get.mockResolvedValueOnce({
         pluginVersion: versions[provider] ?? '2.1.0',
@@ -574,7 +585,13 @@ describe('actual channel workflow dialog', () => {
         versions: [],
       })
       const view = mount('', false)
-      if (xiaoxiao || monkeyapi) {
+      if (jianwei) {
+        await screen.findByRole('checkbox', { name: model })
+        for (const name of jianweiModels) {
+          expect(screen.getByRole('checkbox', { name })).toBeEnabled()
+        }
+      }
+      if (xiaoxiao || monkeyapi || jianwei) {
         await userEvent.click(
           await screen.findByRole('checkbox', { name: model })
         )
@@ -593,6 +610,7 @@ describe('actual channel workflow dialog', () => {
         kuaizi ||
         xiaoxiao ||
         monkeyapi ||
+        jianwei ||
         provider === 'apipath_video' ||
         model.startsWith('doubao-seedance-')
       if (monkeyapi) {
@@ -621,6 +639,43 @@ describe('actual channel workflow dialog', () => {
           screen.getByRole('button', { name: 'Next: documented parameters' })
         )
         await screen.findByText('Parameters for this function')
+      } else if (jianwei) {
+        await userEvent.click(
+          screen.getByRole('button', {
+            name: 'Next: output type and functions',
+          })
+        )
+        for (const name of [
+          /^Text to video/,
+          /^Use a reference image/,
+          /^Use reference video/,
+          /^Use reference audio/,
+        ]) {
+          const capability = screen.getByRole('checkbox', { name })
+          if (capability.getAttribute('aria-checked') !== 'true') {
+            await userEvent.click(capability)
+          }
+          expect(capability).toBeChecked()
+        }
+        expect(
+          screen.getByRole('checkbox', { name: /^Use first and last frames/ })
+        ).not.toBeChecked()
+        await userEvent.click(
+          screen.getByRole('button', { name: 'Next: documented parameters' })
+        )
+        const parameters = within(
+          await screen.findByTestId('selected-capability-parameters')
+        )
+        for (const field of [
+          'resolution',
+          'max_cost',
+          'billing_mode',
+          'face_privacy',
+        ]) {
+          expect(
+            parameters.getByText(field, { selector: 'code' })
+          ).toBeVisible()
+        }
       } else {
         await advanceToParameters(
           kuaizi || xiaoxiao,
@@ -791,6 +846,10 @@ describe('actual channel workflow dialog', () => {
             fixture = monkeyapiUpscale ? 'monkeyapi_upscale' : 'monkeyapi_image'
             update = process.env.UPDATE_MONKEYAPI_UI_SAVE_FIXTURE
           }
+          if (jianwei) {
+            fixture = 'jianwei_video'
+            update = process.env.UPDATE_JIANWEI_UI_SAVE_FIXTURE
+          }
           const target = path.resolve(
             '..',
             `controller/testdata/${fixture}_ui_save.json`
@@ -835,7 +894,7 @@ describe('actual channel workflow dialog', () => {
         } finally {
           put.mockRestore()
         }
-        if (xiaoxiao || monkeyapi) {
+        if (xiaoxiao || monkeyapi || jianwei) {
           view.unmount()
           mocks.get.mockResolvedValueOnce({
             pluginVersion: versions[provider],
@@ -862,7 +921,7 @@ describe('actual channel workflow dialog', () => {
             await userEvent.click(screen.getByRole('button', { name: 'Image' }))
           }
           let capabilities = [/^Text to image/]
-          if (xiaoxiao) {
+          if (xiaoxiao || jianwei) {
             capabilities = [
               /^Use a reference image/,
               /^Use reference video/,
@@ -873,6 +932,26 @@ describe('actual channel workflow dialog', () => {
           }
           for (const name of capabilities) {
             expect(screen.getByRole('checkbox', { name })).toBeChecked()
+          }
+          if (jianwei) {
+            await userEvent.click(
+              screen.getByRole('button', {
+                name: 'Next: documented parameters',
+              })
+            )
+            const parameters = within(
+              await screen.findByTestId('selected-capability-parameters')
+            )
+            for (const field of [
+              'resolution',
+              'max_cost',
+              'billing_mode',
+              'face_privacy',
+            ]) {
+              expect(
+                parameters.getByText(field, { selector: 'code' })
+              ).toBeVisible()
+            }
           }
         }
       }

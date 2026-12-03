@@ -1,0 +1,48 @@
+{
+  "provider": "见微灵矩",
+  "title": "dd 视频 API",
+  "url": "https://transefr.api.g7zy.com/docs/videos",
+  "readAt": "2026-12-03",
+  "publishedAsset": {
+    "url": "https://transefr.api.g7zy.com/assets/DocsView-DVrrp0oh.js",
+    "sha256": "5fa04818a8fd1aa5f0caf7b2db209755d34e7b1e34a4519e3d01d2264e9ba7b4"
+  },
+  "origin": "https://transefr.api.g7zy.com",
+  "publicCatalog": {
+    "url": "https://transefr.api.g7zy.com/api/v1/public/video-prices?all=1",
+    "updatedAt": "2026-12-03T14:31:34.462868089Z",
+    "observedBillingMode": "per_video"
+  },
+  "discovery": { "path": "/v1/models", "unauthenticatedStatus": 401, "durationField": "supported_seconds" },
+  "submit": {
+    "path": "/v1/videos",
+    "encoding": "application/json",
+    "required": ["model", "prompt"],
+    "promptMaxCodePoints": 45000,
+    "idempotencyKeyLength": [8, 128],
+    "ratios": ["auto", "1:1", "3:4", "4:3", "9:16", "16:9", "21:9"],
+    "ratioAliases": ["aspect_ratio", "size"],
+    "resolutions": ["720p", "1080p", "2k", "4k"],
+    "billingModes": ["per_video", "per_second"],
+    "maxCost": { "currency": "CNY", "minimum": 0, "zeroDisablesCap": true },
+    "models": {
+      "fh-magi2": { "min": 4, "max": 30, "defaultSeconds": 5, "resolutions": ["1080p"], "images": 9, "videos": 3, "audios": 3, "total": 15, "referenceSeconds": 30, "audioNeedsVisual": true },
+      "vm-magi2": { "min": 4, "max": 12, "defaultSeconds": 5, "resolutions": ["1080p"], "images": 10, "videos": 3, "audios": 3, "total": 16, "referenceSeconds": 90, "audioNeedsVisual": true },
+      "seedance_v2.5": { "min": 4, "max": 30, "defaultSeconds": 30, "resolutions": ["720p", "1080p", "2k", "4k"], "images": 30, "videos": 10, "audios": 10, "total": 30, "referenceSeconds": 30 },
+      "seedance_v2.5_full": { "min": 5, "max": 30, "defaultSeconds": 30, "resolutions": ["720p", "1080p", "2k", "4k"], "images": 30, "videos": 10, "audios": 10, "total": 30, "referenceSeconds": 30 },
+      "seedance_v2.0_fast": { "min": 4, "max": 15, "defaultSeconds": 15, "resolutions": ["720p"], "images": 9, "videos": 0, "audios": 0, "total": 9 }
+    },
+    "references": { "urlOnlyInThisRelease": true, "minimumClipSeconds": 2, "unsupportedRoles": ["first_frame", "last_frame"] }
+  },
+  "task": {
+    "path": "/v1/videos/{id}",
+    "acceptedStatus": 202,
+    "states": ["processing", "completed", "failed", "cancelled"],
+    "contentField": "content_url",
+    "downloadField": "download_url",
+    "contentRetentionHours": 3,
+    "recommendedPollSeconds": 4,
+    "settledDuration": "seconds"
+  },
+  "deferred": ["multipart", "base64", "file_id", "text_references", "cancel"]
+}

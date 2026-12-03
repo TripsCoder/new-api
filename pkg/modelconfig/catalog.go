@@ -32,6 +32,9 @@ var xiaoxiaoCatalogJSON []byte
 //go:embed monkeyapi_image.catalog.json
 var monkeyapiCatalogJSON []byte
 
+//go:embed jianwei_video.catalog.json
+var jianweiCatalogJSON []byte
+
 var catalogOnce sync.Once
 var catalogs map[string]any
 var catalogError error
@@ -92,6 +95,14 @@ func ProviderCatalog(key string) (any, error) {
 		catalogError = common.Unmarshal(monkeyapiCatalogJSON, &monkeyapi)
 		if catalogError == nil {
 			catalogs["monkeyapi_image"] = monkeyapi
+		}
+		if catalogError != nil {
+			return
+		}
+		var jianwei map[string]any
+		catalogError = common.Unmarshal(jianweiCatalogJSON, &jianwei)
+		if catalogError == nil {
+			catalogs["jianwei_video"] = jianwei
 		}
 	})
 	if catalogError != nil {
