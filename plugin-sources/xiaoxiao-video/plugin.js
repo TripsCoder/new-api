@@ -1,7 +1,7 @@
 const aliases = {
   duration: 'seconds', duration_seconds: 'seconds', ratio: 'aspect_ratio',
   input_reference: 'images', first_frame: 'start_image_url', last_frame: 'end_image_url',
-  reference_video: 'videos', reference_audio: 'audios',
+  reference_video: 'videos', reference_audio: 'audios', n: 'output_count',
 }
 const own = (value, key) => Object.prototype.hasOwnProperty.call(value, key)
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -34,13 +34,24 @@ function submission(ctx) {
   const model = ctx.upstreamModel || ctx.model
   if (!own(contract.modelOptions, model)) throw new Error('笑笑中转视频型号尚未适配')
   const options = contract.modelOptions[model]
+  if (options.unified && request.protocolTemplate !== contract.interfaceId) {
+    throw new Error('请先确认该型号适用笑笑中转 /v1/videos 视频接口')
+  }
   const input = normalizedInput(request.input)
-  const { seconds, resolution, size, output_count: outputCount } = input
-  if (!Number.isInteger(seconds) || seconds < 4 || seconds > options.maxSeconds) {
+  let { seconds, resolution, size, output_count: outputCount } = input
+  if (options.unified && typeof seconds === 'string' && /^\d+(?:\.\d+)?$/.test(seconds)) seconds = Number(seconds)
+  // The host's 3600-second safety ceiling is not a supplier model limit.
+  if (options.unified && (!Number.isFinite(seconds) || seconds <= 0 || seconds > 3600)) {
+    throw new Error('新型号按秒计费需要明确的有效 duration，且不能超过 3600 秒安全上限')
+  }
+  if (!options.unified && (!Number.isInteger(seconds) || seconds < 4 || seconds > options.maxSeconds)) {
     throw new Error('duration 必须是 4–' + options.maxSeconds + ' 秒的整数')
   }
   if (outputCount !== undefined && outputCount !== 1) throw new Error('output_count 仅支持 1')
-  if (resolution !== undefined && !contract.resolutions.includes(resolution)) throw new Error('不支持该 resolution')
+  if (options.unified && !contract.billingResolutions.includes(resolution)) {
+    throw new Error('新型号按秒计费需要明确的计费 resolution，不从缺省值或 size 推断')
+  }
+  if (!options.unified && resolution !== undefined && !contract.resolutions.includes(resolution)) throw new Error('不支持该 resolution')
   if (size !== undefined && (size !== '1280x720' || resolution !== undefined)) {
     throw new Error('size 首版支持 1280x720，请与 resolution 二选一')
   }
@@ -65,17 +76,21 @@ function submission(ctx) {
     if (values === undefined || (Array.isArray(values) && values.length === 0)) continue
     if (!Array.isArray(values) || !values.every(validate) ||
       (field !== 'images' && values.length !== 1)) throw new Error(vendor + ' 素材格式或数量不受支持')
-    body[vendor] = field === 'images' ? values : values[0]
+    if (options.unified && !values.every(mediaURL)) throw new Error(vendor + ' 新型号仅支持文档声明的 HTTP 或 HTTPS URL')
+    body[options.unified && field === 'images' ? 'images' : vendor] = field === 'images' ? values : values[0]
   }
   for (const [field, vendor] of [['start_image_url', 'first_frame'], ['end_image_url', 'last_frame']]) {
     if (input[field] === undefined) continue
-    if (!imageURL(input[field])) throw new Error(vendor + ' 必须是图片 URL 或图片 Data URL')
+    if (!(options.unified ? mediaURL : imageURL)(input[field])) throw new Error(vendor + ' 必须是图片 URL 或图片 Data URL')
     body[vendor] = input[field]
   }
   if (options.requiresFrame && !body.first_frame && !body.last_frame) {
     throw new Error('h3-video-frames 至少需要 first_frame 或 last_frame')
   }
-  if (!body.prompt && !body.input_reference && !body.reference_video && !body.reference_audio && !body.first_frame && !body.last_frame) {
+  if (options.unified && input.metadata !== undefined && (!isObject(input.metadata) || Object.keys(input.metadata).length)) {
+    throw new Error('该型号的 metadata 扩展参数尚未核实，不能作为通用透传通道')
+  }
+  if (!body.prompt && !body.images && !body.input_reference && !body.reference_video && !body.reference_audio && !body.first_frame && !body.last_frame) {
     throw new Error('请提供提示词或该型号支持的参考素材')
   }
   return body
@@ -105,7 +120,8 @@ export function buildQueryRequest(ctx) {
 }
 
 function resultURL(data) {
-  return ['completed', 'succeeded'].includes(data?.status) && mediaURL(data.url) ? data.url : ''
+  if (!['completed', 'succeeded'].includes(data?.status)) return ''
+  return [data.url, data.video_url, data.output?.[0], data.data?.[0]?.url, data.data?.[0]?.video_url].find(mediaURL) || ''
 }
 
 export function parseTaskResult(ctx, body) {
@@ -114,7 +130,8 @@ export function parseTaskResult(ctx, body) {
   }
   switch (body.status) {
     case 'queued': return { status: 'QUEUED' }
-    case 'in_progress': return { status: 'IN_PROGRESS' }
+    case 'in_progress':
+    case 'processing': return { status: 'IN_PROGRESS' }
     case 'completed':
     case 'succeeded': {
       const url = resultURL(body)

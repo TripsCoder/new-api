@@ -1,9 +1,26 @@
 {
   "configuration": "common",
   "parameterApplicability": {
-    "scope": "four H3 models",
-    "evidence": "operator-confirmed shared video fields",
-    "confirmedOn": "2026-11-16"
+    "scope": "four legacy H3 models and two operator-configured unified video models",
+    "legacy": {
+      "models": [
+        "h3-video",
+        "h3-video-flex",
+        "h3-video-prism",
+        "h3-video-frames"
+      ],
+      "evidence": "operator-confirmed shared video fields",
+      "confirmedOn": "2026-11-16"
+    },
+    "unified": {
+      "models": [
+        "H3满血版",
+        "magi-2"
+      ],
+      "evidence": "v1.3 unified video interface and existing channel 22 bindings",
+      "confirmedOn": "2026-12-03",
+      "modelSpecificLimitsVerified": false
+    }
   },
   "sources": [
     {
@@ -14,6 +31,14 @@
       "status": "reviewed-document-extract",
       "file": "evidence/about-20261116.json",
       "reviewedFrom": "http://8.148.77.247:5555/api/about"
+    },
+    {
+      "url": "https://xiaoxiaowangluo.store/about",
+      "sha256": "95d91ffe26870a85015208781ff49e620ea78c5009a5c79ca63c3be20d389400",
+      "readAt": "2026-12-03",
+      "status": "reviewed-unified-video-interface",
+      "file": "evidence/about-20261203.json",
+      "reviewedFrom": "https://xiaoxiaowangluo.store/api/about"
     }
   ],
   "catalogCheck": {
@@ -28,8 +53,15 @@
   },
   "discovery": {
     "path": "/v1/models",
-    "unauthenticatedStatus": 401,
-    "authenticated": false
+    "authenticated": true,
+    "readAt": "2026-12-03",
+    "present": [
+      "H3满血版"
+    ],
+    "absent": [
+      "magi-2"
+    ],
+    "scope": "only the two investigated IDs; account availability can change"
   },
   "supplierCost": {
     "currency": "CNY",
@@ -75,6 +107,9 @@
     "型号以带渠道密钥的 /v1/models 结果为准。公开价格目录只用来核对文档型号",
     "首版单条输出，音视频参考各至多一个。尺寸只支持文档示例 1280x720，其余请使用明确的 resolution",
     "未取得实际完成计费用量样本。按已校验请求的时长和计费分辨率提供用量，公开采购报价不写入渠道售价",
-    "当前供应商只验证了 HTTP 地址。实际密钥联调应使用供应商提供的 HTTPS 地址"
+    "历史四款 H3 的资料来自旧 HTTP 地址；新接入使用供应商当前 HTTPS 地址，不自动改写既有渠道地址",
+    "新增型号使用 v1.3 统一接口；原四款 H3 的文档限制保持独立，不据名称套用",
+    "新型号按秒计费必须明确时长和计费分辨率，单次仅支持一条输出；缺少完成用量时保留原请求用量",
+    "H3满血版在本次鉴权模型列表中存在；magi-2 仅有既存渠道绑定，本次模型列表未返回，账号可用性待确认"
   ]
 }

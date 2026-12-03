@@ -6,31 +6,37 @@ const read = (name) => fs.readFileSync(new URL(name, root), 'utf8').replace(/\r\
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex')
 const json = (value) => JSON.stringify(value, null, 2) + '\n'
 const key = 'xiaoxiao_video'
-const baseURL = 'http://8.148.77.247:5555'
+const baseURL = 'https://xiaoxiaowangluo.store'
 const docsURL = baseURL + '/about'
 const createPath = '/v1/videos'
 const interfaceId = 'interface:' + digest(`${key}:POST:${createPath}`).slice(0, 16)
 const evidence = 'evidence/about-20261116.json'
+const unifiedEvidence = 'evidence/about-20261203.json'
 const source = {
-  url: docsURL,
+  url: 'http://8.148.77.247:5555/about',
   sha256: digest(read(evidence)),
   readAt: '2026-11-16',
   scope: '笑笑中转视频生成接口',
   status: 'reviewed-document-extract',
 }
+const unifiedSource = { url: docsURL, sha256: digest(read(unifiedEvidence)), readAt: '2026-12-03', status: 'reviewed-unified-video-interface' }
 const resolutions = ['480p', '720p', '768p', '960p', '1080p']
+const billingResolutions = [...resolutions, '608p']
 const videoModes = ['text_video', 'image_video', 'frames', 'video_ref', 'audio_ref', 'mixed_ref']
 const modelOptions = {
   'h3-video': { maxSeconds: 30 },
   'h3-video-flex': { maxSeconds: 30 },
   'h3-video-prism': { maxSeconds: 30 },
   'h3-video-frames': { maxSeconds: 15, requiresFrame: true },
+  'H3满血版': { unified: true },
+  'magi-2': { unified: true },
 }
 const models = Object.keys(modelOptions)
+const legacyModels = models.filter(model => !modelOptions[model].unified)
 const image = { type: 'string', pattern: '^(https?://|data:image/[a-z0-9.+-]+;base64,)' }
 const url = { type: 'string', pattern: '^https?://' }
 const fields = {
-  model: ['model', '接口型号，由网关填写', { type: 'string', enum: models }, ['base']],
+  model: ['model', '接口型号，由网关填写', { type: 'string', enum: legacyModels }, ['base']],
   prompt: ['prompt', '视频提示词', { type: 'string', minLength: 1 }, ['base']],
   seconds: ['duration', '视频时长（秒）', { type: 'integer', minimum: 4, maximum: 30 }, ['base']],
   resolution: ['resolution', '视频分辨率，缺省时上游按 768p 计费', { type: 'string', enum: resolutions }, ['base']],
@@ -48,7 +54,7 @@ const warnings = [
   '型号以带渠道密钥的 /v1/models 结果为准。公开价格目录只用来核对文档型号',
   '首版单条输出，音视频参考各至多一个。尺寸只支持文档示例 1280x720，其余请使用明确的 resolution',
   '未取得实际完成计费用量样本。按已校验请求的时长和计费分辨率提供用量，公开采购报价不写入渠道售价',
-  '当前供应商只验证了 HTTP 地址。实际密钥联调应使用供应商提供的 HTTPS 地址',
+  '历史四款 H3 的资料来自旧 HTTP 地址；新接入使用供应商当前 HTTPS 地址，不自动改写既有渠道地址',
 ]
 
 function interfaceContract({ maxSeconds, requiresFrame, initiallyEnabled }) {
@@ -98,16 +104,38 @@ function interfaceContract({ maxSeconds, requiresFrame, initiallyEnabled }) {
 }
 
 const endpoint = interfaceContract({ maxSeconds: 30 })
-endpoint.modelRules = Object.fromEntries(Object.entries(modelOptions).map(([model, options]) => [
+endpoint.modelRules = Object.fromEntries(Object.entries(modelOptions).filter(([, options]) => !options.unified).map(([model, options]) => [
   model, interfaceContract({ ...options, initiallyEnabled: true }),
 ]))
+// The v1.3 endpoint is not a per-model preset. Preserve reviewed legacy model
+// limits separately; operator-confirmed new models use their saved policies.
+const unifiedFields = {
+  ...fields,
+  model: ['model', '接口型号，由网关填写', { type: 'string' }, ['base']],
+  seconds: ['duration', '视频时长；按秒计费需显式提供，型号范围以供应商为准', { type: 'number' }, ['base']],
+  resolution: ['resolution', '视频分辨率；型号档位以供应商为准，按秒计费需明确档位', { type: 'string', minLength: 1 }, ['base']],
+  size: ['size', '尺寸或比例字符串；本插件新型号暂不据此推断计费分辨率', { type: 'string', minLength: 1 }, ['base']],
+  images: ['images', '参考图片 HTTP 或 HTTPS URL 数组，型号数量限制待确认', { type: 'array', items: url }, fields.images[3]],
+  start_image_url: ['first_frame', '首帧图片 HTTP 或 HTTPS URL', url, ['frames']],
+  end_image_url: ['last_frame', '尾帧图片 HTTP 或 HTTPS URL', url, ['frames']],
+  metadata: ['metadata', '厂商扩展参数；当前两款新型号未核实可用键，不透传非空对象', { type: 'object' }, ['base']],
+}
+endpoint.source = unifiedSource
+endpoint.parameters = Object.fromEntries(Object.entries(unifiedFields).map(([name, [vendor, description, schema, capabilities]]) => [name, {
+  ...schema, required: name === 'model', description, source: unifiedSource,
+  definition: { ...schema, description, 'x-channel-parameter': { vendorFields: [vendor], capabilities, requiredIn: [], status: 'documented' } },
+}]))
+endpoint.mapping = Object.fromEntries(Object.keys(unifiedFields).map(name => [name, name]))
+warnings.push('新增型号使用 v1.3 统一接口；原四款 H3 的文档限制保持独立，不据名称套用',
+  '新型号按秒计费必须明确时长和计费分辨率，单次仅支持一条输出；缺少完成用量时保留原请求用量',
+  'H3满血版在本次鉴权模型列表中存在；magi-2 仅有既存渠道绑定，本次模型列表未返回，账号可用性待确认')
 const meta = {
   apiVersion: 1,
   key,
   name: '笑笑中转视频',
-  version: '2.1.3',
+  version: '2.1.4',
   author: { name: 'TripsCoder' },
-  description: { en: 'H3 video generation through Xiaoxiao', zh: '通过笑笑中转生成 H3 视频' },
+  description: { en: 'Video generation through Xiaoxiao', zh: '通过笑笑中转生成视频' },
   icon: 'text:XX',
   baseUrl: baseURL,
   auth: 'api_key',
@@ -119,28 +147,30 @@ const meta = {
   usageSchema: {
     billable_seconds: { type: 'number', unit: 'second', description: { en: 'Video generation unit price', zh: '视频生成单价' } },
     seconds: { type: 'number', unit: 'second', description: { en: 'Video generation unit price', zh: '视频生成单价' } },
-    resolution: { enum: resolutions, description: { en: 'Billing resolution', zh: '计费分辨率' } },
+    resolution: { enum: billingResolutions, description: { en: 'Billing resolution', zh: '计费分辨率' } },
   },
 }
 const catalog = {
   key, name: meta.name, baseURL, docsURL, models: {}, interfaces: meta.parameterInterfaces,
   documents: [
     {
-      id: interfaceId, title: endpoint.title, method: 'POST', path: createPath, source,
-      description: 'JSON 视频请求。首尾帧型号至少提供首帧或尾帧，首版仅支持单条输出',
+      id: interfaceId, title: endpoint.title, method: 'POST', path: createPath, source: unifiedSource,
+      description: 'v1.3 统一 JSON 视频请求，型号能力需确认；插件单次支持一条输出',
       schema: {
         type: 'object', required: ['model'],
         properties: {
-          ...Object.fromEntries(Object.values(fields).map(([vendor, description, schema]) => [vendor, { ...schema, description }])),
-          input_reference: { anyOf: [image, { type: 'array', items: image }] },
+          ...Object.fromEntries(Object.values(unifiedFields).map(([vendor, description, schema]) => [vendor, { ...schema, description }])),
+          seconds: { anyOf: [{ type: 'number' }, { type: 'string' }] },
+          n: { type: 'integer' },
+          input_reference: url,
           reference_video: url,
           reference_audio: url,
         },
       },
     },
     {
-      id: 'xiaoxiao-video-task-query', title: '笑笑中转查询视频任务', method: 'GET', path: `${createPath}/{id}`, source,
-      description: '以提交响应的 id 轮询，成功时下载顶层 url',
+      id: 'xiaoxiao-video-task-query', title: '笑笑中转查询视频任务', method: 'GET', path: `${createPath}/{id}`, source: unifiedSource,
+      description: '以提交响应的 id 轮询，按文档顺序读取视频结果 URL',
       schema: { type: 'object', properties: { id: { type: 'string' }, status: { type: 'string' }, url } },
     },
   ],
@@ -148,13 +178,17 @@ const catalog = {
 }
 const compiled = '// Generated by build.mjs from the reviewed Xiaoxiao video documentation.\n' +
   'export const meta = ' + JSON.stringify(meta, null, 2) + ';\n' +
-  'const contract = ' + JSON.stringify({ createPath, interfaceId, resolutions, modelOptions }, null, 2) + ';\n' + read('plugin.js')
+  'const contract = ' + JSON.stringify({ createPath, interfaceId, resolutions, billingResolutions, modelOptions }, null, 2) + ';\n' + read('plugin.js')
 const lock = {
   configuration: 'common',
-  parameterApplicability: { scope: 'four H3 models', evidence: 'operator-confirmed shared video fields', confirmedOn: '2026-11-16' },
-  sources: [{ ...source, file: evidence, reviewedFrom: baseURL + '/api/about' }],
-  catalogCheck: { url: baseURL + '/api/pricing', videoModels: models, readAt: source.readAt },
-  discovery: { path: '/v1/models', unauthenticatedStatus: 401, authenticated: false },
+  parameterApplicability: {
+    scope: 'four legacy H3 models and two operator-configured unified video models',
+    legacy: { models: legacyModels, evidence: 'operator-confirmed shared video fields', confirmedOn: '2026-11-16' },
+    unified: { models: models.filter(model => modelOptions[model].unified), evidence: 'v1.3 unified video interface and existing channel 22 bindings', confirmedOn: '2026-12-03', modelSpecificLimitsVerified: false },
+  },
+  sources: [{ ...source, file: evidence, reviewedFrom: 'http://8.148.77.247:5555/api/about' }, { ...unifiedSource, file: unifiedEvidence, reviewedFrom: baseURL + '/api/about' }],
+  catalogCheck: { url: 'http://8.148.77.247:5555/api/pricing', videoModels: legacyModels, readAt: source.readAt },
+  discovery: { path: '/v1/models', authenticated: true, readAt: '2026-12-03', present: ['H3满血版'], absent: ['magi-2'], scope: 'only the two investigated IDs; account availability can change' },
   supplierCost: { currency: 'CNY', unit: 'second', resolution: resolutions, minimumPerVideo: 0.072,
     'h3-video': [0.018, 0.042, 0.042, 0.09, 0.102], 'h3-video-flex': [0.03, 0.048, 0.054, 0.09, 0.102],
     'h3-video-prism': [0.03, 0.042, 0.042, 0.09, 0.102], 'h3-video-frames': [0.018, 0.042, 0.042, 0.09, 0.102] },
@@ -166,7 +200,7 @@ const artifacts = {
   'sources.lock.json': json(lock),
   [`dist/${filename}`]: compiled,
   'dist/manifest.json': json({ key, version: meta.version, interface: interfaceId, file: filename, sha256: digest(compiled),
-    inputs: Object.fromEntries(['build.mjs', 'plugin.js', evidence].map((name) => [name, digest(read(name))])) }),
+    inputs: Object.fromEntries(['build.mjs', 'plugin.js', evidence, unifiedEvidence].map((name) => [name, digest(read(name))])) }),
 }
 for (const [name, value] of Object.entries(artifacts)) {
   if (process.argv.includes('--check')) {

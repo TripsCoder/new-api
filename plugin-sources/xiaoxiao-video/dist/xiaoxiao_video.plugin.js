@@ -3,22 +3,24 @@ export const meta = {
   "apiVersion": 1,
   "key": "xiaoxiao_video",
   "name": "笑笑中转视频",
-  "version": "2.1.3",
+  "version": "2.1.4",
   "author": {
     "name": "TripsCoder"
   },
   "description": {
-    "en": "H3 video generation through Xiaoxiao",
-    "zh": "通过笑笑中转生成 H3 视频"
+    "en": "Video generation through Xiaoxiao",
+    "zh": "通过笑笑中转生成视频"
   },
   "icon": "text:XX",
-  "baseUrl": "http://8.148.77.247:5555",
+  "baseUrl": "https://xiaoxiaowangluo.store",
   "auth": "api_key",
   "models": [
     "h3-video",
     "h3-video-flex",
     "h3-video-prism",
-    "h3-video-frames"
+    "h3-video-frames",
+    "H3满血版",
+    "magi-2"
   ],
   "fetchMode": "per_task",
   "protocols": [
@@ -38,38 +40,24 @@ export const meta = {
       "path": "/v1/videos",
       "status": "documented-interface-not-account-verification",
       "source": {
-        "url": "http://8.148.77.247:5555/about",
-        "sha256": "9d63e74ca43c806bf224c5bf633e4e857b4f4560f63d72c854fdee6b244c30a9",
-        "readAt": "2026-11-16",
-        "scope": "笑笑中转视频生成接口",
-        "status": "reviewed-document-extract"
+        "url": "https://xiaoxiaowangluo.store/about",
+        "sha256": "95d91ffe26870a85015208781ff49e620ea78c5009a5c79ca63c3be20d389400",
+        "readAt": "2026-12-03",
+        "status": "reviewed-unified-video-interface"
       },
       "parameters": {
         "model": {
           "type": "string",
-          "enum": [
-            "h3-video",
-            "h3-video-flex",
-            "h3-video-prism",
-            "h3-video-frames"
-          ],
           "required": true,
           "description": "接口型号，由网关填写",
           "source": {
-            "url": "http://8.148.77.247:5555/about",
-            "sha256": "9d63e74ca43c806bf224c5bf633e4e857b4f4560f63d72c854fdee6b244c30a9",
-            "readAt": "2026-11-16",
-            "scope": "笑笑中转视频生成接口",
-            "status": "reviewed-document-extract"
+            "url": "https://xiaoxiaowangluo.store/about",
+            "sha256": "95d91ffe26870a85015208781ff49e620ea78c5009a5c79ca63c3be20d389400",
+            "readAt": "2026-12-03",
+            "status": "reviewed-unified-video-interface"
           },
           "definition": {
             "type": "string",
-            "enum": [
-              "h3-video",
-              "h3-video-flex",
-              "h3-video-prism",
-              "h3-video-frames"
-            ],
             "description": "接口型号，由网关填写",
             "x-channel-parameter": {
               "vendorFields": [
@@ -89,11 +77,10 @@ export const meta = {
           "required": false,
           "description": "视频提示词",
           "source": {
-            "url": "http://8.148.77.247:5555/about",
-            "sha256": "9d63e74ca43c806bf224c5bf633e4e857b4f4560f63d72c854fdee6b244c30a9",
-            "readAt": "2026-11-16",
-            "scope": "笑笑中转视频生成接口",
-            "status": "reviewed-document-extract"
+            "url": "https://xiaoxiaowangluo.store/about",
+            "sha256": "95d91ffe26870a85015208781ff49e620ea78c5009a5c79ca63c3be20d389400",
+            "readAt": "2026-12-03",
+            "status": "reviewed-unified-video-interface"
           },
           "definition": {
             "type": "string",
@@ -112,23 +99,18 @@ export const meta = {
           }
         },
         "seconds": {
-          "type": "integer",
-          "minimum": 4,
-          "maximum": 30,
+          "type": "number",
           "required": false,
-          "description": "视频时长（秒）",
+          "description": "视频时长；按秒计费需显式提供，型号范围以供应商为准",
           "source": {
-            "url": "http://8.148.77.247:5555/about",
-            "sha256": "9d63e74ca43c806bf224c5bf633e4e857b4f4560f63d72c854fdee6b244c30a9",
-            "readAt": "2026-11-16",
-            "scope": "笑笑中转视频生成接口",
-            "status": "reviewed-document-extract"
+            "url": "https://xiaoxiaowangluo.store/about",
+            "sha256": "95d91ffe26870a85015208781ff49e620ea78c5009a5c79ca63c3be20d389400",
+            "readAt": "2026-12-03",
+            "status": "reviewed-unified-video-interface"
           },
           "definition": {
-            "type": "integer",
-            "minimum": 4,
-            "maximum": 30,
-            "description": "视频时长（秒）",
+            "type": "number",
+            "description": "视频时长；按秒计费需显式提供，型号范围以供应商为准",
             "x-channel-parameter": {
               "vendorFields": [
                 "duration"
@@ -143,32 +125,19 @@ export const meta = {
         },
         "resolution": {
           "type": "string",
-          "enum": [
-            "480p",
-            "720p",
-            "768p",
-            "960p",
-            "1080p"
-          ],
+          "minLength": 1,
           "required": false,
-          "description": "视频分辨率，缺省时上游按 768p 计费",
+          "description": "视频分辨率；型号档位以供应商为准，按秒计费需明确档位",
           "source": {
-            "url": "http://8.148.77.247:5555/about",
-            "sha256": "9d63e74ca43c806bf224c5bf633e4e857b4f4560f63d72c854fdee6b244c30a9",
-            "readAt": "2026-11-16",
-            "scope": "笑笑中转视频生成接口",
-            "status": "reviewed-document-extract"
+            "url": "https://xiaoxiaowangluo.store/about",
+            "sha256": "95d91ffe26870a85015208781ff49e620ea78c5009a5c79ca63c3be20d389400",
+            "readAt": "2026-12-03",
+            "status": "reviewed-unified-video-interface"
           },
           "definition": {
             "type": "string",
-            "enum": [
-              "480p",
-              "720p",
-              "768p",
-              "960p",
-              "1080p"
-            ],
-            "description": "视频分辨率，缺省时上游按 768p 计费",
+            "minLength": 1,
+            "description": "视频分辨率；型号档位以供应商为准，按秒计费需明确档位",
             "x-channel-parameter": {
               "vendorFields": [
                 "resolution"
@@ -183,24 +152,19 @@ export const meta = {
         },
         "size": {
           "type": "string",
-          "enum": [
-            "1280x720"
-          ],
+          "minLength": 1,
           "required": false,
-          "description": "兼容尺寸，首版支持文档示例 1280x720，与 resolution 二选一",
+          "description": "尺寸或比例字符串；本插件新型号暂不据此推断计费分辨率",
           "source": {
-            "url": "http://8.148.77.247:5555/about",
-            "sha256": "9d63e74ca43c806bf224c5bf633e4e857b4f4560f63d72c854fdee6b244c30a9",
-            "readAt": "2026-11-16",
-            "scope": "笑笑中转视频生成接口",
-            "status": "reviewed-document-extract"
+            "url": "https://xiaoxiaowangluo.store/about",
+            "sha256": "95d91ffe26870a85015208781ff49e620ea78c5009a5c79ca63c3be20d389400",
+            "readAt": "2026-12-03",
+            "status": "reviewed-unified-video-interface"
           },
           "definition": {
             "type": "string",
-            "enum": [
-              "1280x720"
-            ],
-            "description": "兼容尺寸，首版支持文档示例 1280x720，与 resolution 二选一",
+            "minLength": 1,
+            "description": "尺寸或比例字符串；本插件新型号暂不据此推断计费分辨率",
             "x-channel-parameter": {
               "vendorFields": [
                 "size"
@@ -223,11 +187,10 @@ export const meta = {
           "required": false,
           "description": "视频输出条数，首版仅支持 1",
           "source": {
-            "url": "http://8.148.77.247:5555/about",
-            "sha256": "9d63e74ca43c806bf224c5bf633e4e857b4f4560f63d72c854fdee6b244c30a9",
-            "readAt": "2026-11-16",
-            "scope": "笑笑中转视频生成接口",
-            "status": "reviewed-document-extract"
+            "url": "https://xiaoxiaowangluo.store/about",
+            "sha256": "95d91ffe26870a85015208781ff49e620ea78c5009a5c79ca63c3be20d389400",
+            "readAt": "2026-12-03",
+            "status": "reviewed-unified-video-interface"
           },
           "definition": {
             "type": "integer",
@@ -255,11 +218,10 @@ export const meta = {
           "required": false,
           "description": "画面比例，文档未列候选值",
           "source": {
-            "url": "http://8.148.77.247:5555/about",
-            "sha256": "9d63e74ca43c806bf224c5bf633e4e857b4f4560f63d72c854fdee6b244c30a9",
-            "readAt": "2026-11-16",
-            "scope": "笑笑中转视频生成接口",
-            "status": "reviewed-document-extract"
+            "url": "https://xiaoxiaowangluo.store/about",
+            "sha256": "95d91ffe26870a85015208781ff49e620ea78c5009a5c79ca63c3be20d389400",
+            "readAt": "2026-12-03",
+            "status": "reviewed-unified-video-interface"
           },
           "definition": {
             "type": "string",
@@ -282,11 +244,10 @@ export const meta = {
           "required": false,
           "description": "生成音频",
           "source": {
-            "url": "http://8.148.77.247:5555/about",
-            "sha256": "9d63e74ca43c806bf224c5bf633e4e857b4f4560f63d72c854fdee6b244c30a9",
-            "readAt": "2026-11-16",
-            "scope": "笑笑中转视频生成接口",
-            "status": "reviewed-document-extract"
+            "url": "https://xiaoxiaowangluo.store/about",
+            "sha256": "95d91ffe26870a85015208781ff49e620ea78c5009a5c79ca63c3be20d389400",
+            "readAt": "2026-12-03",
+            "status": "reviewed-unified-video-interface"
           },
           "definition": {
             "type": "boolean",
@@ -307,27 +268,26 @@ export const meta = {
           "type": "array",
           "items": {
             "type": "string",
-            "pattern": "^(https?://|data:image/[a-z0-9.+-]+;base64,)"
+            "pattern": "^https?://"
           },
           "required": false,
-          "description": "参考图片 URL 或图片 Base64 Data URL",
+          "description": "参考图片 HTTP 或 HTTPS URL 数组，型号数量限制待确认",
           "source": {
-            "url": "http://8.148.77.247:5555/about",
-            "sha256": "9d63e74ca43c806bf224c5bf633e4e857b4f4560f63d72c854fdee6b244c30a9",
-            "readAt": "2026-11-16",
-            "scope": "笑笑中转视频生成接口",
-            "status": "reviewed-document-extract"
+            "url": "https://xiaoxiaowangluo.store/about",
+            "sha256": "95d91ffe26870a85015208781ff49e620ea78c5009a5c79ca63c3be20d389400",
+            "readAt": "2026-12-03",
+            "status": "reviewed-unified-video-interface"
           },
           "definition": {
             "type": "array",
             "items": {
               "type": "string",
-              "pattern": "^(https?://|data:image/[a-z0-9.+-]+;base64,)"
+              "pattern": "^https?://"
             },
-            "description": "参考图片 URL 或图片 Base64 Data URL",
+            "description": "参考图片 HTTP 或 HTTPS URL 数组，型号数量限制待确认",
             "x-channel-parameter": {
               "vendorFields": [
-                "input_reference"
+                "images"
               ],
               "capabilities": [
                 "image_video",
@@ -343,20 +303,19 @@ export const meta = {
         },
         "start_image_url": {
           "type": "string",
-          "pattern": "^(https?://|data:image/[a-z0-9.+-]+;base64,)",
+          "pattern": "^https?://",
           "required": false,
-          "description": "首帧图片",
+          "description": "首帧图片 HTTP 或 HTTPS URL",
           "source": {
-            "url": "http://8.148.77.247:5555/about",
-            "sha256": "9d63e74ca43c806bf224c5bf633e4e857b4f4560f63d72c854fdee6b244c30a9",
-            "readAt": "2026-11-16",
-            "scope": "笑笑中转视频生成接口",
-            "status": "reviewed-document-extract"
+            "url": "https://xiaoxiaowangluo.store/about",
+            "sha256": "95d91ffe26870a85015208781ff49e620ea78c5009a5c79ca63c3be20d389400",
+            "readAt": "2026-12-03",
+            "status": "reviewed-unified-video-interface"
           },
           "definition": {
             "type": "string",
-            "pattern": "^(https?://|data:image/[a-z0-9.+-]+;base64,)",
-            "description": "首帧图片",
+            "pattern": "^https?://",
+            "description": "首帧图片 HTTP 或 HTTPS URL",
             "x-channel-parameter": {
               "vendorFields": [
                 "first_frame"
@@ -371,20 +330,19 @@ export const meta = {
         },
         "end_image_url": {
           "type": "string",
-          "pattern": "^(https?://|data:image/[a-z0-9.+-]+;base64,)",
+          "pattern": "^https?://",
           "required": false,
-          "description": "尾帧图片",
+          "description": "尾帧图片 HTTP 或 HTTPS URL",
           "source": {
-            "url": "http://8.148.77.247:5555/about",
-            "sha256": "9d63e74ca43c806bf224c5bf633e4e857b4f4560f63d72c854fdee6b244c30a9",
-            "readAt": "2026-11-16",
-            "scope": "笑笑中转视频生成接口",
-            "status": "reviewed-document-extract"
+            "url": "https://xiaoxiaowangluo.store/about",
+            "sha256": "95d91ffe26870a85015208781ff49e620ea78c5009a5c79ca63c3be20d389400",
+            "readAt": "2026-12-03",
+            "status": "reviewed-unified-video-interface"
           },
           "definition": {
             "type": "string",
-            "pattern": "^(https?://|data:image/[a-z0-9.+-]+;base64,)",
-            "description": "尾帧图片",
+            "pattern": "^https?://",
+            "description": "尾帧图片 HTTP 或 HTTPS URL",
             "x-channel-parameter": {
               "vendorFields": [
                 "last_frame"
@@ -407,11 +365,10 @@ export const meta = {
           "required": false,
           "description": "参考视频 URL，首版至多一个",
           "source": {
-            "url": "http://8.148.77.247:5555/about",
-            "sha256": "9d63e74ca43c806bf224c5bf633e4e857b4f4560f63d72c854fdee6b244c30a9",
-            "readAt": "2026-11-16",
-            "scope": "笑笑中转视频生成接口",
-            "status": "reviewed-document-extract"
+            "url": "https://xiaoxiaowangluo.store/about",
+            "sha256": "95d91ffe26870a85015208781ff49e620ea78c5009a5c79ca63c3be20d389400",
+            "readAt": "2026-12-03",
+            "status": "reviewed-unified-video-interface"
           },
           "definition": {
             "type": "array",
@@ -445,11 +402,10 @@ export const meta = {
           "required": false,
           "description": "参考音频 URL，首版至多一个",
           "source": {
-            "url": "http://8.148.77.247:5555/about",
-            "sha256": "9d63e74ca43c806bf224c5bf633e4e857b4f4560f63d72c854fdee6b244c30a9",
-            "readAt": "2026-11-16",
-            "scope": "笑笑中转视频生成接口",
-            "status": "reviewed-document-extract"
+            "url": "https://xiaoxiaowangluo.store/about",
+            "sha256": "95d91ffe26870a85015208781ff49e620ea78c5009a5c79ca63c3be20d389400",
+            "readAt": "2026-12-03",
+            "status": "reviewed-unified-video-interface"
           },
           "definition": {
             "type": "array",
@@ -472,6 +428,31 @@ export const meta = {
               "status": "documented"
             }
           }
+        },
+        "metadata": {
+          "type": "object",
+          "required": false,
+          "description": "厂商扩展参数；当前两款新型号未核实可用键，不透传非空对象",
+          "source": {
+            "url": "https://xiaoxiaowangluo.store/about",
+            "sha256": "95d91ffe26870a85015208781ff49e620ea78c5009a5c79ca63c3be20d389400",
+            "readAt": "2026-12-03",
+            "status": "reviewed-unified-video-interface"
+          },
+          "definition": {
+            "type": "object",
+            "description": "厂商扩展参数；当前两款新型号未核实可用键，不透传非空对象",
+            "x-channel-parameter": {
+              "vendorFields": [
+                "metadata"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
         }
       },
       "mapping": {
@@ -487,7 +468,8 @@ export const meta = {
         "start_image_url": "start_image_url",
         "end_image_url": "end_image_url",
         "videos": "videos",
-        "audios": "audios"
+        "audios": "audios",
+        "metadata": "metadata"
       },
       "modes": {
         "text_video": {
@@ -518,7 +500,10 @@ export const meta = {
         "型号以带渠道密钥的 /v1/models 结果为准。公开价格目录只用来核对文档型号",
         "首版单条输出，音视频参考各至多一个。尺寸只支持文档示例 1280x720，其余请使用明确的 resolution",
         "未取得实际完成计费用量样本。按已校验请求的时长和计费分辨率提供用量，公开采购报价不写入渠道售价",
-        "当前供应商只验证了 HTTP 地址。实际密钥联调应使用供应商提供的 HTTPS 地址"
+        "历史四款 H3 的资料来自旧 HTTP 地址；新接入使用供应商当前 HTTPS 地址，不自动改写既有渠道地址",
+        "新增型号使用 v1.3 统一接口；原四款 H3 的文档限制保持独立，不据名称套用",
+        "新型号按秒计费必须明确时长和计费分辨率，单次仅支持一条输出；缺少完成用量时保留原请求用量",
+        "H3满血版在本次鉴权模型列表中存在；magi-2 仅有既存渠道绑定，本次模型列表未返回，账号可用性待确认"
       ],
       "modelRules": {
         "h3-video": {
@@ -1015,7 +1000,10 @@ export const meta = {
             "型号以带渠道密钥的 /v1/models 结果为准。公开价格目录只用来核对文档型号",
             "首版单条输出，音视频参考各至多一个。尺寸只支持文档示例 1280x720，其余请使用明确的 resolution",
             "未取得实际完成计费用量样本。按已校验请求的时长和计费分辨率提供用量，公开采购报价不写入渠道售价",
-            "当前供应商只验证了 HTTP 地址。实际密钥联调应使用供应商提供的 HTTPS 地址"
+            "历史四款 H3 的资料来自旧 HTTP 地址；新接入使用供应商当前 HTTPS 地址，不自动改写既有渠道地址",
+            "新增型号使用 v1.3 统一接口；原四款 H3 的文档限制保持独立，不据名称套用",
+            "新型号按秒计费必须明确时长和计费分辨率，单次仅支持一条输出；缺少完成用量时保留原请求用量",
+            "H3满血版在本次鉴权模型列表中存在；magi-2 仅有既存渠道绑定，本次模型列表未返回，账号可用性待确认"
           ]
         },
         "h3-video-flex": {
@@ -1512,7 +1500,10 @@ export const meta = {
             "型号以带渠道密钥的 /v1/models 结果为准。公开价格目录只用来核对文档型号",
             "首版单条输出，音视频参考各至多一个。尺寸只支持文档示例 1280x720，其余请使用明确的 resolution",
             "未取得实际完成计费用量样本。按已校验请求的时长和计费分辨率提供用量，公开采购报价不写入渠道售价",
-            "当前供应商只验证了 HTTP 地址。实际密钥联调应使用供应商提供的 HTTPS 地址"
+            "历史四款 H3 的资料来自旧 HTTP 地址；新接入使用供应商当前 HTTPS 地址，不自动改写既有渠道地址",
+            "新增型号使用 v1.3 统一接口；原四款 H3 的文档限制保持独立，不据名称套用",
+            "新型号按秒计费必须明确时长和计费分辨率，单次仅支持一条输出；缺少完成用量时保留原请求用量",
+            "H3满血版在本次鉴权模型列表中存在；magi-2 仅有既存渠道绑定，本次模型列表未返回，账号可用性待确认"
           ]
         },
         "h3-video-prism": {
@@ -2009,7 +2000,10 @@ export const meta = {
             "型号以带渠道密钥的 /v1/models 结果为准。公开价格目录只用来核对文档型号",
             "首版单条输出，音视频参考各至多一个。尺寸只支持文档示例 1280x720，其余请使用明确的 resolution",
             "未取得实际完成计费用量样本。按已校验请求的时长和计费分辨率提供用量，公开采购报价不写入渠道售价",
-            "当前供应商只验证了 HTTP 地址。实际密钥联调应使用供应商提供的 HTTPS 地址"
+            "历史四款 H3 的资料来自旧 HTTP 地址；新接入使用供应商当前 HTTPS 地址，不自动改写既有渠道地址",
+            "新增型号使用 v1.3 统一接口；原四款 H3 的文档限制保持独立，不据名称套用",
+            "新型号按秒计费必须明确时长和计费分辨率，单次仅支持一条输出；缺少完成用量时保留原请求用量",
+            "H3满血版在本次鉴权模型列表中存在；magi-2 仅有既存渠道绑定，本次模型列表未返回，账号可用性待确认"
           ]
         },
         "h3-video-frames": {
@@ -2484,7 +2478,10 @@ export const meta = {
             "型号以带渠道密钥的 /v1/models 结果为准。公开价格目录只用来核对文档型号",
             "首版单条输出，音视频参考各至多一个。尺寸只支持文档示例 1280x720，其余请使用明确的 resolution",
             "未取得实际完成计费用量样本。按已校验请求的时长和计费分辨率提供用量，公开采购报价不写入渠道售价",
-            "当前供应商只验证了 HTTP 地址。实际密钥联调应使用供应商提供的 HTTPS 地址"
+            "历史四款 H3 的资料来自旧 HTTP 地址；新接入使用供应商当前 HTTPS 地址，不自动改写既有渠道地址",
+            "新增型号使用 v1.3 统一接口；原四款 H3 的文档限制保持独立，不据名称套用",
+            "新型号按秒计费必须明确时长和计费分辨率，单次仅支持一条输出；缺少完成用量时保留原请求用量",
+            "H3满血版在本次鉴权模型列表中存在；magi-2 仅有既存渠道绑定，本次模型列表未返回，账号可用性待确认"
           ]
         }
       }
@@ -2513,7 +2510,8 @@ export const meta = {
         "720p",
         "768p",
         "960p",
-        "1080p"
+        "1080p",
+        "608p"
       ],
       "description": {
         "en": "Billing resolution",
@@ -2532,6 +2530,14 @@ const contract = {
     "960p",
     "1080p"
   ],
+  "billingResolutions": [
+    "480p",
+    "720p",
+    "768p",
+    "960p",
+    "1080p",
+    "608p"
+  ],
   "modelOptions": {
     "h3-video": {
       "maxSeconds": 30
@@ -2545,13 +2551,19 @@ const contract = {
     "h3-video-frames": {
       "maxSeconds": 15,
       "requiresFrame": true
+    },
+    "H3满血版": {
+      "unified": true
+    },
+    "magi-2": {
+      "unified": true
     }
   }
 };
 const aliases = {
   duration: 'seconds', duration_seconds: 'seconds', ratio: 'aspect_ratio',
   input_reference: 'images', first_frame: 'start_image_url', last_frame: 'end_image_url',
-  reference_video: 'videos', reference_audio: 'audios',
+  reference_video: 'videos', reference_audio: 'audios', n: 'output_count',
 }
 const own = (value, key) => Object.prototype.hasOwnProperty.call(value, key)
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -2584,13 +2596,24 @@ function submission(ctx) {
   const model = ctx.upstreamModel || ctx.model
   if (!own(contract.modelOptions, model)) throw new Error('笑笑中转视频型号尚未适配')
   const options = contract.modelOptions[model]
+  if (options.unified && request.protocolTemplate !== contract.interfaceId) {
+    throw new Error('请先确认该型号适用笑笑中转 /v1/videos 视频接口')
+  }
   const input = normalizedInput(request.input)
-  const { seconds, resolution, size, output_count: outputCount } = input
-  if (!Number.isInteger(seconds) || seconds < 4 || seconds > options.maxSeconds) {
+  let { seconds, resolution, size, output_count: outputCount } = input
+  if (options.unified && typeof seconds === 'string' && /^\d+(?:\.\d+)?$/.test(seconds)) seconds = Number(seconds)
+  // The host's 3600-second safety ceiling is not a supplier model limit.
+  if (options.unified && (!Number.isFinite(seconds) || seconds <= 0 || seconds > 3600)) {
+    throw new Error('新型号按秒计费需要明确的有效 duration，且不能超过 3600 秒安全上限')
+  }
+  if (!options.unified && (!Number.isInteger(seconds) || seconds < 4 || seconds > options.maxSeconds)) {
     throw new Error('duration 必须是 4–' + options.maxSeconds + ' 秒的整数')
   }
   if (outputCount !== undefined && outputCount !== 1) throw new Error('output_count 仅支持 1')
-  if (resolution !== undefined && !contract.resolutions.includes(resolution)) throw new Error('不支持该 resolution')
+  if (options.unified && !contract.billingResolutions.includes(resolution)) {
+    throw new Error('新型号按秒计费需要明确的计费 resolution，不从缺省值或 size 推断')
+  }
+  if (!options.unified && resolution !== undefined && !contract.resolutions.includes(resolution)) throw new Error('不支持该 resolution')
   if (size !== undefined && (size !== '1280x720' || resolution !== undefined)) {
     throw new Error('size 首版支持 1280x720，请与 resolution 二选一')
   }
@@ -2615,17 +2638,21 @@ function submission(ctx) {
     if (values === undefined || (Array.isArray(values) && values.length === 0)) continue
     if (!Array.isArray(values) || !values.every(validate) ||
       (field !== 'images' && values.length !== 1)) throw new Error(vendor + ' 素材格式或数量不受支持')
-    body[vendor] = field === 'images' ? values : values[0]
+    if (options.unified && !values.every(mediaURL)) throw new Error(vendor + ' 新型号仅支持文档声明的 HTTP 或 HTTPS URL')
+    body[options.unified && field === 'images' ? 'images' : vendor] = field === 'images' ? values : values[0]
   }
   for (const [field, vendor] of [['start_image_url', 'first_frame'], ['end_image_url', 'last_frame']]) {
     if (input[field] === undefined) continue
-    if (!imageURL(input[field])) throw new Error(vendor + ' 必须是图片 URL 或图片 Data URL')
+    if (!(options.unified ? mediaURL : imageURL)(input[field])) throw new Error(vendor + ' 必须是图片 URL 或图片 Data URL')
     body[vendor] = input[field]
   }
   if (options.requiresFrame && !body.first_frame && !body.last_frame) {
     throw new Error('h3-video-frames 至少需要 first_frame 或 last_frame')
   }
-  if (!body.prompt && !body.input_reference && !body.reference_video && !body.reference_audio && !body.first_frame && !body.last_frame) {
+  if (options.unified && input.metadata !== undefined && (!isObject(input.metadata) || Object.keys(input.metadata).length)) {
+    throw new Error('该型号的 metadata 扩展参数尚未核实，不能作为通用透传通道')
+  }
+  if (!body.prompt && !body.images && !body.input_reference && !body.reference_video && !body.reference_audio && !body.first_frame && !body.last_frame) {
     throw new Error('请提供提示词或该型号支持的参考素材')
   }
   return body
@@ -2655,7 +2682,8 @@ export function buildQueryRequest(ctx) {
 }
 
 function resultURL(data) {
-  return ['completed', 'succeeded'].includes(data?.status) && mediaURL(data.url) ? data.url : ''
+  if (!['completed', 'succeeded'].includes(data?.status)) return ''
+  return [data.url, data.video_url, data.output?.[0], data.data?.[0]?.url, data.data?.[0]?.video_url].find(mediaURL) || ''
 }
 
 export function parseTaskResult(ctx, body) {
@@ -2664,7 +2692,8 @@ export function parseTaskResult(ctx, body) {
   }
   switch (body.status) {
     case 'queued': return { status: 'QUEUED' }
-    case 'in_progress': return { status: 'IN_PROGRESS' }
+    case 'in_progress':
+    case 'processing': return { status: 'IN_PROGRESS' }
     case 'completed':
     case 'succeeded': {
       const url = resultURL(body)

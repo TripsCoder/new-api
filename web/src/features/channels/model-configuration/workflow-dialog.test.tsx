@@ -524,6 +524,8 @@ describe('actual channel workflow dialog', () => {
     ['xiaoxiao_video', 'h3-video-flex'],
     ['xiaoxiao_video', 'h3-video-prism'],
     ['xiaoxiao_video', 'h3-video-frames'],
+    ['xiaoxiao_video', 'H3满血版'],
+    ['xiaoxiao_video', 'magi-2'],
     ['monkeyapi_image', 'gpt-image-1'],
     ['monkeyapi_image', 'gpt-image-2.6-flare-超分'],
   ])(
@@ -531,6 +533,7 @@ describe('actual channel workflow dialog', () => {
     async (provider, model) => {
       const kuaizi = provider === 'kuaizi_video'
       const xiaoxiao = provider === 'xiaoxiao_video'
+      const unifiedXiaoxiao = xiaoxiao && ['H3满血版', 'magi-2'].includes(model)
       const monkeyapi = provider === 'monkeyapi_image'
       const monkeyapiUpscale = monkeyapi && model.endsWith('-超分')
       const framesOnly = model === 'h3-video-frames'
@@ -540,6 +543,8 @@ describe('actual channel workflow dialog', () => {
           'h3-video-flex',
           'h3-video-prism',
           'h3-video-frames',
+          'H3满血版',
+          'magi-2',
         ])
       }
       if (monkeyapi) {
@@ -553,7 +558,7 @@ describe('actual channel workflow dialog', () => {
       ) as Catalog
       const versions: Record<string, string> = {
         kuaizi_video: '2.1.2',
-        xiaoxiao_video: '2.1.3',
+        xiaoxiao_video: '2.1.4',
         monkeyapi_image: '2.0.1',
       }
       mocks.get.mockResolvedValueOnce({
@@ -617,19 +622,33 @@ describe('actual channel workflow dialog', () => {
         )
         await screen.findByText('Parameters for this function')
       } else {
-        await advanceToParameters(kuaizi || xiaoxiao, framesOnly, xiaoxiao)
+        await advanceToParameters(
+          kuaizi || xiaoxiao,
+          framesOnly,
+          xiaoxiao && !unifiedXiaoxiao
+        )
       }
       if (xiaoxiao) {
         const parameters = within(
           screen.getByTestId('selected-capability-parameters')
         )
-        expect(
-          parameters.getByRole('checkbox', { name: /^resolution: 768p/ })
-        ).toBeChecked()
-        await userEvent.click(
-          parameters.getByRole('combobox', { name: /^Resolution/ })
-        )
-        await userEvent.click(screen.getByRole('option', { name: '720p' }))
+        if (unifiedXiaoxiao) {
+          expect(
+            parameters.queryByRole('checkbox', { name: /^resolution:/ })
+          ).not.toBeInTheDocument()
+          await userEvent.type(
+            parameters.getByRole('textbox', { name: /^Resolution/ }),
+            '720p'
+          )
+        } else {
+          expect(
+            parameters.getByRole('checkbox', { name: /^resolution: 768p/ })
+          ).toBeChecked()
+          await userEvent.click(
+            parameters.getByRole('combobox', { name: /^Resolution/ })
+          )
+          await userEvent.click(screen.getByRole('option', { name: '720p' }))
+        }
       }
       if (monkeyapi && !monkeyapiUpscale) {
         const parameters = within(
@@ -765,6 +784,7 @@ describe('actual channel workflow dialog', () => {
           }
           if (xiaoxiao) {
             fixture = framesOnly ? 'xiaoxiao_video_frames' : 'xiaoxiao_video'
+            if (unifiedXiaoxiao) fixture = 'xiaoxiao_unified_video'
             update = process.env.UPDATE_XIAOXIAO_UI_SAVE_FIXTURE
           }
           if (monkeyapi) {
@@ -776,7 +796,9 @@ describe('actual channel workflow dialog', () => {
             `controller/testdata/${fixture}_ui_save.json`
           )
           const sameXiaoxiaoContract =
-            xiaoxiao && model !== 'h3-video' && !framesOnly
+            xiaoxiao &&
+            model !== (unifiedXiaoxiao ? 'H3满血版' : 'h3-video') &&
+            !framesOnly
           if (update === '1' && !sameXiaoxiaoContract) {
             writeFileSync(target, `${JSON.stringify(payload, null, 2)}\n`)
           }
@@ -784,7 +806,10 @@ describe('actual channel workflow dialog', () => {
           if (sameXiaoxiaoContract) {
             expected.addModels = [model]
             expected.configuration.bindings = {
-              [model]: expected.configuration.bindings['h3-video'],
+              [model]:
+                expected.configuration.bindings[
+                  unifiedXiaoxiao ? 'H3满血版' : 'h3-video'
+                ],
             }
           }
           expect(payload).toEqual(expected)

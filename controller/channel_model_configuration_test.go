@@ -391,6 +391,8 @@ func TestXiaoxiaoVideoChannelWorkflow(t *testing.T) {
 		{"h3-video-flex", "xiaoxiao_video_ui_save.json", "text_video"},
 		{"h3-video-prism", "xiaoxiao_video_ui_save.json", "text_video"},
 		{"h3-video-frames", "xiaoxiao_video_frames_ui_save.json", "frames"},
+		{"H3满血版", "xiaoxiao_unified_video_ui_save.json", "text_video"},
+		{"magi-2", "xiaoxiao_unified_video_ui_save.json", "text_video"},
 	} {
 		t.Run(test.model, func(t *testing.T) {
 			testXiaoxiaoVideoChannelWorkflow(t, test.model, test.fixture, test.primaryMode)
@@ -399,6 +401,7 @@ func TestXiaoxiaoVideoChannelWorkflow(t *testing.T) {
 }
 
 func testXiaoxiaoVideoChannelWorkflow(t *testing.T, modelName, fixture, primaryMode string) {
+	unified := modelName == "H3满血版" || modelName == "magi-2"
 	db := setupTaskPluginDiscoveryTestDB(t)
 	allowPrivateTaskMediaTest(t)
 	require.NoError(t, db.AutoMigrate(&model.Task{}, &model.TaskPlugin{}, &model.ChannelModelConfiguration{}, &model.Option{}))
@@ -425,20 +428,28 @@ func testXiaoxiaoVideoChannelWorkflow(t *testing.T, modelName, fixture, primaryM
 		w.Header().Set("Content-Type", "application/json")
 		switch r.Method + " " + r.URL.Path {
 		case "GET /v1/models":
-			fmt.Fprint(w, `{"data":[{"id":"h3-video"},{"id":"h3-video-flex"},{"id":"h3-video-prism"},{"id":"h3-video-frames"},{"id":"gpt-image-2c"}]}`)
+			fmt.Fprint(w, `{"data":[{"id":"h3-video"},{"id":"h3-video-flex"},{"id":"h3-video-prism"},{"id":"h3-video-frames"},{"id":"H3满血版"},{"id":"magi-2"},{"id":"gpt-image-2c"}]}`)
 		case "POST /v1/videos":
 			var body map[string]any
 			if assert.NoError(t, common.DecodeJson(r.Body, &body)) {
+				imageField := "input_reference"
+				if unified {
+					imageField = "images"
+				}
 				assert.Equal(t, map[string]any{
 					"model": modelName, "prompt": "Test clip", "duration": float64(6), "resolution": "720p", "output_count": float64(1),
-					"aspect_ratio": "16:9", "generate_audio": false, "input_reference": []any{imageRef}, "reference_video": videoRef,
+					"aspect_ratio": "16:9", "generate_audio": false, imageField: []any{imageRef}, "reference_video": videoRef,
 					"reference_audio": audioRef, "first_frame": firstFrame, "last_frame": lastFrame,
 				}, body)
 			}
 			w.WriteHeader(http.StatusAccepted)
 			fmt.Fprintf(w, `{"id":%q,"status":"queued"}`, upstreamID)
 		case "GET /v1/videos/" + upstreamID:
-			fmt.Fprintf(w, `{"id":%q,"status":"completed","url":%q}`, upstreamID, cdn.URL+"/result.mp4")
+			urlField := "url"
+			if unified {
+				urlField = "video_url"
+			}
+			fmt.Fprintf(w, `{"id":%q,"status":"completed",%q:%q}`, upstreamID, urlField, cdn.URL+"/result.mp4")
 		default:
 			t.Errorf("unexpected upstream request: %s %s", r.Method, r.URL.Path)
 			http.NotFound(w, r)
@@ -481,19 +492,23 @@ func testXiaoxiaoVideoChannelWorkflow(t *testing.T, modelName, fixture, primaryM
 			adapted = append(adapted, item.ID)
 		}
 	}
-	assert.ElementsMatch(t, []string{"h3-video", "h3-video-flex", "h3-video-prism", "h3-video-frames"}, adapted)
+	assert.ElementsMatch(t, []string{"h3-video", "h3-video-flex", "h3-video-prism", "h3-video-frames", "H3满血版", "magi-2"}, adapted)
 
 	const configPath = "/api/channel/1/model-configuration"
 	payload, err := os.ReadFile(filepath.Join("testdata", fixture))
 	require.NoError(t, err)
-	if modelName == "h3-video-flex" || modelName == "h3-video-prism" {
+	if modelName == "h3-video-flex" || modelName == "h3-video-prism" || modelName == "magi-2" {
 		// The UI test checks that all three non-Frames models emit the same
 		// save payload apart from their exact model ID.
 		var envelope channelConfigurationSave
 		require.NoError(t, common.Unmarshal(payload, &envelope))
 		envelope.AddModels = []string{modelName}
-		envelope.Configuration.Bindings[modelName] = envelope.Configuration.Bindings["h3-video"]
-		delete(envelope.Configuration.Bindings, "h3-video")
+		fixtureModel := "h3-video"
+		if unified {
+			fixtureModel = "H3满血版"
+		}
+		envelope.Configuration.Bindings[modelName] = envelope.Configuration.Bindings[fixtureModel]
+		delete(envelope.Configuration.Bindings, fixtureModel)
 		payload, err = common.Marshal(envelope)
 		require.NoError(t, err)
 	}
@@ -604,6 +619,11 @@ func testXiaoxiaoVideoChannelWorkflow(t *testing.T, modelName, fixture, primaryM
 	submitted, relayError := adaptor.ParseResponse(ctx, upstreamResponse, info)
 	require.Nil(t, relayError)
 	require.Equal(t, upstreamID, submitted.UpstreamTaskID)
+	facts, err := adaptor.ExtractUsageFactsValidated(ctx, info)
+	require.NoError(t, err)
+	assert.EqualValues(t, 6, facts["seconds"])
+	assert.EqualValues(t, 6, facts["billable_seconds"])
+	assert.Equal(t, "720p", facts["resolution"])
 
 	owner := model.User{Id: 11, Username: "xiaoxiao-fixture", Status: common.UserStatusEnabled, Group: "default"}
 	require.NoError(t, db.Create(&owner).Error)
