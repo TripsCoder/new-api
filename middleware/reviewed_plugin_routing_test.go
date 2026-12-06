@@ -33,7 +33,7 @@ func TestReviewedPluginRoutingUsesInstalledSourcesAndSavedInterfaces(t *testing.
 		unreviewed               bool
 	}{
 		{"xcmapi_media", "seedance-2.5-G3-D1", "2.1.7", false},
-		{"paisio_media", "routing-fixture-future-video", "2.1.6", false},
+		{"paisio_media", "routing-fixture-future-video", "2.1.7", false},
 		{"xcmapi_media", "seedance-2.5-G3-D1", "2.1.8", true},
 	} {
 		t.Run(tc.provider+"/"+tc.version, func(t *testing.T) {

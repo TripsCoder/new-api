@@ -211,6 +211,13 @@ func TestDocumentInterfacesConvertActualIDsWithoutExampleModelTemplates(t *testi
 				require.Equal(t, name, endpoint.Model)
 				ctx := map[string]any{"model": name, "upstreamModel": name, "baseUrl": "https://provider.invalid", "apiKey": "isolated-test-only", "publicTaskId": "task_document_contract_fixture_0001", "requestBody": map[string]any{"operation": operation, "input": input, "uploads": []any{}, "protocolTemplate": id}}
 				var descriptor map[string]any
+				if key == "paisio_media" && entry["path"] == "/api/v3/contents/generations/tasks" {
+					// Ark has reviewed, model-specific limits rather than a generic
+					// fallback for arbitrary IDs. Unreviewed IDs must stay blocked.
+					require.ErrorContains(t, plugin.Engine.CallInto(t.Context(), &descriptor, "buildSubmitRequest", ctx), "for the exact model first")
+					name = "doubao-seedance-2-5-260628"
+					ctx["model"], ctx["upstreamModel"] = name, name
+				}
 				require.NoError(t, plugin.Engine.CallInto(t.Context(), &descriptor, "buildSubmitRequest", ctx))
 				body := descriptor["body"].(map[string]any)
 				if strings.Contains(entry["path"].(string), "{model}") {

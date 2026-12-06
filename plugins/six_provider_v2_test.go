@@ -30,7 +30,7 @@ func TestSixProviderV2FinalSourcesCompileAndBuild(t *testing.T) {
 			require.NoError(t, err)
 			version := "2.1.5"
 			if test.key == "paisio_media" {
-				version = "2.1.6"
+				version = "2.1.7"
 			} else if test.key == "xcmapi_media" {
 				version = "2.1.7"
 			}
@@ -84,7 +84,7 @@ func TestSixProviderUpdatesCoexistWithFactoryAndLegacyProviders(t *testing.T) {
 		require.True(t, ok)
 		version := "2.1.5"
 		if key == "paisio_media" {
-			version = "2.1.6"
+			version = "2.1.7"
 		} else if key == "xcmapi_media" {
 			version = "2.1.7"
 		}
