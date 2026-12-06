@@ -56,6 +56,42 @@ export function metadata(provider) {
 
 const read = name => fs.readFileSync(path.join(root,name),'utf8').replace(/\r\n/g,'\n');
 const runtime=read('runtime.js')+'\n'+read('interface-runtime.js');
+// Compile Ark hooks only into Paisio. Shared source and unrelated immutable
+// plugin artifacts keep their existing execution and reproducible hashes.
+const paisioRuntimeExtensions = [
+  [
+    "function normalize(ctx) {\n  const p = profile(ctx), body = ctx.requestBody || {}; let input = body.input;\n  if (!object(input)) fail('normalized request is missing');\n  if (p.documentInterface) return normalizeDocumentInterface(ctx, p, body);\n  if (PROVIDER.key === 'xcmapi_media' && p.kind === 'video' && own(input, 'client_request_id')) {\n    input = copy(input); delete input.client_request_id;\n",
+    "function normalize(ctx) {\n  const p = profile(ctx), body = ctx.requestBody || {}; let input = body.input;\n  if (!object(input)) fail('normalized request is missing');\n  if (p.paisioArk) return normalizePaisioArk(ctx, p, body);\n  if (PROVIDER.models[ctx.upstreamModel || ctx.model]?.paisioArk) fail('this model requires the Paisio Seedance Ark protocol');\n  if (p.documentInterface) return normalizeDocumentInterface(ctx, p, body);\n  if (PROVIDER.key === 'xcmapi_media' && p.kind === 'video' && own(input, 'client_request_id')) {\n    input = copy(input); delete input.client_request_id;\n"
+  ],
+  [
+    "export function buildSubmitRequest(ctx) {\n  if (ctx.upstream && ctx.upstream.kind !== 'vendor') fail('this plugin connects directly to the vendor');\n  const r = normalize(ctx);\n  if (r.p.documentInterface) return documentInterfaceRequest(ctx, r);\n  if (r.p.kind === 'image') return imageRequest(ctx, r);\n  const body = videoBody(r);\n",
+    "export function buildSubmitRequest(ctx) {\n  if (ctx.upstream && ctx.upstream.kind !== 'vendor') fail('this plugin connects directly to the vendor');\n  const r = normalize(ctx);\n  if (r.p.paisioArk) return paisioArkRequest(ctx, r.p.submit, r.outbound);\n  if (r.p.documentInterface) return documentInterfaceRequest(ctx, r);\n  if (r.p.kind === 'image') return imageRequest(ctx, r);\n  const body = videoBody(r);\n"
+  ],
+  [
+    "function videoURL(raw) {\n  if (PROVIDER.outputURLPending) return '';\n  const body = unwrap(raw);\n  let candidates = [];\n  if (PROVIDER.key === 'cangyuan_media') candidates = [body.video_url, Array.isArray(body.data) && (body.data[0] || {}).url];\n  else if (PROVIDER.key === 'lxmone_media') candidates = [(body.metadata || {}).direct_url, body.video_url, body.url];\n",
+    "function videoURL(raw) {\n  if (PROVIDER.outputURLPending) return '';\n  const body = unwrap(raw);\n  if (PROVIDER.models[body.model]?.paisioArk) return paisioArkResultURL(body, 'video_url');\n  let candidates = [];\n  if (PROVIDER.key === 'cangyuan_media') candidates = [body.video_url, Array.isArray(body.data) && (body.data[0] || {}).url];\n  else if (PROVIDER.key === 'lxmone_media') candidates = [(body.metadata || {}).direct_url, body.video_url, body.url];\n"
+  ],
+  [
+    "}\nfunction taskResult(ctx, raw) {\n  const p = profile(ctx), body = unwrap(raw), status = text(body.status).toLowerCase();\n  if (['failed','error','expired','cancelled','canceled'].includes(status)) return {status:'FAILURE',progress:'100%',reason:failureReason(body)};\n  if (['completed','succeeded','success','done'].includes(status)) {\n    const url = p.kind === 'video' ? videoURL(body) : '';\n",
+    "}\nfunction taskResult(ctx, raw) {\n  const p = profile(ctx), body = unwrap(raw), status = text(body.status).toLowerCase();\n  if (p.paisioArk) return paisioArkStatus(ctx, raw);\n  if (['failed','error','expired','cancelled','canceled'].includes(status)) return {status:'FAILURE',progress:'100%',reason:failureReason(body)};\n  if (['completed','succeeded','success','done'].includes(status)) {\n    const url = p.kind === 'video' ? videoURL(body) : '';\n"
+  ],
+  [
+    "  if (response.statusCode < 200 || response.statusCode >= 300) throw new Error('upstream_submit_http_' + response.statusCode);\n  if (!object(body)) throw new Error('upstream_submit_failed');\n  const state = {protocolTemplate:(ctx.requestBody || {}).protocolTemplate,pluginVersion:meta.version,configurationRevision:ctx.configurationRevision||0,operation:r.operation,query:r.operation === 'image_edit' ? r.p.editQuery || r.p.query : r.p.query};\n  const id = data.task_id || data.id || data.request_id;\n  const result = taskResult(ctx, body);\n  // A terminal task can carry error details or stale outputs. Respect its status\n",
+    "  if (response.statusCode < 200 || response.statusCode >= 300) throw new Error('upstream_submit_http_' + response.statusCode);\n  if (!object(body)) throw new Error('upstream_submit_failed');\n  const state = {protocolTemplate:(ctx.requestBody || {}).protocolTemplate,pluginVersion:meta.version,configurationRevision:ctx.configurationRevision||0,operation:r.operation,query:r.operation === 'image_edit' ? r.p.editQuery || r.p.query : r.p.query};\n  if (r.p.paisioArk) {\n    if (body.error) return {taskId:ctx.publicTaskId || utils.uuid(), taskData:body, state, immediate:{status:'FAILURE', progress:'100%', reason:failureReason(body)}};\n    return {taskId:taskID(body.id), taskData:body, state};\n  }\n  const id = data.task_id || data.id || data.request_id;\n  const result = taskResult(ctx, body);\n  // A terminal task can carry error details or stale outputs. Respect its status\n"
+  ],
+  [
+    "  const path=(ctx.state||{}).query||expected;\n  if(path!==expected)throw new Error('pinned query contract does not match this plugin version');\n  if (!path) throw new Error('task cannot be polled');\n  return request(ctx, path + encodeURIComponent(taskID(ctx.taskId)));\n}\nexport function parseTaskResult(ctx, body) { return taskResult(ctx, body); }\nexport function extractUsage(ctx) {\n  const r = normalize(ctx), p = r.p;\n  const facts = {};\n  if (p.billing === 'unconfirmed') {\n    facts.request_count = 1;\n",
+    "  const path=(ctx.state||{}).query||expected;\n  if(path!==expected)throw new Error('pinned query contract does not match this plugin version');\n  if (!path) throw new Error('task cannot be polled');\n  const target = path + encodeURIComponent(taskID(ctx.taskId));\n  return p.paisioArk ? paisioArkRequest(ctx, target) : request(ctx, target);\n}\nexport function parseTaskResult(ctx, body) { return taskResult(ctx, body); }\nexport function extractUsage(ctx) {\n  const r = normalize(ctx), p = r.p;\n  if (p.paisioArk) return paisioArkUsage(ctx, r);\n  const facts = {};\n  if (p.billing === 'unconfirmed') {\n    facts.request_count = 1;\n"
+  ],
+  [
+    "export function extractUsageOnComplete(ctx, result, body) {\n  if (result.status !== 'SUCCESS') return {};\n  const p = profile(ctx);\n  if (p.kind === 'image') {\n    const count = imageCount(body);\n    // Missing or absurd output counts must not decrease a frozen reservation.\n",
+    "export function extractUsageOnComplete(ctx, result, body) {\n  if (result.status !== 'SUCCESS') return {};\n  const p = profile(ctx);\n  if (p.paisioArk) return paisioArkCompletionUsage(body);\n  if (p.kind === 'image') {\n    const count = imageCount(body);\n    // Missing or absurd output counts must not decrease a frozen reservation.\n"
+  ],
+  [
+    "}\nexport function listArtifacts(task) {\n  if (task.status !== 'SUCCESS') return [];\n  if (String(task.action).startsWith('image_')) return imageEntries(task.data).filter(item => item.url).map((_, i) => ({key:'image-' + (i + 1),type:'image'}));\n  return videoURL(task.data) || PROVIDER.content ? [{key:'video',type:'video',mimeType:'video/mp4'}] : [];\n}\nexport function buildContentRequest(ctx) {\n  const method = ctx.clientRequest && ctx.clientRequest.method === 'HEAD' ? 'HEAD' : 'GET';\n  // Prefer Paisio's public result URL without forwarding channel credentials.\n  // Its authenticated content endpoint redirects to a different CDN origin.\n  if (PROVIDER.key === 'paisio_media' && ctx.artifactKey === 'video') {\n",
+    "}\nexport function listArtifacts(task) {\n  if (task.status !== 'SUCCESS') return [];\n  if (PROVIDER.models[task.data?.model]?.paisioArk) return paisioArkArtifacts(task.data);\n  if (String(task.action).startsWith('image_')) return imageEntries(task.data).filter(item => item.url).map((_, i) => ({key:'image-' + (i + 1),type:'image'}));\n  return videoURL(task.data) || PROVIDER.content ? [{key:'video',type:'video',mimeType:'video/mp4'}] : [];\n}\nexport function buildContentRequest(ctx) {\n  const method = ctx.clientRequest && ctx.clientRequest.method === 'HEAD' ? 'HEAD' : 'GET';\n  if (PROVIDER.models[ctx.data?.model]?.paisioArk) {\n    if (!['video','last_frame'].includes(ctx.artifactKey)) throw new Error('artifact_not_found');\n    const url = paisioArkResultURL(ctx.data, ctx.artifactKey === 'video' ? 'video_url' : 'last_frame_url');\n    if (!url) throw new Error('artifact_not_found');\n    return {url, method, credentialless:true};\n  }\n  // Prefer Paisio's public result URL without forwarding channel credentials.\n  // Its authenticated content endpoint redirects to a different CDN origin.\n  if (PROVIDER.key === 'paisio_media' && ctx.artifactKey === 'video') {\n"
+  ]
+];
 const digest=data=>crypto.createHash('sha256').update(data).digest('hex');
 const ark = paisioArkContract(digest);
 const inputs=Object.fromEntries(['profiles.json','runtime.js','interface-runtime.js','interface_contracts.py','xcm_contracts.py','xcm-runtime.js','sources.lock.json','build.mjs','paisio-ark-contract.mjs','paisio-ark.js',paisioArkEvidencePath].map(name=>[name,digest(read(name))]));
@@ -74,6 +110,11 @@ for(const previous of Object.values(profiles)){
  const provider = paisio ? {
    ...previous, models:{...previous.models,...ark.providerModels}, interfaces:{...previous.interfaces,[ark.id]:ark.interface},
  } : previous;
+ let providerRuntime = runtime;
+ if (paisio) for (const [before, after] of paisioRuntimeExtensions) {
+   if (providerRuntime.split(before).length !== 2) throw new Error('Paisio Ark runtime extension no longer matches shared source');
+   providerRuntime = providerRuntime.replace(before, after);
+ }
  const meta=metadata(provider);
  if(paisio) {
    meta.version=paisioArkVersion;
@@ -102,7 +143,7 @@ for(const previous of Object.values(profiles)){
  const source='// Generated six-provider v2 candidate. Do not edit this file.\n'+
   '// Source-backed definitions; not installed or account-verified.\n'+
   '// Profiles SHA256 '+inputs['profiles.json']+'; source lock SHA256 '+inputs['sources.lock.json']+'\n'+
-  'const PROVIDER = '+JSON.stringify(provider,null,2)+';\nexport const meta = '+JSON.stringify(meta,null,2)+';\n'+runtime+(provider.key==='yuxibox_media'?'\n'+fs.readFileSync(path.join(root,'yuxibox-runtime.js'),'utf8'):'')+(provider.key==='xcmapi_media'?'\n'+fs.readFileSync(path.join(root,'xcm-runtime.js'),'utf8'):'')+
+  'const PROVIDER = '+JSON.stringify(provider,null,2)+';\nexport const meta = '+JSON.stringify(meta,null,2)+';\n'+providerRuntime+(provider.key==='yuxibox_media'?'\n'+fs.readFileSync(path.join(root,'yuxibox-runtime.js'),'utf8'):'')+(provider.key==='xcmapi_media'?'\n'+fs.readFileSync(path.join(root,'xcm-runtime.js'),'utf8'):'')+
   (paisio?'\nconst PAISIO_ARK = '+JSON.stringify(ark.runtime)+';\n'+fs.readFileSync(path.join(root,'paisio-ark.js'),'utf8'):'');
  // Match the dashboard source editor's canonical line endings for immutable uploads.
  const installedSource=paisio || provider.key==='xcmapi_media'?source.replace(/\r\n/g,'\n'):source;

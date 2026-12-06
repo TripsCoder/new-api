@@ -175,8 +175,6 @@ const IMAGE_KEYS = ['async', 'model', 'prompt', 'n', 'size', 'quality', 'imageSi
 function normalize(ctx) {
   const p = profile(ctx), body = ctx.requestBody || {}; let input = body.input;
   if (!object(input)) fail('normalized request is missing');
-  if (p.paisioArk) return normalizePaisioArk(ctx, p, body);
-  if (PROVIDER.models[ctx.upstreamModel || ctx.model]?.paisioArk) fail('this model requires the Paisio Seedance Ark protocol');
   if (p.documentInterface) return normalizeDocumentInterface(ctx, p, body);
   if (PROVIDER.key === 'xcmapi_media' && p.kind === 'video' && own(input, 'client_request_id')) {
     input = copy(input); delete input.client_request_id;
@@ -494,7 +492,6 @@ function imageRequest(ctx, r) {
 export function buildSubmitRequest(ctx) {
   if (ctx.upstream && ctx.upstream.kind !== 'vendor') fail('this plugin connects directly to the vendor');
   const r = normalize(ctx);
-  if (r.p.paisioArk) return paisioArkRequest(ctx, r.p.submit, r.outbound);
   if (r.p.documentInterface) return documentInterfaceRequest(ctx, r);
   if (r.p.kind === 'image') return imageRequest(ctx, r);
   const body = videoBody(r);
@@ -551,7 +548,6 @@ function safeMediaURL(url) { return typeof url === 'string' && /^https?:\/\/[^\s
 function videoURL(raw) {
   if (PROVIDER.outputURLPending) return '';
   const body = unwrap(raw);
-  if (PROVIDER.models[body.model]?.paisioArk) return paisioArkResultURL(body, 'video_url');
   let candidates = [];
   if (PROVIDER.key === 'cangyuan_media') candidates = [body.video_url, Array.isArray(body.data) && (body.data[0] || {}).url];
   else if (PROVIDER.key === 'lxmone_media') candidates = [(body.metadata || {}).direct_url, body.video_url, body.url];
@@ -566,7 +562,6 @@ function failureReason(body) {
 }
 function taskResult(ctx, raw) {
   const p = profile(ctx), body = unwrap(raw), status = text(body.status).toLowerCase();
-  if (p.paisioArk) return paisioArkStatus(ctx, raw);
   if (['failed','error','expired','cancelled','canceled'].includes(status)) return {status:'FAILURE',progress:'100%',reason:failureReason(body)};
   if (['completed','succeeded','success','done'].includes(status)) {
     const url = p.kind === 'video' ? videoURL(body) : '';
@@ -588,10 +583,6 @@ export function parseSubmitResponse(ctx, response) {
   if (response.statusCode < 200 || response.statusCode >= 300) throw new Error('upstream_submit_http_' + response.statusCode);
   if (!object(body)) throw new Error('upstream_submit_failed');
   const state = {protocolTemplate:(ctx.requestBody || {}).protocolTemplate,pluginVersion:meta.version,configurationRevision:ctx.configurationRevision||0,operation:r.operation,query:r.operation === 'image_edit' ? r.p.editQuery || r.p.query : r.p.query};
-  if (r.p.paisioArk) {
-    if (body.error) return {taskId:ctx.publicTaskId || utils.uuid(), taskData:body, state, immediate:{status:'FAILURE', progress:'100%', reason:failureReason(body)}};
-    return {taskId:taskID(body.id), taskData:body, state};
-  }
   const id = data.task_id || data.id || data.request_id;
   const result = taskResult(ctx, body);
   // A terminal task can carry error details or stale outputs. Respect its status
@@ -613,13 +604,11 @@ export function buildQueryRequest(ctx) {
   const path=(ctx.state||{}).query||expected;
   if(path!==expected)throw new Error('pinned query contract does not match this plugin version');
   if (!path) throw new Error('task cannot be polled');
-  const target = path + encodeURIComponent(taskID(ctx.taskId));
-  return p.paisioArk ? paisioArkRequest(ctx, target) : request(ctx, target);
+  return request(ctx, path + encodeURIComponent(taskID(ctx.taskId)));
 }
 export function parseTaskResult(ctx, body) { return taskResult(ctx, body); }
 export function extractUsage(ctx) {
   const r = normalize(ctx), p = r.p;
-  if (p.paisioArk) return paisioArkUsage(ctx, r);
   const facts = {};
   if (p.billing === 'unconfirmed') {
     facts.request_count = 1;
@@ -638,7 +627,6 @@ export function extractUsage(ctx) {
 export function extractUsageOnComplete(ctx, result, body) {
   if (result.status !== 'SUCCESS') return {};
   const p = profile(ctx);
-  if (p.paisioArk) return paisioArkCompletionUsage(body);
   if (p.kind === 'image') {
     const count = imageCount(body);
     // Missing or absurd output counts must not decrease a frozen reservation.
@@ -650,18 +638,11 @@ export function extractUsageOnComplete(ctx, result, body) {
 }
 export function listArtifacts(task) {
   if (task.status !== 'SUCCESS') return [];
-  if (PROVIDER.models[task.data?.model]?.paisioArk) return paisioArkArtifacts(task.data);
   if (String(task.action).startsWith('image_')) return imageEntries(task.data).filter(item => item.url).map((_, i) => ({key:'image-' + (i + 1),type:'image'}));
   return videoURL(task.data) || PROVIDER.content ? [{key:'video',type:'video',mimeType:'video/mp4'}] : [];
 }
 export function buildContentRequest(ctx) {
   const method = ctx.clientRequest && ctx.clientRequest.method === 'HEAD' ? 'HEAD' : 'GET';
-  if (PROVIDER.models[ctx.data?.model]?.paisioArk) {
-    if (!['video','last_frame'].includes(ctx.artifactKey)) throw new Error('artifact_not_found');
-    const url = paisioArkResultURL(ctx.data, ctx.artifactKey === 'video' ? 'video_url' : 'last_frame_url');
-    if (!url) throw new Error('artifact_not_found');
-    return {url, method, credentialless:true};
-  }
   // Prefer Paisio's public result URL without forwarding channel credentials.
   // Its authenticated content endpoint redirects to a different CDN origin.
   if (PROVIDER.key === 'paisio_media' && ctx.artifactKey === 'video') {

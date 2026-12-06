@@ -5,13 +5,13 @@
   "preserveKeys": true,
   "inputs": {
     "profiles.json": "b0fef018781ba56e5e6540c4d08fe4ec62bd0506e67f3d5b8e475a793e5bb77e",
-    "runtime.js": "6ab65fdbbf9b0969bc57da68b51ff0dfeabdea2807955d042ce9b7357b6fae06",
+    "runtime.js": "0022d68d6a932405951af492d05fb159c603f4d1277320ed6a02409ddf727a9b",
     "interface-runtime.js": "e65656e13684c8959ec8aeb65dc2f082644cd1dd593dd2943dcd00b3ead76ddb",
     "interface_contracts.py": "00263ef1ae87464a6ce44edbf926e4fa424dce1991caaa010a5fac014ab5a354",
     "xcm_contracts.py": "49ceab485613c11101f8444f6c4313beaa9ef167f41e5508152961112a1fb538",
     "xcm-runtime.js": "f653c211b9061ffe6ea034b16d93add36514b10dd867fb9cc9529db25bccb4c9",
     "sources.lock.json": "9a93f4c76ee3eb601ab5aba88ac3dbf3e02211fbc58b7a6e198bdd22e7c2b7e3",
-    "build.mjs": "7366ec4ce52015ded949260df3e529892ccae45281fc8e799c080682f6d7ca6d",
+    "build.mjs": "4dc8435b5a1e021b9e9c09ee9b0c6f20a6674e444adcc8381bfdab5f89c353af",
     "paisio-ark-contract.mjs": "a7c2e493440645e3a3058f978ea05679abcf5b82d63b1ed81a0918ad2f9a9f2d",
     "paisio-ark.js": "1ed92e07d1792753c44284c1f69fddd544baa74d22a8b8d563b103ca47cc4eb1",
     "evidence/paisio-ark-20261206.json": "229d03628709e61e1eb2878dd24bf90b8245e467077c4adf37f39f1412f89b8b"
