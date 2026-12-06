@@ -1,0 +1,4167 @@
+{
+  "key": "newtoken_video",
+  "name": "NewToken Seedance 视频",
+  "baseURL": "https://newtoken.club",
+  "docsURL": "https://doc.newtoken.club/api-docs/seedance-official.html",
+  "models": {},
+  "interfaces": {
+    "interface:701ed5a61b98b08d": {
+      "id": "interface:701ed5a61b98b08d",
+      "title": "NewToken Seedance 官方创建视频",
+      "kind": "video",
+      "method": "POST",
+      "path": "/api/v3/contents/generations/tasks",
+      "status": "documented-interface-not-account-verification",
+      "source": {
+        "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+        "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+        "readAt": "2026-12-06",
+        "scope": "NewToken Seedance 官方创建视频",
+        "status": "reviewed-document-extract"
+      },
+      "parameters": {
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "description": "接口型号，由网关填写",
+          "source": {
+            "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+            "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+            "readAt": "2026-12-06",
+            "scope": "NewToken Seedance 官方创建视频",
+            "status": "reviewed-document-extract"
+          },
+          "required": true,
+          "definition": {
+            "type": "string",
+            "minLength": 1,
+            "description": "接口型号，由网关填写",
+            "x-channel-parameter": {
+              "vendorFields": [
+                "model"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "description": "视频提示词",
+          "source": {
+            "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+            "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+            "readAt": "2026-12-06",
+            "scope": "NewToken Seedance 官方创建视频",
+            "status": "reviewed-document-extract"
+          },
+          "required": true,
+          "definition": {
+            "type": "string",
+            "minLength": 1,
+            "description": "视频提示词",
+            "x-channel-parameter": {
+              "vendorFields": [
+                "content"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "resolution": {
+          "type": "string",
+          "enum": [
+            "480p",
+            "720p",
+            "1080p",
+            "4k"
+          ],
+          "description": "输出分辨率，受密钥分组限制",
+          "source": {
+            "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+            "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+            "readAt": "2026-12-06",
+            "scope": "NewToken Seedance 官方创建视频",
+            "status": "reviewed-document-extract"
+          },
+          "required": true,
+          "definition": {
+            "type": "string",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p",
+              "4k"
+            ],
+            "description": "输出分辨率，受密钥分组限制",
+            "x-channel-parameter": {
+              "vendorFields": [
+                "resolution"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "seconds": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 30,
+          "description": "视频时长（秒），省略时由上游使用默认 4 秒",
+          "source": {
+            "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+            "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+            "readAt": "2026-12-06",
+            "scope": "NewToken Seedance 官方创建视频",
+            "status": "reviewed-document-extract"
+          },
+          "required": false,
+          "definition": {
+            "type": "integer",
+            "minimum": 4,
+            "maximum": 30,
+            "description": "视频时长（秒），省略时由上游使用默认 4 秒",
+            "x-channel-parameter": {
+              "vendorFields": [
+                "duration"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "aspect_ratio": {
+          "type": "string",
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1",
+            "21:9",
+            "4:3",
+            "3:4"
+          ],
+          "description": "画面比例，省略时由上游使用默认 16:9",
+          "source": {
+            "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+            "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+            "readAt": "2026-12-06",
+            "scope": "NewToken Seedance 官方创建视频",
+            "status": "reviewed-document-extract"
+          },
+          "required": false,
+          "definition": {
+            "type": "string",
+            "enum": [
+              "16:9",
+              "9:16",
+              "1:1",
+              "21:9",
+              "4:3",
+              "3:4"
+            ],
+            "description": "画面比例，省略时由上游使用默认 16:9",
+            "x-channel-parameter": {
+              "vendorFields": [
+                "ratio"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "start_image_url": {
+          "type": "string",
+          "pattern": "^(https://|asset://ast-)",
+          "description": "首帧图片 URL",
+          "source": {
+            "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+            "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+            "readAt": "2026-12-06",
+            "scope": "NewToken Seedance 官方创建视频",
+            "status": "reviewed-document-extract"
+          },
+          "required": false,
+          "definition": {
+            "type": "string",
+            "pattern": "^(https://|asset://ast-)",
+            "description": "首帧图片 URL",
+            "x-channel-parameter": {
+              "vendorFields": [
+                "content"
+              ],
+              "capabilities": [
+                "frames"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "end_image_url": {
+          "type": "string",
+          "pattern": "^(https://|asset://ast-)",
+          "description": "尾帧图片 URL",
+          "source": {
+            "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+            "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+            "readAt": "2026-12-06",
+            "scope": "NewToken Seedance 官方创建视频",
+            "status": "reviewed-document-extract"
+          },
+          "required": false,
+          "definition": {
+            "type": "string",
+            "pattern": "^(https://|asset://ast-)",
+            "description": "尾帧图片 URL",
+            "x-channel-parameter": {
+              "vendorFields": [
+                "content"
+              ],
+              "capabilities": [
+                "frames"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(https://|asset://ast-)"
+          },
+          "description": "参考图片 URL",
+          "source": {
+            "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+            "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+            "readAt": "2026-12-06",
+            "scope": "NewToken Seedance 官方创建视频",
+            "status": "reviewed-document-extract"
+          },
+          "required": false,
+          "definition": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(https://|asset://ast-)"
+            },
+            "description": "参考图片 URL",
+            "x-channel-parameter": {
+              "vendorFields": [
+                "content"
+              ],
+              "capabilities": [
+                "image_video",
+                "frames",
+                "video_ref",
+                "audio_ref",
+                "mixed_ref"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "videos": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(https://|asset://ast-)"
+          },
+          "description": "参考视频 URL，与首尾帧互斥",
+          "source": {
+            "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+            "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+            "readAt": "2026-12-06",
+            "scope": "NewToken Seedance 官方创建视频",
+            "status": "reviewed-document-extract"
+          },
+          "required": false,
+          "definition": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(https://|asset://ast-)"
+            },
+            "description": "参考视频 URL，与首尾帧互斥",
+            "x-channel-parameter": {
+              "vendorFields": [
+                "content"
+              ],
+              "capabilities": [
+                "video_ref",
+                "mixed_ref"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "audios": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(https://|asset://ast-)"
+          },
+          "description": "参考音频 URL",
+          "source": {
+            "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+            "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+            "readAt": "2026-12-06",
+            "scope": "NewToken Seedance 官方创建视频",
+            "status": "reviewed-document-extract"
+          },
+          "required": false,
+          "definition": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(https://|asset://ast-)"
+            },
+            "description": "参考音频 URL",
+            "x-channel-parameter": {
+              "vendorFields": [
+                "content"
+              ],
+              "capabilities": [
+                "frames",
+                "audio_ref",
+                "mixed_ref"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "seed": {
+          "type": "integer",
+          "description": "随机种子",
+          "source": {
+            "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+            "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+            "readAt": "2026-12-06",
+            "scope": "NewToken Seedance 官方创建视频",
+            "status": "reviewed-document-extract"
+          },
+          "required": false,
+          "definition": {
+            "type": "integer",
+            "description": "随机种子",
+            "x-channel-parameter": {
+              "vendorFields": [
+                "seed"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "generate_audio": {
+          "type": "boolean",
+          "description": "生成音频，由上游型号决定",
+          "source": {
+            "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+            "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+            "readAt": "2026-12-06",
+            "scope": "NewToken Seedance 官方创建视频",
+            "status": "reviewed-document-extract"
+          },
+          "required": false,
+          "definition": {
+            "type": "boolean",
+            "description": "生成音频，由上游型号决定",
+            "x-channel-parameter": {
+              "vendorFields": [
+                "generate_audio"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "watermark": {
+          "type": "boolean",
+          "description": "添加水印，由上游型号决定",
+          "source": {
+            "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+            "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+            "readAt": "2026-12-06",
+            "scope": "NewToken Seedance 官方创建视频",
+            "status": "reviewed-document-extract"
+          },
+          "required": false,
+          "definition": {
+            "type": "boolean",
+            "description": "添加水印，由上游型号决定",
+            "x-channel-parameter": {
+              "vendorFields": [
+                "watermark"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "return_last_frame": {
+          "type": "boolean",
+          "description": "返回末帧，由上游型号决定",
+          "source": {
+            "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+            "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+            "readAt": "2026-12-06",
+            "scope": "NewToken Seedance 官方创建视频",
+            "status": "reviewed-document-extract"
+          },
+          "required": false,
+          "definition": {
+            "type": "boolean",
+            "description": "返回末帧，由上游型号决定",
+            "x-channel-parameter": {
+              "vendorFields": [
+                "return_last_frame"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "output_format": {
+          "type": "string",
+          "minLength": 1,
+          "description": "输出格式，由上游型号决定",
+          "source": {
+            "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+            "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+            "readAt": "2026-12-06",
+            "scope": "NewToken Seedance 官方创建视频",
+            "status": "reviewed-document-extract"
+          },
+          "required": false,
+          "definition": {
+            "type": "string",
+            "minLength": 1,
+            "description": "输出格式，由上游型号决定",
+            "x-channel-parameter": {
+              "vendorFields": [
+                "output_format"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "priority": {
+          "type": "integer",
+          "description": "任务优先级",
+          "source": {
+            "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+            "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+            "readAt": "2026-12-06",
+            "scope": "NewToken Seedance 官方创建视频",
+            "status": "reviewed-document-extract"
+          },
+          "required": false,
+          "definition": {
+            "type": "integer",
+            "description": "任务优先级",
+            "x-channel-parameter": {
+              "vendorFields": [
+                "priority"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "execution_expires_after": {
+          "type": "integer",
+          "description": "任务执行有效期，由上游校验单位及范围",
+          "source": {
+            "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+            "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+            "readAt": "2026-12-06",
+            "scope": "NewToken Seedance 官方创建视频",
+            "status": "reviewed-document-extract"
+          },
+          "required": false,
+          "definition": {
+            "type": "integer",
+            "description": "任务执行有效期，由上游校验单位及范围",
+            "x-channel-parameter": {
+              "vendorFields": [
+                "execution_expires_after"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "tools": {
+          "type": "array",
+          "description": "上游模型工具配置",
+          "source": {
+            "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+            "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+            "readAt": "2026-12-06",
+            "scope": "NewToken Seedance 官方创建视频",
+            "status": "reviewed-document-extract"
+          },
+          "required": false,
+          "definition": {
+            "type": "array",
+            "description": "上游模型工具配置",
+            "x-channel-parameter": {
+              "vendorFields": [
+                "tools"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "safety_identifier": {
+          "type": "string",
+          "minLength": 1,
+          "description": "调用方安全标识",
+          "source": {
+            "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+            "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+            "readAt": "2026-12-06",
+            "scope": "NewToken Seedance 官方创建视频",
+            "status": "reviewed-document-extract"
+          },
+          "required": false,
+          "definition": {
+            "type": "string",
+            "minLength": 1,
+            "description": "调用方安全标识",
+            "x-channel-parameter": {
+              "vendorFields": [
+                "safety_identifier"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "omni_reference_task_type": {
+          "type": "string",
+          "enum": [
+            "reference",
+            "auto"
+          ],
+          "description": "参考视频生成模式，省略时由上游自动判定",
+          "source": {
+            "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+            "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+            "readAt": "2026-12-06",
+            "scope": "NewToken Seedance 官方创建视频",
+            "status": "reviewed-document-extract"
+          },
+          "required": false,
+          "definition": {
+            "type": "string",
+            "enum": [
+              "reference",
+              "auto"
+            ],
+            "description": "参考视频生成模式，省略时由上游自动判定",
+            "x-channel-parameter": {
+              "vendorFields": [
+                "omni_reference_task_type"
+              ],
+              "capabilities": [
+                "video_ref",
+                "mixed_ref"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        }
+      },
+      "mapping": {
+        "model": "model",
+        "prompt": "prompt",
+        "resolution": "resolution",
+        "seconds": "seconds",
+        "aspect_ratio": "aspect_ratio",
+        "start_image_url": "start_image_url",
+        "end_image_url": "end_image_url",
+        "images": "images",
+        "videos": "videos",
+        "audios": "audios",
+        "seed": "seed",
+        "generate_audio": "generate_audio",
+        "watermark": "watermark",
+        "return_last_frame": "return_last_frame",
+        "output_format": "output_format",
+        "priority": "priority",
+        "execution_expires_after": "execution_expires_after",
+        "tools": "tools",
+        "safety_identifier": "safety_identifier",
+        "omni_reference_task_type": "omni_reference_task_type"
+      },
+      "modes": {
+        "text_video": {
+          "required": []
+        },
+        "image_video": {
+          "required": [],
+          "optionalReferences": [
+            "images"
+          ]
+        },
+        "frames": {
+          "required": []
+        },
+        "video_ref": {
+          "required": [],
+          "optionalReferences": [
+            "images",
+            "videos"
+          ]
+        },
+        "audio_ref": {
+          "required": [],
+          "optionalReferences": [
+            "images",
+            "audios"
+          ]
+        },
+        "mixed_ref": {
+          "required": [],
+          "optionalReferences": [
+            "images",
+            "videos",
+            "audios"
+          ]
+        }
+      },
+      "capabilities": {
+        "firstFrame": true,
+        "lastFrame": true,
+        "multipleReferences": true
+      },
+      "pending": [
+        "通过渠道密钥从 /v1/models 拉取型号。实际可用型号和分辨率由密钥分组决定",
+        "2.0 Mini 的可选时长范围未列明，首版省略 duration，由上游使用默认值",
+        "2.5 Flash 的分辨率说明与报价表有差异，首版使用明确列出的 480p 和 720p",
+        "首版只接入新生成。草稿、续接、视频编辑和素材库管理未接入"
+      ],
+      "modelRules": {
+        "doubao-seedance-2-0-260128": {
+          "id": "interface:701ed5a61b98b08d",
+          "title": "NewToken Seedance 官方创建视频",
+          "kind": "video",
+          "method": "POST",
+          "path": "/api/v3/contents/generations/tasks",
+          "status": "documented-interface-not-account-verification",
+          "source": {
+            "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+            "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+            "readAt": "2026-12-06",
+            "scope": "NewToken Seedance 官方创建视频",
+            "status": "reviewed-document-extract"
+          },
+          "parameters": {
+            "model": {
+              "type": "string",
+              "minLength": 1,
+              "description": "接口型号，由网关填写",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": true,
+              "definition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "接口型号，由网关填写",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "model"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "description": "视频提示词",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": true,
+              "definition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "视频提示词",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "resolution": {
+              "type": "string",
+              "enum": [
+                "480p",
+                "720p",
+                "1080p",
+                "4k"
+              ],
+              "description": "输出分辨率，受密钥分组限制",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": true,
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "480p",
+                  "720p",
+                  "1080p",
+                  "4k"
+                ],
+                "description": "输出分辨率，受密钥分组限制",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "resolution"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "seconds": {
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 15,
+              "description": "视频时长（秒），省略时由上游使用默认 4 秒",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "integer",
+                "minimum": 4,
+                "maximum": 15,
+                "description": "视频时长（秒），省略时由上游使用默认 4 秒",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "duration"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "aspect_ratio": {
+              "type": "string",
+              "enum": [
+                "16:9",
+                "9:16",
+                "1:1",
+                "21:9",
+                "4:3",
+                "3:4"
+              ],
+              "description": "画面比例，省略时由上游使用默认 16:9",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  "21:9",
+                  "4:3",
+                  "3:4"
+                ],
+                "description": "画面比例，省略时由上游使用默认 16:9",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "ratio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "start_image_url": {
+              "type": "string",
+              "pattern": "^(https://|asset://ast-)",
+              "description": "首帧图片 URL",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "string",
+                "pattern": "^(https://|asset://ast-)",
+                "description": "首帧图片 URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "end_image_url": {
+              "type": "string",
+              "pattern": "^(https://|asset://ast-)",
+              "description": "尾帧图片 URL",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "string",
+                "pattern": "^(https://|asset://ast-)",
+                "description": "尾帧图片 URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "images": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://ast-)"
+              },
+              "description": "参考图片 URL",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://ast-)"
+                },
+                "description": "参考图片 URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "image_video",
+                    "frames",
+                    "video_ref",
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "videos": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://ast-)"
+              },
+              "description": "参考视频 URL，与首尾帧互斥",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://ast-)"
+                },
+                "description": "参考视频 URL，与首尾帧互斥",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "video_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "audios": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://ast-)"
+              },
+              "description": "参考音频 URL",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://ast-)"
+                },
+                "description": "参考音频 URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "frames",
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "seed": {
+              "type": "integer",
+              "description": "随机种子",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "integer",
+                "description": "随机种子",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "seed"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "generate_audio": {
+              "type": "boolean",
+              "description": "生成音频，由上游型号决定",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "boolean",
+                "description": "生成音频，由上游型号决定",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "generate_audio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "watermark": {
+              "type": "boolean",
+              "description": "添加水印，由上游型号决定",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "boolean",
+                "description": "添加水印，由上游型号决定",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "watermark"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "return_last_frame": {
+              "type": "boolean",
+              "description": "返回末帧，由上游型号决定",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "boolean",
+                "description": "返回末帧，由上游型号决定",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "return_last_frame"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "output_format": {
+              "type": "string",
+              "minLength": 1,
+              "description": "输出格式，由上游型号决定",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "输出格式，由上游型号决定",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "output_format"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "priority": {
+              "type": "integer",
+              "description": "任务优先级",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "integer",
+                "description": "任务优先级",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "priority"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "execution_expires_after": {
+              "type": "integer",
+              "description": "任务执行有效期，由上游校验单位及范围",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "integer",
+                "description": "任务执行有效期，由上游校验单位及范围",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "execution_expires_after"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "tools": {
+              "type": "array",
+              "description": "上游模型工具配置",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "array",
+                "description": "上游模型工具配置",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "tools"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "safety_identifier": {
+              "type": "string",
+              "minLength": 1,
+              "description": "调用方安全标识",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "调用方安全标识",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "safety_identifier"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            }
+          },
+          "mapping": {
+            "model": "model",
+            "prompt": "prompt",
+            "resolution": "resolution",
+            "seconds": "seconds",
+            "aspect_ratio": "aspect_ratio",
+            "start_image_url": "start_image_url",
+            "end_image_url": "end_image_url",
+            "images": "images",
+            "videos": "videos",
+            "audios": "audios",
+            "seed": "seed",
+            "generate_audio": "generate_audio",
+            "watermark": "watermark",
+            "return_last_frame": "return_last_frame",
+            "output_format": "output_format",
+            "priority": "priority",
+            "execution_expires_after": "execution_expires_after",
+            "tools": "tools",
+            "safety_identifier": "safety_identifier"
+          },
+          "modes": {
+            "text_video": {
+              "required": []
+            },
+            "image_video": {
+              "required": [],
+              "optionalReferences": [
+                "images"
+              ]
+            },
+            "frames": {
+              "required": []
+            },
+            "video_ref": {
+              "required": [],
+              "optionalReferences": [
+                "images",
+                "videos"
+              ]
+            },
+            "audio_ref": {
+              "required": [],
+              "optionalReferences": [
+                "images",
+                "audios"
+              ]
+            },
+            "mixed_ref": {
+              "required": [],
+              "optionalReferences": [
+                "images",
+                "videos",
+                "audios"
+              ]
+            }
+          },
+          "capabilities": {
+            "firstFrame": true,
+            "lastFrame": true,
+            "multipleReferences": true
+          }
+        },
+        "doubao-seedance-2-0-fast-260128": {
+          "id": "interface:701ed5a61b98b08d",
+          "title": "NewToken Seedance 官方创建视频",
+          "kind": "video",
+          "method": "POST",
+          "path": "/api/v3/contents/generations/tasks",
+          "status": "documented-interface-not-account-verification",
+          "source": {
+            "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+            "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+            "readAt": "2026-12-06",
+            "scope": "NewToken Seedance 官方创建视频",
+            "status": "reviewed-document-extract"
+          },
+          "parameters": {
+            "model": {
+              "type": "string",
+              "minLength": 1,
+              "description": "接口型号，由网关填写",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": true,
+              "definition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "接口型号，由网关填写",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "model"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "description": "视频提示词",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": true,
+              "definition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "视频提示词",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "resolution": {
+              "type": "string",
+              "enum": [
+                "480p",
+                "720p"
+              ],
+              "description": "输出分辨率，受密钥分组限制",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": true,
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "480p",
+                  "720p"
+                ],
+                "description": "输出分辨率，受密钥分组限制",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "resolution"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "seconds": {
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 15,
+              "description": "视频时长（秒），省略时由上游使用默认 4 秒",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "integer",
+                "minimum": 4,
+                "maximum": 15,
+                "description": "视频时长（秒），省略时由上游使用默认 4 秒",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "duration"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "aspect_ratio": {
+              "type": "string",
+              "enum": [
+                "16:9",
+                "9:16",
+                "1:1",
+                "21:9",
+                "4:3",
+                "3:4"
+              ],
+              "description": "画面比例，省略时由上游使用默认 16:9",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  "21:9",
+                  "4:3",
+                  "3:4"
+                ],
+                "description": "画面比例，省略时由上游使用默认 16:9",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "ratio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "start_image_url": {
+              "type": "string",
+              "pattern": "^(https://|asset://ast-)",
+              "description": "首帧图片 URL",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "string",
+                "pattern": "^(https://|asset://ast-)",
+                "description": "首帧图片 URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "end_image_url": {
+              "type": "string",
+              "pattern": "^(https://|asset://ast-)",
+              "description": "尾帧图片 URL",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "string",
+                "pattern": "^(https://|asset://ast-)",
+                "description": "尾帧图片 URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "images": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://ast-)"
+              },
+              "description": "参考图片 URL",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://ast-)"
+                },
+                "description": "参考图片 URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "image_video",
+                    "frames",
+                    "video_ref",
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "videos": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://ast-)"
+              },
+              "description": "参考视频 URL，与首尾帧互斥",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://ast-)"
+                },
+                "description": "参考视频 URL，与首尾帧互斥",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "video_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "audios": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://ast-)"
+              },
+              "description": "参考音频 URL",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://ast-)"
+                },
+                "description": "参考音频 URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "frames",
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "seed": {
+              "type": "integer",
+              "description": "随机种子",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "integer",
+                "description": "随机种子",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "seed"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "generate_audio": {
+              "type": "boolean",
+              "description": "生成音频，由上游型号决定",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "boolean",
+                "description": "生成音频，由上游型号决定",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "generate_audio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "watermark": {
+              "type": "boolean",
+              "description": "添加水印，由上游型号决定",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "boolean",
+                "description": "添加水印，由上游型号决定",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "watermark"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "return_last_frame": {
+              "type": "boolean",
+              "description": "返回末帧，由上游型号决定",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "boolean",
+                "description": "返回末帧，由上游型号决定",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "return_last_frame"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "output_format": {
+              "type": "string",
+              "minLength": 1,
+              "description": "输出格式，由上游型号决定",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "输出格式，由上游型号决定",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "output_format"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "priority": {
+              "type": "integer",
+              "description": "任务优先级",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "integer",
+                "description": "任务优先级",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "priority"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "execution_expires_after": {
+              "type": "integer",
+              "description": "任务执行有效期，由上游校验单位及范围",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "integer",
+                "description": "任务执行有效期，由上游校验单位及范围",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "execution_expires_after"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "tools": {
+              "type": "array",
+              "description": "上游模型工具配置",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "array",
+                "description": "上游模型工具配置",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "tools"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "safety_identifier": {
+              "type": "string",
+              "minLength": 1,
+              "description": "调用方安全标识",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "调用方安全标识",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "safety_identifier"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            }
+          },
+          "mapping": {
+            "model": "model",
+            "prompt": "prompt",
+            "resolution": "resolution",
+            "seconds": "seconds",
+            "aspect_ratio": "aspect_ratio",
+            "start_image_url": "start_image_url",
+            "end_image_url": "end_image_url",
+            "images": "images",
+            "videos": "videos",
+            "audios": "audios",
+            "seed": "seed",
+            "generate_audio": "generate_audio",
+            "watermark": "watermark",
+            "return_last_frame": "return_last_frame",
+            "output_format": "output_format",
+            "priority": "priority",
+            "execution_expires_after": "execution_expires_after",
+            "tools": "tools",
+            "safety_identifier": "safety_identifier"
+          },
+          "modes": {
+            "text_video": {
+              "required": []
+            },
+            "image_video": {
+              "required": [],
+              "optionalReferences": [
+                "images"
+              ]
+            },
+            "frames": {
+              "required": []
+            },
+            "video_ref": {
+              "required": [],
+              "optionalReferences": [
+                "images",
+                "videos"
+              ]
+            },
+            "audio_ref": {
+              "required": [],
+              "optionalReferences": [
+                "images",
+                "audios"
+              ]
+            },
+            "mixed_ref": {
+              "required": [],
+              "optionalReferences": [
+                "images",
+                "videos",
+                "audios"
+              ]
+            }
+          },
+          "capabilities": {
+            "firstFrame": true,
+            "lastFrame": true,
+            "multipleReferences": true
+          }
+        },
+        "doubao-seedance-2-0-mini-260615": {
+          "id": "interface:701ed5a61b98b08d",
+          "title": "NewToken Seedance 官方创建视频",
+          "kind": "video",
+          "method": "POST",
+          "path": "/api/v3/contents/generations/tasks",
+          "status": "documented-interface-not-account-verification",
+          "source": {
+            "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+            "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+            "readAt": "2026-12-06",
+            "scope": "NewToken Seedance 官方创建视频",
+            "status": "reviewed-document-extract"
+          },
+          "parameters": {
+            "model": {
+              "type": "string",
+              "minLength": 1,
+              "description": "接口型号，由网关填写",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": true,
+              "definition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "接口型号，由网关填写",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "model"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "description": "视频提示词",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": true,
+              "definition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "视频提示词",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "resolution": {
+              "type": "string",
+              "enum": [
+                "480p",
+                "720p"
+              ],
+              "description": "输出分辨率，受密钥分组限制",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": true,
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "480p",
+                  "720p"
+                ],
+                "description": "输出分辨率，受密钥分组限制",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "resolution"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "aspect_ratio": {
+              "type": "string",
+              "enum": [
+                "16:9",
+                "9:16",
+                "1:1",
+                "21:9",
+                "4:3",
+                "3:4"
+              ],
+              "description": "画面比例，省略时由上游使用默认 16:9",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  "21:9",
+                  "4:3",
+                  "3:4"
+                ],
+                "description": "画面比例，省略时由上游使用默认 16:9",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "ratio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "start_image_url": {
+              "type": "string",
+              "pattern": "^(https://|asset://ast-)",
+              "description": "首帧图片 URL",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "string",
+                "pattern": "^(https://|asset://ast-)",
+                "description": "首帧图片 URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "end_image_url": {
+              "type": "string",
+              "pattern": "^(https://|asset://ast-)",
+              "description": "尾帧图片 URL",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "string",
+                "pattern": "^(https://|asset://ast-)",
+                "description": "尾帧图片 URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "images": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://ast-)"
+              },
+              "description": "参考图片 URL",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://ast-)"
+                },
+                "description": "参考图片 URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "image_video",
+                    "frames",
+                    "video_ref",
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "videos": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://ast-)"
+              },
+              "description": "参考视频 URL，与首尾帧互斥",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://ast-)"
+                },
+                "description": "参考视频 URL，与首尾帧互斥",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "video_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "audios": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://ast-)"
+              },
+              "description": "参考音频 URL",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://ast-)"
+                },
+                "description": "参考音频 URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "frames",
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "seed": {
+              "type": "integer",
+              "description": "随机种子",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "integer",
+                "description": "随机种子",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "seed"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "generate_audio": {
+              "type": "boolean",
+              "description": "生成音频，由上游型号决定",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "boolean",
+                "description": "生成音频，由上游型号决定",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "generate_audio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "watermark": {
+              "type": "boolean",
+              "description": "添加水印，由上游型号决定",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "boolean",
+                "description": "添加水印，由上游型号决定",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "watermark"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "return_last_frame": {
+              "type": "boolean",
+              "description": "返回末帧，由上游型号决定",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "boolean",
+                "description": "返回末帧，由上游型号决定",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "return_last_frame"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "output_format": {
+              "type": "string",
+              "minLength": 1,
+              "description": "输出格式，由上游型号决定",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "输出格式，由上游型号决定",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "output_format"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "priority": {
+              "type": "integer",
+              "description": "任务优先级",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "integer",
+                "description": "任务优先级",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "priority"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "execution_expires_after": {
+              "type": "integer",
+              "description": "任务执行有效期，由上游校验单位及范围",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "integer",
+                "description": "任务执行有效期，由上游校验单位及范围",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "execution_expires_after"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "tools": {
+              "type": "array",
+              "description": "上游模型工具配置",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "array",
+                "description": "上游模型工具配置",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "tools"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "safety_identifier": {
+              "type": "string",
+              "minLength": 1,
+              "description": "调用方安全标识",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "调用方安全标识",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "safety_identifier"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            }
+          },
+          "mapping": {
+            "model": "model",
+            "prompt": "prompt",
+            "resolution": "resolution",
+            "aspect_ratio": "aspect_ratio",
+            "start_image_url": "start_image_url",
+            "end_image_url": "end_image_url",
+            "images": "images",
+            "videos": "videos",
+            "audios": "audios",
+            "seed": "seed",
+            "generate_audio": "generate_audio",
+            "watermark": "watermark",
+            "return_last_frame": "return_last_frame",
+            "output_format": "output_format",
+            "priority": "priority",
+            "execution_expires_after": "execution_expires_after",
+            "tools": "tools",
+            "safety_identifier": "safety_identifier"
+          },
+          "modes": {
+            "text_video": {
+              "required": []
+            },
+            "image_video": {
+              "required": [],
+              "optionalReferences": [
+                "images"
+              ]
+            },
+            "frames": {
+              "required": []
+            },
+            "video_ref": {
+              "required": [],
+              "optionalReferences": [
+                "images",
+                "videos"
+              ]
+            },
+            "audio_ref": {
+              "required": [],
+              "optionalReferences": [
+                "images",
+                "audios"
+              ]
+            },
+            "mixed_ref": {
+              "required": [],
+              "optionalReferences": [
+                "images",
+                "videos",
+                "audios"
+              ]
+            }
+          },
+          "capabilities": {
+            "firstFrame": true,
+            "lastFrame": true,
+            "multipleReferences": true
+          }
+        },
+        "doubao-seedance-2-5-260628": {
+          "id": "interface:701ed5a61b98b08d",
+          "title": "NewToken Seedance 官方创建视频",
+          "kind": "video",
+          "method": "POST",
+          "path": "/api/v3/contents/generations/tasks",
+          "status": "documented-interface-not-account-verification",
+          "source": {
+            "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+            "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+            "readAt": "2026-12-06",
+            "scope": "NewToken Seedance 官方创建视频",
+            "status": "reviewed-document-extract"
+          },
+          "parameters": {
+            "model": {
+              "type": "string",
+              "minLength": 1,
+              "description": "接口型号，由网关填写",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": true,
+              "definition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "接口型号，由网关填写",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "model"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "description": "视频提示词",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": true,
+              "definition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "视频提示词",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "resolution": {
+              "type": "string",
+              "enum": [
+                "480p",
+                "720p",
+                "1080p",
+                "4k"
+              ],
+              "description": "输出分辨率，受密钥分组限制",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": true,
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "480p",
+                  "720p",
+                  "1080p",
+                  "4k"
+                ],
+                "description": "输出分辨率，受密钥分组限制",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "resolution"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "seconds": {
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 30,
+              "description": "视频时长（秒），省略时由上游使用默认 4 秒",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "integer",
+                "minimum": 4,
+                "maximum": 30,
+                "description": "视频时长（秒），省略时由上游使用默认 4 秒",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "duration"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "aspect_ratio": {
+              "type": "string",
+              "enum": [
+                "16:9",
+                "9:16",
+                "1:1",
+                "21:9",
+                "4:3",
+                "3:4"
+              ],
+              "description": "画面比例，省略时由上游使用默认 16:9",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  "21:9",
+                  "4:3",
+                  "3:4"
+                ],
+                "description": "画面比例，省略时由上游使用默认 16:9",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "ratio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "start_image_url": {
+              "type": "string",
+              "pattern": "^(https://|asset://ast-)",
+              "description": "首帧图片 URL",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "string",
+                "pattern": "^(https://|asset://ast-)",
+                "description": "首帧图片 URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "end_image_url": {
+              "type": "string",
+              "pattern": "^(https://|asset://ast-)",
+              "description": "尾帧图片 URL",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "string",
+                "pattern": "^(https://|asset://ast-)",
+                "description": "尾帧图片 URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "images": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://ast-)"
+              },
+              "description": "参考图片 URL",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://ast-)"
+                },
+                "description": "参考图片 URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "image_video",
+                    "frames",
+                    "video_ref",
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "videos": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://ast-)"
+              },
+              "description": "参考视频 URL，与首尾帧互斥",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://ast-)"
+                },
+                "description": "参考视频 URL，与首尾帧互斥",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "video_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "audios": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://ast-)"
+              },
+              "description": "参考音频 URL",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://ast-)"
+                },
+                "description": "参考音频 URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "frames",
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "seed": {
+              "type": "integer",
+              "description": "随机种子",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "integer",
+                "description": "随机种子",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "seed"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "generate_audio": {
+              "type": "boolean",
+              "description": "生成音频，由上游型号决定",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "boolean",
+                "description": "生成音频，由上游型号决定",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "generate_audio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "watermark": {
+              "type": "boolean",
+              "description": "添加水印，由上游型号决定",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "boolean",
+                "description": "添加水印，由上游型号决定",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "watermark"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "return_last_frame": {
+              "type": "boolean",
+              "description": "返回末帧，由上游型号决定",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "boolean",
+                "description": "返回末帧，由上游型号决定",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "return_last_frame"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "output_format": {
+              "type": "string",
+              "minLength": 1,
+              "description": "输出格式，由上游型号决定",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "输出格式，由上游型号决定",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "output_format"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "priority": {
+              "type": "integer",
+              "description": "任务优先级",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "integer",
+                "description": "任务优先级",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "priority"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "execution_expires_after": {
+              "type": "integer",
+              "description": "任务执行有效期，由上游校验单位及范围",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "integer",
+                "description": "任务执行有效期，由上游校验单位及范围",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "execution_expires_after"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "tools": {
+              "type": "array",
+              "description": "上游模型工具配置",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "array",
+                "description": "上游模型工具配置",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "tools"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "safety_identifier": {
+              "type": "string",
+              "minLength": 1,
+              "description": "调用方安全标识",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "调用方安全标识",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "safety_identifier"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "omni_reference_task_type": {
+              "type": "string",
+              "enum": [
+                "reference",
+                "auto"
+              ],
+              "description": "参考视频生成模式，省略时由上游自动判定",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "reference",
+                  "auto"
+                ],
+                "description": "参考视频生成模式，省略时由上游自动判定",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "omni_reference_task_type"
+                  ],
+                  "capabilities": [
+                    "video_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            }
+          },
+          "mapping": {
+            "model": "model",
+            "prompt": "prompt",
+            "resolution": "resolution",
+            "seconds": "seconds",
+            "aspect_ratio": "aspect_ratio",
+            "start_image_url": "start_image_url",
+            "end_image_url": "end_image_url",
+            "images": "images",
+            "videos": "videos",
+            "audios": "audios",
+            "seed": "seed",
+            "generate_audio": "generate_audio",
+            "watermark": "watermark",
+            "return_last_frame": "return_last_frame",
+            "output_format": "output_format",
+            "priority": "priority",
+            "execution_expires_after": "execution_expires_after",
+            "tools": "tools",
+            "safety_identifier": "safety_identifier",
+            "omni_reference_task_type": "omni_reference_task_type"
+          },
+          "modes": {
+            "text_video": {
+              "required": []
+            },
+            "image_video": {
+              "required": [],
+              "optionalReferences": [
+                "images"
+              ]
+            },
+            "frames": {
+              "required": []
+            },
+            "video_ref": {
+              "required": [],
+              "optionalReferences": [
+                "images",
+                "videos"
+              ]
+            },
+            "audio_ref": {
+              "required": [],
+              "optionalReferences": [
+                "images",
+                "audios"
+              ]
+            },
+            "mixed_ref": {
+              "required": [],
+              "optionalReferences": [
+                "images",
+                "videos",
+                "audios"
+              ]
+            }
+          },
+          "capabilities": {
+            "firstFrame": true,
+            "lastFrame": true,
+            "multipleReferences": true
+          }
+        },
+        "doubao-seedance-2-5-flash-261115": {
+          "id": "interface:701ed5a61b98b08d",
+          "title": "NewToken Seedance 官方创建视频",
+          "kind": "video",
+          "method": "POST",
+          "path": "/api/v3/contents/generations/tasks",
+          "status": "documented-interface-not-account-verification",
+          "source": {
+            "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+            "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+            "readAt": "2026-12-06",
+            "scope": "NewToken Seedance 官方创建视频",
+            "status": "reviewed-document-extract"
+          },
+          "parameters": {
+            "model": {
+              "type": "string",
+              "minLength": 1,
+              "description": "接口型号，由网关填写",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": true,
+              "definition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "接口型号，由网关填写",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "model"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "description": "视频提示词",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": true,
+              "definition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "视频提示词",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "resolution": {
+              "type": "string",
+              "enum": [
+                "480p",
+                "720p"
+              ],
+              "description": "输出分辨率，受密钥分组限制",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": true,
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "480p",
+                  "720p"
+                ],
+                "description": "输出分辨率，受密钥分组限制",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "resolution"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "seconds": {
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 30,
+              "description": "视频时长（秒），省略时由上游使用默认 4 秒",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "integer",
+                "minimum": 4,
+                "maximum": 30,
+                "description": "视频时长（秒），省略时由上游使用默认 4 秒",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "duration"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "aspect_ratio": {
+              "type": "string",
+              "enum": [
+                "16:9",
+                "9:16",
+                "1:1",
+                "21:9",
+                "4:3",
+                "3:4"
+              ],
+              "description": "画面比例，省略时由上游使用默认 16:9",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  "21:9",
+                  "4:3",
+                  "3:4"
+                ],
+                "description": "画面比例，省略时由上游使用默认 16:9",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "ratio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "start_image_url": {
+              "type": "string",
+              "pattern": "^(https://|asset://ast-)",
+              "description": "首帧图片 URL",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "string",
+                "pattern": "^(https://|asset://ast-)",
+                "description": "首帧图片 URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "end_image_url": {
+              "type": "string",
+              "pattern": "^(https://|asset://ast-)",
+              "description": "尾帧图片 URL",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "string",
+                "pattern": "^(https://|asset://ast-)",
+                "description": "尾帧图片 URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "images": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://ast-)"
+              },
+              "description": "参考图片 URL",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://ast-)"
+                },
+                "description": "参考图片 URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "image_video",
+                    "frames",
+                    "video_ref",
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "videos": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://ast-)"
+              },
+              "description": "参考视频 URL，与首尾帧互斥",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://ast-)"
+                },
+                "description": "参考视频 URL，与首尾帧互斥",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "video_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "audios": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://ast-)"
+              },
+              "description": "参考音频 URL",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://ast-)"
+                },
+                "description": "参考音频 URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content"
+                  ],
+                  "capabilities": [
+                    "frames",
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "seed": {
+              "type": "integer",
+              "description": "随机种子",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "integer",
+                "description": "随机种子",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "seed"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "generate_audio": {
+              "type": "boolean",
+              "description": "生成音频，由上游型号决定",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "boolean",
+                "description": "生成音频，由上游型号决定",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "generate_audio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "watermark": {
+              "type": "boolean",
+              "description": "添加水印，由上游型号决定",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "boolean",
+                "description": "添加水印，由上游型号决定",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "watermark"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "return_last_frame": {
+              "type": "boolean",
+              "description": "返回末帧，由上游型号决定",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "boolean",
+                "description": "返回末帧，由上游型号决定",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "return_last_frame"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "output_format": {
+              "type": "string",
+              "minLength": 1,
+              "description": "输出格式，由上游型号决定",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "输出格式，由上游型号决定",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "output_format"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "priority": {
+              "type": "integer",
+              "description": "任务优先级",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "integer",
+                "description": "任务优先级",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "priority"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "execution_expires_after": {
+              "type": "integer",
+              "description": "任务执行有效期，由上游校验单位及范围",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "integer",
+                "description": "任务执行有效期，由上游校验单位及范围",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "execution_expires_after"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "tools": {
+              "type": "array",
+              "description": "上游模型工具配置",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "array",
+                "description": "上游模型工具配置",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "tools"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "safety_identifier": {
+              "type": "string",
+              "minLength": 1,
+              "description": "调用方安全标识",
+              "source": {
+                "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+                "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+                "readAt": "2026-12-06",
+                "scope": "NewToken Seedance 官方创建视频",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "调用方安全标识",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "safety_identifier"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            }
+          },
+          "mapping": {
+            "model": "model",
+            "prompt": "prompt",
+            "resolution": "resolution",
+            "seconds": "seconds",
+            "aspect_ratio": "aspect_ratio",
+            "start_image_url": "start_image_url",
+            "end_image_url": "end_image_url",
+            "images": "images",
+            "videos": "videos",
+            "audios": "audios",
+            "seed": "seed",
+            "generate_audio": "generate_audio",
+            "watermark": "watermark",
+            "return_last_frame": "return_last_frame",
+            "output_format": "output_format",
+            "priority": "priority",
+            "execution_expires_after": "execution_expires_after",
+            "tools": "tools",
+            "safety_identifier": "safety_identifier"
+          },
+          "modes": {
+            "text_video": {
+              "required": []
+            },
+            "image_video": {
+              "required": [],
+              "optionalReferences": [
+                "images"
+              ]
+            },
+            "frames": {
+              "required": []
+            },
+            "video_ref": {
+              "required": [],
+              "optionalReferences": [
+                "images",
+                "videos"
+              ]
+            },
+            "audio_ref": {
+              "required": [],
+              "optionalReferences": [
+                "images",
+                "audios"
+              ]
+            },
+            "mixed_ref": {
+              "required": [],
+              "optionalReferences": [
+                "images",
+                "videos",
+                "audios"
+              ]
+            }
+          },
+          "capabilities": {
+            "firstFrame": true,
+            "lastFrame": true,
+            "multipleReferences": true
+          }
+        }
+      }
+    }
+  },
+  "warnings": [
+    "通过渠道密钥从 /v1/models 拉取型号。实际可用型号和分辨率由密钥分组决定",
+    "2.0 Mini 的可选时长范围未列明，首版省略 duration，由上游使用默认值",
+    "2.5 Flash 的分辨率说明与报价表有差异，首版使用明确列出的 480p 和 720p",
+    "首版只接入新生成。草稿、续接、视频编辑和素材库管理未接入"
+  ],
+  "documents": [
+    {
+      "id": "interface:701ed5a61b98b08d",
+      "title": "NewToken Seedance 官方创建视频",
+      "method": "POST",
+      "path": "/api/v3/contents/generations/tasks",
+      "source": {
+        "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+        "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+        "readAt": "2026-12-06",
+        "scope": "NewToken Seedance 官方创建视频",
+        "status": "reviewed-document-extract"
+      },
+      "description": "创建单条异步视频任务。提示词和带角色的素材映射为 content 条目",
+      "schema": {
+        "type": "object",
+        "required": [
+          "model",
+          "resolution",
+          "content"
+        ],
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "doubao-seedance-2-0-260128",
+              "doubao-seedance-2-0-fast-260128",
+              "doubao-seedance-2-0-mini-260615",
+              "doubao-seedance-2-5-260628",
+              "doubao-seedance-2-5-flash-261115"
+            ]
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p",
+              "4k"
+            ]
+          },
+          "content": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "type"
+              ],
+              "properties": {
+                "type": {
+                  "enum": [
+                    "text",
+                    "image_url",
+                    "video_url",
+                    "audio_url"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "role": {
+                  "enum": [
+                    "first_frame",
+                    "last_frame",
+                    "reference_image",
+                    "reference_video",
+                    "reference_audio"
+                  ]
+                },
+                "image_url": {
+                  "type": "object",
+                  "required": [
+                    "url"
+                  ],
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "pattern": "^(https://|asset://ast-)"
+                    }
+                  }
+                },
+                "video_url": {
+                  "type": "object",
+                  "required": [
+                    "url"
+                  ],
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "pattern": "^(https://|asset://ast-)"
+                    }
+                  }
+                },
+                "audio_url": {
+                  "type": "object",
+                  "required": [
+                    "url"
+                  ],
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "pattern": "^(https://|asset://ast-)"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 4,
+            "maximum": 30
+          },
+          "ratio": {
+            "type": "string",
+            "enum": [
+              "16:9",
+              "9:16",
+              "1:1",
+              "21:9",
+              "4:3",
+              "3:4"
+            ]
+          },
+          "omni_reference_task_type": {
+            "type": "string",
+            "enum": [
+              "reference",
+              "auto"
+            ]
+          },
+          "seed": {
+            "type": "integer"
+          },
+          "generate_audio": {
+            "type": "boolean"
+          },
+          "watermark": {
+            "type": "boolean"
+          },
+          "return_last_frame": {
+            "type": "boolean"
+          },
+          "output_format": {
+            "type": "string",
+            "minLength": 1
+          },
+          "priority": {
+            "type": "integer"
+          },
+          "execution_expires_after": {
+            "type": "integer"
+          },
+          "tools": {
+            "type": "array"
+          },
+          "safety_identifier": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "newtoken-video-task",
+      "title": "NewToken 查询视频任务",
+      "method": "GET",
+      "path": "/api/v3/contents/generations/tasks/{id}",
+      "source": {
+        "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+        "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+        "readAt": "2026-12-06",
+        "scope": "NewToken Seedance 官方创建视频",
+        "status": "reviewed-document-extract"
+      },
+      "description": "使用提交返回的任务 ID。任务完成后读取视频和可用的实际 Token 用量",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "processing",
+              "succeeded",
+              "failed"
+            ]
+          },
+          "content": {
+            "type": "object",
+            "properties": {
+              "video_url": {
+                "type": "string",
+                "pattern": "^(https://|asset://ast-)"
+              },
+              "last_frame_url": {
+                "type": "string",
+                "pattern": "^(https://|asset://ast-)"
+              }
+            }
+          },
+          "usage": {
+            "type": "object",
+            "properties": {
+              "total_tokens": {
+                "type": "integer"
+              }
+            }
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

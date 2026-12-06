@@ -1,0 +1,564 @@
+{
+  "sources": {
+    "create": {
+      "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+      "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+      "readAt": "2026-12-06",
+      "status": "supplier-documentation"
+    },
+    "query": {
+      "url": "https://y5dprsil1i.apifox.cn/544665790e0",
+      "sha256": "e7dd3bf8e01dab03bf7e6b4c43eb012b84971ad8436c50f7254d8a769eba6e4d",
+      "readAt": "2026-12-06",
+      "status": "supplier-documentation"
+    },
+    "quote": {
+      "url": "https://y5dprsil1i.apifox.cn/544665791e0",
+      "sha256": "cc18286886c717cc839232949552b72848c88e29ae21d451726308eed3968b5d",
+      "readAt": "2026-12-06",
+      "status": "supplier-documentation"
+    }
+  },
+  "paths": {
+    "create": "/api/v3/contents/generations/tasks",
+    "query": "/api/v3/contents/generations/tasks/{id}",
+    "quote": "/api/v3/seedance/quote"
+  },
+  "createSchema": {
+    "type": "object",
+    "properties": {
+      "model": {
+        "type": "string",
+        "enum": [
+          "doubao-seedance-2-5-260628",
+          "doubao-seedance-2-5-flash-261115",
+          "doubao-seedance-2-0-260128",
+          "doubao-seedance-2-0-fast-260128",
+          "doubao-seedance-2-0-mini-260615"
+        ]
+      },
+      "content": {
+        "type": "array",
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "text"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "type",
+                "text"
+              ],
+              "additionalProperties": false,
+              "x-apifox-folder": ""
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "image_url"
+                  ]
+                },
+                "image_url": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "url"
+                  ],
+                  "additionalProperties": false
+                },
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "first_frame",
+                    "last_frame",
+                    "reference_image"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "image_url"
+              ],
+              "additionalProperties": false,
+              "x-apifox-folder": ""
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "video_url"
+                  ]
+                },
+                "video_url": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "url"
+                  ],
+                  "additionalProperties": false
+                },
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "reference_video"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "video_url",
+                "role"
+              ],
+              "additionalProperties": false,
+              "x-apifox-folder": ""
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "audio_url"
+                  ]
+                },
+                "audio_url": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "url"
+                  ],
+                  "additionalProperties": false
+                },
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "reference_audio"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "audio_url",
+                "role"
+              ],
+              "additionalProperties": false,
+              "x-apifox-folder": ""
+            }
+          ]
+        },
+        "minItems": 1,
+        "maxItems": 16
+      },
+      "duration": {
+        "type": "integer",
+        "minimum": 4,
+        "maximum": 30,
+        "default": 5
+      },
+      "resolution": {
+        "type": "string",
+        "enum": [
+          "480p",
+          "720p",
+          "1080p",
+          "4k"
+        ],
+        "default": "720p"
+      },
+      "ratio": {
+        "type": "string",
+        "enum": [
+          "adaptive",
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4",
+          "21:9"
+        ],
+        "default": "adaptive"
+      },
+      "generate_audio": {
+        "type": "boolean",
+        "default": true
+      },
+      "output_format": {
+        "type": "string",
+        "enum": [
+          "mp4",
+          "mov"
+        ],
+        "default": "mp4"
+      },
+      "omni_reference_task_type": {
+        "type": "string",
+        "enum": [
+          "reference"
+        ]
+      },
+      "seed": {
+        "type": "integer",
+        "minimum": -1,
+        "maximum": 2147483647
+      },
+      "watermark": {
+        "type": "boolean",
+        "default": false
+      },
+      "return_last_frame": {
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "required": [
+      "model",
+      "content"
+    ],
+    "additionalProperties": false,
+    "x-apifox-folder": ""
+  },
+  "querySchema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string",
+        "enum": [
+          "doubao-seedance-2-5-260628",
+          "doubao-seedance-2-5-flash-261115",
+          "doubao-seedance-2-0-260128",
+          "doubao-seedance-2-0-fast-260128",
+          "doubao-seedance-2-0-mini-260615"
+        ]
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "queued",
+          "running",
+          "succeeded",
+          "failed"
+        ]
+      },
+      "created_at": {
+        "type": "integer",
+        "format": "int64"
+      },
+      "updated_at": {
+        "type": "integer",
+        "format": "int64"
+      },
+      "service_tier": {
+        "type": "string",
+        "enum": [
+          "default"
+        ]
+      },
+      "resolution": {
+        "type": "string",
+        "enum": [
+          "480p",
+          "720p",
+          "1080p",
+          "4k"
+        ]
+      },
+      "ratio": {
+        "type": "string",
+        "enum": [
+          "adaptive",
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4",
+          "21:9"
+        ]
+      },
+      "duration": {
+        "type": "integer"
+      },
+      "framespersecond": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "generate_audio": {
+        "type": "boolean"
+      },
+      "output_format": {
+        "type": "string",
+        "enum": [
+          "mp4",
+          "mov"
+        ]
+      },
+      "content": {
+        "type": "object",
+        "properties": {
+          "video_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "last_frame_url": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "video_url"
+        ]
+      },
+      "volc_task_id": {
+        "type": "string",
+        "pattern": "^cgt-[A-Za-z0-9][A-Za-z0-9-]{0,127}$"
+      },
+      "usage": {
+        "type": "object",
+        "properties": {
+          "completion_tokens": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "total_tokens": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "completion_tokens",
+          "total_tokens"
+        ],
+        "x-apifox-folder": ""
+      },
+      "error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "nullable": true
+      },
+      "billing": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "prepaid",
+              "pending_delivery",
+              "pending_usage",
+              "settled"
+            ]
+          },
+          "has_reference_video": {
+            "type": "boolean"
+          },
+          "requested_duration": {
+            "type": "integer",
+            "minimum": 4
+          },
+          "reserved_duration": {
+            "type": "integer",
+            "minimum": 4
+          },
+          "actual_duration": {
+            "type": "number",
+            "nullable": true
+          },
+          "quota_per_million_tokens": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "estimated_charge_quota": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "estimated_tokens": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "prepaid_quota": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "charged_quota": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "refunded_quota": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "capped": {
+            "type": "boolean"
+          },
+          "reference_estimate_basis": {
+            "type": "string",
+            "enum": [
+              "conservative_budget",
+              "verified_metadata"
+            ]
+          },
+          "reference_budget_ms": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reference_duration_ms": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "usage_conflict": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "x-apifox-folder": ""
+      }
+    },
+    "required": [
+      "id",
+      "model",
+      "status"
+    ],
+    "x-apifox-folder": ""
+  },
+  "models": {
+    "doubao-seedance-2-5-260628": {
+      "maxSeconds": 30,
+      "resolutions": [
+        "480p",
+        "720p",
+        "1080p",
+        "4k"
+      ],
+      "outputFormats": [
+        "mp4",
+        "mov"
+      ],
+      "tailFrame": true
+    },
+    "doubao-seedance-2-5-flash-261115": {
+      "maxSeconds": 30,
+      "resolutions": [
+        "480p",
+        "720p"
+      ],
+      "outputFormats": [
+        "mp4",
+        "mov"
+      ],
+      "tailFrame": true
+    },
+    "doubao-seedance-2-0-260128": {
+      "maxSeconds": 15,
+      "resolutions": [
+        "480p",
+        "720p",
+        "1080p",
+        "4k"
+      ],
+      "tailFrame": true
+    },
+    "doubao-seedance-2-0-fast-260128": {
+      "maxSeconds": 15,
+      "resolutions": [
+        "480p",
+        "720p"
+      ],
+      "tailFrame": false
+    },
+    "doubao-seedance-2-0-mini-260615": {
+      "maxSeconds": 15,
+      "resolutions": [
+        "480p",
+        "720p"
+      ],
+      "tailFrame": true
+    }
+  },
+  "referenceLimits": {
+    "images": 9,
+    "videos": 3,
+    "audios": 3
+  },
+  "useRules": {
+    "singleTextItem": true,
+    "onlyFirstOrFirstAndLast": true,
+    "framesExcludeReferences": true,
+    "series25FrameRatio": "adaptive",
+    "audioRequiresImageOrVideo": true,
+    "watermarkIgnoredBySupplier": true,
+    "fileSchemes": [
+      "https",
+      "asset"
+    ],
+    "assetStatus": "ACTIVE",
+    "referenceBudgetSecondsBySeries": {
+      "2.0": 15,
+      "2.5": 30
+    }
+  },
+  "estimate": {
+    "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh&redirect=1",
+    "pixelsSource": "https://docs.volcengine.com/docs/ark/seedance-2-5?lang=zh",
+    "framesPerSecond": 24,
+    "pixels": {
+      "480p": [
+        864,
+        496
+      ],
+      "720p": [
+        1470,
+        630
+      ],
+      "1080p": [
+        2206,
+        946
+      ],
+      "4k": [
+        4398,
+        1886
+      ]
+    },
+    "divisor": 1024
+  }
+}

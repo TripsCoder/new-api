@@ -4,14 +4,17 @@
   "status": "candidate-not-installed",
   "preserveKeys": true,
   "inputs": {
-    "profiles.json": "ec24cac90ffed614f5e3407c45739ec6515fd23fd6d0ad890cebab12c2f35cf1",
-    "runtime.js": "0022d68d6a932405951af492d05fb159c603f4d1277320ed6a02409ddf727a9b",
-    "interface-runtime.js": "f452f83c7f5539c98490f6e5ebac83b5b4210f7a6f25ac7ec3274119c908a2f7",
-    "interface_contracts.py": "7f486364fffa831f46023e9a7551cb991e4dd4c2e38734ec2b61e2e80c3a8499",
+    "profiles.json": "b0fef018781ba56e5e6540c4d08fe4ec62bd0506e67f3d5b8e475a793e5bb77e",
+    "runtime.js": "6ab65fdbbf9b0969bc57da68b51ff0dfeabdea2807955d042ce9b7357b6fae06",
+    "interface-runtime.js": "e65656e13684c8959ec8aeb65dc2f082644cd1dd593dd2943dcd00b3ead76ddb",
+    "interface_contracts.py": "00263ef1ae87464a6ce44edbf926e4fa424dce1991caaa010a5fac014ab5a354",
     "xcm_contracts.py": "49ceab485613c11101f8444f6c4313beaa9ef167f41e5508152961112a1fb538",
     "xcm-runtime.js": "f653c211b9061ffe6ea034b16d93add36514b10dd867fb9cc9529db25bccb4c9",
-    "sources.lock.json": "8590a12f4169c28d1bf0c3a9e8b3722a7caa9e07e52e09107edcad976c4a9c2a",
-    "build.mjs": "211248172722f6bc941dd299c000f2bd60cdbde543437614933b556934151f3d"
+    "sources.lock.json": "9a93f4c76ee3eb601ab5aba88ac3dbf3e02211fbc58b7a6e198bdd22e7c2b7e3",
+    "build.mjs": "7366ec4ce52015ded949260df3e529892ccae45281fc8e799c080682f6d7ca6d",
+    "paisio-ark-contract.mjs": "a7c2e493440645e3a3058f978ea05679abcf5b82d63b1ed81a0918ad2f9a9f2d",
+    "paisio-ark.js": "1ed92e07d1792753c44284c1f69fddd544baa74d22a8b8d563b103ca47cc4eb1",
+    "evidence/paisio-ark-20261206.json": "229d03628709e61e1eb2878dd24bf90b8245e467077c4adf37f39f1412f89b8b"
   },
   "plugins": [
     {
@@ -47,20 +50,20 @@
       "sha256": "c9a98501e7b27bd9f4a51e8ac7b8ef8113f4a376cd291b8acd5af4f2b53ffeac"
     },
     {
-      "key": "paisio_media",
-      "version": "2.1.6",
-      "file": "paisio_media.plugin.js",
-      "models": 50,
-      "pendingModels": 0,
-      "sha256": "a8ffcd4918bf040fa0e2021f1dae95c489ca8fc0e85d0e93d637a2e61416bd6a"
-    },
-    {
       "key": "xcmapi_media",
       "version": "2.1.7",
       "file": "xcmapi_media.plugin.js",
       "models": 14,
       "pendingModels": 17,
       "sha256": "ec812b1357d4bbd0561106f3bf58db9742640224bbd242f113010b570b78caf7"
+    },
+    {
+      "key": "paisio_media",
+      "version": "2.1.7",
+      "file": "paisio_media.plugin.js",
+      "models": 55,
+      "pendingModels": 0,
+      "sha256": "b71a1969701445f93f22ce31d616a14a40efd8d1d38605fc22002509e6d64f71"
     }
   ]
 }

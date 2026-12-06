@@ -1,0 +1,3796 @@
+{
+  "interfaces": {
+    "interface:205680072244869b": {
+      "id": "interface:205680072244869b",
+      "title": "Paisio Seedance 方舟创建视频任务",
+      "method": "POST",
+      "path": "/api/v3/contents/generations/tasks",
+      "kind": "video",
+      "status": "documented-interface-not-account-verification",
+      "source": {
+        "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+        "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+        "readAt": "2026-12-06",
+        "status": "supplier-documentation"
+      },
+      "parameters": {
+        "model": {
+          "type": "string",
+          "enum": [
+            "doubao-seedance-2-5-260628",
+            "doubao-seedance-2-5-flash-261115",
+            "doubao-seedance-2-0-260128",
+            "doubao-seedance-2-0-fast-260128",
+            "doubao-seedance-2-0-mini-260615"
+          ],
+          "required": true,
+          "description": "方舟模型 ID，由网关填写",
+          "source": {
+            "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+            "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+            "readAt": "2026-12-06",
+            "status": "supplier-documentation"
+          },
+          "definition": {
+            "type": "string",
+            "enum": [
+              "doubao-seedance-2-5-260628",
+              "doubao-seedance-2-5-flash-261115",
+              "doubao-seedance-2-0-260128",
+              "doubao-seedance-2-0-fast-260128",
+              "doubao-seedance-2-0-mini-260615"
+            ],
+            "x-channel-parameter": {
+              "vendorFields": [
+                "model"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "required": true,
+          "description": "视频提示词",
+          "source": {
+            "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+            "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+            "readAt": "2026-12-06",
+            "status": "supplier-documentation"
+          },
+          "definition": {
+            "type": "string",
+            "minLength": 1,
+            "x-channel-parameter": {
+              "vendorFields": [
+                "content[].text"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "seconds": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 30,
+          "required": false,
+          "description": "视频时长（秒）",
+          "source": {
+            "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+            "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+            "readAt": "2026-12-06",
+            "status": "supplier-documentation"
+          },
+          "definition": {
+            "type": "integer",
+            "minimum": 4,
+            "maximum": 30,
+            "documentedDefault": 5,
+            "x-channel-parameter": {
+              "vendorFields": [
+                "duration"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "resolution": {
+          "type": "string",
+          "enum": [
+            "480p",
+            "720p",
+            "1080p",
+            "4k"
+          ],
+          "required": false,
+          "description": "输出分辨率",
+          "source": {
+            "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+            "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+            "readAt": "2026-12-06",
+            "status": "supplier-documentation"
+          },
+          "definition": {
+            "type": "string",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p",
+              "4k"
+            ],
+            "documentedDefault": "720p",
+            "x-channel-parameter": {
+              "vendorFields": [
+                "resolution"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "aspect_ratio": {
+          "type": "string",
+          "enum": [
+            "adaptive",
+            "16:9",
+            "9:16",
+            "1:1",
+            "4:3",
+            "3:4",
+            "21:9"
+          ],
+          "required": false,
+          "description": "画面比例，2.5 系列的首帧和首尾帧使用 adaptive",
+          "source": {
+            "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+            "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+            "readAt": "2026-12-06",
+            "status": "supplier-documentation"
+          },
+          "definition": {
+            "type": "string",
+            "enum": [
+              "adaptive",
+              "16:9",
+              "9:16",
+              "1:1",
+              "4:3",
+              "3:4",
+              "21:9"
+            ],
+            "documentedDefault": "adaptive",
+            "x-channel-parameter": {
+              "vendorFields": [
+                "ratio"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": -1,
+          "maximum": 2147483647,
+          "required": false,
+          "description": "随机种子",
+          "source": {
+            "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+            "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+            "readAt": "2026-12-06",
+            "status": "supplier-documentation"
+          },
+          "definition": {
+            "type": "integer",
+            "minimum": -1,
+            "maximum": 2147483647,
+            "x-channel-parameter": {
+              "vendorFields": [
+                "seed"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "generate_audio": {
+          "type": "boolean",
+          "required": false,
+          "description": "生成音频",
+          "source": {
+            "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+            "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+            "readAt": "2026-12-06",
+            "status": "supplier-documentation"
+          },
+          "definition": {
+            "type": "boolean",
+            "documentedDefault": true,
+            "x-channel-parameter": {
+              "vendorFields": [
+                "generate_audio"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "output_format": {
+          "type": "string",
+          "enum": [
+            "mp4",
+            "mov"
+          ],
+          "required": false,
+          "description": "成片格式",
+          "source": {
+            "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+            "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+            "readAt": "2026-12-06",
+            "status": "supplier-documentation"
+          },
+          "definition": {
+            "type": "string",
+            "enum": [
+              "mp4",
+              "mov"
+            ],
+            "documentedDefault": "mp4",
+            "x-channel-parameter": {
+              "vendorFields": [
+                "output_format"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "return_last_frame": {
+          "type": "boolean",
+          "required": false,
+          "description": "额外输出成片尾帧",
+          "source": {
+            "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+            "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+            "readAt": "2026-12-06",
+            "status": "supplier-documentation"
+          },
+          "definition": {
+            "type": "boolean",
+            "documentedDefault": false,
+            "x-channel-parameter": {
+              "vendorFields": [
+                "return_last_frame"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "watermark": {
+          "type": "boolean",
+          "required": false,
+          "description": "水印兼容字段，Paisio 忽略传入值",
+          "source": {
+            "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+            "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+            "readAt": "2026-12-06",
+            "status": "supplier-documentation"
+          },
+          "definition": {
+            "type": "boolean",
+            "documentedDefault": false,
+            "x-channel-parameter": {
+              "vendorFields": [
+                "watermark"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "omni_reference_task_type": {
+          "type": "string",
+          "enum": [
+            "reference"
+          ],
+          "required": false,
+          "description": "全模态参考类型",
+          "source": {
+            "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+            "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+            "readAt": "2026-12-06",
+            "status": "supplier-documentation"
+          },
+          "definition": {
+            "type": "string",
+            "enum": [
+              "reference"
+            ],
+            "x-channel-parameter": {
+              "vendorFields": [
+                "omni_reference_task_type"
+              ],
+              "capabilities": [
+                "image_video",
+                "video_ref",
+                "audio_ref",
+                "mixed_ref"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "start_image_url": {
+          "type": "string",
+          "pattern": "^(https://|asset://asset-)",
+          "required": false,
+          "description": "首帧图片，传尾帧时必填",
+          "source": {
+            "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+            "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+            "readAt": "2026-12-06",
+            "status": "supplier-documentation"
+          },
+          "definition": {
+            "type": "string",
+            "pattern": "^(https://|asset://asset-)",
+            "x-channel-parameter": {
+              "vendorFields": [
+                "content[].image_url.url"
+              ],
+              "capabilities": [
+                "first_frame",
+                "frames"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "end_image_url": {
+          "type": "string",
+          "pattern": "^(https://|asset://asset-)",
+          "required": false,
+          "description": "尾帧图片，须同时传首帧",
+          "source": {
+            "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+            "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+            "readAt": "2026-12-06",
+            "status": "supplier-documentation"
+          },
+          "definition": {
+            "type": "string",
+            "pattern": "^(https://|asset://asset-)",
+            "x-channel-parameter": {
+              "vendorFields": [
+                "content[].image_url.url"
+              ],
+              "capabilities": [
+                "frames"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(https://|asset://asset-)"
+          },
+          "maxItems": 9,
+          "required": false,
+          "description": "参考图片",
+          "source": {
+            "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+            "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+            "readAt": "2026-12-06",
+            "status": "supplier-documentation"
+          },
+          "definition": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(https://|asset://asset-)"
+            },
+            "maxItems": 9,
+            "x-channel-parameter": {
+              "vendorFields": [
+                "content[].image_url.url"
+              ],
+              "capabilities": [
+                "image_video",
+                "video_ref",
+                "audio_ref",
+                "mixed_ref"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "videos": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(https://|asset://asset-)"
+          },
+          "maxItems": 3,
+          "required": false,
+          "description": "参考视频",
+          "source": {
+            "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+            "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+            "readAt": "2026-12-06",
+            "status": "supplier-documentation"
+          },
+          "definition": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(https://|asset://asset-)"
+            },
+            "maxItems": 3,
+            "x-channel-parameter": {
+              "vendorFields": [
+                "content[].video_url.url"
+              ],
+              "capabilities": [
+                "video_ref",
+                "mixed_ref"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        },
+        "audios": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(https://|asset://asset-)"
+          },
+          "maxItems": 3,
+          "required": false,
+          "description": "参考音频，须搭配参考图片或视频",
+          "source": {
+            "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+            "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+            "readAt": "2026-12-06",
+            "status": "supplier-documentation"
+          },
+          "definition": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(https://|asset://asset-)"
+            },
+            "maxItems": 3,
+            "x-channel-parameter": {
+              "vendorFields": [
+                "content[].audio_url.url"
+              ],
+              "capabilities": [
+                "audio_ref",
+                "mixed_ref"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            }
+          }
+        }
+      },
+      "mapping": {
+        "model": "model",
+        "prompt": "prompt",
+        "seconds": "seconds",
+        "resolution": "resolution",
+        "aspect_ratio": "aspect_ratio",
+        "seed": "seed",
+        "generate_audio": "generate_audio",
+        "output_format": "output_format",
+        "return_last_frame": "return_last_frame",
+        "watermark": "watermark",
+        "omni_reference_task_type": "omni_reference_task_type",
+        "start_image_url": "start_image_url",
+        "end_image_url": "end_image_url",
+        "images": "images",
+        "videos": "videos",
+        "audios": "audios",
+        "duration": "seconds",
+        "duration_seconds": "seconds",
+        "ratio": "aspect_ratio",
+        "first_frame": "start_image_url",
+        "last_frame": "end_image_url"
+      },
+      "modes": {
+        "text_video": {
+          "required": []
+        },
+        "image_video": {
+          "required": []
+        },
+        "frames": {
+          "required": []
+        },
+        "video_ref": {
+          "required": []
+        },
+        "audio_ref": {
+          "required": []
+        },
+        "mixed_ref": {
+          "required": []
+        }
+      },
+      "capabilities": {
+        "firstFrame": true,
+        "lastFrame": true,
+        "multipleReferences": true
+      },
+      "pending": [
+        "使用 Paisio 渠道密钥拉取型号后确认方舟接口适用性，账户专属售价仍按管理员配置",
+        "首帧、首尾帧和多模态参考不可混用，普通参考按 9 图、3 视频、3 音频限制校验",
+        "asset:// 仅支持当前账号和型号下可用的同类型素材，素材归属与状态由上游确认",
+        "用量缺失时保留预扣，可用成片仍可下载；暂缺用量不按零结算"
+      ],
+      "modelRules": {
+        "doubao-seedance-2-5-260628": {
+          "id": "interface:205680072244869b",
+          "title": "Paisio Seedance 方舟创建视频任务",
+          "method": "POST",
+          "path": "/api/v3/contents/generations/tasks",
+          "kind": "video",
+          "status": "documented-interface-not-account-verification",
+          "source": {
+            "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+            "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+            "readAt": "2026-12-06",
+            "status": "supplier-documentation"
+          },
+          "parameters": {
+            "model": {
+              "type": "string",
+              "enum": [
+                "doubao-seedance-2-5-260628",
+                "doubao-seedance-2-5-flash-261115",
+                "doubao-seedance-2-0-260128",
+                "doubao-seedance-2-0-fast-260128",
+                "doubao-seedance-2-0-mini-260615"
+              ],
+              "required": true,
+              "description": "方舟模型 ID，由网关填写",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "doubao-seedance-2-5-260628",
+                  "doubao-seedance-2-5-flash-261115",
+                  "doubao-seedance-2-0-260128",
+                  "doubao-seedance-2-0-fast-260128",
+                  "doubao-seedance-2-0-mini-260615"
+                ],
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "model"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "required": true,
+              "description": "视频提示词",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "minLength": 1,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].text"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "seconds": {
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 30,
+              "required": false,
+              "description": "视频时长（秒）",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "integer",
+                "minimum": 4,
+                "maximum": 30,
+                "documentedDefault": 5,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "duration"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "resolution": {
+              "type": "string",
+              "enum": [
+                "480p",
+                "720p",
+                "1080p",
+                "4k"
+              ],
+              "required": false,
+              "description": "输出分辨率",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "480p",
+                  "720p",
+                  "1080p",
+                  "4k"
+                ],
+                "documentedDefault": "720p",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "resolution"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "aspect_ratio": {
+              "type": "string",
+              "enum": [
+                "adaptive",
+                "16:9",
+                "9:16",
+                "1:1",
+                "4:3",
+                "3:4",
+                "21:9"
+              ],
+              "required": false,
+              "description": "画面比例，2.5 系列的首帧和首尾帧使用 adaptive",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "adaptive",
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "21:9"
+                ],
+                "documentedDefault": "adaptive",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "ratio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": -1,
+              "maximum": 2147483647,
+              "required": false,
+              "description": "随机种子",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "integer",
+                "minimum": -1,
+                "maximum": 2147483647,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "seed"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "generate_audio": {
+              "type": "boolean",
+              "required": false,
+              "description": "生成音频",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "boolean",
+                "documentedDefault": true,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "generate_audio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "output_format": {
+              "type": "string",
+              "enum": [
+                "mp4",
+                "mov"
+              ],
+              "required": false,
+              "description": "成片格式",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "mp4",
+                  "mov"
+                ],
+                "documentedDefault": "mp4",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "output_format"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "return_last_frame": {
+              "type": "boolean",
+              "required": false,
+              "description": "额外输出成片尾帧",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "boolean",
+                "documentedDefault": false,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "return_last_frame"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "watermark": {
+              "type": "boolean",
+              "required": false,
+              "description": "水印兼容字段，Paisio 忽略传入值",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "boolean",
+                "documentedDefault": false,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "watermark"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "omni_reference_task_type": {
+              "type": "string",
+              "enum": [
+                "reference"
+              ],
+              "required": false,
+              "description": "全模态参考类型",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "reference"
+                ],
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "omni_reference_task_type"
+                  ],
+                  "capabilities": [
+                    "image_video",
+                    "video_ref",
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "start_image_url": {
+              "type": "string",
+              "pattern": "^(https://|asset://asset-)",
+              "required": false,
+              "description": "首帧图片，传尾帧时必填",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "pattern": "^(https://|asset://asset-)",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].image_url.url"
+                  ],
+                  "capabilities": [
+                    "first_frame",
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "end_image_url": {
+              "type": "string",
+              "pattern": "^(https://|asset://asset-)",
+              "required": false,
+              "description": "尾帧图片，须同时传首帧",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "pattern": "^(https://|asset://asset-)",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].image_url.url"
+                  ],
+                  "capabilities": [
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "images": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://asset-)"
+              },
+              "maxItems": 9,
+              "required": false,
+              "description": "参考图片",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://asset-)"
+                },
+                "maxItems": 9,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].image_url.url"
+                  ],
+                  "capabilities": [
+                    "image_video",
+                    "video_ref",
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "videos": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://asset-)"
+              },
+              "maxItems": 3,
+              "required": false,
+              "description": "参考视频",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://asset-)"
+                },
+                "maxItems": 3,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].video_url.url"
+                  ],
+                  "capabilities": [
+                    "video_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "audios": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://asset-)"
+              },
+              "maxItems": 3,
+              "required": false,
+              "description": "参考音频，须搭配参考图片或视频",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://asset-)"
+                },
+                "maxItems": 3,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].audio_url.url"
+                  ],
+                  "capabilities": [
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            }
+          },
+          "mapping": {
+            "model": "model",
+            "prompt": "prompt",
+            "seconds": "seconds",
+            "resolution": "resolution",
+            "aspect_ratio": "aspect_ratio",
+            "seed": "seed",
+            "generate_audio": "generate_audio",
+            "output_format": "output_format",
+            "return_last_frame": "return_last_frame",
+            "watermark": "watermark",
+            "omni_reference_task_type": "omni_reference_task_type",
+            "start_image_url": "start_image_url",
+            "end_image_url": "end_image_url",
+            "images": "images",
+            "videos": "videos",
+            "audios": "audios",
+            "duration": "seconds",
+            "duration_seconds": "seconds",
+            "ratio": "aspect_ratio",
+            "first_frame": "start_image_url",
+            "last_frame": "end_image_url"
+          },
+          "modes": {
+            "text_video": {
+              "required": []
+            },
+            "image_video": {
+              "required": []
+            },
+            "frames": {
+              "required": []
+            },
+            "video_ref": {
+              "required": []
+            },
+            "audio_ref": {
+              "required": []
+            },
+            "mixed_ref": {
+              "required": []
+            }
+          },
+          "capabilities": {
+            "firstFrame": true,
+            "lastFrame": true,
+            "multipleReferences": true
+          },
+          "pending": [
+            "使用 Paisio 渠道密钥拉取型号后确认方舟接口适用性，账户专属售价仍按管理员配置",
+            "首帧、首尾帧和多模态参考不可混用，普通参考按 9 图、3 视频、3 音频限制校验",
+            "asset:// 仅支持当前账号和型号下可用的同类型素材，素材归属与状态由上游确认",
+            "用量缺失时保留预扣，可用成片仍可下载；暂缺用量不按零结算"
+          ]
+        },
+        "doubao-seedance-2-5-flash-261115": {
+          "id": "interface:205680072244869b",
+          "title": "Paisio Seedance 方舟创建视频任务",
+          "method": "POST",
+          "path": "/api/v3/contents/generations/tasks",
+          "kind": "video",
+          "status": "documented-interface-not-account-verification",
+          "source": {
+            "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+            "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+            "readAt": "2026-12-06",
+            "status": "supplier-documentation"
+          },
+          "parameters": {
+            "model": {
+              "type": "string",
+              "enum": [
+                "doubao-seedance-2-5-260628",
+                "doubao-seedance-2-5-flash-261115",
+                "doubao-seedance-2-0-260128",
+                "doubao-seedance-2-0-fast-260128",
+                "doubao-seedance-2-0-mini-260615"
+              ],
+              "required": true,
+              "description": "方舟模型 ID，由网关填写",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "doubao-seedance-2-5-260628",
+                  "doubao-seedance-2-5-flash-261115",
+                  "doubao-seedance-2-0-260128",
+                  "doubao-seedance-2-0-fast-260128",
+                  "doubao-seedance-2-0-mini-260615"
+                ],
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "model"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "required": true,
+              "description": "视频提示词",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "minLength": 1,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].text"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "seconds": {
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 30,
+              "required": false,
+              "description": "视频时长（秒）",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "integer",
+                "minimum": 4,
+                "maximum": 30,
+                "documentedDefault": 5,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "duration"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "resolution": {
+              "type": "string",
+              "enum": [
+                "480p",
+                "720p"
+              ],
+              "required": false,
+              "description": "输出分辨率",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "480p",
+                  "720p"
+                ],
+                "documentedDefault": "720p",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "resolution"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "aspect_ratio": {
+              "type": "string",
+              "enum": [
+                "adaptive",
+                "16:9",
+                "9:16",
+                "1:1",
+                "4:3",
+                "3:4",
+                "21:9"
+              ],
+              "required": false,
+              "description": "画面比例，2.5 系列的首帧和首尾帧使用 adaptive",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "adaptive",
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "21:9"
+                ],
+                "documentedDefault": "adaptive",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "ratio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": -1,
+              "maximum": 2147483647,
+              "required": false,
+              "description": "随机种子",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "integer",
+                "minimum": -1,
+                "maximum": 2147483647,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "seed"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "generate_audio": {
+              "type": "boolean",
+              "required": false,
+              "description": "生成音频",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "boolean",
+                "documentedDefault": true,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "generate_audio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "output_format": {
+              "type": "string",
+              "enum": [
+                "mp4",
+                "mov"
+              ],
+              "required": false,
+              "description": "成片格式",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "mp4",
+                  "mov"
+                ],
+                "documentedDefault": "mp4",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "output_format"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "return_last_frame": {
+              "type": "boolean",
+              "required": false,
+              "description": "额外输出成片尾帧",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "boolean",
+                "documentedDefault": false,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "return_last_frame"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "watermark": {
+              "type": "boolean",
+              "required": false,
+              "description": "水印兼容字段，Paisio 忽略传入值",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "boolean",
+                "documentedDefault": false,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "watermark"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "omni_reference_task_type": {
+              "type": "string",
+              "enum": [
+                "reference"
+              ],
+              "required": false,
+              "description": "全模态参考类型",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "reference"
+                ],
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "omni_reference_task_type"
+                  ],
+                  "capabilities": [
+                    "image_video",
+                    "video_ref",
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "start_image_url": {
+              "type": "string",
+              "pattern": "^(https://|asset://asset-)",
+              "required": false,
+              "description": "首帧图片，传尾帧时必填",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "pattern": "^(https://|asset://asset-)",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].image_url.url"
+                  ],
+                  "capabilities": [
+                    "first_frame",
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "end_image_url": {
+              "type": "string",
+              "pattern": "^(https://|asset://asset-)",
+              "required": false,
+              "description": "尾帧图片，须同时传首帧",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "pattern": "^(https://|asset://asset-)",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].image_url.url"
+                  ],
+                  "capabilities": [
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "images": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://asset-)"
+              },
+              "maxItems": 9,
+              "required": false,
+              "description": "参考图片",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://asset-)"
+                },
+                "maxItems": 9,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].image_url.url"
+                  ],
+                  "capabilities": [
+                    "image_video",
+                    "video_ref",
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "videos": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://asset-)"
+              },
+              "maxItems": 3,
+              "required": false,
+              "description": "参考视频",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://asset-)"
+                },
+                "maxItems": 3,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].video_url.url"
+                  ],
+                  "capabilities": [
+                    "video_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "audios": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://asset-)"
+              },
+              "maxItems": 3,
+              "required": false,
+              "description": "参考音频，须搭配参考图片或视频",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://asset-)"
+                },
+                "maxItems": 3,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].audio_url.url"
+                  ],
+                  "capabilities": [
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            }
+          },
+          "mapping": {
+            "model": "model",
+            "prompt": "prompt",
+            "seconds": "seconds",
+            "resolution": "resolution",
+            "aspect_ratio": "aspect_ratio",
+            "seed": "seed",
+            "generate_audio": "generate_audio",
+            "output_format": "output_format",
+            "return_last_frame": "return_last_frame",
+            "watermark": "watermark",
+            "omni_reference_task_type": "omni_reference_task_type",
+            "start_image_url": "start_image_url",
+            "end_image_url": "end_image_url",
+            "images": "images",
+            "videos": "videos",
+            "audios": "audios",
+            "duration": "seconds",
+            "duration_seconds": "seconds",
+            "ratio": "aspect_ratio",
+            "first_frame": "start_image_url",
+            "last_frame": "end_image_url"
+          },
+          "modes": {
+            "text_video": {
+              "required": []
+            },
+            "image_video": {
+              "required": []
+            },
+            "frames": {
+              "required": []
+            },
+            "video_ref": {
+              "required": []
+            },
+            "audio_ref": {
+              "required": []
+            },
+            "mixed_ref": {
+              "required": []
+            }
+          },
+          "capabilities": {
+            "firstFrame": true,
+            "lastFrame": true,
+            "multipleReferences": true
+          },
+          "pending": [
+            "使用 Paisio 渠道密钥拉取型号后确认方舟接口适用性，账户专属售价仍按管理员配置",
+            "首帧、首尾帧和多模态参考不可混用，普通参考按 9 图、3 视频、3 音频限制校验",
+            "asset:// 仅支持当前账号和型号下可用的同类型素材，素材归属与状态由上游确认",
+            "用量缺失时保留预扣，可用成片仍可下载；暂缺用量不按零结算"
+          ]
+        },
+        "doubao-seedance-2-0-260128": {
+          "id": "interface:205680072244869b",
+          "title": "Paisio Seedance 方舟创建视频任务",
+          "method": "POST",
+          "path": "/api/v3/contents/generations/tasks",
+          "kind": "video",
+          "status": "documented-interface-not-account-verification",
+          "source": {
+            "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+            "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+            "readAt": "2026-12-06",
+            "status": "supplier-documentation"
+          },
+          "parameters": {
+            "model": {
+              "type": "string",
+              "enum": [
+                "doubao-seedance-2-5-260628",
+                "doubao-seedance-2-5-flash-261115",
+                "doubao-seedance-2-0-260128",
+                "doubao-seedance-2-0-fast-260128",
+                "doubao-seedance-2-0-mini-260615"
+              ],
+              "required": true,
+              "description": "方舟模型 ID，由网关填写",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "doubao-seedance-2-5-260628",
+                  "doubao-seedance-2-5-flash-261115",
+                  "doubao-seedance-2-0-260128",
+                  "doubao-seedance-2-0-fast-260128",
+                  "doubao-seedance-2-0-mini-260615"
+                ],
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "model"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "required": true,
+              "description": "视频提示词",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "minLength": 1,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].text"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "seconds": {
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 15,
+              "required": false,
+              "description": "视频时长（秒）",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "integer",
+                "minimum": 4,
+                "maximum": 15,
+                "documentedDefault": 5,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "duration"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "resolution": {
+              "type": "string",
+              "enum": [
+                "480p",
+                "720p",
+                "1080p",
+                "4k"
+              ],
+              "required": false,
+              "description": "输出分辨率",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "480p",
+                  "720p",
+                  "1080p",
+                  "4k"
+                ],
+                "documentedDefault": "720p",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "resolution"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "aspect_ratio": {
+              "type": "string",
+              "enum": [
+                "adaptive",
+                "16:9",
+                "9:16",
+                "1:1",
+                "4:3",
+                "3:4",
+                "21:9"
+              ],
+              "required": false,
+              "description": "画面比例，2.5 系列的首帧和首尾帧使用 adaptive",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "adaptive",
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "21:9"
+                ],
+                "documentedDefault": "adaptive",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "ratio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": -1,
+              "maximum": 2147483647,
+              "required": false,
+              "description": "随机种子",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "integer",
+                "minimum": -1,
+                "maximum": 2147483647,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "seed"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "generate_audio": {
+              "type": "boolean",
+              "required": false,
+              "description": "生成音频",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "boolean",
+                "documentedDefault": true,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "generate_audio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "return_last_frame": {
+              "type": "boolean",
+              "required": false,
+              "description": "额外输出成片尾帧",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "boolean",
+                "documentedDefault": false,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "return_last_frame"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "watermark": {
+              "type": "boolean",
+              "required": false,
+              "description": "水印兼容字段，Paisio 忽略传入值",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "boolean",
+                "documentedDefault": false,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "watermark"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "omni_reference_task_type": {
+              "type": "string",
+              "enum": [
+                "reference"
+              ],
+              "required": false,
+              "description": "全模态参考类型",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "reference"
+                ],
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "omni_reference_task_type"
+                  ],
+                  "capabilities": [
+                    "image_video",
+                    "video_ref",
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "start_image_url": {
+              "type": "string",
+              "pattern": "^(https://|asset://asset-)",
+              "required": false,
+              "description": "首帧图片，传尾帧时必填",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "pattern": "^(https://|asset://asset-)",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].image_url.url"
+                  ],
+                  "capabilities": [
+                    "first_frame",
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "end_image_url": {
+              "type": "string",
+              "pattern": "^(https://|asset://asset-)",
+              "required": false,
+              "description": "尾帧图片，须同时传首帧",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "pattern": "^(https://|asset://asset-)",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].image_url.url"
+                  ],
+                  "capabilities": [
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "images": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://asset-)"
+              },
+              "maxItems": 9,
+              "required": false,
+              "description": "参考图片",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://asset-)"
+                },
+                "maxItems": 9,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].image_url.url"
+                  ],
+                  "capabilities": [
+                    "image_video",
+                    "video_ref",
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "videos": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://asset-)"
+              },
+              "maxItems": 3,
+              "required": false,
+              "description": "参考视频",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://asset-)"
+                },
+                "maxItems": 3,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].video_url.url"
+                  ],
+                  "capabilities": [
+                    "video_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "audios": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://asset-)"
+              },
+              "maxItems": 3,
+              "required": false,
+              "description": "参考音频，须搭配参考图片或视频",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://asset-)"
+                },
+                "maxItems": 3,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].audio_url.url"
+                  ],
+                  "capabilities": [
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            }
+          },
+          "mapping": {
+            "model": "model",
+            "prompt": "prompt",
+            "seconds": "seconds",
+            "resolution": "resolution",
+            "aspect_ratio": "aspect_ratio",
+            "seed": "seed",
+            "generate_audio": "generate_audio",
+            "return_last_frame": "return_last_frame",
+            "watermark": "watermark",
+            "omni_reference_task_type": "omni_reference_task_type",
+            "start_image_url": "start_image_url",
+            "end_image_url": "end_image_url",
+            "images": "images",
+            "videos": "videos",
+            "audios": "audios",
+            "duration": "seconds",
+            "duration_seconds": "seconds",
+            "ratio": "aspect_ratio",
+            "first_frame": "start_image_url",
+            "last_frame": "end_image_url"
+          },
+          "modes": {
+            "text_video": {
+              "required": []
+            },
+            "image_video": {
+              "required": []
+            },
+            "frames": {
+              "required": []
+            },
+            "video_ref": {
+              "required": []
+            },
+            "audio_ref": {
+              "required": []
+            },
+            "mixed_ref": {
+              "required": []
+            }
+          },
+          "capabilities": {
+            "firstFrame": true,
+            "lastFrame": true,
+            "multipleReferences": true
+          },
+          "pending": [
+            "使用 Paisio 渠道密钥拉取型号后确认方舟接口适用性，账户专属售价仍按管理员配置",
+            "首帧、首尾帧和多模态参考不可混用，普通参考按 9 图、3 视频、3 音频限制校验",
+            "asset:// 仅支持当前账号和型号下可用的同类型素材，素材归属与状态由上游确认",
+            "用量缺失时保留预扣，可用成片仍可下载；暂缺用量不按零结算"
+          ]
+        },
+        "doubao-seedance-2-0-fast-260128": {
+          "id": "interface:205680072244869b",
+          "title": "Paisio Seedance 方舟创建视频任务",
+          "method": "POST",
+          "path": "/api/v3/contents/generations/tasks",
+          "kind": "video",
+          "status": "documented-interface-not-account-verification",
+          "source": {
+            "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+            "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+            "readAt": "2026-12-06",
+            "status": "supplier-documentation"
+          },
+          "parameters": {
+            "model": {
+              "type": "string",
+              "enum": [
+                "doubao-seedance-2-5-260628",
+                "doubao-seedance-2-5-flash-261115",
+                "doubao-seedance-2-0-260128",
+                "doubao-seedance-2-0-fast-260128",
+                "doubao-seedance-2-0-mini-260615"
+              ],
+              "required": true,
+              "description": "方舟模型 ID，由网关填写",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "doubao-seedance-2-5-260628",
+                  "doubao-seedance-2-5-flash-261115",
+                  "doubao-seedance-2-0-260128",
+                  "doubao-seedance-2-0-fast-260128",
+                  "doubao-seedance-2-0-mini-260615"
+                ],
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "model"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "required": true,
+              "description": "视频提示词",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "minLength": 1,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].text"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "seconds": {
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 15,
+              "required": false,
+              "description": "视频时长（秒）",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "integer",
+                "minimum": 4,
+                "maximum": 15,
+                "documentedDefault": 5,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "duration"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "resolution": {
+              "type": "string",
+              "enum": [
+                "480p",
+                "720p"
+              ],
+              "required": false,
+              "description": "输出分辨率",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "480p",
+                  "720p"
+                ],
+                "documentedDefault": "720p",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "resolution"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "aspect_ratio": {
+              "type": "string",
+              "enum": [
+                "adaptive",
+                "16:9",
+                "9:16",
+                "1:1",
+                "4:3",
+                "3:4",
+                "21:9"
+              ],
+              "required": false,
+              "description": "画面比例，2.5 系列的首帧和首尾帧使用 adaptive",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "adaptive",
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "21:9"
+                ],
+                "documentedDefault": "adaptive",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "ratio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": -1,
+              "maximum": 2147483647,
+              "required": false,
+              "description": "随机种子",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "integer",
+                "minimum": -1,
+                "maximum": 2147483647,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "seed"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "generate_audio": {
+              "type": "boolean",
+              "required": false,
+              "description": "生成音频",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "boolean",
+                "documentedDefault": true,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "generate_audio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "return_last_frame": {
+              "type": "boolean",
+              "required": false,
+              "description": "额外输出成片尾帧",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "boolean",
+                "documentedDefault": false,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "return_last_frame"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "enum": [
+                  false
+                ]
+              },
+              "enum": [
+                false
+              ]
+            },
+            "watermark": {
+              "type": "boolean",
+              "required": false,
+              "description": "水印兼容字段，Paisio 忽略传入值",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "boolean",
+                "documentedDefault": false,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "watermark"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "omni_reference_task_type": {
+              "type": "string",
+              "enum": [
+                "reference"
+              ],
+              "required": false,
+              "description": "全模态参考类型",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "reference"
+                ],
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "omni_reference_task_type"
+                  ],
+                  "capabilities": [
+                    "image_video",
+                    "video_ref",
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "start_image_url": {
+              "type": "string",
+              "pattern": "^(https://|asset://asset-)",
+              "required": false,
+              "description": "首帧图片，传尾帧时必填",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "pattern": "^(https://|asset://asset-)",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].image_url.url"
+                  ],
+                  "capabilities": [
+                    "first_frame",
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "end_image_url": {
+              "type": "string",
+              "pattern": "^(https://|asset://asset-)",
+              "required": false,
+              "description": "尾帧图片，须同时传首帧",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "pattern": "^(https://|asset://asset-)",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].image_url.url"
+                  ],
+                  "capabilities": [
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "images": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://asset-)"
+              },
+              "maxItems": 9,
+              "required": false,
+              "description": "参考图片",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://asset-)"
+                },
+                "maxItems": 9,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].image_url.url"
+                  ],
+                  "capabilities": [
+                    "image_video",
+                    "video_ref",
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "videos": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://asset-)"
+              },
+              "maxItems": 3,
+              "required": false,
+              "description": "参考视频",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://asset-)"
+                },
+                "maxItems": 3,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].video_url.url"
+                  ],
+                  "capabilities": [
+                    "video_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "audios": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://asset-)"
+              },
+              "maxItems": 3,
+              "required": false,
+              "description": "参考音频，须搭配参考图片或视频",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://asset-)"
+                },
+                "maxItems": 3,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].audio_url.url"
+                  ],
+                  "capabilities": [
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            }
+          },
+          "mapping": {
+            "model": "model",
+            "prompt": "prompt",
+            "seconds": "seconds",
+            "resolution": "resolution",
+            "aspect_ratio": "aspect_ratio",
+            "seed": "seed",
+            "generate_audio": "generate_audio",
+            "return_last_frame": "return_last_frame",
+            "watermark": "watermark",
+            "omni_reference_task_type": "omni_reference_task_type",
+            "start_image_url": "start_image_url",
+            "end_image_url": "end_image_url",
+            "images": "images",
+            "videos": "videos",
+            "audios": "audios",
+            "duration": "seconds",
+            "duration_seconds": "seconds",
+            "ratio": "aspect_ratio",
+            "first_frame": "start_image_url",
+            "last_frame": "end_image_url"
+          },
+          "modes": {
+            "text_video": {
+              "required": []
+            },
+            "image_video": {
+              "required": []
+            },
+            "frames": {
+              "required": []
+            },
+            "video_ref": {
+              "required": []
+            },
+            "audio_ref": {
+              "required": []
+            },
+            "mixed_ref": {
+              "required": []
+            }
+          },
+          "capabilities": {
+            "firstFrame": true,
+            "lastFrame": true,
+            "multipleReferences": true
+          },
+          "pending": [
+            "使用 Paisio 渠道密钥拉取型号后确认方舟接口适用性，账户专属售价仍按管理员配置",
+            "首帧、首尾帧和多模态参考不可混用，普通参考按 9 图、3 视频、3 音频限制校验",
+            "asset:// 仅支持当前账号和型号下可用的同类型素材，素材归属与状态由上游确认",
+            "用量缺失时保留预扣，可用成片仍可下载；暂缺用量不按零结算"
+          ]
+        },
+        "doubao-seedance-2-0-mini-260615": {
+          "id": "interface:205680072244869b",
+          "title": "Paisio Seedance 方舟创建视频任务",
+          "method": "POST",
+          "path": "/api/v3/contents/generations/tasks",
+          "kind": "video",
+          "status": "documented-interface-not-account-verification",
+          "source": {
+            "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+            "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+            "readAt": "2026-12-06",
+            "status": "supplier-documentation"
+          },
+          "parameters": {
+            "model": {
+              "type": "string",
+              "enum": [
+                "doubao-seedance-2-5-260628",
+                "doubao-seedance-2-5-flash-261115",
+                "doubao-seedance-2-0-260128",
+                "doubao-seedance-2-0-fast-260128",
+                "doubao-seedance-2-0-mini-260615"
+              ],
+              "required": true,
+              "description": "方舟模型 ID，由网关填写",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "doubao-seedance-2-5-260628",
+                  "doubao-seedance-2-5-flash-261115",
+                  "doubao-seedance-2-0-260128",
+                  "doubao-seedance-2-0-fast-260128",
+                  "doubao-seedance-2-0-mini-260615"
+                ],
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "model"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "required": true,
+              "description": "视频提示词",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "minLength": 1,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].text"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "seconds": {
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 15,
+              "required": false,
+              "description": "视频时长（秒）",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "integer",
+                "minimum": 4,
+                "maximum": 15,
+                "documentedDefault": 5,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "duration"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "resolution": {
+              "type": "string",
+              "enum": [
+                "480p",
+                "720p"
+              ],
+              "required": false,
+              "description": "输出分辨率",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "480p",
+                  "720p"
+                ],
+                "documentedDefault": "720p",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "resolution"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "aspect_ratio": {
+              "type": "string",
+              "enum": [
+                "adaptive",
+                "16:9",
+                "9:16",
+                "1:1",
+                "4:3",
+                "3:4",
+                "21:9"
+              ],
+              "required": false,
+              "description": "画面比例，2.5 系列的首帧和首尾帧使用 adaptive",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "adaptive",
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "21:9"
+                ],
+                "documentedDefault": "adaptive",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "ratio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": -1,
+              "maximum": 2147483647,
+              "required": false,
+              "description": "随机种子",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "integer",
+                "minimum": -1,
+                "maximum": 2147483647,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "seed"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "generate_audio": {
+              "type": "boolean",
+              "required": false,
+              "description": "生成音频",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "boolean",
+                "documentedDefault": true,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "generate_audio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "return_last_frame": {
+              "type": "boolean",
+              "required": false,
+              "description": "额外输出成片尾帧",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "boolean",
+                "documentedDefault": false,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "return_last_frame"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "watermark": {
+              "type": "boolean",
+              "required": false,
+              "description": "水印兼容字段，Paisio 忽略传入值",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "boolean",
+                "documentedDefault": false,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "watermark"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "omni_reference_task_type": {
+              "type": "string",
+              "enum": [
+                "reference"
+              ],
+              "required": false,
+              "description": "全模态参考类型",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "enum": [
+                  "reference"
+                ],
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "omni_reference_task_type"
+                  ],
+                  "capabilities": [
+                    "image_video",
+                    "video_ref",
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "start_image_url": {
+              "type": "string",
+              "pattern": "^(https://|asset://asset-)",
+              "required": false,
+              "description": "首帧图片，传尾帧时必填",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "pattern": "^(https://|asset://asset-)",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].image_url.url"
+                  ],
+                  "capabilities": [
+                    "first_frame",
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "end_image_url": {
+              "type": "string",
+              "pattern": "^(https://|asset://asset-)",
+              "required": false,
+              "description": "尾帧图片，须同时传首帧",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "pattern": "^(https://|asset://asset-)",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].image_url.url"
+                  ],
+                  "capabilities": [
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "images": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://asset-)"
+              },
+              "maxItems": 9,
+              "required": false,
+              "description": "参考图片",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://asset-)"
+                },
+                "maxItems": 9,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].image_url.url"
+                  ],
+                  "capabilities": [
+                    "image_video",
+                    "video_ref",
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "videos": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://asset-)"
+              },
+              "maxItems": 3,
+              "required": false,
+              "description": "参考视频",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://asset-)"
+                },
+                "maxItems": 3,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].video_url.url"
+                  ],
+                  "capabilities": [
+                    "video_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "audios": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(https://|asset://asset-)"
+              },
+              "maxItems": 3,
+              "required": false,
+              "description": "参考音频，须搭配参考图片或视频",
+              "source": {
+                "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+                "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+                "readAt": "2026-12-06",
+                "status": "supplier-documentation"
+              },
+              "definition": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(https://|asset://asset-)"
+                },
+                "maxItems": 3,
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "content[].audio_url.url"
+                  ],
+                  "capabilities": [
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            }
+          },
+          "mapping": {
+            "model": "model",
+            "prompt": "prompt",
+            "seconds": "seconds",
+            "resolution": "resolution",
+            "aspect_ratio": "aspect_ratio",
+            "seed": "seed",
+            "generate_audio": "generate_audio",
+            "return_last_frame": "return_last_frame",
+            "watermark": "watermark",
+            "omni_reference_task_type": "omni_reference_task_type",
+            "start_image_url": "start_image_url",
+            "end_image_url": "end_image_url",
+            "images": "images",
+            "videos": "videos",
+            "audios": "audios",
+            "duration": "seconds",
+            "duration_seconds": "seconds",
+            "ratio": "aspect_ratio",
+            "first_frame": "start_image_url",
+            "last_frame": "end_image_url"
+          },
+          "modes": {
+            "text_video": {
+              "required": []
+            },
+            "image_video": {
+              "required": []
+            },
+            "frames": {
+              "required": []
+            },
+            "video_ref": {
+              "required": []
+            },
+            "audio_ref": {
+              "required": []
+            },
+            "mixed_ref": {
+              "required": []
+            }
+          },
+          "capabilities": {
+            "firstFrame": true,
+            "lastFrame": true,
+            "multipleReferences": true
+          },
+          "pending": [
+            "使用 Paisio 渠道密钥拉取型号后确认方舟接口适用性，账户专属售价仍按管理员配置",
+            "首帧、首尾帧和多模态参考不可混用，普通参考按 9 图、3 视频、3 音频限制校验",
+            "asset:// 仅支持当前账号和型号下可用的同类型素材，素材归属与状态由上游确认",
+            "用量缺失时保留预扣，可用成片仍可下载；暂缺用量不按零结算"
+          ]
+        }
+      }
+    }
+  },
+  "documents": [
+    {
+      "id": "interface:205680072244869b",
+      "title": "Paisio Seedance 方舟创建视频任务",
+      "method": "POST",
+      "path": "/api/v3/contents/generations/tasks",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "doubao-seedance-2-5-260628",
+              "doubao-seedance-2-5-flash-261115",
+              "doubao-seedance-2-0-260128",
+              "doubao-seedance-2-0-fast-260128",
+              "doubao-seedance-2-0-mini-260615"
+            ]
+          },
+          "content": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "text"
+                      ]
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "text"
+                  ],
+                  "additionalProperties": false,
+                  "x-apifox-folder": ""
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "image_url"
+                      ]
+                    },
+                    "image_url": {
+                      "type": "object",
+                      "properties": {
+                        "url": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "url"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "first_frame",
+                        "last_frame",
+                        "reference_image"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "image_url"
+                  ],
+                  "additionalProperties": false,
+                  "x-apifox-folder": ""
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "video_url"
+                      ]
+                    },
+                    "video_url": {
+                      "type": "object",
+                      "properties": {
+                        "url": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "url"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "reference_video"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "video_url",
+                    "role"
+                  ],
+                  "additionalProperties": false,
+                  "x-apifox-folder": ""
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "audio_url"
+                      ]
+                    },
+                    "audio_url": {
+                      "type": "object",
+                      "properties": {
+                        "url": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "url"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "reference_audio"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "audio_url",
+                    "role"
+                  ],
+                  "additionalProperties": false,
+                  "x-apifox-folder": ""
+                }
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 16
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 4,
+            "maximum": 30,
+            "default": 5
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p",
+              "4k"
+            ],
+            "default": "720p"
+          },
+          "ratio": {
+            "type": "string",
+            "enum": [
+              "adaptive",
+              "16:9",
+              "9:16",
+              "1:1",
+              "4:3",
+              "3:4",
+              "21:9"
+            ],
+            "default": "adaptive"
+          },
+          "generate_audio": {
+            "type": "boolean",
+            "default": true
+          },
+          "output_format": {
+            "type": "string",
+            "enum": [
+              "mp4",
+              "mov"
+            ],
+            "default": "mp4"
+          },
+          "omni_reference_task_type": {
+            "type": "string",
+            "enum": [
+              "reference"
+            ]
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": -1,
+            "maximum": 2147483647
+          },
+          "watermark": {
+            "type": "boolean",
+            "default": false
+          },
+          "return_last_frame": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "model",
+          "content"
+        ],
+        "additionalProperties": false,
+        "x-apifox-folder": ""
+      },
+      "description": "方舟 JSON 协议，提示词和素材角色使用 content 数组",
+      "source": {
+        "url": "https://y5dprsil1i.apifox.cn/544665788e0",
+        "sha256": "5e4c7e3d402d2fdae7ef5be78a06089aed348a920b5cdb67a6d82dd62840b887",
+        "readAt": "2026-12-06",
+        "status": "supplier-documentation"
+      }
+    },
+    {
+      "id": "paisio-ark-query",
+      "title": "Paisio Seedance 方舟查单",
+      "method": "GET",
+      "path": "/api/v3/contents/generations/tasks/{id}",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string",
+            "enum": [
+              "doubao-seedance-2-5-260628",
+              "doubao-seedance-2-5-flash-261115",
+              "doubao-seedance-2-0-260128",
+              "doubao-seedance-2-0-fast-260128",
+              "doubao-seedance-2-0-mini-260615"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "succeeded",
+              "failed"
+            ]
+          },
+          "created_at": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "updated_at": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "service_tier": {
+            "type": "string",
+            "enum": [
+              "default"
+            ]
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p",
+              "4k"
+            ]
+          },
+          "ratio": {
+            "type": "string",
+            "enum": [
+              "adaptive",
+              "16:9",
+              "9:16",
+              "1:1",
+              "4:3",
+              "3:4",
+              "21:9"
+            ]
+          },
+          "duration": {
+            "type": "integer"
+          },
+          "framespersecond": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "generate_audio": {
+            "type": "boolean"
+          },
+          "output_format": {
+            "type": "string",
+            "enum": [
+              "mp4",
+              "mov"
+            ]
+          },
+          "content": {
+            "type": "object",
+            "properties": {
+              "video_url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "last_frame_url": {
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            "required": [
+              "video_url"
+            ]
+          },
+          "volc_task_id": {
+            "type": "string",
+            "pattern": "^cgt-[A-Za-z0-9][A-Za-z0-9-]{0,127}$"
+          },
+          "usage": {
+            "type": "object",
+            "properties": {
+              "completion_tokens": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "total_tokens": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "completion_tokens",
+              "total_tokens"
+            ],
+            "x-apifox-folder": ""
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "nullable": true
+          },
+          "billing": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "prepaid",
+                  "pending_delivery",
+                  "pending_usage",
+                  "settled"
+                ]
+              },
+              "has_reference_video": {
+                "type": "boolean"
+              },
+              "requested_duration": {
+                "type": "integer",
+                "minimum": 4
+              },
+              "reserved_duration": {
+                "type": "integer",
+                "minimum": 4
+              },
+              "actual_duration": {
+                "type": "number",
+                "nullable": true
+              },
+              "quota_per_million_tokens": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "estimated_charge_quota": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "estimated_tokens": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "prepaid_quota": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "charged_quota": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "refunded_quota": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "capped": {
+                "type": "boolean"
+              },
+              "reference_estimate_basis": {
+                "type": "string",
+                "enum": [
+                  "conservative_budget",
+                  "verified_metadata"
+                ]
+              },
+              "reference_budget_ms": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "reference_duration_ms": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "usage_conflict": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "x-apifox-folder": ""
+          }
+        },
+        "required": [
+          "id",
+          "model",
+          "status"
+        ],
+        "x-apifox-folder": ""
+      },
+      "description": "使用原始任务 ID 查询，从 content 获取成片和可选尾帧",
+      "source": {
+        "url": "https://y5dprsil1i.apifox.cn/544665790e0",
+        "sha256": "e7dd3bf8e01dab03bf7e6b4c43eb012b84971ad8436c50f7254d8a769eba6e4d",
+        "readAt": "2026-12-06",
+        "status": "supplier-documentation"
+      }
+    }
+  ],
+  "warnings": []
+}

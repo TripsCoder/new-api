@@ -1,0 +1,23 @@
+{
+  "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+  "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+  "readAt": "2026-12-06",
+  "origin": "https://newtoken.club",
+  "discoveryPath": "/v1/models",
+  "taskPath": "/api/v3/contents/generations/tasks",
+  "models": {
+    "doubao-seedance-2-0-260128": {"resolutions": ["480p", "720p", "1080p", "4k"], "maxDuration": 15},
+    "doubao-seedance-2-0-fast-260128": {"resolutions": ["480p", "720p"], "maxDuration": 15},
+    "doubao-seedance-2-0-mini-260615": {"resolutions": ["480p", "720p"]},
+    "doubao-seedance-2-5-260628": {"resolutions": ["480p", "720p", "1080p", "4k"], "maxDuration": 30, "referenceTaskType": true},
+    "doubao-seedance-2-5-flash-261115": {"resolutions": ["480p", "720p"], "maxDuration": 30}
+  },
+  "minDuration": 4,
+  "defaultDuration": 4,
+  "ratios": ["16:9", "9:16", "1:1", "21:9", "4:3", "3:4"],
+  "defaultRatio": "16:9",
+  "frameImageLimit": 2,
+  "referenceTaskTypes": ["reference", "auto"],
+  "states": ["queued", "processing", "succeeded", "failed"],
+  "deferred": ["draft", "draft_task", "edit", "extend", "asset_library"]
+}

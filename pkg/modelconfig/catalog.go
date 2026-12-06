@@ -35,6 +35,12 @@ var monkeyapiCatalogJSON []byte
 //go:embed jianwei_video.catalog.json
 var jianweiCatalogJSON []byte
 
+//go:embed newtoken_video.catalog.json
+var newtokenCatalogJSON []byte
+
+//go:embed paisio_ark.catalog.json
+var paisioArkCatalogJSON []byte
+
 var catalogOnce sync.Once
 var catalogs map[string]any
 var catalogError error
@@ -104,6 +110,41 @@ func ProviderCatalog(key string) (any, error) {
 		if catalogError == nil {
 			catalogs["jianwei_video"] = jianwei
 		}
+		if catalogError != nil {
+			return
+		}
+		var newtoken map[string]any
+		catalogError = common.Unmarshal(newtokenCatalogJSON, &newtoken)
+		if catalogError != nil {
+			return
+		}
+		catalogs["newtoken_video"] = newtoken
+		var ark struct {
+			Interfaces map[string]any `json:"interfaces"`
+			Documents  []any          `json:"documents"`
+			Warnings   []any          `json:"warnings"`
+		}
+		catalogError = common.Unmarshal(paisioArkCatalogJSON, &ark)
+		if catalogError != nil {
+			return
+		}
+		paisio, _ := catalogs["paisio_media"].(map[string]any)
+		interfaces, _ := paisio["interfaces"].(map[string]any)
+		documents, documentsOK := paisio["documents"].([]any)
+		warnings, warningsOK := paisio["warnings"].([]any)
+		if interfaces == nil || !documentsOK || !warningsOK {
+			catalogError = errors.New("invalid Paisio documentation catalog")
+			return
+		}
+		for id, entry := range ark.Interfaces {
+			if _, exists := interfaces[id]; exists {
+				catalogError = errors.New("Paisio Ark interface duplicates an existing interface")
+				return
+			}
+			interfaces[id] = entry
+		}
+		paisio["documents"] = append(documents, ark.Documents...)
+		paisio["warnings"] = append(warnings, ark.Warnings...)
 	})
 	if catalogError != nil {
 		return nil, catalogError

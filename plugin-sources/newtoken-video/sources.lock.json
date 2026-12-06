@@ -1,0 +1,25 @@
+{
+  "configuration": "common",
+  "sources": [
+    {
+      "url": "https://doc.newtoken.club/api-docs/seedance-official.html",
+      "sha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235",
+      "readAt": "2026-12-06",
+      "scope": "NewToken Seedance 官方创建视频",
+      "status": "reviewed-document-extract",
+      "evidence": "evidence/seedance-20261206.json",
+      "evidenceSha256": "015f0e208dd93c1ddd8adf215564b871d8df3cc934ba4b7c29ea97f724d317aa"
+    }
+  ],
+  "discovery": {
+    "path": "/v1/models",
+    "authenticated": false
+  },
+  "deferred": [
+    "draft",
+    "draft_task",
+    "edit",
+    "extend",
+    "asset_library"
+  ]
+}

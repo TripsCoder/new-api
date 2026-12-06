@@ -4,9 +4,94 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import crypto from 'node:crypto';
 const profiles=JSON.parse(fs.readFileSync(new URL('./profiles.json',import.meta.url),'utf8'));
-function load(key){const source=fs.readFileSync(new URL('./dist/'+key+'.plugin.js',import.meta.url),'utf8');return vm.runInNewContext(source.replace(/^export /gm,'')+'\n({meta,buildSubmitRequest,parseSubmitResponse,buildQueryRequest,parseTaskResult,extractUsage,listArtifacts,buildContentRequest,protocols,native});',{utils:{uuid:()=> 'task_fixture',unixNow:()=>1792094400}},{timeout:1000})}
+function load(key){const source=fs.readFileSync(new URL('./dist/'+key+'.plugin.js',import.meta.url),'utf8');return vm.runInNewContext(source.replace(/^export /gm,'')+'\n({meta,buildSubmitRequest,parseSubmitResponse,buildQueryRequest,parseTaskResult,extractUsage,extractUsageOnComplete,listArtifacts,buildContentRequest,protocols,native});',{utils:{uuid:()=> 'task_fixture',unixNow:()=>1792094400}},{timeout:1000})}
 const context=(model,input={},operation='video_generate')=>({model,upstreamModel:model,baseUrl:'https://provider.invalid',apiKey:'isolated-test-only',publicTaskId:'task_six_provider_fixture_00001',requestBody:{operation,input:{model,prompt:'Fixture only',...input},uploads:[]},files:[]});
 const plain=value=>JSON.parse(JSON.stringify(value));
+
+test('Paisio Ark builds model-specific JSON while keeping the legacy native route', () => {
+ const plugin = load('paisio_media');
+ const contract = Object.values(plugin.meta.parameterInterfaces).find(item => item.path === '/api/v3/contents/generations/tasks');
+ const model = 'doubao-seedance-2-5-260628';
+ const ctx = (name, input) => {
+   const value = context(name, input);
+   value.baseUrl += '/api/v3';
+   value.requestBody.protocolTemplate = contract.id;
+   return value;
+ };
+ const video = 'asset://asset-00000000-0000-4000-8000-000000000001';
+ const image = 'https://media.example/ref.png';
+ const audio = 'https://media.example/ref.wav';
+ const request = plugin.buildSubmitRequest(ctx(model, {
+   seconds: 10, resolution: '4k', ratio: '16:9', videos: [video], images: [image], audios: [audio],
+   seed: 0, generate_audio: false, output_format: 'mov', return_last_frame: true, watermark: true,
+   omni_reference_task_type: 'reference',
+ }));
+ assert.equal(request.url, 'https://provider.invalid/api/v3/contents/generations/tasks');
+ assert.deepEqual(plain(request.body), {
+   model, duration: 10, resolution: '4k', ratio: '16:9', seed: 0, generate_audio: false,
+   output_format: 'mov', return_last_frame: true, omni_reference_task_type: 'reference',
+   content: [
+     {type: 'text', text: 'Fixture only'}, {type:'image_url', image_url:{url:image}, role:'reference_image'},
+     {type:'video_url', video_url:{url:video}, role:'reference_video'},
+     {type:'audio_url', audio_url:{url:audio}, role:'reference_audio'},
+   ],
+ });
+ const legacy = plugin.buildSubmitRequest(context('video-pro-720p', {seconds: 5}));
+ assert.equal(legacy.url, 'https://provider.invalid/v1/contents/generations/tasks');
+ assert.equal(legacy.body.prompt, 'Fixture only');
+ const mini = 'doubao-seedance-2-0-mini-260615';
+ assert.deepEqual(plain(plugin.extractUsage(ctx(mini, {seconds:4, resolution:'480p'}))),
+   {tokens:40176, resolution:'480p', has_reference_video:false});
+ assert.deepEqual(plain(plugin.extractUsage(ctx(mini, {seconds:4, resolution:'480p', videos:[video]}))),
+   {tokens:190836, resolution:'480p', has_reference_video:true});
+ for (const [id, rule] of Object.entries(contract.modelRules)) {
+   const body = plugin.buildSubmitRequest(ctx(id, {})).body;
+   assert.deepEqual(plain(body), {model:id, content:[{type:'text',text:'Fixture only'}]});
+   assert.doesNotThrow(() => plugin.buildSubmitRequest(ctx(id, {seconds:rule.parameters.seconds.maximum})));
+   assert.throws(() => plugin.buildSubmitRequest(ctx(id, {seconds:rule.parameters.seconds.maximum+1})), /range/);
+ }
+ assert.throws(() => plugin.buildSubmitRequest(context(model)), /confirm/);
+ assert.throws(() => plugin.buildSubmitRequest(ctx(mini, {output_format:'mov'})), /not supported/);
+ assert.throws(() => plugin.buildSubmitRequest(ctx('doubao-seedance-2-0-fast-260128', {return_last_frame:true})), /candidate/);
+ assert.throws(() => plugin.buildSubmitRequest(ctx(model, {audios:[audio]})), /requires an image or a video/);
+ assert.throws(() => plugin.buildSubmitRequest(ctx(model, {images:Array(10).fill(image)})), /reference limit/);
+ assert.throws(() => plugin.buildSubmitRequest(ctx(model, {end_image_url:image})), /first frame/);
+ assert.throws(() => plugin.buildSubmitRequest(ctx(model, {start_image_url:image, images:[image]})), /cannot be combined/);
+ assert.throws(() => plugin.buildSubmitRequest(ctx(model, {start_image_url:image, ratio:'16:9'})), /adaptive/);
+ assert.equal(plugin.buildSubmitRequest(ctx(model, {start_image_url:image, end_image_url:image})).body.content[2].role,'last_frame');
+ assert.throws(() => plugin.buildSubmitRequest(ctx(model, {images:['data:image/png;base64,AA']})), /HTTPS/);
+});
+
+test('Paisio Ark pins the original task id and delivers signed content while usage is pending', () => {
+ const plugin = load('paisio_media');
+ const contract = Object.values(plugin.meta.parameterInterfaces).find(item => item.path === '/api/v3/contents/generations/tasks');
+ const model = 'doubao-seedance-2-5-flash-261115';
+ const submit = context(model);
+ submit.requestBody.protocolTemplate = contract.id;
+ const id = 'mcp_existing_fixture';
+ const parsed = plugin.parseSubmitResponse(submit, {body:{id}, statusCode:200});
+ const ctx = {model, taskId:id, baseUrl:submit.baseUrl, apiKey:submit.apiKey, state:parsed.state};
+ assert.equal(plugin.buildQueryRequest(ctx).url, 'https://provider.invalid/api/v3/contents/generations/tasks/' + id);
+ const video = 'https://cdn.example/a.mov?sig=a%2Bb&expires=2000000000';
+ const tail = 'https://cdn.example/last.jpg?sig=x';
+ const body = {id, model, status:'succeeded', content:{video_url:video,last_frame_url:tail}, output_format:'mov',
+   billing:{status:'pending_usage'}};
+ const result = plugin.parseTaskResult(ctx, body);
+ assert.equal(result.status,'SUCCESS');
+ assert.equal(result.url,video);
+ assert.deepEqual(plain(plugin.extractUsageOnComplete(ctx, result, body)), {});
+ assert.deepEqual(plain(plugin.extractUsageOnComplete(ctx, result, {...body,billing:{status:'settled'},
+   usage:{completion_tokens:340,total_tokens:340}})), {tokens:340});
+ assert.deepEqual(plain(plugin.extractUsageOnComplete(ctx, result, {...body,billing:{status:'settled'},
+   usage:{completion_tokens:350,total_tokens:340}})), {});
+ assert.deepEqual(plain(plugin.listArtifacts({status:'SUCCESS', data:body})), [
+   {key:'video',type:'video',mimeType:'video/quicktime'}, {key:'last_frame',type:'image',mimeType:'image/jpeg'},
+ ]);
+ assert.deepEqual(plain(plugin.buildContentRequest({...ctx, artifactKey:'video',data:body})),
+   {url:video, method:'GET', credentialless:true});
+ assert.equal(plugin.parseTaskResult(ctx, {...body,id:'unrelated',volc_task_id:id}).status,'UNKNOWN');
+ assert.equal(plugin.parseTaskResult(ctx, {...body,status:'failed',error:{message:'fixture failure'}}).reason,'fixture failure');
+});
 
 test('parameter corrections preserve pricing schemas, routes and discovery',()=>{
  const baseline=JSON.parse(fs.readFileSync(new URL('./evidence/parameter-workflow-preservation-20261017.json',import.meta.url),'utf8'));
@@ -34,7 +119,7 @@ test('reviewed parameter gaps use the exact supplier definitions without network
  assert.equal(yuxi.buildSubmitRequest(context('minimax-h3-fast',{seconds:5,seed:0,images:['https://media.example/ref.png']})).body.seed,0);
  assert.throws(()=>paisio.buildSubmitRequest(context('sd2-720p',{seconds:5,seed:0})),/unsupported field/);
 });
-test('exactly six final artifacts match their build manifest',()=>{const manifest=JSON.parse(fs.readFileSync(new URL('./dist/manifest.json',import.meta.url),'utf8'));assert.equal(manifest.plugins.length,6);for(const item of manifest.plugins){const source=fs.readFileSync(new URL('./dist/'+item.file,import.meta.url));assert.equal(crypto.createHash('sha256').update(source).digest('hex'),item.sha256);assert.equal(load(item.key).meta.version,item.key==='xcmapi_media'?'2.1.7':item.key==='paisio_media'?'2.1.6':'2.1.5');assert.equal(item.version,item.key==='xcmapi_media'?'2.1.7':item.key==='paisio_media'?'2.1.6':'2.1.5')}});
+test('exactly six final artifacts match their build manifest',()=>{const manifest=JSON.parse(fs.readFileSync(new URL('./dist/manifest.json',import.meta.url),'utf8'));assert.equal(manifest.plugins.length,6);for(const item of manifest.plugins){const source=fs.readFileSync(new URL('./dist/'+item.file,import.meta.url));assert.equal(crypto.createHash('sha256').update(source).digest('hex'),item.sha256);const expected=['xcmapi_media','paisio_media'].includes(item.key)?'2.1.7':'2.1.5';assert.equal(load(item.key).meta.version,expected);assert.equal(item.version,expected)}});
 test('every final artifact model builds declared usage facts without network',()=>{let count=0;for(const [key,provider]of Object.entries(profiles)){const plugin=load(key);for(const [model,p]of Object.entries(provider.models)){const input={};if(p.secondsField||p.fixedSeconds)input.seconds=p.defaultSeconds??p.secondsChoices?.[0]??p.minSeconds;if(p.minImages||p.firstLastOnly)input.images=Array(p.minImages||1).fill('https://media.example.com/ref.png');if(p.minAudios)input.audios=Array(p.minAudios).fill('https://media.example.com/ref.mp3');if(p.anyImageOrAudio&&!input.images&&!input.audios)input.images=['https://media.example.com/ref.png'];const ctx=context(model,input,p.kind==='image'?'image_generate':'video_generate');let request;try{request=plugin.buildSubmitRequest(ctx)}catch(error){throw new Error(key+' '+model+': '+error.message)}assert.ok(request.url.startsWith('https://provider.invalid/'));assert.equal(request.method,'POST');const facts=plugin.extractUsage(ctx);const schema=plugin.meta.usageProfiles.find(profile=>profile.models.some(name=>name.toLowerCase()===(p.canonicalModel||model).toLowerCase())).schema;for(const name of Object.keys(facts))assert.ok(Object.hasOwn(schema,name),key+' '+model+' '+name);count++}}assert.ok(count>190)});
 test('Paisio image explicit async false is not forced to async true',()=>{const plugin=load('paisio_media');const ctx=context('gpt-image2-high',{n:1,async:false},'image_generate');assert.equal(plugin.buildSubmitRequest(ctx).body.async,false);ctx.requestBody.input.async=true;assert.equal(plugin.buildSubmitRequest(ctx).body.async,true)});
 

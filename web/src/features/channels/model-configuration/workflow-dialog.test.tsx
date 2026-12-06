@@ -529,6 +529,8 @@ describe('actual channel workflow dialog', () => {
     ['monkeyapi_image', 'gpt-image-1'],
     ['monkeyapi_image', 'gpt-image-2.6-flare-超分'],
     ['jianwei_video', 'seedance_v2.5'],
+    ['paisio_media', 'doubao-seedance-2-5-260628'],
+    ['newtoken_video', 'doubao-seedance-2-5-260628'],
   ])(
     'opens the complete %s/%s configuration workflow with its generated catalog',
     async (provider, model) => {
@@ -537,6 +539,21 @@ describe('actual channel workflow dialog', () => {
       const unifiedXiaoxiao = xiaoxiao && ['H3满血版', 'magi-2'].includes(model)
       const monkeyapi = provider === 'monkeyapi_image'
       const jianwei = provider === 'jianwei_video'
+      const paisioArk = provider === 'paisio_media'
+      const newtoken = provider === 'newtoken_video'
+      const arkVideo = paisioArk || newtoken
+      const videoDocumentFields = arkVideo
+        ? ['resolution', 'output_format', 'return_last_frame']
+        : ['resolution', 'max_cost', 'billing_mode', 'face_privacy']
+      if (newtoken) {
+        videoDocumentFields.push(
+          'priority',
+          'execution_expires_after',
+          'tools',
+          'safety_identifier',
+          'omni_reference_task_type'
+        )
+      }
       const monkeyapiUpscale = monkeyapi && model.endsWith('-超分')
       const framesOnly = model === 'h3-video-frames'
       if (xiaoxiao) {
@@ -562,15 +579,44 @@ describe('actual channel workflow dialog', () => {
       if (jianwei) mocks.discovered.mockReturnValue(jianweiModels)
       const actual = JSON.parse(
         readFileSync(
-          path.resolve('..', 'pkg/modelconfig', `${provider}.catalog.json`),
+          path.resolve(
+            '..',
+            'pkg/modelconfig',
+            `${paisioArk ? 'paisio_ark' : provider}.catalog.json`
+          ),
           'utf8'
         )
       ) as Catalog
+      if (paisioArk) {
+        const legacy = JSON.parse(
+          readFileSync(
+            path.resolve('..', 'pkg/modelconfig/catalog.json'),
+            'utf8'
+          )
+        ).providers.paisio_media as Catalog
+        Object.assign(actual, {
+          ...legacy,
+          models: {},
+          interfaces: { ...legacy.interfaces, ...actual.interfaces },
+          documents: [...legacy.documents, ...actual.documents],
+          warnings: [...legacy.warnings, ...actual.warnings],
+        })
+      }
+      const arkModels = [
+        model,
+        'doubao-seedance-2-5-flash-261115',
+        'doubao-seedance-2-0-260128',
+        'doubao-seedance-2-0-fast-260128',
+        'doubao-seedance-2-0-mini-260615',
+      ]
+      if (arkVideo) mocks.discovered.mockReturnValue(arkModels)
       const versions: Record<string, string> = {
         kuaizi_video: '2.1.2',
         xiaoxiao_video: '2.1.4',
         monkeyapi_image: '2.0.1',
         jianwei_video: '2.1.1',
+        paisio_media: '2.1.7',
+        newtoken_video: '2.1.0',
       }
       mocks.get.mockResolvedValueOnce({
         pluginVersion: versions[provider] ?? '2.1.0',
@@ -584,14 +630,14 @@ describe('actual channel workflow dialog', () => {
         catalog: actual,
         versions: [],
       })
-      const view = mount('', false)
-      if (jianwei) {
+      const view = mount(paisioArk ? 'video-pro-720p' : '', false)
+      if (jianwei || newtoken) {
         await screen.findByRole('checkbox', { name: model })
-        for (const name of jianweiModels) {
+        for (const name of newtoken ? arkModels : jianweiModels) {
           expect(screen.getByRole('checkbox', { name })).toBeEnabled()
         }
       }
-      if (xiaoxiao || monkeyapi || jianwei) {
+      if (xiaoxiao || monkeyapi || jianwei || arkVideo) {
         await userEvent.click(
           await screen.findByRole('checkbox', { name: model })
         )
@@ -611,6 +657,7 @@ describe('actual channel workflow dialog', () => {
         xiaoxiao ||
         monkeyapi ||
         jianwei ||
+        arkVideo ||
         provider === 'apipath_video' ||
         model.startsWith('doubao-seedance-')
       if (monkeyapi) {
@@ -639,7 +686,7 @@ describe('actual channel workflow dialog', () => {
           screen.getByRole('button', { name: 'Next: documented parameters' })
         )
         await screen.findByText('Parameters for this function')
-      } else if (jianwei) {
+      } else if (jianwei || arkVideo) {
         await userEvent.click(
           screen.getByRole('button', {
             name: 'Next: output type and functions',
@@ -657,21 +704,43 @@ describe('actual channel workflow dialog', () => {
           }
           expect(capability).toBeChecked()
         }
-        expect(
-          screen.getByRole('checkbox', { name: /^Use first and last frames/ })
-        ).not.toBeChecked()
+        const frames = screen.getByRole('checkbox', {
+          name: /^Use first and last frames/,
+        })
+        if (arkVideo) {
+          if (frames.getAttribute('aria-checked') !== 'true') {
+            await userEvent.click(frames)
+          }
+          const firstFrame = screen.getByRole('checkbox', {
+            name: /^First-frame reference/,
+          })
+          if (firstFrame.getAttribute('aria-checked') !== 'true') {
+            await userEvent.click(firstFrame)
+          }
+          expect(firstFrame).toBeChecked()
+          expect(frames).toBeChecked()
+        } else {
+          expect(frames).not.toBeChecked()
+        }
         await userEvent.click(
           screen.getByRole('button', { name: 'Next: documented parameters' })
         )
+        if (paisioArk) {
+          await userEvent.click(
+            screen.getByRole('combobox', {
+              name: `${model}: Documented interface`,
+            })
+          )
+          await userEvent.click(
+            screen.getByRole('option', {
+              name: /Paisio Seedance 方舟创建视频任务/,
+            })
+          )
+        }
         const parameters = within(
           await screen.findByTestId('selected-capability-parameters')
         )
-        for (const field of [
-          'resolution',
-          'max_cost',
-          'billing_mode',
-          'face_privacy',
-        ]) {
+        for (const field of videoDocumentFields) {
           expect(
             parameters.getByText(field, { selector: 'code' })
           ).toBeVisible()
@@ -756,7 +825,10 @@ describe('actual channel workflow dialog', () => {
       await userEvent.click(
         screen.getByRole('button', { name: 'Next: model prices' })
       )
-      if (kuaizi || xiaoxiao || model.startsWith('doubao-seedance-')) {
+      if (
+        !arkVideo &&
+        (kuaizi || xiaoxiao || model.startsWith('doubao-seedance-'))
+      ) {
         await userEvent.click(
           screen.getByRole('combobox', { name: `${model}: Billing method` })
         )
@@ -850,6 +922,14 @@ describe('actual channel workflow dialog', () => {
             fixture = 'jianwei_video'
             update = process.env.UPDATE_JIANWEI_UI_SAVE_FIXTURE
           }
+          if (paisioArk) {
+            fixture = 'paisio_ark'
+            update = process.env.UPDATE_PAISIO_ARK_UI_SAVE_FIXTURE
+          }
+          if (newtoken) {
+            fixture = 'newtoken_video'
+            update = process.env.UPDATE_NEWTOKEN_UI_SAVE_FIXTURE
+          }
           const target = path.resolve(
             '..',
             `controller/testdata/${fixture}_ui_save.json`
@@ -894,7 +974,7 @@ describe('actual channel workflow dialog', () => {
         } finally {
           put.mockRestore()
         }
-        if (xiaoxiao || monkeyapi || jianwei) {
+        if (xiaoxiao || monkeyapi || jianwei || arkVideo) {
           view.unmount()
           mocks.get.mockResolvedValueOnce({
             pluginVersion: versions[provider],
@@ -902,7 +982,7 @@ describe('actual channel workflow dialog', () => {
             catalog: actual,
             versions: [],
           })
-          mount(model, false)
+          mount(paisioArk ? `video-pro-720p,${model}` : model, false)
           await userEvent.click(
             await screen.findByRole('tab', { name: 'Edit configured models' })
           )
@@ -921,19 +1001,25 @@ describe('actual channel workflow dialog', () => {
             await userEvent.click(screen.getByRole('button', { name: 'Image' }))
           }
           let capabilities = [/^Text to image/]
-          if (xiaoxiao || jianwei) {
+          if (xiaoxiao || jianwei || arkVideo) {
             capabilities = [
               /^Use a reference image/,
               /^Use reference video/,
               /^Use reference audio/,
             ]
+            if (arkVideo) {
+              capabilities.push(
+                /^First-frame reference/,
+                /^Use first and last frames/
+              )
+            }
           } else if (!monkeyapiUpscale) {
             capabilities.push(/^Image to image/)
           }
           for (const name of capabilities) {
             expect(screen.getByRole('checkbox', { name })).toBeChecked()
           }
-          if (jianwei) {
+          if (jianwei || arkVideo) {
             await userEvent.click(
               screen.getByRole('button', {
                 name: 'Next: documented parameters',
@@ -942,12 +1028,7 @@ describe('actual channel workflow dialog', () => {
             const parameters = within(
               await screen.findByTestId('selected-capability-parameters')
             )
-            for (const field of [
-              'resolution',
-              'max_cost',
-              'billing_mode',
-              'face_privacy',
-            ]) {
+            for (const field of videoDocumentFields) {
               expect(
                 parameters.getByText(field, { selector: 'code' })
               ).toBeVisible()

@@ -911,6 +911,310 @@ func TestJianweiVideoChannelWorkflow(t *testing.T) {
 	assert.Equal(t, []string{taskID}, submittedKeys)
 }
 
+func TestPaisioArkChannelWorkflow(t *testing.T) {
+	testSeedanceArkChannelWorkflow(t, seedanceArkFixture{
+		provider: "paisio_media", sourceDirectory: filepath.Join("media-providers", "six-v2"),
+		saveFixture: "paisio_ark_ui_save.json", legacyModel: "video-pro-720p", processingStatus: "running",
+		videoReference: "asset://asset-00000000-0000-4000-8000-000000000001",
+		completionData: `"billing":{"status":"pending_usage"}`,
+	})
+}
+
+func TestNewTokenVideoChannelWorkflow(t *testing.T) {
+	testSeedanceArkChannelWorkflow(t, seedanceArkFixture{
+		provider: "newtoken_video", sourceDirectory: "newtoken-video",
+		saveFixture: "newtoken_video_ui_save.json", processingStatus: "processing",
+		videoReference: "asset://ast-newtoken-fixture",
+		completionData: `"usage":{"total_tokens":412345,"completion_tokens":412345},"group_ratio":1.5`,
+	})
+}
+
+type seedanceArkFixture struct {
+	provider, sourceDirectory, saveFixture, legacyModel, processingStatus, videoReference, completionData string
+}
+
+func testSeedanceArkChannelWorkflow(t *testing.T, fixture seedanceArkFixture) {
+	t.Helper()
+	db := setupTaskPluginDiscoveryTestDB(t)
+	tlsVerify := common.TLSInsecureSkipVerify
+	common.TLSInsecureSkipVerify = true
+	service.InitHttpClient()
+	t.Cleanup(func() {
+		common.TLSInsecureSkipVerify = tlsVerify
+		service.InitHttpClient()
+	})
+	allowPrivateTaskMediaTest(t)
+	require.NoError(t, db.AutoMigrate(&model.Task{}, &model.TaskPlugin{}, &model.ChannelModelConfiguration{}, &model.Option{}))
+	const modelName, key = "doubao-seedance-2-5-260628", "seedance-fixture-key"
+	const arkPath = "/api/v3/contents/generations/tasks"
+	const publicID, upstreamID = "task_seedance_ark_fixture", "ultra720_seedance_upstream_fixture"
+	const image = "https://media.example/ref.png"
+	provider, legacyModel, video := fixture.provider, fixture.legacyModel, fixture.videoReference
+	arkModels := []string{modelName, "doubao-seedance-2-5-flash-261115", "doubao-seedance-2-0-260128",
+		"doubao-seedance-2-0-fast-260128", "doubao-seedance-2-0-mini-260615"}
+
+	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", fixture.sourceDirectory, "dist", provider+".plugin.js"))
+	require.NoError(t, err)
+	plugin, err := jsplugin.DefaultRegistry.Register(string(source), jsplugin.Options{Key: provider})
+	require.NoError(t, err)
+	require.NoError(t, db.Create(&model.TaskPlugin{Key: provider, Version: plugin.Meta.Version, APIVersion: 1,
+		Enabled: true, Active: true, Source: model.LongText(source), SourceHash: plugin.SourceSHA256}).Error)
+	clip, err := os.ReadFile(filepath.Join("testdata", "xiaoxiao_video_sample.mp4"))
+	require.NoError(t, err)
+	cdn := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		assert.Empty(t, r.Header.Get("Authorization"))
+		assert.Equal(t, "/result.mp4", r.URL.Path)
+		assert.Equal(t, "sig=a%2Bb&expires=2000000000", r.URL.RawQuery)
+		w.Header().Set("Content-Type", "video/mp4")
+		_, _ = w.Write(clip)
+	}))
+	defer cdn.Close()
+	signedURL := cdn.URL + "/result.mp4?sig=a%2Bb&expires=2000000000"
+
+	sent, polls := 0, 0
+	input := gin.H{
+		"prompt": "fixture video", "duration": 8, "aspect_ratio": "16:9",
+		"images": []string{image}, "videos": []string{video}, "resolution": "1080p",
+		"seed": 0, "generate_audio": false, "output_format": "mp4", "omni_reference_task_type": "reference",
+	}
+	want := map[string]any{
+		"model": modelName, "duration": float64(8), "resolution": "1080p", "ratio": "16:9",
+		"seed": float64(0), "generate_audio": false, "output_format": "mp4", "omni_reference_task_type": "reference",
+		"content": []any{
+			map[string]any{"type": "text", "text": "fixture video"},
+			map[string]any{"type": "image_url", "image_url": map[string]any{"url": image}, "role": "reference_image"},
+			map[string]any{"type": "video_url", "video_url": map[string]any{"url": video}, "role": "reference_video"},
+		},
+	}
+	if provider == "newtoken_video" {
+		input["priority"], input["watermark"], input["return_last_frame"] = 0, false, false
+		want["priority"], want["watermark"], want["return_last_frame"] = float64(0), false, false
+	}
+	upstream := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		assert.Equal(t, "Bearer "+key, r.Header.Get("Authorization"))
+		w.Header().Set("Content-Type", "application/json")
+		switch r.Method + " " + r.URL.Path {
+		case "GET /v1/models":
+			models := []map[string]string{{"id": "fixture-unreviewed"}}
+			if legacyModel != "" {
+				models = append(models, map[string]string{"id": legacyModel})
+			}
+			for _, id := range arkModels {
+				models = append(models, map[string]string{"id": id})
+			}
+			data, err := common.Marshal(gin.H{"data": models})
+			assert.NoError(t, err)
+			_, _ = w.Write(data)
+		case "POST " + arkPath:
+			sent++
+			var body map[string]any
+			if assert.NoError(t, common.DecodeJson(r.Body, &body)) {
+				assert.Equal(t, want, body)
+			}
+			fmt.Fprintf(w, `{"id":%q}`, upstreamID)
+		case "GET " + arkPath + "/" + upstreamID:
+			polls++
+			if polls == 1 {
+				fmt.Fprintf(w, `{"id":%q,"model":%q,"status":%q}`, upstreamID, modelName, fixture.processingStatus)
+				return
+			}
+			fmt.Fprintf(w, `{"id":%q,"model":%q,"status":"succeeded","content":{"video_url":%q},%s}`,
+				upstreamID, modelName, signedURL, fixture.completionData)
+		default:
+			t.Errorf("unexpected fixture request: %s %s", r.Method, r.URL.Path)
+			http.NotFound(w, r)
+		}
+	}))
+	defer upstream.Close()
+	channel := &model.Channel{Type: constant.ChannelTypeTaskPlugin, Name: provider + " fixture", Key: key, BaseURL: &upstream.URL,
+		Group: "default", Models: legacyModel, Status: common.ChannelStatusManuallyDisabled}
+	channel.SetSetting(dto.ChannelSettings{TaskPluginKey: provider})
+	require.NoError(t, db.Create(channel).Error)
+	call := func(handler gin.HandlerFunc, method, path string, payload []byte) []byte {
+		t.Helper()
+		recorder := httptest.NewRecorder()
+		c, _ := gin.CreateTestContext(recorder)
+		c.Params = gin.Params{{Key: "id", Value: fmt.Sprint(channel.Id)}}
+		c.Set("id", 1)
+		c.Request = httptest.NewRequest(method, path, bytes.NewReader(payload))
+		c.Request.Header.Set("Content-Type", "application/json")
+		handler(c)
+		assert.NotContains(t, recorder.Body.String(), key)
+		return recorder.Body.Bytes()
+	}
+	var discovery struct {
+		Success   bool `json:"success"`
+		Discovery struct {
+			Source string `json:"source"`
+			Models []struct {
+				ID      string `json:"id"`
+				Adapted bool   `json:"adapted"`
+			} `json:"models"`
+		} `json:"discovery"`
+	}
+	listed := call(FetchUpstreamModels, http.MethodGet, "/api/channel/fetch_models/1", nil)
+	require.NoError(t, common.Unmarshal(listed, &discovery))
+	require.True(t, discovery.Success, string(listed))
+	assert.Equal(t, "upstream", discovery.Discovery.Source)
+	expected := map[string]bool{"fixture-unreviewed": false}
+	wantModels := []string{modelName}
+	if legacyModel != "" {
+		expected[legacyModel] = true
+		wantModels = append(wantModels, legacyModel)
+	}
+	for _, id := range arkModels {
+		expected[id] = true
+	}
+	gathered := map[string]bool{}
+	for _, item := range discovery.Discovery.Models {
+		gathered[item.ID] = item.Adapted
+	}
+	assert.Equal(t, expected, gathered)
+
+	const configPath = "/api/channel/1/model-configuration"
+	payload, err := os.ReadFile(filepath.Join("testdata", fixture.saveFixture))
+	require.NoError(t, err)
+	require.Contains(t, string(call(SaveChannelModelConfiguration, http.MethodPut, configPath, payload)), `"success":true`)
+	var reopened struct {
+		Success bool `json:"success"`
+		Data    struct {
+			Configuration modelconfig.Document `json:"configuration"`
+			ChannelModels string               `json:"channelModels"`
+		}
+	}
+	saved := call(GetChannelModelConfiguration, http.MethodGet, configPath, nil)
+	require.NoError(t, common.Unmarshal(saved, &reopened))
+	require.True(t, reopened.Success, string(saved))
+	readback := reopened.Data.Configuration
+	assert.Equal(t, int64(1), readback.Revision)
+	assert.ElementsMatch(t, wantModels, strings.Split(reopened.Data.ChannelModels, ","))
+	binding := readback.Bindings[modelName]["video_ref"]
+	require.NotNil(t, binding.Protocol)
+	assert.True(t, binding.Protocol.Confirmed)
+	assert.Nil(t, binding.Billing)
+	mode := readback.Groups[binding.GroupID].Modes["video_ref"]
+	assert.Equal(t, []any{"480p", "720p", "1080p", "4k"}, mode.Parameters["resolution"].Definition["enum"])
+	assert.Equal(t, "output_format", mode.Mapping["output_format"])
+	if provider == "newtoken_video" {
+		require.NotNil(t, mode.Parameters["resolution"].Required)
+		assert.True(t, *mode.Parameters["resolution"].Required)
+		assert.Equal(t, "priority", mode.Mapping["priority"])
+		assert.Equal(t, "omni_reference_task_type", mode.Mapping["omni_reference_task_type"])
+		frames := readback.Bindings[modelName]["frames"]
+		assert.True(t, frames.Capabilities.FirstFrame && frames.Capabilities.LastFrame)
+		assert.Contains(t, readback.Groups[frames.GroupID].Modes["frames"].Parameters, "start_image_url")
+		assert.Contains(t, readback.Groups[frames.GroupID].Modes["frames"].Parameters, "end_image_url")
+	}
+	var route model.Ability
+	require.NoError(t, db.Where("channel_id = ? AND model = ?", channel.Id, modelName).First(&route).Error)
+	assert.False(t, route.Enabled)
+	var rejected channelConfigurationSave
+	require.NoError(t, common.Unmarshal(payload, &rejected))
+	rejected.AddModels = nil
+	rejected.ExpectedModels = reopened.Data.ChannelModels
+	rejected.ExpectedRevision = readback.Revision
+	delete(rejected.Configuration.Groups[binding.GroupID].Modes["video_ref"].Parameters, "prompt")
+	badPayload, err := common.Marshal(rejected)
+	require.NoError(t, err)
+	assert.Contains(t, string(call(SaveChannelModelConfiguration, http.MethodPut, configPath, badPayload)), "required document rules must be retained")
+	require.NoError(t, common.Unmarshal(call(GetChannelModelConfiguration, http.MethodGet, configPath, nil), &reopened))
+	assert.Equal(t, readback.Revision, reopened.Data.Configuration.Revision)
+
+	adaptor := taskplugin.New(plugin)
+	info := &relaycommon.RelayInfo{OriginModelName: modelName, ChannelMeta: &relaycommon.ChannelMeta{
+		ChannelType: channel.Type, ChannelId: channel.Id, ChannelBaseUrl: upstream.URL, ApiKey: key,
+		UpstreamModelName: modelName, ChannelSetting: channel.GetSetting(),
+	}, TaskRelayInfo: &relaycommon.TaskRelayInfo{Action: "video_generate", PublicTaskID: publicID}}
+	adaptor.Init(info)
+	decode := func(input gin.H) *gin.Context {
+		t.Helper()
+		ctx, _ := gin.CreateTestContext(httptest.NewRecorder())
+		ctx.Request = httptest.NewRequest(http.MethodPost, "/v1/videos", nil)
+		ctx.Request.Header.Set("Content-Type", "application/json")
+		var intent struct {
+			RequestBody map[string]any `json:"requestBody"`
+		}
+		require.NoError(t, plugin.Engine.CallPathInto(t.Context(), &intent, "protocols", []string{"openai_video", "decodeRequest"}, gin.H{
+			"model": modelName, "body": gin.H{"kind": "json", "value": input},
+		}))
+		ctx.Set("task_request", intent.RequestBody)
+		return ctx
+	}
+	if provider == "newtoken_video" {
+		for _, tc := range []struct {
+			input gin.H
+			want  []map[string]any
+		}{
+			{input: gin.H{"prompt": "fixture video", "resolution": "720p"},
+				want: []map[string]any{{"type": "text", "text": "fixture video"}}},
+			{input: gin.H{"prompt": "fixture video", "resolution": "720p", "first_frame": image, "last_frame": "asset://ast-fixture-frame"},
+				want: []map[string]any{
+					{"type": "text", "text": "fixture video"},
+					{"type": "image_url", "image_url": map[string]any{"url": image}, "role": "first_frame"},
+					{"type": "image_url", "image_url": map[string]any{"url": "asset://ast-fixture-frame"}, "role": "last_frame"},
+				}},
+		} {
+			ctx := decode(tc.input)
+			requestAdaptor := taskplugin.New(plugin)
+			requestAdaptor.Init(info)
+			require.Nil(t, requestAdaptor.ValidateRequestAndSetAction(ctx, info))
+			body, err := requestAdaptor.BuildRequestBody(ctx, info)
+			require.NoError(t, err)
+			var converted struct {
+				Content []map[string]any `json:"content"`
+			}
+			require.NoError(t, common.DecodeJson(body, &converted))
+			assert.Equal(t, tc.want, converted.Content)
+		}
+	}
+	ctx := decode(input)
+	require.Nil(t, adaptor.ValidateRequestAndSetAction(ctx, info))
+	body, err := adaptor.BuildRequestBody(ctx, info)
+	require.NoError(t, err)
+	response, err := adaptor.DoRequest(ctx, info, body)
+	require.NoError(t, err)
+	submitted, taskErr := adaptor.ParseResponse(ctx, response, info)
+	response.Body.Close()
+	require.Nil(t, taskErr)
+	require.Equal(t, upstreamID, submitted.UpstreamTaskID)
+
+	owner := model.User{Id: 11, Username: "seedance-ark-fixture", Status: common.UserStatusEnabled, Group: "default"}
+	require.NoError(t, db.Create(&owner).Error)
+	task := &model.Task{TaskID: publicID, UserId: owner.Id, ChannelId: channel.Id, Platform: constant.TaskPlatform(provider),
+		Action: "video_generate", Status: model.TaskStatusQueued, Data: submitted.TaskData, SubmitTime: common.GetTimestamp(),
+		Properties: model.Properties{OriginModelName: modelName, UpstreamModelName: modelName},
+		PrivateData: model.TaskPrivateData{UpstreamTaskID: upstreamID, Key: key, PluginState: submitted.PluginState,
+			Execution: &model.TaskExecutionSnapshot{TaskPlugin: &model.TaskPluginSnapshot{
+				Key: provider, Version: plugin.Meta.Version, APIVersion: 1, SourceSHA256: plugin.SourceSHA256,
+			}},
+		},
+	}
+	require.NoError(t, db.Create(task).Error)
+	oldGetter := service.GetTaskAdaptorFunc
+	service.GetTaskAdaptorFunc = func(constant.TaskPlatform) service.TaskPollingAdaptor { return taskplugin.New(plugin) }
+	t.Cleanup(func() { service.GetTaskAdaptorFunc = oldGetter })
+	for _, status := range []model.TaskStatus{model.TaskStatusInProgress, model.TaskStatusSuccess} {
+		require.NoError(t, service.UpdateVideoTasks(t.Context(), task.Platform,
+			map[int][]string{channel.Id: {upstreamID}}, map[string]*model.Task{upstreamID: task}))
+		require.NoError(t, db.First(task, task.ID).Error)
+		require.Equal(t, status, task.Status)
+	}
+	content := httptest.NewRecorder()
+	artifactCtx, _ := gin.CreateTestContext(content)
+	artifactCtx.Set(middleware.TaskArtifactAccessContextKey, true)
+	artifactCtx.Params = gin.Params{{Key: "key", Value: publicID}, {Key: "artifact_key", Value: "video"}}
+	artifactCtx.Request = httptest.NewRequest(http.MethodGet, "/v1/tasks/"+publicID+"/artifacts/video/content", nil)
+	TaskArtifactContent(artifactCtx)
+	require.Equal(t, http.StatusOK, content.Code, content.Body.String())
+	assert.Equal(t, "video/mp4", content.Header().Get("Content-Type"))
+	file := filepath.Join(t.TempDir(), "result.mp4")
+	require.NoError(t, os.WriteFile(file, content.Body.Bytes(), 0600))
+	actual, err := os.ReadFile(file)
+	require.NoError(t, err)
+	assert.Equal(t, clip, actual)
+	assert.Equal(t, 1, sent)
+}
+
 func TestReviewedVideoUIModelConfigurationSave(t *testing.T) {
 	testReviewedVideoUIModelConfigurationSave(t, false)
 }

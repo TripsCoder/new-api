@@ -1,0 +1,12 @@
+{
+  "key": "newtoken_video",
+  "version": "2.1.0",
+  "interface": "interface:701ed5a61b98b08d",
+  "file": "newtoken_video.plugin.js",
+  "sha256": "5e887e6dc2b1144be06bca3824cedf7dfb76880cca58cedf4a8c6e3c1280c165",
+  "inputs": {
+    "build.mjs": "38f3b29ae8d0ee73ef5bd8c61cef221fa81cb02fc609a94e0392a48ef5972bb4",
+    "plugin.js": "8ce671693481aa7fbd6703cc3f9976a207a7b677cc821442fe7bd39c10ceeea9",
+    "evidence/seedance-20261206.json": "015f0e208dd93c1ddd8adf215564b871d8df3cc934ba4b7c29ea97f724d317aa"
+  }
+}

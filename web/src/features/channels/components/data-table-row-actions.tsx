@@ -433,6 +433,7 @@ function canEditConfiguration(type: number, key: string): boolean {
       'xiaoxiao_video',
       'monkeyapi_image',
       'jianwei_video',
+      'newtoken_video',
     ].includes(key)
   )
 }
