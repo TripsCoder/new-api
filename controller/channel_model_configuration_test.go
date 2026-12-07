@@ -1199,6 +1199,15 @@ func testSeedanceArkChannelWorkflow(t *testing.T, fixture seedanceArkFixture) {
 		require.NoError(t, db.First(task, task.ID).Error)
 		require.Equal(t, status, task.Status)
 	}
+	if provider == "newtoken_video" {
+		rendered, err := adaptor.ConvertToOpenAIVideo(task)
+		require.NoError(t, err)
+		var public struct {
+			Usage map[string]int64 `json:"usage"`
+		}
+		require.NoError(t, common.Unmarshal(rendered, &public))
+		assert.Equal(t, map[string]int64{"total_tokens": 412345}, public.Usage)
+	}
 	content := httptest.NewRecorder()
 	artifactCtx, _ := gin.CreateTestContext(content)
 	artifactCtx.Set(middleware.TaskArtifactAccessContextKey, true)

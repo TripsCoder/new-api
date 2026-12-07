@@ -690,7 +690,7 @@
       },
       "pending": [
         "通过渠道密钥从 /v1/models 拉取型号。实际可用型号和分辨率由密钥分组决定",
-        "2.0 Mini 的可选时长范围未列明，首版省略 duration，由上游使用默认值",
+        "2.0 Mini 的时长按火山方舟同型号声明为 4–15 秒，旧配置需要刷新参数并保存",
         "2.5 Flash 的分辨率说明与报价表有差异，首版使用明确列出的 480p 和 720p",
         "首版只接入新生成。草稿、续接、视频编辑和素材库管理未接入"
       ],
@@ -2092,6 +2092,35 @@
                 }
               }
             },
+            "seconds": {
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 15,
+              "description": "视频时长（秒），省略时由上游使用默认 4 秒",
+              "source": {
+                "url": "https://docs.volcengine.com/docs/ark/model-list?lang=zh",
+                "readAt": "2026-12-07",
+                "scope": "Seedance 2.0 Mini 视频生成时长（秒）",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "integer",
+                "minimum": 4,
+                "maximum": 15,
+                "description": "视频时长（秒），省略时由上游使用默认 4 秒",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "duration"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
             "aspect_ratio": {
               "type": "string",
               "enum": [
@@ -2542,6 +2571,7 @@
             "model": "model",
             "prompt": "prompt",
             "resolution": "resolution",
+            "seconds": "seconds",
             "aspect_ratio": "aspect_ratio",
             "start_image_url": "start_image_url",
             "end_image_url": "end_image_url",
@@ -3933,7 +3963,7 @@
   },
   "warnings": [
     "通过渠道密钥从 /v1/models 拉取型号。实际可用型号和分辨率由密钥分组决定",
-    "2.0 Mini 的可选时长范围未列明，首版省略 duration，由上游使用默认值",
+    "2.0 Mini 的时长按火山方舟同型号声明为 4–15 秒，旧配置需要刷新参数并保存",
     "2.5 Flash 的分辨率说明与报价表有差异，首版使用明确列出的 480p 和 720p",
     "首版只接入新生成。草稿、续接、视频编辑和素材库管理未接入"
   ],

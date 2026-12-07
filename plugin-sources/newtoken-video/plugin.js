@@ -4,7 +4,6 @@ const httpsURL = /^https:\/\/[^\s/@?#\\]+(?:[/?][^\s#\\]*)?$/i
 const assetURI = /^asset:\/\/ast-[A-Za-z0-9_-]+$/
 const frameFields = { first_frame: 'start_image_url', start_frame: 'start_image_url', last_frame: 'end_image_url', end_frame: 'end_image_url' }
 const references = [['images', 'image'], ['videos', 'video'], ['audios', 'audio']]
-const resolutionPixels = { '480p': 854 * 480, '720p': 1280 * 720, '1080p': 1920 * 1080, '4k': 3840 * 2160 }
 
 function setCanonical(input, field, value) {
   if (own(input, field) && JSON.stringify(input[field]) !== JSON.stringify(value)) {
@@ -89,8 +88,12 @@ function submission(ctx) {
   }
   const content = [{ type: 'text', text: input.prompt }]
   const body = { model, content, resolution: input.resolution }
+  // A saved interface can predate the seconds binding. Never silently
+  // replace an explicit duration with the provider's implicit four seconds.
+  if (wrapper.requestedSeconds && !own(input, 'seconds')) {
+    throw new Error('当前线路未传递指定的视频时长，请刷新模型参数后重试')
+  }
   if (own(input, 'seconds')) {
-    if (!limits.maxDuration) throw new Error('NewToken 尚未列明此型号的时长范围，请省略 seconds')
     if (!Number.isInteger(input.seconds) || input.seconds < contract.minDuration || input.seconds > limits.maxDuration) {
       throw new Error('seconds 必须是 ' + contract.minDuration + '–' + limits.maxDuration + ' 的整数')
     }
@@ -134,23 +137,22 @@ function submission(ctx) {
   return { body, hasReferenceVideo }
 }
 
-function apiRequest(ctx, path) {
-  const base = String(ctx.baseUrl || meta.baseUrl).replace(/\/+$/, '').replace(/\/(?:api\/v3|v1)$/, '')
+function arkContext(ctx) {
+  const baseUrl = String(ctx.baseUrl || meta.baseUrl).replace(/\/+$/, '').replace(/\/(?:api\/v3|v1)$/, '')
   const key = ctx.authHeader || ctx.apiKey || ''
-  if (!key.trim() || /[\r\n]/.test(key)) throw new Error('NewToken 渠道 API 密钥未配置')
-  return {
-    url: base + path, method: 'GET',
-    headers: { Authorization: /^Bearer /i.test(key) ? key : 'Bearer ' + key, Accept: 'application/json' },
-  }
+  const apiKey = key.replace(/^Bearer /i, '')
+  if (!apiKey.trim() || /[\r\n]/.test(key)) throw new Error('NewToken 渠道 API 密钥未配置')
+  return { baseUrl, apiKey }
 }
 
 export function buildSubmitRequest(ctx) {
-  const { body } = submission(ctx)
-  const request = apiRequest(ctx, contract.taskPath)
-  request.method = 'POST'
-  request.headers['Content-Type'] = 'application/json'
-  request.body = body
-  return request
+  const { body: { model, content, duration, ...metadata } } = submission(ctx)
+  const { url, method, headers, body } = arkVideo.buildSubmitRequest({
+    ...arkContext(ctx), model, upstreamModel: model,
+    requestBody: { model, seconds: duration, prompt: content[0].text, metadata: { ...metadata, content } },
+  })
+  // Preserve NewToken's reviewed content order and task action contract.
+  return { url, method, headers, body: { ...body, content } }
 }
 
 function taskID(id) {
@@ -163,7 +165,7 @@ export function parseSubmitResponse(_ctx, response) {
 }
 
 export function buildQueryRequest(ctx) {
-  return apiRequest(ctx, contract.taskPath + '/' + taskID(ctx.taskId))
+  return arkVideo.buildQueryRequest({ ...arkContext(ctx), taskId: taskID(ctx.taskId) })
 }
 
 function resultURL(body, field = 'video_url') {
@@ -173,20 +175,22 @@ function resultURL(body, field = 'video_url') {
 
 export function parseTaskResult(ctx, body) {
   if (!object(body) || body.id !== ctx.taskId) return { status: 'UNKNOWN', reason: '上游响应缺少匹配的任务 ID' }
+  if (!contract.states.includes(body.status)) return { status: 'UNKNOWN', reason: '无法识别 NewToken 任务状态' }
+  const result = arkVideo.parseTaskResult(ctx, body)
   switch (body.status) {
     case 'queued':
-      return { status: 'QUEUED', progress: '0%' }
+      return { status: result.status, progress: '0%' }
     case 'processing':
-      return { status: 'IN_PROGRESS' }
+      return { status: result.status }
     case 'succeeded': {
       const url = resultURL(body)
-      return url ? { status: 'SUCCESS', progress: '100%', url } : { status: 'UNKNOWN', reason: '已完成任务缺少有效成片地址' }
+      return url ? { status: result.status, progress: result.progress, url } : { status: 'UNKNOWN', reason: '已完成任务缺少有效成片地址' }
     }
     case 'failed': {
       let reason = typeof body.error?.message === 'string' ? body.error.message : 'NewToken 视频任务失败'
       if (ctx.apiKey) reason = reason.split(ctx.apiKey).join('[redacted]')
       reason = reason.replace(/https?:\/\/\S+|Bearer\s+\S+|\bsk-[A-Za-z0-9_-]+/gi, '[redacted]')
-      return { status: 'FAILURE', progress: '100%', reason: reason.slice(0, 1024) }
+      return { status: result.status, progress: result.progress, reason: reason.slice(0, 1024) }
     }
     default:
       return { status: 'UNKNOWN', reason: '无法识别 NewToken 视频任务状态' }
@@ -198,7 +202,7 @@ export function extractUsage(ctx) {
   const { body, hasReferenceVideo } = submission(ctx)
   // Use the host Doubao adaptor's output-only estimate until NewToken reports measured usage.
   const seconds = body.duration ?? contract.defaultDuration
-  const tokens = Math.ceil(seconds * resolutionPixels[body.resolution] * 24 / 1024)
+  const tokens = Math.ceil(arkVideo.estimateTokens(seconds, body.resolution))
   return { tokens, resolution: body.resolution, has_reference_video: hasReferenceVideo }
 }
 
@@ -226,14 +230,19 @@ export const protocols = {
   openai_video: {
     decodeRequest(ctx) {
       if (ctx.body?.kind !== 'json') throw new Error('NewToken Seedance 首版创建视频使用 JSON')
+      const input = canonicalInput(ctx.body.value)
       return {
         kind: 'submit', model: ctx.model, action: 'video_generate',
-        requestBody: { operation: 'video_generate', input: canonicalInput(ctx.body.value), uploads: [] },
+        requestBody: { operation: 'video_generate', input, requestedSeconds: own(input, 'seconds'), uploads: [] },
       }
     },
     render(_ctx, task) {
       if (task.status === 'FAILURE') return { error: { code: 'video_generation_failed', message: task.fail_reason || '上游视频任务失败' } }
-      return task.status === 'SUCCESS' ? { url: resultURL(task.data) } : {}
+      if (task.status !== 'SUCCESS') return {}
+      const response = { url: resultURL(task.data) }
+      const tokens = extractUsageOnComplete(_ctx, task, task.data).tokens
+      if (tokens) response.usage = { total_tokens: tokens }
+      return response
     },
   },
 }

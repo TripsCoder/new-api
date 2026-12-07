@@ -9,6 +9,16 @@
       "status": "reviewed-document-extract",
       "evidence": "evidence/seedance-20261206.json",
       "evidenceSha256": "015f0e208dd93c1ddd8adf215564b871d8df3cc934ba4b7c29ea97f724d317aa"
+    },
+    {
+      "url": "https://docs.volcengine.com/docs/ark/model-list?lang=zh",
+      "readAt": "2026-12-07",
+      "scope": "Seedance 2.0 Mini 视频生成时长（秒）",
+      "model": "doubao-seedance-2-0-mini-260615",
+      "minimum": 4,
+      "maximum": 15,
+      "evidence": "evidence/mini-duration-20261207.json",
+      "evidenceSha256": "d760a1144d6a1c6e04282195207db9ce271dc6d1957697406f788e25155e6b90"
     }
   ],
   "discovery": {

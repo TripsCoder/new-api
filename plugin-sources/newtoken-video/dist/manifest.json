@@ -1,12 +1,14 @@
 {
   "key": "newtoken_video",
-  "version": "2.1.0",
+  "version": "2.1.2",
   "interface": "interface:701ed5a61b98b08d",
   "file": "newtoken_video.plugin.js",
-  "sha256": "5e887e6dc2b1144be06bca3824cedf7dfb76880cca58cedf4a8c6e3c1280c165",
+  "sha256": "33bd337d7c86ed0b4d88cbf34f7727de5d4fdfc33f8275c3897df20728ebce20",
   "inputs": {
-    "build.mjs": "38f3b29ae8d0ee73ef5bd8c61cef221fa81cb02fc609a94e0392a48ef5972bb4",
-    "plugin.js": "8ce671693481aa7fbd6703cc3f9976a207a7b677cc821442fe7bd39c10ceeea9",
-    "evidence/seedance-20261206.json": "015f0e208dd93c1ddd8adf215564b871d8df3cc934ba4b7c29ea97f724d317aa"
+    "build.mjs": "dbc5b455365a68fa2fe28e44302c85661c75fb605af8d263a22723d91f7f2b65",
+    "plugin.js": "b575a032d7283e256f9fc843b32f1db03e4e2a2904be5991306cc1c4a68e369c",
+    "evidence/seedance-20261206.json": "015f0e208dd93c1ddd8adf215564b871d8df3cc934ba4b7c29ea97f724d317aa",
+    "evidence/mini-duration-20261207.json": "d760a1144d6a1c6e04282195207db9ce271dc6d1957697406f788e25155e6b90",
+    "../../plugins/tasks/doubao/plugin.js": "b3ad4a16dfbf582bb2917c7a631fc46a8b36d5a8b2ad26c6dd160fd6f9ea3f1c"
   }
 }

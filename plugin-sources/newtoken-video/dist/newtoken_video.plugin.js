@@ -3,7 +3,7 @@ export const meta = {
   "apiVersion": 1,
   "key": "newtoken_video",
   "name": "NewToken Seedance 视频",
-  "version": "2.1.0",
+  "version": "2.1.2",
   "author": {
     "name": "TripsCoder"
   },
@@ -719,7 +719,7 @@ export const meta = {
       },
       "pending": [
         "通过渠道密钥从 /v1/models 拉取型号。实际可用型号和分辨率由密钥分组决定",
-        "2.0 Mini 的可选时长范围未列明，首版省略 duration，由上游使用默认值",
+        "2.0 Mini 的时长按火山方舟同型号声明为 4–15 秒，旧配置需要刷新参数并保存",
         "2.5 Flash 的分辨率说明与报价表有差异，首版使用明确列出的 480p 和 720p",
         "首版只接入新生成。草稿、续接、视频编辑和素材库管理未接入"
       ],
@@ -2121,6 +2121,35 @@ export const meta = {
                 }
               }
             },
+            "seconds": {
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 15,
+              "description": "视频时长（秒），省略时由上游使用默认 4 秒",
+              "source": {
+                "url": "https://docs.volcengine.com/docs/ark/model-list?lang=zh",
+                "readAt": "2026-12-07",
+                "scope": "Seedance 2.0 Mini 视频生成时长（秒）",
+                "status": "reviewed-document-extract"
+              },
+              "required": false,
+              "definition": {
+                "type": "integer",
+                "minimum": 4,
+                "maximum": 15,
+                "description": "视频时长（秒），省略时由上游使用默认 4 秒",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "duration"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
             "aspect_ratio": {
               "type": "string",
               "enum": [
@@ -2571,6 +2600,7 @@ export const meta = {
             "model": "model",
             "prompt": "prompt",
             "resolution": "resolution",
+            "seconds": "seconds",
             "aspect_ratio": "aspect_ratio",
             "start_image_url": "start_image_url",
             "end_image_url": "end_image_url",
@@ -4244,7 +4274,8 @@ const contract = {
       "resolutions": [
         "480p",
         "720p"
-      ]
+      ],
+      "maxDuration": 15
     },
     "doubao-seedance-2-5-260628": {
       "resolutions": [
@@ -4306,13 +4337,135 @@ const contract = {
     "safety_identifier": "string"
   }
 };
+const arkVideo = (() => {
+const VIDEO_MODELS = contract.models;
+const SEEDANCE_RESOLUTIONS = ["480p","720p","1080p","4k"];
+const DEFAULT_VIDEO_PROFILE = { resolutions: SEEDANCE_RESOLUTIONS };
+function trimmed(value) {
+  return String(value || "").trim();
+}
+function apiRoot(ctx) {
+  return ctx.baseUrl + (ctx.upstream && ctx.upstream.kind === "new_api" ? "/doubao" : "");
+}
+function rewriteDraftTaskContent(content, originTasks) {
+  if (!Array.isArray(content)) return content;
+  return content.map(function (item) {
+    if (!item || typeof item !== "object" || Array.isArray(item) || item.type !== "draft_task") return item;
+    const draft = item.draft_task;
+    if (!draft || typeof draft !== "object" || Array.isArray(draft) || !trimmed(draft.id)) return item;
+    const publicId = trimmed(draft.id);
+    let upstream = "";
+    if (Array.isArray(originTasks)) {
+      for (const task of originTasks) {
+        if (task && task.taskId === publicId) {
+          upstream = trimmed(task.upstreamTaskId);
+          break;
+        }
+      }
+    }
+    if (!upstream) throw new Error("origin task is unavailable");
+    return Object.assign({}, item, { draft_task: Object.assign({}, draft, { id: upstream }) });
+  });
+}
+function normalizeResolution(value) {
+  const raw = trimmed(value).toLowerCase();
+  if (["480p", "720p", "1080p", "4k"].includes(raw)) return raw;
+  const parts = raw.replace("*", "x").split("x");
+  if (parts.length !== 2) return "720p";
+  const max = Math.max(Number(parts[0]), Number(parts[1]));
+  if (max >= 3840) return "4k";
+  if (max >= 1920) return "1080p";
+  if (max >= 1280) return "720p";
+  return "480p";
+}
+function videoProfile(ctx) {
+  for (const model of [ctx && ctx.upstreamModel, ctx && ctx.model].map(trimmed)) {
+    if (Object.prototype.hasOwnProperty.call(VIDEO_MODELS, model)) return VIDEO_MODELS[model];
+  }
+  return DEFAULT_VIDEO_PROFILE;
+}
+function videoResolution(ctx) {
+  const req = ctx.requestBody || {};
+  const metadata = req.metadata || {};
+  const profile = videoProfile(ctx);
+  const raw = trimmed(metadata.resolution || req.size).toLowerCase();
+  const recognized = SEEDANCE_RESOLUTIONS.includes(raw) || raw.replace("*", "x").split("x").length === 2;
+  if (!recognized) return profile.resolutions.includes("1080p") ? "1080p" : profile.resolutions[profile.resolutions.length - 1];
+  const resolution = normalizeResolution(raw);
+  if (!profile.resolutions.includes(resolution))
+    throw new Error(trimmed(ctx.upstreamModel || ctx.model) + " resolution must be one of " + profile.resolutions.join(", "));
+  return resolution;
+}
+function resolutionMaxPixels(resolution) {
+  if (resolution === "480p") return [854, 480];
+  if (resolution === "1080p") return [1920, 1080];
+  if (resolution === "4k") return [3840, 2160];
+  return [1280, 720];
+}
+function estimateTokens(seconds, resolution) {
+  const dims = resolutionMaxPixels(resolution);
+  return (seconds * dims[0] * dims[1] * 24) / 1024;
+}
+function buildQueryRequest(ctx) {
+  return {
+    url: apiRoot(ctx) + "/api/v3/contents/generations/tasks/" + ctx.taskId,
+    method: "GET",
+    headers: { Accept: "application/json", "Content-Type": "application/json", Authorization: "Bearer " + ctx.apiKey },
+  };
+}
+function parseTaskResult(ctx, body) {
+  if (body.status === "pending" || body.status === "queued") return { status: "QUEUED", progress: "10%" };
+  if (body.status === "processing" || body.status === "running") return { status: "IN_PROGRESS", progress: "50%" };
+  if (body.status === "succeeded") {
+    const result = { status: "SUCCESS", progress: "100%", url: body.content && body.content.video_url ? body.content.video_url : "" };
+    const usage = body.usage || {};
+    const completionTokens = Number(usage.completion_tokens || 0);
+    const totalTokens = Number(usage.total_tokens || 0);
+    if (Number.isFinite(completionTokens) && completionTokens > 0) result.completionTokens = completionTokens;
+    if (Number.isFinite(totalTokens) && totalTokens > 0) result.totalTokens = totalTokens;
+    return result;
+  }
+  if (body.status === "failed" || body.status === "expired" || body.status === "cancelled") {
+    const reason = body.error && body.error.message ? body.error.message : body.status;
+    return { status: "FAILURE", progress: "100%", reason: reason };
+  }
+  return { status: "UNKNOWN", reason: "unrecognized status: " + String(body.status || "") };
+}
+function buildSubmitRequest(ctx) {
+  const req = ctx.requestBody;
+  const metadata = req.metadata || {};
+  // Reject output tiers the model does not offer before any quota is reserved.
+  videoResolution(ctx);
+  const body = Object.assign({ model: req.model || "", content: [] }, metadata);
+  const imageContent = [];
+  const images = Array.isArray(req.images) ? req.images : [];
+  for (const url of images) imageContent.push({ type: "image_url", image_url: { url: url } });
+  const metadataContent = Array.isArray(body.content) ? body.content : [];
+  body.content = imageContent.concat(metadataContent).filter((item) => item && item.type !== "text");
+  const hasReference = body.content.length > 0;
+  if (trimmed(req.prompt) || !hasReference) body.content.push({ type: "text", text: req.prompt || "" });
+  if (Array.isArray(body.content)) body.content = rewriteDraftTaskContent(body.content, ctx.originTasks);
+  // -1 lets the model pick the length; extractUsage reserves the longest one.
+  const seconds = Number.parseInt(req.seconds || "", 10);
+  if (seconds > 0 || seconds === -1) body.duration = seconds;
+  body.model = ctx.upstreamModel || body.model;
+  return {
+    url: apiRoot(ctx) + "/api/v3/contents/generations/tasks",
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json", Authorization: "Bearer " + ctx.apiKey },
+    body: body,
+    action: hasReference ? "image_to_video" : "text_to_video",
+    rewriteModel: body.model,
+  };
+}
+return { buildSubmitRequest, buildQueryRequest, parseTaskResult, estimateTokens };
+})();
 const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key)
 const object = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
 const httpsURL = /^https:\/\/[^\s/@?#\\]+(?:[/?][^\s#\\]*)?$/i
 const assetURI = /^asset:\/\/ast-[A-Za-z0-9_-]+$/
 const frameFields = { first_frame: 'start_image_url', start_frame: 'start_image_url', last_frame: 'end_image_url', end_frame: 'end_image_url' }
 const references = [['images', 'image'], ['videos', 'video'], ['audios', 'audio']]
-const resolutionPixels = { '480p': 854 * 480, '720p': 1280 * 720, '1080p': 1920 * 1080, '4k': 3840 * 2160 }
 
 function setCanonical(input, field, value) {
   if (own(input, field) && JSON.stringify(input[field]) !== JSON.stringify(value)) {
@@ -4397,8 +4550,12 @@ function submission(ctx) {
   }
   const content = [{ type: 'text', text: input.prompt }]
   const body = { model, content, resolution: input.resolution }
+  // A saved interface can predate the seconds binding. Never silently
+  // replace an explicit duration with the provider's implicit four seconds.
+  if (wrapper.requestedSeconds && !own(input, 'seconds')) {
+    throw new Error('当前线路未传递指定的视频时长，请刷新模型参数后重试')
+  }
   if (own(input, 'seconds')) {
-    if (!limits.maxDuration) throw new Error('NewToken 尚未列明此型号的时长范围，请省略 seconds')
     if (!Number.isInteger(input.seconds) || input.seconds < contract.minDuration || input.seconds > limits.maxDuration) {
       throw new Error('seconds 必须是 ' + contract.minDuration + '–' + limits.maxDuration + ' 的整数')
     }
@@ -4442,23 +4599,22 @@ function submission(ctx) {
   return { body, hasReferenceVideo }
 }
 
-function apiRequest(ctx, path) {
-  const base = String(ctx.baseUrl || meta.baseUrl).replace(/\/+$/, '').replace(/\/(?:api\/v3|v1)$/, '')
+function arkContext(ctx) {
+  const baseUrl = String(ctx.baseUrl || meta.baseUrl).replace(/\/+$/, '').replace(/\/(?:api\/v3|v1)$/, '')
   const key = ctx.authHeader || ctx.apiKey || ''
-  if (!key.trim() || /[\r\n]/.test(key)) throw new Error('NewToken 渠道 API 密钥未配置')
-  return {
-    url: base + path, method: 'GET',
-    headers: { Authorization: /^Bearer /i.test(key) ? key : 'Bearer ' + key, Accept: 'application/json' },
-  }
+  const apiKey = key.replace(/^Bearer /i, '')
+  if (!apiKey.trim() || /[\r\n]/.test(key)) throw new Error('NewToken 渠道 API 密钥未配置')
+  return { baseUrl, apiKey }
 }
 
 export function buildSubmitRequest(ctx) {
-  const { body } = submission(ctx)
-  const request = apiRequest(ctx, contract.taskPath)
-  request.method = 'POST'
-  request.headers['Content-Type'] = 'application/json'
-  request.body = body
-  return request
+  const { body: { model, content, duration, ...metadata } } = submission(ctx)
+  const { url, method, headers, body } = arkVideo.buildSubmitRequest({
+    ...arkContext(ctx), model, upstreamModel: model,
+    requestBody: { model, seconds: duration, prompt: content[0].text, metadata: { ...metadata, content } },
+  })
+  // Preserve NewToken's reviewed content order and task action contract.
+  return { url, method, headers, body: { ...body, content } }
 }
 
 function taskID(id) {
@@ -4471,7 +4627,7 @@ export function parseSubmitResponse(_ctx, response) {
 }
 
 export function buildQueryRequest(ctx) {
-  return apiRequest(ctx, contract.taskPath + '/' + taskID(ctx.taskId))
+  return arkVideo.buildQueryRequest({ ...arkContext(ctx), taskId: taskID(ctx.taskId) })
 }
 
 function resultURL(body, field = 'video_url') {
@@ -4481,20 +4637,22 @@ function resultURL(body, field = 'video_url') {
 
 export function parseTaskResult(ctx, body) {
   if (!object(body) || body.id !== ctx.taskId) return { status: 'UNKNOWN', reason: '上游响应缺少匹配的任务 ID' }
+  if (!contract.states.includes(body.status)) return { status: 'UNKNOWN', reason: '无法识别 NewToken 任务状态' }
+  const result = arkVideo.parseTaskResult(ctx, body)
   switch (body.status) {
     case 'queued':
-      return { status: 'QUEUED', progress: '0%' }
+      return { status: result.status, progress: '0%' }
     case 'processing':
-      return { status: 'IN_PROGRESS' }
+      return { status: result.status }
     case 'succeeded': {
       const url = resultURL(body)
-      return url ? { status: 'SUCCESS', progress: '100%', url } : { status: 'UNKNOWN', reason: '已完成任务缺少有效成片地址' }
+      return url ? { status: result.status, progress: result.progress, url } : { status: 'UNKNOWN', reason: '已完成任务缺少有效成片地址' }
     }
     case 'failed': {
       let reason = typeof body.error?.message === 'string' ? body.error.message : 'NewToken 视频任务失败'
       if (ctx.apiKey) reason = reason.split(ctx.apiKey).join('[redacted]')
       reason = reason.replace(/https?:\/\/\S+|Bearer\s+\S+|\bsk-[A-Za-z0-9_-]+/gi, '[redacted]')
-      return { status: 'FAILURE', progress: '100%', reason: reason.slice(0, 1024) }
+      return { status: result.status, progress: result.progress, reason: reason.slice(0, 1024) }
     }
     default:
       return { status: 'UNKNOWN', reason: '无法识别 NewToken 视频任务状态' }
@@ -4506,7 +4664,7 @@ export function extractUsage(ctx) {
   const { body, hasReferenceVideo } = submission(ctx)
   // Use the host Doubao adaptor's output-only estimate until NewToken reports measured usage.
   const seconds = body.duration ?? contract.defaultDuration
-  const tokens = Math.ceil(seconds * resolutionPixels[body.resolution] * 24 / 1024)
+  const tokens = Math.ceil(arkVideo.estimateTokens(seconds, body.resolution))
   return { tokens, resolution: body.resolution, has_reference_video: hasReferenceVideo }
 }
 
@@ -4534,14 +4692,19 @@ export const protocols = {
   openai_video: {
     decodeRequest(ctx) {
       if (ctx.body?.kind !== 'json') throw new Error('NewToken Seedance 首版创建视频使用 JSON')
+      const input = canonicalInput(ctx.body.value)
       return {
         kind: 'submit', model: ctx.model, action: 'video_generate',
-        requestBody: { operation: 'video_generate', input: canonicalInput(ctx.body.value), uploads: [] },
+        requestBody: { operation: 'video_generate', input, requestedSeconds: own(input, 'seconds'), uploads: [] },
       }
     },
     render(_ctx, task) {
       if (task.status === 'FAILURE') return { error: { code: 'video_generation_failed', message: task.fail_reason || '上游视频任务失败' } }
-      return task.status === 'SUCCESS' ? { url: resultURL(task.data) } : {}
+      if (task.status !== 'SUCCESS') return {}
+      const response = { url: resultURL(task.data) }
+      const tokens = extractUsageOnComplete(_ctx, task, task.data).tokens
+      if (tokens) response.usage = { total_tokens: tokens }
+      return response
     },
   },
 }

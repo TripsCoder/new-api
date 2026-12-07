@@ -1,0 +1,8 @@
+{
+  "url": "https://docs.volcengine.com/docs/ark/model-list?lang=zh",
+  "readAt": "2026-12-07",
+  "scope": "Seedance 2.0 Mini 视频生成时长（秒）",
+  "model": "doubao-seedance-2-0-mini-260615",
+  "minimum": 4,
+  "maximum": 15
+}

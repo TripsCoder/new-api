@@ -25,7 +25,7 @@ test('the five documented models enforce distinct limits and omit upstream defau
   const specs = [
     ['doubao-seedance-2-0-260128', '4k', 15],
     ['doubao-seedance-2-0-fast-260128', '720p', 15],
-    ['doubao-seedance-2-0-mini-260615', '720p', undefined],
+    ['doubao-seedance-2-0-mini-260615', '720p', 15],
     [standard, '4k', 30],
     ['doubao-seedance-2-5-flash-261115', '720p', 30],
   ]
@@ -43,14 +43,41 @@ test('the five documented models enforce distinct limits and omit upstream defau
     if (resolution === '720p') {
       assert.throws(() => plugin.buildSubmitRequest(submitContext({ resolution: '4k' }, model)), /resolution/)
     }
-    if (maximum) {
-      assert.equal(plugin.buildSubmitRequest(submitContext({ duration: maximum, resolution }, model)).body.duration, maximum)
-      assert.throws(() => plugin.buildSubmitRequest(submitContext({ duration: maximum + 1, resolution }, model)), /seconds/)
-      assert.throws(() => plugin.buildSubmitRequest(submitContext({ duration: -1, resolution }, model)), /seconds/)
-    } else {
-      assert.throws(() => plugin.buildSubmitRequest(submitContext({ duration: 5 }, model)), /请省略 seconds/)
+    assert.equal(rules[model].parameters.seconds.minimum, 4)
+    assert.equal(plugin.buildSubmitRequest(submitContext({ duration: maximum, resolution }, model)).body.duration, maximum)
+    for (const duration of [-1, 3, 4.5, maximum + 1, 3600]) {
+      assert.throws(() => plugin.buildSubmitRequest(submitContext({ duration, resolution }, model)), /seconds/)
     }
   }
+})
+
+test('Mini transmits the selected seconds and refuses stale channel bindings before charging', () => {
+  const mini = 'doubao-seedance-2-0-mini-260615'
+  const rule = plugin.meta.parameterInterfaces[interfaceId].modelRules[mini]
+  assert.equal(new URL(rule.parameters.seconds.source.url).hostname, 'docs.volcengine.com')
+  assert.equal(rule.mapping.seconds, 'seconds')
+  for (const key of ['seconds', 'duration', 'duration_seconds']) {
+    for (const seconds of [4, 10, 15]) {
+      const ctx = submitContext({ [key]: seconds }, mini)
+      assert.equal(plugin.buildSubmitRequest(ctx).body.duration, seconds)
+      assert.equal(plugin.extractUsage(ctx).tokens, seconds * 21600)
+      delete ctx.requestBody.input.seconds
+      assert.throws(() => plugin.extractUsage(ctx), /未传递指定的视频时长/)
+      assert.throws(() => plugin.buildSubmitRequest(ctx), /未传递指定的视频时长/)
+    }
+  }
+})
+
+test('completed video exposes only the settled token count, not upstream metadata or estimated tokens', () => {
+  const render = plugin.protocols.openai_video.render
+  const url = 'https://cdn.example/video.mp4'
+  const data = { content: { video_url: url }, usage: { total_tokens: 87301, completion_tokens: 87000, internal: 1 } }
+  assert.deepEqual(render({}, { status: 'SUCCESS', data }), { url, usage: { total_tokens: 87301 } })
+  for (const total_tokens of [null, undefined, 0, -1, 0.25, '87301', Number.MAX_SAFE_INTEGER + 1]) {
+    assert.deepEqual(render({}, { status: 'SUCCESS', data: { ...data, usage: { total_tokens } } }), { url })
+  }
+  assert.deepEqual(render({}, { status: 'IN_PROGRESS', data }), {})
+  assert.equal(render({}, { status: 'FAILURE', data }).usage, undefined)
 })
 
 test('documented scalars and reference roles survive conversion, including explicit zero and false', () => {
