@@ -57,6 +57,13 @@
       "sha256": "01182c2449da9a476ce86994f81deb8dc449b8046e14f5ab8298d6166a3aca90",
       "readAt": "2026-11-02",
       "status": "live-public-video-catalog"
+    },
+    {
+      "file": "evidence/models-20261221.js.txt",
+      "url": "https://fenglang.cloud/js/models.js",
+      "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+      "readAt": "2026-12-21",
+      "status": "public-documentation-resolution-aliases"
     }
   ],
   "readOnlyProbes": {

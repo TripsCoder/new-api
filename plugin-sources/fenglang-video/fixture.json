@@ -1579,6 +1579,351 @@
       }
     },
     {
+      "name": "seedance-2.6 saved resolution wire 720P",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "seedance-2.6",
+          "upstreamModel": "seedance-2.6",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "seconds": 4,
+              "resolution": "720P"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expected": {
+        "url": "https://supplier.example/open/v1/videos",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer fixture-only",
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "model": "seedance-2.6",
+          "prompt": "Fixture",
+          "mode": "t2v",
+          "seconds": 4,
+          "resolution": "720p"
+        }
+      }
+    },
+    {
+      "name": "seedance-2.6 saved resolution usage 720P",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "seedance-2.6",
+          "upstreamModel": "seedance-2.6",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "seconds": 4,
+              "resolution": "720P"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expected": {
+        "request_count": 1,
+        "seconds": 4,
+        "resolution": "720p"
+      }
+    },
+    {
+      "name": "seedance-2.6 saved resolution wire 1080P",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "seedance-2.6",
+          "upstreamModel": "seedance-2.6",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "seconds": 4,
+              "resolution": "1080P"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expected": {
+        "url": "https://supplier.example/open/v1/videos",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer fixture-only",
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "model": "seedance-2.6",
+          "prompt": "Fixture",
+          "mode": "t2v",
+          "seconds": 4,
+          "resolution": "1080p"
+        }
+      }
+    },
+    {
+      "name": "seedance-2.6 saved resolution usage 1080P",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "seedance-2.6",
+          "upstreamModel": "seedance-2.6",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "seconds": 4,
+              "resolution": "1080P"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expected": {
+        "request_count": 1,
+        "seconds": 4,
+        "resolution": "1080p"
+      }
+    },
+    {
+      "name": "seedance-2.6 saved resolution wire 4K",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "seedance-2.6",
+          "upstreamModel": "seedance-2.6",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "seconds": 4,
+              "resolution": "4K"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expected": {
+        "url": "https://supplier.example/open/v1/videos",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer fixture-only",
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "model": "seedance-2.6",
+          "prompt": "Fixture",
+          "mode": "t2v",
+          "seconds": 4,
+          "resolution": "4k"
+        }
+      }
+    },
+    {
+      "name": "seedance-2.6 saved resolution usage 4K",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "seedance-2.6",
+          "upstreamModel": "seedance-2.6",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "seconds": 4,
+              "resolution": "4K"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expected": {
+        "request_count": 1,
+        "seconds": 4,
+        "resolution": "4k"
+      }
+    },
+    {
+      "name": "seedance-2.6-flash saved resolution wire 720P",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "seedance-2.6-flash",
+          "upstreamModel": "seedance-2.6-flash",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "seconds": 4,
+              "resolution": "720P"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expected": {
+        "url": "https://supplier.example/open/v1/videos",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer fixture-only",
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "model": "seedance-2.6-flash",
+          "prompt": "Fixture",
+          "mode": "t2v",
+          "seconds": 4,
+          "resolution": "720p"
+        }
+      }
+    },
+    {
+      "name": "seedance-2.6-flash saved resolution usage 720P",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "seedance-2.6-flash",
+          "upstreamModel": "seedance-2.6-flash",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "seconds": 4,
+              "resolution": "720P"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expected": {
+        "request_count": 1,
+        "seconds": 4,
+        "resolution": "720p"
+      }
+    },
+    {
+      "name": "seedance-2.6-flash saved resolution wire 1080P",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "seedance-2.6-flash",
+          "upstreamModel": "seedance-2.6-flash",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "seconds": 4,
+              "resolution": "1080P"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expected": {
+        "url": "https://supplier.example/open/v1/videos",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer fixture-only",
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "model": "seedance-2.6-flash",
+          "prompt": "Fixture",
+          "mode": "t2v",
+          "seconds": 4,
+          "resolution": "1080p"
+        }
+      }
+    },
+    {
+      "name": "seedance-2.6-flash saved resolution usage 1080P",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "seedance-2.6-flash",
+          "upstreamModel": "seedance-2.6-flash",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "seconds": 4,
+              "resolution": "1080P"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expected": {
+        "request_count": 1,
+        "seconds": 4,
+        "resolution": "1080p"
+      }
+    },
+    {
       "name": "missing requested seconds cannot bill as zero",
       "hook": "extractUsage",
       "args": [

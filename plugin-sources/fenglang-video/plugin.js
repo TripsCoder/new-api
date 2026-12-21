@@ -2,6 +2,7 @@
 const own = (value,key) => Object.prototype.hasOwnProperty.call(value,key);
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const interfaceID = Object.keys(meta.parameterInterfaces)[0];
+const resolutionAliasModels = new Set(['seedance-2.6', 'seedance-2.6-flash']);
 
 function httpsURL(value) {
   return typeof value==='string' && /^https:\/\/[^\s/@?#\\]+(?:[/?][^\s#\\]*)?$/.test(value);
@@ -38,6 +39,9 @@ function normalized(ctx) {
   if (request.uploads?.length || ctx.files?.length) throw new Error('风浪云仅支持公网 HTTPS 素材 URL');
   const input=inputs(request.input);
   const model=ctx.upstreamModel || ctx.model;
+  // Saved channel/UI spellings use uppercase P/K; the reviewed vendor wire
+  // values are lowercase. Normalize only these two documented model IDs.
+  if (resolutionAliasModels.has(model) && typeof input.resolution==='string' && ['720p','1080p','4k'].includes(input.resolution.toLowerCase())) input.resolution=input.resolution.toLowerCase();
   if (typeof model!=='string' || !model.trim() || typeof input.prompt!=='string' || !input.prompt.trim()) throw new Error('model 和 prompt 必填且不能为空');
   const references=['images','videos','audios'].some(field=>input[field]?.length);
   const frames=!!(input.start_image_url || input.end_image_url);
@@ -138,7 +142,7 @@ export function buildQueryRequest(ctx) {
 
 export function extractUsage(ctx) {
   if (officialTask(ctx)) return officialUsage(ctx);
-  const {input}=normalized(ctx);
+  const {input,model}=normalized(ctx);
   if (ctx.usagePurpose==='billing_ratios') throw new Error('请先配置该模型的插件计费表达式');
   // Current documented models charge by requested second. No undocumented
   // vendor default is safe for reservation. Require an explicit effective value.
@@ -147,7 +151,8 @@ export function extractUsage(ctx) {
   // Preserve omission instead of inventing a supplier default or a free tier.
   // Unknown account models retain their existing seconds-only usage contract
   // for unreviewed labels; do not invent a tier or reject a seconds-only price.
-  const resolution=meta.usageSchema.resolution.enum.includes(input.resolution)?input.resolution:undefined;
+  const resolutions=resolutionAliasModels.has(model)?meta.usageSchema.resolution.enum:Object.values(meta.parameterInterfaces[interfaceID].modelRules).flatMap(rule=>rule.parameters.resolution.enum);
+  const resolution=resolutions.includes(input.resolution)?input.resolution:undefined;
   return {request_count:1,seconds:input.seconds,...(resolution===undefined?{}:{resolution})};
 }
 

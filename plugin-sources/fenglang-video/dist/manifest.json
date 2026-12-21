@@ -1,14 +1,15 @@
 {
   "format": "fenglang-video-build/v1",
   "key": "fenglang_video",
-  "version": "2.1.5",
+  "version": "2.1.6",
   "interface": "interface:86f3f84ab8539ca5",
   "inputs": {
-    "build.mjs": "4203c4b7c50065a78abf05513ffdfc3d08f44d4eabce93cb06f975b1d9b66c46",
-    "plugin.js": "0fbc8fecb1b2ceb699783547b75c9aea2df0daad2990548a82378666ed419e8f",
+    "build.mjs": "218f80a92cbe4f8e3546a75fe48326545830c37e04fbfea2c289b09c84b694d3",
+    "plugin.js": "b5b29ed9666e473689b58ebb0b8f5d04786e480a68cb2ae801484a306da10f27",
     "official.js": "0b0483e0ecdb23c330cbac1cedf26986919d8a7dd9161b53c4560e8f74756974",
     "official-contract.mjs": "13a8f4149d4954f7a385f02ccd46af37188b663a5300a9ef7522d51207b55eac",
     "evidence/discovery-20261102-models.js.txt": "01182c2449da9a476ce86994f81deb8dc449b8046e14f5ab8298d6166a3aca90",
+    "evidence/models-20261221.js.txt": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
     "evidence/openapi.js.txt": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
     "evidence/models.js.txt": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
     "evidence/official-20261102-official.html.txt": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
@@ -18,6 +19,6 @@
     "evidence/official-20261111-models.js.txt": "2ec5282aff96d12038db30a9f0f154e797fd1c9eb2ba547bfc8197c13c88fac9"
   },
   "file": "fenglang_video.plugin.js",
-  "sha256": "4afe1d27ef697a13288436f07179ba13fea3a5d7a88cf3d246f17533e1c45dee",
+  "sha256": "28238d96b0e98360fc59112f67eeda34b0b6bf421366c9f195963a561870117e",
   "status": "account-models-and-pricing-not-configured"
 }

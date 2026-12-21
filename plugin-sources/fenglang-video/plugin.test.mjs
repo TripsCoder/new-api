@@ -50,6 +50,11 @@ add('requested seconds reserve after effective filtering','extractUsage',[ctx({s
 for(const resolution of ['480p','720p'])add('pricing dimension '+resolution,'extractUsage',[ctx({seconds:4,resolution},'seedance-2.0-mini')],{request_count:1,seconds:4,resolution});
 add('saved duration alias feeds usage with resolution','extractUsage',[ctx({duration:'8',resolution:'720p'},'seedance-2.0-mini')],{request_count:1,seconds:8,resolution:'720p'});
 add('unknown resolution retains legacy seconds-only usage','extractUsage',[ctx({seconds:45,resolution:'4k'},'account-new')],{request_count:1,seconds:45});
+for(const [model,resolutions] of [['seedance-2.6',['720P','1080P','4K']],['seedance-2.6-flash',['720P','1080P']]]) for(const resolution of resolutions){
+  const canonical=resolution.toLowerCase();
+  add(model+' saved resolution wire '+resolution,'buildSubmitRequest',[ctx({seconds:4,resolution},model)],descriptor({model,seconds:4,resolution:canonical}));
+  add(model+' saved resolution usage '+resolution,'extractUsage',[ctx({seconds:4,resolution},model)],{request_count:1,seconds:4,resolution:canonical});
+}
 add('missing requested seconds cannot bill as zero','extractUsage',[ctx()],null,'预扣');
 add('no invented actual duration or refund','extractUsageOnComplete',[{}, {}, {success:true,task:{seconds:99,refunded:true,cost:5}}],{});
 const content={...ctx(),artifactKey:'video',status:'SUCCESS',upstreamTaskId:'private_A/B',data:{success:true,task:{downloadUrl:'https://evil.example/key',contentUrl:'https://other.example/content'}},clientRequest:{method:'HEAD',headers:{Range:'bytes=0-15'}}};
@@ -129,7 +134,7 @@ for(const entry of cases) {
 }
 assert.deepEqual(Array.from(plugin.meta.models),['seedance-2.5',...Object.keys(plugin.meta.parameterInterfaces[officialID].modelRules)]);
 assert.equal(plugin.meta.parameterInterfaces[id].parameters.seconds.definition.default,undefined);
-assert.deepEqual(Array.from(plugin.meta.usageSchema.resolution.enum),[...new Set(Object.values(plugin.meta.parameterInterfaces[id].modelRules).flatMap(rule=>Array.from(rule.parameters.resolution.enum)))]);
+assert.deepEqual(Array.from(plugin.meta.usageSchema.resolution.enum),[...new Set([...Object.values(plugin.meta.parameterInterfaces[id].modelRules).flatMap(rule=>Array.from(rule.parameters.resolution.enum)),'720P','1080P','4K','4k'])]);
 assert.equal(crypto.createHash('sha256').update(source).digest('hex'),JSON.parse(fs.readFileSync(new URL('./dist/manifest.json',import.meta.url))).sha256);
 fs.writeFileSync(new URL('./fixture.json',import.meta.url),JSON.stringify({cases},null,2)+'\n');
 // Exercise the actual generator against both checkout line endings, including
@@ -146,7 +151,7 @@ try {
     fs.mkdirSync(path.join(provider,'evidence'),{recursive:true});
     fs.mkdirSync(path.join(provider,'dist'),{recursive:true});
     fs.mkdirSync(path.join(root,'pkg/modelconfig'),{recursive:true});
-    for(const name of ['build.mjs','plugin.js','official.js','official-contract.mjs','evidence/discovery-20261102-models.js.txt','evidence/openapi.js.txt','evidence/models.js.txt','evidence/official-20261102-official.html.txt','evidence/official-20261102-models.js.txt','evidence/official-20261102-openapi.js.txt','evidence/ark-create-20261102.md.txt','evidence/official-20261111-models.js.txt']) {
+    for(const name of ['build.mjs','plugin.js','official.js','official-contract.mjs','evidence/models-20261221.js.txt','evidence/discovery-20261102-models.js.txt','evidence/openapi.js.txt','evidence/models.js.txt','evidence/official-20261102-official.html.txt','evidence/official-20261102-models.js.txt','evidence/official-20261102-openapi.js.txt','evidence/ark-create-20261102.md.txt','evidence/official-20261111-models.js.txt']) {
       const value=fs.readFileSync(new URL(name,import.meta.url),'utf8').replace(/\r\n/g,'\n').replace(/\n/g,newline);
       fs.writeFileSync(path.join(provider,name),value);
     }
