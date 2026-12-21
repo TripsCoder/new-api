@@ -84,6 +84,38 @@ func TestFenglangDocumentedModelsCanSaveAndResolveFramePolicies(t *testing.T) {
 		})
 	}
 }
+func TestFenglangWAN4AcceptsLowercaseResolutions(t *testing.T) {
+	document := Empty("fenglang_video")
+	group := Group{Modes: map[string]Mode{}}
+	bindings := map[string]Binding{}
+	resolutions := []any{"480p", "720p", "1080p"}
+	for _, mode := range []string{"text_video", "image_video", "frames", "video_ref", "audio_ref", "mixed_ref"} {
+		group.Modes[mode] = Mode{
+			Enabled: true,
+			Parameters: map[string]Parameter{
+				"resolution": {Type: "string", Enum: resolutions},
+			},
+			Mapping: map[string]string{"resolution": "resolution"},
+		}
+		bindings[mode] = Binding{GroupID: "wan4"}
+	}
+	document.Groups["wan4"] = group
+	document.Bindings["wan4"] = bindings
+	require.NoError(t, Validate(document))
+
+	for mode := range bindings {
+		t.Run(mode, func(t *testing.T) {
+			for _, resolution := range resolutions {
+				input, _, err := Resolve(document, "wan4", mode, map[string]any{"resolution": resolution})
+				require.NoError(t, err)
+				require.Equal(t, resolution, input["resolution"])
+			}
+			_, _, err := Resolve(document, "wan4", mode, map[string]any{"resolution": "720P"})
+			require.ErrorContains(t, err, "invalid option for parameter resolution")
+		})
+	}
+}
+
 func TestSharedReferencesAndMemberExceptions(t *testing.T) {
 	d := fixture()
 	b := d.Bindings["b"]["text_image"]
