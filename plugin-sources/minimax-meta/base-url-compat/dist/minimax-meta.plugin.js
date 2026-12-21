@@ -30,7 +30,7 @@ export const meta = {
     en: "Metaso MiniMax H3 video generation through the OpenAI video protocol",
     zh: "通过 OpenAI 视频协议调用 Metaso MiniMax H3，支持图片、视频和音频参考素材",
   },
-  version: "1.2.2",
+  version: "1.2.3",
   author: { name: "Metaso" },
   models: [H3_MODEL],
   fetchMode: "per_task",
@@ -38,30 +38,30 @@ export const meta = {
     seconds: {
       type: "number",
       unit: "second",
-      description: { en: "Requested video duration in seconds.", zh: "请求的视频时长，单位为秒。" },
+      description: { en: "Video generation unit price", zh: "视频生成单价" },
     },
     resolution: {
       enum: RESOLUTIONS,
-      description: { en: "Requested output resolution.", zh: "请求的输出分辨率。" },
+      description: { en: "Output video resolution", zh: "输出视频分辨率" },
     },
     duration_band: {
       enum: ["4-15s", "16-30s"],
       description: {
-        en: "Output duration tier; each resolution and tier has independent prices.",
-        zh: "输出时长档位；每种分辨率、每个时长档位可独立设置价格。",
+        en: "Output duration tier",
+        zh: "输出时长档位",
       },
     },
     input_images: {
       type: "number",
       unit: "count",
-      description: { en: "Input image materials beyond the first five.", zh: "超过前五张的输入图片素材数量。" },
+      description: { en: "Additional reference image unit price", zh: "额外参考图片单价" },
     },
     input_video_seconds: {
       type: "number",
       unit: "second",
       description: {
-        en: "Reference video seconds, rounded up; reserve 15 seconds when metadata is unavailable, then settle upstream usage.",
-        zh: "参考视频总秒数向上取整；无元数据时预扣 15 秒，完成后按上游实际用量结算。",
+        en: "Reference video unit price",
+        zh: "参考视频单价",
       },
     },
   },
@@ -451,11 +451,33 @@ export function buildContentRequest(ctx) {
   };
 }
 
+function normalizeH3ResolutionInputs(req) {
+  const request = Object.assign({}, req);
+  if (req.metadata && typeof req.metadata === "object" && !Array.isArray(req.metadata)) {
+    request.metadata = Object.assign({}, req.metadata);
+    const metaso = req.metadata.metaso;
+    if (metaso && typeof metaso === "object" && !Array.isArray(metaso)) {
+      request.metadata.metaso = Object.assign({}, metaso);
+    }
+  }
+  // Normalize only supplied, documented resolution inputs. Do not inject
+  // defaults, widen the enum or mutate the host-owned request and metadata.
+  for (const input of [request, objectValue(request.metadata), nestedMetasoMetadata(request)]) {
+    for (const key of ["resolution", "metaso_resolution"]) {
+      if (typeof input[key] !== "string") continue;
+      const value = trimmed(input[key]).toLowerCase();
+      const canonical = RESOLUTIONS.find(function (item) { return item.toLowerCase() === value; });
+      if (canonical) input[key] = canonical;
+    }
+  }
+  return request;
+}
+
 function decodeOpenAiVideo(ctx) {
   if (!ctx.body || (ctx.body.kind !== "json" && ctx.body.kind !== "multipart")) throw new Error("JSON or multipart body required");
   if (ctx.body.kind === "json") {
     if (!ctx.body.value || typeof ctx.body.value !== "object" || Array.isArray(ctx.body.value)) throw new Error("JSON object required");
-    const req = Object.assign({}, ctx.body.value, { model: ctx.model });
+    const req = normalizeH3ResolutionInputs(Object.assign({}, ctx.body.value, { model: ctx.model }));
     buildH3Body(req, []);
     return { kind: "submit", model: ctx.model, action: "text_to_video", requestBody: req };
   }
@@ -479,7 +501,7 @@ function decodeOpenAiVideo(ctx) {
     if (!FILE_FIELDS[file.field]) throw new Error("unexpected MiniMax-Meta file field: " + file.field);
   }
   if (req.seconds !== undefined) req.seconds = Number(req.seconds);
-  const body = Object.assign({}, req, { model: ctx.model });
+  const body = normalizeH3ResolutionInputs(Object.assign({}, req, { model: ctx.model }));
   buildH3Body(body, ctx.body.files || []);
   return { kind: "submit", model: ctx.model, action: "text_to_video", requestBody: body };
 }
@@ -525,8 +547,9 @@ export const protocols = {
           return mediaItem("image_url", "reference_image", image);
         });
       }
-      buildH3Body(requestBody, []);
-      return { kind: "submit", model: ctx.model, action: input.images.length ? "image_to_video" : "text_to_video", requestBody: requestBody };
+      const normalizedRequest = normalizeH3ResolutionInputs(requestBody);
+      buildH3Body(normalizedRequest, []);
+      return { kind: "submit", model: ctx.model, action: input.images.length ? "image_to_video" : "text_to_video", requestBody: normalizedRequest };
     },
     renderEvents: function (ctx, task, previousState) {
       const status = String(task.status || "UNKNOWN").toUpperCase();

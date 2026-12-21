@@ -3283,6 +3283,3029 @@
         "openai_video",
         "decodeRequest"
       ]
+    },
+    {
+      "name": "canonical JSON top 768p",
+      "hook": "protocols",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "body": {
+            "kind": "json",
+            "value": {
+              "model": "MiniMax-H3",
+              "prompt": "offline drama replay",
+              "seconds": 14,
+              "ratio": "9:16",
+              "aigc_watermark": false,
+              "content": [
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                }
+              ],
+              "resolution": "768p"
+            }
+          }
+        }
+      ],
+      "expected": {
+        "kind": "submit",
+        "model": "MiniMax-H3",
+        "action": "text_to_video",
+        "requestBody": {
+          "model": "MiniMax-H3",
+          "prompt": "offline drama replay",
+          "seconds": 14,
+          "ratio": "9:16",
+          "aigc_watermark": false,
+          "content": [
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            }
+          ],
+          "resolution": "768P"
+        }
+      },
+      "path": [
+        "openai_video",
+        "decodeRequest"
+      ]
+    },
+    {
+      "name": "canonical usage top 768p",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "baseUrl": "https://metaso.cn",
+          "apiKey": "offline-only",
+          "files": [],
+          "requestBody": {
+            "model": "MiniMax-H3",
+            "prompt": "offline drama replay",
+            "seconds": 14,
+            "ratio": "9:16",
+            "aigc_watermark": false,
+            "content": [
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              }
+            ],
+            "resolution": "768P"
+          }
+        }
+      ],
+      "expected": {
+        "seconds": 14,
+        "resolution": "768P",
+        "duration_band": "4-15s",
+        "input_images": 0,
+        "input_video_seconds": 0
+      }
+    },
+    {
+      "name": "canonical JSON metadata 768p",
+      "hook": "protocols",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "body": {
+            "kind": "json",
+            "value": {
+              "model": "MiniMax-H3",
+              "prompt": "offline drama replay",
+              "seconds": 14,
+              "ratio": "9:16",
+              "aigc_watermark": false,
+              "content": [
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                }
+              ],
+              "metadata": {
+                "resolution": "768p"
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "kind": "submit",
+        "model": "MiniMax-H3",
+        "action": "text_to_video",
+        "requestBody": {
+          "model": "MiniMax-H3",
+          "prompt": "offline drama replay",
+          "seconds": 14,
+          "ratio": "9:16",
+          "aigc_watermark": false,
+          "content": [
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            }
+          ],
+          "metadata": {
+            "resolution": "768P"
+          }
+        }
+      },
+      "path": [
+        "openai_video",
+        "decodeRequest"
+      ]
+    },
+    {
+      "name": "canonical usage metadata 768p",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "baseUrl": "https://metaso.cn",
+          "apiKey": "offline-only",
+          "files": [],
+          "requestBody": {
+            "model": "MiniMax-H3",
+            "prompt": "offline drama replay",
+            "seconds": 14,
+            "ratio": "9:16",
+            "aigc_watermark": false,
+            "content": [
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              }
+            ],
+            "metadata": {
+              "resolution": "768P"
+            }
+          }
+        }
+      ],
+      "expected": {
+        "seconds": 14,
+        "resolution": "768P",
+        "duration_band": "4-15s",
+        "input_images": 0,
+        "input_video_seconds": 0
+      }
+    },
+    {
+      "name": "canonical JSON metaso 768p",
+      "hook": "protocols",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "body": {
+            "kind": "json",
+            "value": {
+              "model": "MiniMax-H3",
+              "prompt": "offline drama replay",
+              "seconds": 14,
+              "ratio": "9:16",
+              "aigc_watermark": false,
+              "content": [
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                }
+              ],
+              "metadata": {
+                "metaso": {
+                  "resolution": "768p"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "kind": "submit",
+        "model": "MiniMax-H3",
+        "action": "text_to_video",
+        "requestBody": {
+          "model": "MiniMax-H3",
+          "prompt": "offline drama replay",
+          "seconds": 14,
+          "ratio": "9:16",
+          "aigc_watermark": false,
+          "content": [
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            }
+          ],
+          "metadata": {
+            "metaso": {
+              "resolution": "768P"
+            }
+          }
+        }
+      },
+      "path": [
+        "openai_video",
+        "decodeRequest"
+      ]
+    },
+    {
+      "name": "canonical usage metaso 768p",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "baseUrl": "https://metaso.cn",
+          "apiKey": "offline-only",
+          "files": [],
+          "requestBody": {
+            "model": "MiniMax-H3",
+            "prompt": "offline drama replay",
+            "seconds": 14,
+            "ratio": "9:16",
+            "aigc_watermark": false,
+            "content": [
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              }
+            ],
+            "metadata": {
+              "metaso": {
+                "resolution": "768P"
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "seconds": 14,
+        "resolution": "768P",
+        "duration_band": "4-15s",
+        "input_images": 0,
+        "input_video_seconds": 0
+      }
+    },
+    {
+      "name": "canonical JSON alias 768p",
+      "hook": "protocols",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "body": {
+            "kind": "json",
+            "value": {
+              "model": "MiniMax-H3",
+              "prompt": "offline drama replay",
+              "seconds": 14,
+              "ratio": "9:16",
+              "aigc_watermark": false,
+              "content": [
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                }
+              ],
+              "metaso_resolution": "768p"
+            }
+          }
+        }
+      ],
+      "expected": {
+        "kind": "submit",
+        "model": "MiniMax-H3",
+        "action": "text_to_video",
+        "requestBody": {
+          "model": "MiniMax-H3",
+          "prompt": "offline drama replay",
+          "seconds": 14,
+          "ratio": "9:16",
+          "aigc_watermark": false,
+          "content": [
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            }
+          ],
+          "metaso_resolution": "768P"
+        }
+      },
+      "path": [
+        "openai_video",
+        "decodeRequest"
+      ]
+    },
+    {
+      "name": "canonical usage alias 768p",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "baseUrl": "https://metaso.cn",
+          "apiKey": "offline-only",
+          "files": [],
+          "requestBody": {
+            "model": "MiniMax-H3",
+            "prompt": "offline drama replay",
+            "seconds": 14,
+            "ratio": "9:16",
+            "aigc_watermark": false,
+            "content": [
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              }
+            ],
+            "metaso_resolution": "768P"
+          }
+        }
+      ],
+      "expected": {
+        "seconds": 14,
+        "resolution": "768P",
+        "duration_band": "4-15s",
+        "input_images": 0,
+        "input_video_seconds": 0
+      }
+    },
+    {
+      "name": "canonical multipart 768p",
+      "hook": "protocols",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "body": {
+            "kind": "multipart",
+            "fields": {
+              "prompt": [
+                "offline"
+              ],
+              "seconds": [
+                "14"
+              ],
+              "resolution": [
+                "768p"
+              ],
+              "metadata": [
+                "{\"metaso\":{\"resolution\":\"768p\"}}"
+              ]
+            },
+            "files": []
+          }
+        }
+      ],
+      "expected": {
+        "kind": "submit",
+        "model": "MiniMax-H3",
+        "action": "text_to_video",
+        "requestBody": {
+          "prompt": "offline",
+          "seconds": 14,
+          "resolution": "768P",
+          "metadata": {
+            "metaso": {
+              "resolution": "768P"
+            }
+          },
+          "model": "MiniMax-H3"
+        }
+      },
+      "path": [
+        "openai_video",
+        "decodeRequest"
+      ]
+    },
+    {
+      "name": "canonical responses 768p",
+      "hook": "protocols",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "body": {
+            "kind": "json",
+            "value": {
+              "model": "MiniMax-H3",
+              "input": "offline",
+              "seconds": 14,
+              "resolution": "768p",
+              "metadata": {
+                "resolution": "768p",
+                "metaso": {
+                  "resolution": "768p"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "kind": "submit",
+        "model": "MiniMax-H3",
+        "action": "text_to_video",
+        "requestBody": {
+          "model": "MiniMax-H3",
+          "input": "offline",
+          "seconds": 14,
+          "resolution": "768P",
+          "metadata": {
+            "resolution": "768P",
+            "metaso": {
+              "resolution": "768P"
+            }
+          },
+          "prompt": "offline"
+        }
+      },
+      "path": [
+        "openai_responses",
+        "decodeRequest"
+      ]
+    },
+    {
+      "name": "canonical JSON top 2k",
+      "hook": "protocols",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "body": {
+            "kind": "json",
+            "value": {
+              "model": "MiniMax-H3",
+              "prompt": "offline drama replay",
+              "seconds": 14,
+              "ratio": "9:16",
+              "aigc_watermark": false,
+              "content": [
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                }
+              ],
+              "resolution": "2k"
+            }
+          }
+        }
+      ],
+      "expected": {
+        "kind": "submit",
+        "model": "MiniMax-H3",
+        "action": "text_to_video",
+        "requestBody": {
+          "model": "MiniMax-H3",
+          "prompt": "offline drama replay",
+          "seconds": 14,
+          "ratio": "9:16",
+          "aigc_watermark": false,
+          "content": [
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            }
+          ],
+          "resolution": "2K"
+        }
+      },
+      "path": [
+        "openai_video",
+        "decodeRequest"
+      ]
+    },
+    {
+      "name": "canonical usage top 2k",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "baseUrl": "https://metaso.cn",
+          "apiKey": "offline-only",
+          "files": [],
+          "requestBody": {
+            "model": "MiniMax-H3",
+            "prompt": "offline drama replay",
+            "seconds": 14,
+            "ratio": "9:16",
+            "aigc_watermark": false,
+            "content": [
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              }
+            ],
+            "resolution": "2K"
+          }
+        }
+      ],
+      "expected": {
+        "seconds": 14,
+        "resolution": "2K",
+        "duration_band": "4-15s",
+        "input_images": 0,
+        "input_video_seconds": 0
+      }
+    },
+    {
+      "name": "canonical JSON metadata 2k",
+      "hook": "protocols",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "body": {
+            "kind": "json",
+            "value": {
+              "model": "MiniMax-H3",
+              "prompt": "offline drama replay",
+              "seconds": 14,
+              "ratio": "9:16",
+              "aigc_watermark": false,
+              "content": [
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                }
+              ],
+              "metadata": {
+                "resolution": "2k"
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "kind": "submit",
+        "model": "MiniMax-H3",
+        "action": "text_to_video",
+        "requestBody": {
+          "model": "MiniMax-H3",
+          "prompt": "offline drama replay",
+          "seconds": 14,
+          "ratio": "9:16",
+          "aigc_watermark": false,
+          "content": [
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            }
+          ],
+          "metadata": {
+            "resolution": "2K"
+          }
+        }
+      },
+      "path": [
+        "openai_video",
+        "decodeRequest"
+      ]
+    },
+    {
+      "name": "canonical usage metadata 2k",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "baseUrl": "https://metaso.cn",
+          "apiKey": "offline-only",
+          "files": [],
+          "requestBody": {
+            "model": "MiniMax-H3",
+            "prompt": "offline drama replay",
+            "seconds": 14,
+            "ratio": "9:16",
+            "aigc_watermark": false,
+            "content": [
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              }
+            ],
+            "metadata": {
+              "resolution": "2K"
+            }
+          }
+        }
+      ],
+      "expected": {
+        "seconds": 14,
+        "resolution": "2K",
+        "duration_band": "4-15s",
+        "input_images": 0,
+        "input_video_seconds": 0
+      }
+    },
+    {
+      "name": "canonical JSON metaso 2k",
+      "hook": "protocols",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "body": {
+            "kind": "json",
+            "value": {
+              "model": "MiniMax-H3",
+              "prompt": "offline drama replay",
+              "seconds": 14,
+              "ratio": "9:16",
+              "aigc_watermark": false,
+              "content": [
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                }
+              ],
+              "metadata": {
+                "metaso": {
+                  "resolution": "2k"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "kind": "submit",
+        "model": "MiniMax-H3",
+        "action": "text_to_video",
+        "requestBody": {
+          "model": "MiniMax-H3",
+          "prompt": "offline drama replay",
+          "seconds": 14,
+          "ratio": "9:16",
+          "aigc_watermark": false,
+          "content": [
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            }
+          ],
+          "metadata": {
+            "metaso": {
+              "resolution": "2K"
+            }
+          }
+        }
+      },
+      "path": [
+        "openai_video",
+        "decodeRequest"
+      ]
+    },
+    {
+      "name": "canonical usage metaso 2k",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "baseUrl": "https://metaso.cn",
+          "apiKey": "offline-only",
+          "files": [],
+          "requestBody": {
+            "model": "MiniMax-H3",
+            "prompt": "offline drama replay",
+            "seconds": 14,
+            "ratio": "9:16",
+            "aigc_watermark": false,
+            "content": [
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              }
+            ],
+            "metadata": {
+              "metaso": {
+                "resolution": "2K"
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "seconds": 14,
+        "resolution": "2K",
+        "duration_band": "4-15s",
+        "input_images": 0,
+        "input_video_seconds": 0
+      }
+    },
+    {
+      "name": "canonical JSON alias 2k",
+      "hook": "protocols",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "body": {
+            "kind": "json",
+            "value": {
+              "model": "MiniMax-H3",
+              "prompt": "offline drama replay",
+              "seconds": 14,
+              "ratio": "9:16",
+              "aigc_watermark": false,
+              "content": [
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                }
+              ],
+              "metaso_resolution": "2k"
+            }
+          }
+        }
+      ],
+      "expected": {
+        "kind": "submit",
+        "model": "MiniMax-H3",
+        "action": "text_to_video",
+        "requestBody": {
+          "model": "MiniMax-H3",
+          "prompt": "offline drama replay",
+          "seconds": 14,
+          "ratio": "9:16",
+          "aigc_watermark": false,
+          "content": [
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            }
+          ],
+          "metaso_resolution": "2K"
+        }
+      },
+      "path": [
+        "openai_video",
+        "decodeRequest"
+      ]
+    },
+    {
+      "name": "canonical usage alias 2k",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "baseUrl": "https://metaso.cn",
+          "apiKey": "offline-only",
+          "files": [],
+          "requestBody": {
+            "model": "MiniMax-H3",
+            "prompt": "offline drama replay",
+            "seconds": 14,
+            "ratio": "9:16",
+            "aigc_watermark": false,
+            "content": [
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              }
+            ],
+            "metaso_resolution": "2K"
+          }
+        }
+      ],
+      "expected": {
+        "seconds": 14,
+        "resolution": "2K",
+        "duration_band": "4-15s",
+        "input_images": 0,
+        "input_video_seconds": 0
+      }
+    },
+    {
+      "name": "canonical multipart 2k",
+      "hook": "protocols",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "body": {
+            "kind": "multipart",
+            "fields": {
+              "prompt": [
+                "offline"
+              ],
+              "seconds": [
+                "14"
+              ],
+              "resolution": [
+                "2k"
+              ],
+              "metadata": [
+                "{\"metaso\":{\"resolution\":\"2k\"}}"
+              ]
+            },
+            "files": []
+          }
+        }
+      ],
+      "expected": {
+        "kind": "submit",
+        "model": "MiniMax-H3",
+        "action": "text_to_video",
+        "requestBody": {
+          "prompt": "offline",
+          "seconds": 14,
+          "resolution": "2K",
+          "metadata": {
+            "metaso": {
+              "resolution": "2K"
+            }
+          },
+          "model": "MiniMax-H3"
+        }
+      },
+      "path": [
+        "openai_video",
+        "decodeRequest"
+      ]
+    },
+    {
+      "name": "canonical responses 2k",
+      "hook": "protocols",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "body": {
+            "kind": "json",
+            "value": {
+              "model": "MiniMax-H3",
+              "input": "offline",
+              "seconds": 14,
+              "resolution": "2k",
+              "metadata": {
+                "resolution": "2k",
+                "metaso": {
+                  "resolution": "2k"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "kind": "submit",
+        "model": "MiniMax-H3",
+        "action": "text_to_video",
+        "requestBody": {
+          "model": "MiniMax-H3",
+          "input": "offline",
+          "seconds": 14,
+          "resolution": "2K",
+          "metadata": {
+            "resolution": "2K",
+            "metaso": {
+              "resolution": "2K"
+            }
+          },
+          "prompt": "offline"
+        }
+      },
+      "path": [
+        "openai_responses",
+        "decodeRequest"
+      ]
+    },
+    {
+      "name": "canonical JSON top 480P",
+      "hook": "protocols",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "body": {
+            "kind": "json",
+            "value": {
+              "model": "MiniMax-H3",
+              "prompt": "offline drama replay",
+              "seconds": 14,
+              "ratio": "9:16",
+              "aigc_watermark": false,
+              "content": [
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                }
+              ],
+              "resolution": "480P"
+            }
+          }
+        }
+      ],
+      "expected": {
+        "kind": "submit",
+        "model": "MiniMax-H3",
+        "action": "text_to_video",
+        "requestBody": {
+          "model": "MiniMax-H3",
+          "prompt": "offline drama replay",
+          "seconds": 14,
+          "ratio": "9:16",
+          "aigc_watermark": false,
+          "content": [
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            }
+          ],
+          "resolution": "480p"
+        }
+      },
+      "path": [
+        "openai_video",
+        "decodeRequest"
+      ]
+    },
+    {
+      "name": "canonical usage top 480P",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "baseUrl": "https://metaso.cn",
+          "apiKey": "offline-only",
+          "files": [],
+          "requestBody": {
+            "model": "MiniMax-H3",
+            "prompt": "offline drama replay",
+            "seconds": 14,
+            "ratio": "9:16",
+            "aigc_watermark": false,
+            "content": [
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              }
+            ],
+            "resolution": "480p"
+          }
+        }
+      ],
+      "expected": {
+        "seconds": 14,
+        "resolution": "480p",
+        "duration_band": "4-15s",
+        "input_images": 0,
+        "input_video_seconds": 0
+      }
+    },
+    {
+      "name": "canonical JSON metadata 480P",
+      "hook": "protocols",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "body": {
+            "kind": "json",
+            "value": {
+              "model": "MiniMax-H3",
+              "prompt": "offline drama replay",
+              "seconds": 14,
+              "ratio": "9:16",
+              "aigc_watermark": false,
+              "content": [
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                }
+              ],
+              "metadata": {
+                "resolution": "480P"
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "kind": "submit",
+        "model": "MiniMax-H3",
+        "action": "text_to_video",
+        "requestBody": {
+          "model": "MiniMax-H3",
+          "prompt": "offline drama replay",
+          "seconds": 14,
+          "ratio": "9:16",
+          "aigc_watermark": false,
+          "content": [
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            }
+          ],
+          "metadata": {
+            "resolution": "480p"
+          }
+        }
+      },
+      "path": [
+        "openai_video",
+        "decodeRequest"
+      ]
+    },
+    {
+      "name": "canonical usage metadata 480P",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "baseUrl": "https://metaso.cn",
+          "apiKey": "offline-only",
+          "files": [],
+          "requestBody": {
+            "model": "MiniMax-H3",
+            "prompt": "offline drama replay",
+            "seconds": 14,
+            "ratio": "9:16",
+            "aigc_watermark": false,
+            "content": [
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              }
+            ],
+            "metadata": {
+              "resolution": "480p"
+            }
+          }
+        }
+      ],
+      "expected": {
+        "seconds": 14,
+        "resolution": "480p",
+        "duration_band": "4-15s",
+        "input_images": 0,
+        "input_video_seconds": 0
+      }
+    },
+    {
+      "name": "canonical JSON metaso 480P",
+      "hook": "protocols",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "body": {
+            "kind": "json",
+            "value": {
+              "model": "MiniMax-H3",
+              "prompt": "offline drama replay",
+              "seconds": 14,
+              "ratio": "9:16",
+              "aigc_watermark": false,
+              "content": [
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                }
+              ],
+              "metadata": {
+                "metaso": {
+                  "resolution": "480P"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "kind": "submit",
+        "model": "MiniMax-H3",
+        "action": "text_to_video",
+        "requestBody": {
+          "model": "MiniMax-H3",
+          "prompt": "offline drama replay",
+          "seconds": 14,
+          "ratio": "9:16",
+          "aigc_watermark": false,
+          "content": [
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            }
+          ],
+          "metadata": {
+            "metaso": {
+              "resolution": "480p"
+            }
+          }
+        }
+      },
+      "path": [
+        "openai_video",
+        "decodeRequest"
+      ]
+    },
+    {
+      "name": "canonical usage metaso 480P",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "baseUrl": "https://metaso.cn",
+          "apiKey": "offline-only",
+          "files": [],
+          "requestBody": {
+            "model": "MiniMax-H3",
+            "prompt": "offline drama replay",
+            "seconds": 14,
+            "ratio": "9:16",
+            "aigc_watermark": false,
+            "content": [
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              }
+            ],
+            "metadata": {
+              "metaso": {
+                "resolution": "480p"
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "seconds": 14,
+        "resolution": "480p",
+        "duration_band": "4-15s",
+        "input_images": 0,
+        "input_video_seconds": 0
+      }
+    },
+    {
+      "name": "canonical JSON alias 480P",
+      "hook": "protocols",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "body": {
+            "kind": "json",
+            "value": {
+              "model": "MiniMax-H3",
+              "prompt": "offline drama replay",
+              "seconds": 14,
+              "ratio": "9:16",
+              "aigc_watermark": false,
+              "content": [
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                }
+              ],
+              "metaso_resolution": "480P"
+            }
+          }
+        }
+      ],
+      "expected": {
+        "kind": "submit",
+        "model": "MiniMax-H3",
+        "action": "text_to_video",
+        "requestBody": {
+          "model": "MiniMax-H3",
+          "prompt": "offline drama replay",
+          "seconds": 14,
+          "ratio": "9:16",
+          "aigc_watermark": false,
+          "content": [
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            }
+          ],
+          "metaso_resolution": "480p"
+        }
+      },
+      "path": [
+        "openai_video",
+        "decodeRequest"
+      ]
+    },
+    {
+      "name": "canonical usage alias 480P",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "baseUrl": "https://metaso.cn",
+          "apiKey": "offline-only",
+          "files": [],
+          "requestBody": {
+            "model": "MiniMax-H3",
+            "prompt": "offline drama replay",
+            "seconds": 14,
+            "ratio": "9:16",
+            "aigc_watermark": false,
+            "content": [
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              }
+            ],
+            "metaso_resolution": "480p"
+          }
+        }
+      ],
+      "expected": {
+        "seconds": 14,
+        "resolution": "480p",
+        "duration_band": "4-15s",
+        "input_images": 0,
+        "input_video_seconds": 0
+      }
+    },
+    {
+      "name": "canonical multipart 480P",
+      "hook": "protocols",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "body": {
+            "kind": "multipart",
+            "fields": {
+              "prompt": [
+                "offline"
+              ],
+              "seconds": [
+                "14"
+              ],
+              "resolution": [
+                "480P"
+              ],
+              "metadata": [
+                "{\"metaso\":{\"resolution\":\"480P\"}}"
+              ]
+            },
+            "files": []
+          }
+        }
+      ],
+      "expected": {
+        "kind": "submit",
+        "model": "MiniMax-H3",
+        "action": "text_to_video",
+        "requestBody": {
+          "prompt": "offline",
+          "seconds": 14,
+          "resolution": "480p",
+          "metadata": {
+            "metaso": {
+              "resolution": "480p"
+            }
+          },
+          "model": "MiniMax-H3"
+        }
+      },
+      "path": [
+        "openai_video",
+        "decodeRequest"
+      ]
+    },
+    {
+      "name": "canonical responses 480P",
+      "hook": "protocols",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "body": {
+            "kind": "json",
+            "value": {
+              "model": "MiniMax-H3",
+              "input": "offline",
+              "seconds": 14,
+              "resolution": "480P",
+              "metadata": {
+                "resolution": "480P",
+                "metaso": {
+                  "resolution": "480P"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "kind": "submit",
+        "model": "MiniMax-H3",
+        "action": "text_to_video",
+        "requestBody": {
+          "model": "MiniMax-H3",
+          "input": "offline",
+          "seconds": 14,
+          "resolution": "480p",
+          "metadata": {
+            "resolution": "480p",
+            "metaso": {
+              "resolution": "480p"
+            }
+          },
+          "prompt": "offline"
+        }
+      },
+      "path": [
+        "openai_responses",
+        "decodeRequest"
+      ]
+    },
+    {
+      "name": "canonical JSON top 1080P",
+      "hook": "protocols",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "body": {
+            "kind": "json",
+            "value": {
+              "model": "MiniMax-H3",
+              "prompt": "offline drama replay",
+              "seconds": 14,
+              "ratio": "9:16",
+              "aigc_watermark": false,
+              "content": [
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                }
+              ],
+              "resolution": "1080P"
+            }
+          }
+        }
+      ],
+      "expected": {
+        "kind": "submit",
+        "model": "MiniMax-H3",
+        "action": "text_to_video",
+        "requestBody": {
+          "model": "MiniMax-H3",
+          "prompt": "offline drama replay",
+          "seconds": 14,
+          "ratio": "9:16",
+          "aigc_watermark": false,
+          "content": [
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            }
+          ],
+          "resolution": "1080p"
+        }
+      },
+      "path": [
+        "openai_video",
+        "decodeRequest"
+      ]
+    },
+    {
+      "name": "canonical usage top 1080P",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "baseUrl": "https://metaso.cn",
+          "apiKey": "offline-only",
+          "files": [],
+          "requestBody": {
+            "model": "MiniMax-H3",
+            "prompt": "offline drama replay",
+            "seconds": 14,
+            "ratio": "9:16",
+            "aigc_watermark": false,
+            "content": [
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              }
+            ],
+            "resolution": "1080p"
+          }
+        }
+      ],
+      "expected": {
+        "seconds": 14,
+        "resolution": "1080p",
+        "duration_band": "4-15s",
+        "input_images": 0,
+        "input_video_seconds": 0
+      }
+    },
+    {
+      "name": "canonical JSON metadata 1080P",
+      "hook": "protocols",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "body": {
+            "kind": "json",
+            "value": {
+              "model": "MiniMax-H3",
+              "prompt": "offline drama replay",
+              "seconds": 14,
+              "ratio": "9:16",
+              "aigc_watermark": false,
+              "content": [
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                }
+              ],
+              "metadata": {
+                "resolution": "1080P"
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "kind": "submit",
+        "model": "MiniMax-H3",
+        "action": "text_to_video",
+        "requestBody": {
+          "model": "MiniMax-H3",
+          "prompt": "offline drama replay",
+          "seconds": 14,
+          "ratio": "9:16",
+          "aigc_watermark": false,
+          "content": [
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            }
+          ],
+          "metadata": {
+            "resolution": "1080p"
+          }
+        }
+      },
+      "path": [
+        "openai_video",
+        "decodeRequest"
+      ]
+    },
+    {
+      "name": "canonical usage metadata 1080P",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "baseUrl": "https://metaso.cn",
+          "apiKey": "offline-only",
+          "files": [],
+          "requestBody": {
+            "model": "MiniMax-H3",
+            "prompt": "offline drama replay",
+            "seconds": 14,
+            "ratio": "9:16",
+            "aigc_watermark": false,
+            "content": [
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              }
+            ],
+            "metadata": {
+              "resolution": "1080p"
+            }
+          }
+        }
+      ],
+      "expected": {
+        "seconds": 14,
+        "resolution": "1080p",
+        "duration_band": "4-15s",
+        "input_images": 0,
+        "input_video_seconds": 0
+      }
+    },
+    {
+      "name": "canonical JSON metaso 1080P",
+      "hook": "protocols",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "body": {
+            "kind": "json",
+            "value": {
+              "model": "MiniMax-H3",
+              "prompt": "offline drama replay",
+              "seconds": 14,
+              "ratio": "9:16",
+              "aigc_watermark": false,
+              "content": [
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                }
+              ],
+              "metadata": {
+                "metaso": {
+                  "resolution": "1080P"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "kind": "submit",
+        "model": "MiniMax-H3",
+        "action": "text_to_video",
+        "requestBody": {
+          "model": "MiniMax-H3",
+          "prompt": "offline drama replay",
+          "seconds": 14,
+          "ratio": "9:16",
+          "aigc_watermark": false,
+          "content": [
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            }
+          ],
+          "metadata": {
+            "metaso": {
+              "resolution": "1080p"
+            }
+          }
+        }
+      },
+      "path": [
+        "openai_video",
+        "decodeRequest"
+      ]
+    },
+    {
+      "name": "canonical usage metaso 1080P",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "baseUrl": "https://metaso.cn",
+          "apiKey": "offline-only",
+          "files": [],
+          "requestBody": {
+            "model": "MiniMax-H3",
+            "prompt": "offline drama replay",
+            "seconds": 14,
+            "ratio": "9:16",
+            "aigc_watermark": false,
+            "content": [
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              }
+            ],
+            "metadata": {
+              "metaso": {
+                "resolution": "1080p"
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "seconds": 14,
+        "resolution": "1080p",
+        "duration_band": "4-15s",
+        "input_images": 0,
+        "input_video_seconds": 0
+      }
+    },
+    {
+      "name": "canonical JSON alias 1080P",
+      "hook": "protocols",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "body": {
+            "kind": "json",
+            "value": {
+              "model": "MiniMax-H3",
+              "prompt": "offline drama replay",
+              "seconds": 14,
+              "ratio": "9:16",
+              "aigc_watermark": false,
+              "content": [
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                },
+                {
+                  "type": "image_url",
+                  "role": "reference_image",
+                  "image_url": {
+                    "url": "https://cdn.example/image.png"
+                  }
+                }
+              ],
+              "metaso_resolution": "1080P"
+            }
+          }
+        }
+      ],
+      "expected": {
+        "kind": "submit",
+        "model": "MiniMax-H3",
+        "action": "text_to_video",
+        "requestBody": {
+          "model": "MiniMax-H3",
+          "prompt": "offline drama replay",
+          "seconds": 14,
+          "ratio": "9:16",
+          "aigc_watermark": false,
+          "content": [
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            },
+            {
+              "type": "image_url",
+              "role": "reference_image",
+              "image_url": {
+                "url": "https://cdn.example/image.png"
+              }
+            }
+          ],
+          "metaso_resolution": "1080p"
+        }
+      },
+      "path": [
+        "openai_video",
+        "decodeRequest"
+      ]
+    },
+    {
+      "name": "canonical usage alias 1080P",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "baseUrl": "https://metaso.cn",
+          "apiKey": "offline-only",
+          "files": [],
+          "requestBody": {
+            "model": "MiniMax-H3",
+            "prompt": "offline drama replay",
+            "seconds": 14,
+            "ratio": "9:16",
+            "aigc_watermark": false,
+            "content": [
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              },
+              {
+                "type": "image_url",
+                "role": "reference_image",
+                "image_url": {
+                  "url": "https://cdn.example/image.png"
+                }
+              }
+            ],
+            "metaso_resolution": "1080p"
+          }
+        }
+      ],
+      "expected": {
+        "seconds": 14,
+        "resolution": "1080p",
+        "duration_band": "4-15s",
+        "input_images": 0,
+        "input_video_seconds": 0
+      }
+    },
+    {
+      "name": "canonical multipart 1080P",
+      "hook": "protocols",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "body": {
+            "kind": "multipart",
+            "fields": {
+              "prompt": [
+                "offline"
+              ],
+              "seconds": [
+                "14"
+              ],
+              "resolution": [
+                "1080P"
+              ],
+              "metadata": [
+                "{\"metaso\":{\"resolution\":\"1080P\"}}"
+              ]
+            },
+            "files": []
+          }
+        }
+      ],
+      "expected": {
+        "kind": "submit",
+        "model": "MiniMax-H3",
+        "action": "text_to_video",
+        "requestBody": {
+          "prompt": "offline",
+          "seconds": 14,
+          "resolution": "1080p",
+          "metadata": {
+            "metaso": {
+              "resolution": "1080p"
+            }
+          },
+          "model": "MiniMax-H3"
+        }
+      },
+      "path": [
+        "openai_video",
+        "decodeRequest"
+      ]
+    },
+    {
+      "name": "canonical responses 1080P",
+      "hook": "protocols",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "body": {
+            "kind": "json",
+            "value": {
+              "model": "MiniMax-H3",
+              "input": "offline",
+              "seconds": 14,
+              "resolution": "1080P",
+              "metadata": {
+                "resolution": "1080P",
+                "metaso": {
+                  "resolution": "1080P"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "kind": "submit",
+        "model": "MiniMax-H3",
+        "action": "text_to_video",
+        "requestBody": {
+          "model": "MiniMax-H3",
+          "input": "offline",
+          "seconds": 14,
+          "resolution": "1080p",
+          "metadata": {
+            "resolution": "1080p",
+            "metaso": {
+              "resolution": "1080p"
+            }
+          },
+          "prompt": "offline"
+        }
+      },
+      "path": [
+        "openai_responses",
+        "decodeRequest"
+      ]
+    },
+    {
+      "name": "missing resolution stays missing openai_video",
+      "hook": "protocols",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "body": {
+            "kind": "json",
+            "value": {
+              "model": "MiniMax-H3",
+              "prompt": "offline",
+              "input": "offline",
+              "seconds": 14
+            }
+          }
+        }
+      ],
+      "expected": {
+        "kind": "submit",
+        "model": "MiniMax-H3",
+        "action": "text_to_video",
+        "requestBody": {
+          "model": "MiniMax-H3",
+          "prompt": "offline",
+          "input": "offline",
+          "seconds": 14
+        }
+      },
+      "path": [
+        "openai_video",
+        "decodeRequest"
+      ]
+    },
+    {
+      "name": "unknown enum is rejected openai_video",
+      "hook": "protocols",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "body": {
+            "kind": "json",
+            "value": {
+              "model": "MiniMax-H3",
+              "prompt": "offline",
+              "input": "offline",
+              "seconds": 14,
+              "resolution": "4K"
+            }
+          }
+        }
+      ],
+      "expectedError": "resolution must be 480p, 768P, 1080p or 2K",
+      "path": [
+        "openai_video",
+        "decodeRequest"
+      ]
+    },
+    {
+      "name": "missing resolution stays missing openai_responses",
+      "hook": "protocols",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "body": {
+            "kind": "json",
+            "value": {
+              "model": "MiniMax-H3",
+              "prompt": "offline",
+              "input": "offline",
+              "seconds": 14
+            }
+          }
+        }
+      ],
+      "expected": {
+        "kind": "submit",
+        "model": "MiniMax-H3",
+        "action": "text_to_video",
+        "requestBody": {
+          "model": "MiniMax-H3",
+          "prompt": "offline",
+          "input": "offline",
+          "seconds": 14,
+          "metadata": {}
+        }
+      },
+      "path": [
+        "openai_responses",
+        "decodeRequest"
+      ]
+    },
+    {
+      "name": "unknown enum is rejected openai_responses",
+      "hook": "protocols",
+      "args": [
+        {
+          "model": "MiniMax-H3",
+          "body": {
+            "kind": "json",
+            "value": {
+              "model": "MiniMax-H3",
+              "prompt": "offline",
+              "input": "offline",
+              "seconds": 14,
+              "resolution": "4K"
+            }
+          }
+        }
+      ],
+      "expectedError": "resolution must be 480p, 768P, 1080p or 2K",
+      "path": [
+        "openai_responses",
+        "decodeRequest"
+      ]
     }
   ]
 }

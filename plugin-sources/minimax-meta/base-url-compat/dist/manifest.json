@@ -1,15 +1,15 @@
 {
   "format": "minimax-meta-base-url-compat/v1",
   "key": "minimax-meta",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "upstreamVersion": "1.2.1",
   "upstreamSHA256": "6d2378921eaf7bb234938b7204f707cc00f2a27dfad97c1ee58eb660d2808eb5",
   "provenance": "Exact locally active 1.2.1 source, also matched the investigated production source; retained without modifying it",
   "inputs": {
     "upstream-1.2.1.plugin.js": "6d2378921eaf7bb234938b7204f707cc00f2a27dfad97c1ee58eb660d2808eb5",
-    "build.mjs": "778daecacb9c8dbd6512d04b08e763677e3b6b55f974624383157474b9893c58"
+    "build.mjs": "e6a34f12e6a967752a6f5830b34fdd2d7b845f47f41ba5793420165765a6c76e"
   },
   "file": "minimax-meta.plugin.js",
-  "sha256": "eef9e8e235410694ea5367f94145e94acb8d9110e59f1e71c3a9874c1583d69f",
-  "scope": "Only version identity and submit/query API Base normalization; input, usage, price, auth, result and download behavior stay unchanged"
+  "sha256": "03737dedd039602eb47d1a4fa30be277d6fa95d85ded21540096930c7199864c",
+  "scope": "API Base compatibility and canonical supplied resolution inputs before host usage validation on Video JSON/multipart and Responses; usage display labels aligned with API authoring rules; enum, quantities, prices, auth, results and downloads unchanged"
 }

@@ -13,6 +13,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/textproto"
+	"os"
 	"strings"
 	"testing"
 
@@ -418,6 +419,80 @@ export const protocols = {openai_responses:{decodeRequest:function(ctx){const b 
 export function buildSubmitRequest(ctx){const b = ctx.requestBody; return {url:ctx.baseUrl+"/submit",body:{model:b.model,state:b.state,questions:b.questions}}}
 export function parseSubmitResponse(){return {taskId:"one"}} export function buildQueryRequest(){return {}} export function parseTaskResult(){return {status:"SUCCESS"}}
 `
+
+func TestMetasoResolutionAliasesPassHostUsageValidation(t *testing.T) {
+	source, err := os.ReadFile("../../../../plugin-sources/minimax-meta/base-url-compat/dist/minimax-meta.plugin.js")
+	require.NoError(t, err)
+	plugin, err := pluginruntime.CompilePlugin(string(source), pluginruntime.Options{})
+	require.NoError(t, err)
+	for _, tc := range []struct {
+		name, protocol, kind, resolution, want string
+		metadata                               bool
+		invalid                                bool
+	}{
+		{name: "failed drama request", protocol: "openai_video", kind: "json", resolution: "768p", want: "768P"},
+		{name: "nested metadata", protocol: "openai_video", kind: "json", resolution: "768p", want: "768P", metadata: true},
+		{name: "multipart", protocol: "openai_video", kind: "multipart", resolution: "768p", want: "768P"},
+		{name: "responses", protocol: "openai_responses", kind: "json", resolution: "2k", want: "2K"},
+		{name: "unknown resolution remains invalid", protocol: "openai_video", kind: "json", resolution: "4K", invalid: true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			content := []any{}
+			for _, role := range []string{"first_frame", "reference_image", "reference_image", "last_frame"} {
+				content = append(content, map[string]any{"type": "image_url", "role": role, "image_url": map[string]any{"url": "https://media.example/fixture.png"}})
+			}
+			input := map[string]any{"model": "MiniMax-H3", "prompt": "Offline regression", "seconds": 14, "ratio": "9:16", "resolution": tc.resolution, "content": content, "aigc_watermark": false}
+			if tc.metadata {
+				delete(input, "resolution")
+				input["metadata"] = map[string]any{"metaso": map[string]any{"resolution": tc.resolution}}
+			}
+			if tc.protocol == "openai_responses" {
+				input["input"] = "Offline regression"
+			}
+			body := map[string]any{"kind": "json", "value": input}
+			if tc.kind == "multipart" {
+				metadata, err := common.Marshal(map[string]any{"metaso_content": content})
+				require.NoError(t, err)
+				body = map[string]any{"kind": "multipart", "fields": map[string]any{"prompt": []string{"Offline regression"}, "seconds": []string{"14"}, "ratio": []string{"9:16"}, "resolution": []string{tc.resolution}, "metadata": []string{string(metadata)}}, "files": []any{}}
+			}
+			before, err := common.Marshal(body)
+			require.NoError(t, err)
+			c, _ := gin.CreateTestContext(httptest.NewRecorder())
+			c.Request = httptest.NewRequest(http.MethodPost, "/v1/videos", nil)
+			c.Set(pluginruntime.ContextKeyPinnedEndpoint, pluginruntime.PinnedEndpoint{Plugin: plugin, Protocol: tc.protocol, Model: "MiniMax-H3"})
+			c.Set(pluginruntime.ContextKeyProtocolRequest, pluginruntime.ProtocolRequestContext{RouteRequestContext: pluginruntime.RouteRequestContext{Body: body}, Protocol: tc.protocol, Model: "MiniMax-H3"})
+			info := &relaycommon.RelayInfo{OriginModelName: "MiniMax-H3", ChannelMeta: &relaycommon.ChannelMeta{UpstreamModelName: "MiniMax-H3", ChannelBaseUrl: "https://metaso.cn", ApiKey: "fixture-only"}, TaskRelayInfo: &relaycommon.TaskRelayInfo{}}
+			adaptor := New(plugin)
+			adaptor.Init(info)
+			taskErr := adaptor.ValidateRequestAndSetAction(c, info)
+			if tc.invalid {
+				require.NotNil(t, taskErr)
+				assert.Equal(t, http.StatusBadRequest, taskErr.StatusCode)
+				return
+			}
+			require.Nil(t, taskErr)
+			request, err := adaptor.BuildRequestBody(c, info)
+			require.NoError(t, err)
+			var wire map[string]any
+			require.NoError(t, common.DecodeJson(request, &wire))
+			assert.Equal(t, tc.want, wire["resolution"])
+			assert.EqualValues(t, 14, wire["duration"])
+			assert.Equal(t, "9:16", wire["ratio"])
+			assert.Equal(t, content, wire["content"].([]any)[1:])
+			if tc.kind != "multipart" {
+				assert.Equal(t, false, wire["aigc_watermark"])
+			}
+			facts, err := adaptor.ExtractUsageFactsValidated(c, info)
+			require.NoError(t, err)
+			assert.Equal(t, tc.want, facts["resolution"])
+			assert.EqualValues(t, 14, facts["seconds"])
+			assert.EqualValues(t, 0, facts["input_images"])
+			after, err := common.Marshal(body)
+			require.NoError(t, err)
+			assert.JSONEq(t, string(before), string(after), "decoder must not mutate the original host request")
+		})
+	}
+}
 
 // A plugin declaring json-order@1 forwards the members in the order the client
 // sent them, through the final decode, the request body hooks receive and the

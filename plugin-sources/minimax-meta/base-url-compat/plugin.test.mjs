@@ -12,7 +12,11 @@ const plugin=load(read('dist/minimax-meta.plugin.js'));
 const plain=value=>JSON.parse(JSON.stringify(value));
 const manifest=JSON.parse(read('dist/manifest.json'));
 assert.equal(crypto.createHash('sha256').update(read('dist/minimax-meta.plugin.js')).digest('hex'),manifest.sha256);
-assert.deepEqual({...plain(plugin.meta),version:'1.2.1'},plain(before.meta));
+const oldMeta=plain(before.meta);
+const newMeta={...plain(plugin.meta),version:'1.2.1'};
+// Only display wording changes; quantities, units and enum spelling stay fixed.
+for(const meta of [oldMeta,newMeta])for(const schema of Object.values(meta.usageSchema))delete schema.description;
+assert.deepEqual(newMeta,oldMeta);
 assert.deepEqual(plain(plugin.meta.usageSchema.resolution.enum),['480p','768P','1080p','2K']);
 const cases=[];
 const add=(name,hook,args,expected,expectedError,path)=>cases.push({name,hook,args,...(expectedError?{expectedError}:{expected}),...(path?{path}:{})});
@@ -88,6 +92,50 @@ for(const method of ['GET','HEAD']){
   add('unchanged credentialless content '+method,'buildContentRequest',[content],plain(before.buildContentRequest(content)));
 }
 add('unchanged OpenAI decoder','protocols',[{model:'MiniMax-H3',body:{kind:'json',value:{model:'MiniMax-H3',prompt:'offline',seconds:5,resolution:'480p'}}}],plain(before.protocols.openai_video.decodeRequest({model:'MiniMax-H3',body:{kind:'json',value:{model:'MiniMax-H3',prompt:'offline',seconds:5,resolution:'480p'}}})),null,['openai_video','decodeRequest']);
+for(const [inputResolution,canonical] of [['768p','768P'],['2k','2K'],['480P','480p'],['1080P','1080p']]){
+  for(const location of ['top','metadata','metaso','alias']){
+    const value={model:'MiniMax-H3',prompt:'offline drama replay',seconds:14,ratio:'9:16',aigc_watermark:false,content:[image,image,image,image]};
+    if(location==='top')value.resolution=inputResolution;
+    if(location==='metadata')value.metadata={resolution:inputResolution};
+    if(location==='metaso')value.metadata={metaso:{resolution:inputResolution}};
+    if(location==='alias')value.metaso_resolution=inputResolution;
+    const input={model:'MiniMax-H3',body:{kind:'json',value}};
+    const expected=plain(before.protocols.openai_video.decodeRequest(input));
+    if(location==='top')expected.requestBody.resolution=canonical;
+    if(location==='metadata')expected.requestBody.metadata.resolution=canonical;
+    if(location==='metaso')expected.requestBody.metadata.metaso.resolution=canonical;
+    if(location==='alias')expected.requestBody.metaso_resolution=canonical;
+    const original=JSON.stringify(input);
+    assert.deepEqual(plain(plugin.protocols.openai_video.decodeRequest(input)),expected);
+    assert.equal(JSON.stringify(input),original,'decoder must preserve host-owned input');
+    add('canonical JSON '+location+' '+inputResolution,'protocols',[input],expected,null,['openai_video','decodeRequest']);
+    const context={model:'MiniMax-H3',baseUrl:'https://metaso.cn',apiKey:'offline-only',files:[],requestBody:expected.requestBody};
+    add('canonical usage '+location+' '+inputResolution,'extractUsage',[context],{seconds:14,resolution:canonical,duration_band:'4-15s',input_images:0,input_video_seconds:0});
+  }
+  for(const kind of ['multipart','responses']){
+    let input;
+    if(kind==='multipart')input={model:'MiniMax-H3',body:{kind:'multipart',fields:{prompt:['offline'],seconds:['14'],resolution:[inputResolution],metadata:[JSON.stringify({metaso:{resolution:inputResolution}})]},files:[]}};
+    else input={model:'MiniMax-H3',body:{kind:'json',value:{model:'MiniMax-H3',input:'offline',seconds:14,resolution:inputResolution,metadata:{resolution:inputResolution,metaso:{resolution:inputResolution}}}}};
+    const path=[kind==='responses'?'openai_responses':'openai_video','decodeRequest'];
+    const expected=plain(before.protocols[path[0]][path[1]](input));
+    expected.requestBody.resolution=canonical;
+    if(expected.requestBody.metadata.resolution)expected.requestBody.metadata.resolution=canonical;
+    expected.requestBody.metadata.metaso.resolution=canonical;
+    const original=JSON.stringify(input);
+    assert.deepEqual(plain(plugin.protocols[path[0]][path[1]](input)),expected);
+    assert.equal(JSON.stringify(input),original,'decoder must preserve nested metadata');
+    add('canonical '+kind+' '+inputResolution,'protocols',[input],expected,null,path);
+  }
+}
+for(const protocol of ['openai_video','openai_responses']){
+  const value={model:'MiniMax-H3',prompt:'offline',input:'offline',seconds:14};
+  const input={model:'MiniMax-H3',body:{kind:'json',value}};
+  const expected=plain(before.protocols[protocol].decodeRequest(input));
+  add('missing resolution stays missing '+protocol,'protocols',[input],expected,null,[protocol,'decodeRequest']);
+  const invalid={...value,resolution:'4K'};
+  const invalidInput={model:'MiniMax-H3',body:{kind:'json',value:invalid}};
+  add('unknown enum is rejected '+protocol,'protocols',[invalidInput],null,'resolution must be 480p, 768P, 1080p or 2K',[protocol,'decodeRequest']);
+}
 for(const entry of cases){
   let hook=plugin[entry.hook];
   for(const key of entry.path||[])hook=hook[key];
@@ -95,4 +143,4 @@ for(const entry of cases){
   else assert.deepEqual(plain(hook(...entry.args)),entry.expected,entry.name);
 }
 fs.writeFileSync(new URL('fixture.json',root),JSON.stringify({unixNow:1,cases},null,2)+'\n');
-console.log('MiniMax-Meta Base compatibility: '+cases.length+'/'+cases.length+' passed; provider calls: 0');
+console.log('MiniMax-Meta Base and resolution compatibility: '+cases.length+'/'+cases.length+' passed; provider calls: 0');
