@@ -391,6 +391,8 @@ export function ModelConfigurationDialog(props: {
     baseline && draft
       ? changes(baseline, draft).filter((row) => row.path !== 'revision')
       : []
+  const alreadyApplied =
+    savedBatchModels !== null && !changeRows.length && !removedModels.length
   const realChoices = savedTestChoices(
     baseline,
     (savedBatchModels ?? scopeModels).filter(
@@ -655,7 +657,7 @@ export function ModelConfigurationDialog(props: {
     }
   }
   async function save(): Promise<void> {
-    if (!draft || saving || saveLock.current) return
+    if (!draft || saving || saveLock.current || alreadyApplied) return
     if (catalog) {
       const issues = parameterConfigurationIssues(draft, catalog, scopeModels)
       if (issues.length) {
@@ -815,11 +817,13 @@ export function ModelConfigurationDialog(props: {
             {t('Back')}
           </Button>
           <Button
+            key={step === 4 ? 'save' : 'next'}
             onClick={(event) => {
-              if (event.detail > 1) return
+              // Only guard navigation. Save has its own in-flight and applied guards.
+              if (step < 4 && event.detail > 1) return
               next()
             }}
-            disabled={!draft || saving}
+            disabled={!draft || saving || (step === 4 && alreadyApplied)}
           >
             {saving ? t('Saving...') : nextLabel}
           </Button>

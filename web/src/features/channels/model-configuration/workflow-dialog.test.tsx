@@ -1986,6 +1986,84 @@ describe('actual channel workflow dialog', () => {
       screen.getByRole('button', { name: 'Next: output type and functions' })
     ).toBeEnabled()
   })
+
+  it('does not publish when double clicking the last Next button', async () => {
+    mount()
+    await advanceToParameters()
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Next: model prices' })
+    )
+    await userEvent.dblClick(
+      screen.getByRole('button', { name: 'Next: check and save' })
+    )
+    expect(
+      screen.getByRole('button', { name: 'Save and apply to this channel' })
+    ).toBeEnabled()
+    expect(mocks.save).not.toHaveBeenCalled()
+  })
+
+  async function openSaveReview() {
+    mount()
+    await advanceToParameters()
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Next: model prices' })
+    )
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Next: check and save' })
+    )
+    return screen.getByRole('button', {
+      name: 'Save and apply to this channel',
+    })
+  }
+
+  it('accepts a rapid click after advancing to save and ignores repeats after success', async () => {
+    const save = await openSaveReview()
+    fireEvent.click(save, { detail: 2 })
+    await waitFor(() => expect(mocks.save).toHaveBeenCalledTimes(1))
+    await waitFor(() =>
+      expect(save).toHaveTextContent('Save and apply to this channel')
+    )
+    expect(save).toBeDisabled()
+    await userEvent.click(save)
+    expect(mocks.save).toHaveBeenCalledTimes(1)
+
+    await userEvent.click(screen.getByRole('button', { name: 'Back' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Back' }))
+    await userEvent.click(
+      screen.getAllByRole('checkbox', { name: /resolution: 1080p/ })[0]
+    )
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Next: model prices' })
+    )
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Next: check and save' })
+    )
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Save and apply to this channel' })
+    )
+    expect(mocks.save).toHaveBeenCalledTimes(2)
+    expect(mocks.save.mock.calls[1][1].revision).toBe(2)
+  })
+
+  it('blocks concurrent saves and enables retry after a failed save', async () => {
+    let rejectSave!: (reason: Error) => void
+    mocks.save.mockImplementationOnce(
+      () =>
+        new Promise((_, reject) => {
+          rejectSave = reject
+        })
+    )
+    const save = await openSaveReview()
+    fireEvent.click(save)
+    expect(save).toBeDisabled()
+    fireEvent.click(save)
+    expect(mocks.save).toHaveBeenCalledTimes(1)
+    rejectSave(new Error('save failed'))
+    await waitFor(() => expect(save).toBeEnabled())
+    await userEvent.click(save)
+    await waitFor(() => expect(mocks.save).toHaveBeenCalledTimes(2))
+  })
+
   it('uses the same allowed-value draft for input preview and save; repeated Save cannot publish twice', async () => {
     mount()
     await advanceToParameters()
