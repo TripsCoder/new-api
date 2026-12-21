@@ -33,6 +33,7 @@ import {
   configurationImpact,
   missingExisting,
   capabilityEnabled,
+  parameterCapabilityViews,
   VIDEO_CAPABILITY_VIEWS,
 } from './workflow'
 
@@ -316,6 +317,58 @@ describe('independent material configuration', () => {
       expect(doc.bindings.B).toEqual(original.bindings.B)
     }
   )
+  it.each([
+    [true, false, ['first_frame']],
+    [false, true, ['frames']],
+    [true, true, ['first_frame', 'frames']],
+    [false, false, []],
+  ] as const)(
+    'projects first=%s and pair=%s consistently for shared and individual parameters',
+    (firstFrameReference, lastFrame, expected) => {
+      const frameCatalog = structuredClone(catalog)
+      frameCatalog.models.A.modes.frames = {
+        required: [],
+        initiallyEnabled: true,
+      }
+      const doc = createSharedGroup(empty(), frameCatalog, ['A'], 'g')
+      doc.bindings.A.frames.capabilities = {
+        images: true,
+        videos: false,
+        audios: false,
+        firstFrameReference,
+        firstFrame: firstFrameReference || lastFrame,
+        lastFrame,
+      }
+      for (const scope of [
+        undefined,
+        { kind: 'video' as const, groupId: 'g' },
+      ]) {
+        const keys = parameterCapabilityViews(doc, ['A'], scope)
+        expect(
+          keys.filter((key) => key === 'first_frame' || key === 'frames')
+        ).toEqual(expected)
+      }
+    }
+  )
+  it('applies documented frame membership without exposing a required tail in first-frame view', () => {
+    const parameter = {
+      definition: {
+        'x-channel-parameter': { capabilities: [], requiredIn: ['frames'] },
+      },
+    }
+    expect(relevantParameter('start_image_url', 'first_frame', parameter)).toBe(
+      true
+    )
+    expect(
+      relevantParameter('end_image_url', 'first_frame', parameter, true)
+    ).toBe(false)
+    expect(relevantParameter('end_image_url', 'frames', parameter, true)).toBe(
+      true
+    )
+    expect(relevantParameter('start_image_url', 'text_video', parameter)).toBe(
+      false
+    )
+  })
   it('adds frame pairs to a legacy first-frame-only model and keeps both after reopening', () => {
     const frameCatalog = structuredClone(catalog)
     const model = frameCatalog.models.A
@@ -333,6 +386,8 @@ describe('independent material configuration', () => {
     original.bindings.A.frames.enabled = true
     expect(capabilityEnabled(original, ['A'], 'g', 'first_frame')).toBe(true)
     expect(capabilityEnabled(original, ['A'], 'g', 'frames')).toBe(false)
+    expect(parameterCapabilityViews(original, ['A'])).toContain('first_frame')
+    expect(parameterCapabilityViews(original, ['A'])).not.toContain('frames')
 
     const draft = applyIndependentCapability(
       original,

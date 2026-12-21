@@ -2454,6 +2454,99 @@ describe('actual channel workflow dialog', () => {
     ).not.toBeInTheDocument()
     expect(mocks.save).not.toHaveBeenCalled()
   })
+  it('preserves both frame views and their fields through individual edits, save and reopen', async () => {
+    const frameCatalog = structuredClone(catalog)
+    const model = frameCatalog.models.A
+    model.modes.frames = { required: [], initiallyEnabled: true }
+    for (const field of ['start_image_url', 'end_image_url']) {
+      model.parameters[field] = {
+        type: 'string',
+        'x-channel-parameter': { capabilities: ['frames'] },
+      }
+    }
+    const doc = createSharedGroup(baseline, frameCatalog, ['A'], 'frame')
+    const first = 'First-frame reference'
+    const pair = 'Use first and last frames'
+    async function choose(name: string, dialog?: HTMLElement) {
+      const scope = dialog ? within(dialog) : screen
+      await userEvent.click(
+        scope.getByRole('combobox', { name: 'Input capability' })
+      )
+      await userEvent.click(await screen.findByRole('option', { name }))
+    }
+    function checkFields(container: HTMLElement, paired: boolean) {
+      const fields = within(container)
+      expect(
+        fields.getByLabelText('Include parameter: start_image_url')
+      ).toBeChecked()
+      const tail = fields.queryByLabelText('Include parameter: end_image_url')
+      if (paired) expect(tail).toBeChecked()
+      else expect(tail).not.toBeInTheDocument()
+    }
+    async function open(configuration: Configuration) {
+      mocks.get.mockResolvedValueOnce({
+        pluginVersion: '2.1.0',
+        configuration,
+        catalog: frameCatalog,
+        versions: [],
+      })
+      const view = mount('A')
+      await userEvent.click(
+        await screen.findByRole('tab', { name: 'Edit configured models' })
+      )
+      const tab = screen.getByRole('tabpanel', {
+        name: 'Edit configured models',
+      })
+      await userEvent.click(within(tab).getByRole('checkbox', { name: 'A' }))
+      await advanceToParameters()
+      await choose(pair)
+      checkFields(screen.getByTestId('shared-parameter-fields'), true)
+      await choose(first)
+      checkFields(screen.getByTestId('shared-parameter-fields'), false)
+      await userEvent.click(
+        screen.getByRole('button', { name: 'A: Individual settings' })
+      )
+      const dialog = screen.getByRole('dialog', {
+        name: 'Individual model settings',
+      })
+      expect(
+        within(dialog).getByRole('combobox', { name: 'Input capability' })
+      ).toHaveTextContent(first)
+      checkFields(dialog, false)
+      await choose(pair, dialog)
+      checkFields(dialog, true)
+      await choose(first, dialog)
+      checkFields(dialog, false)
+      return { view, dialog }
+    }
+    const { view, dialog } = await open(doc)
+    await userEvent.click(
+      within(dialog).getByRole('checkbox', { name: /resolution: 1080p/ })
+    )
+    for (const name of [
+      'Apply individual settings',
+      'Next: model prices',
+      'Next: check and save',
+      'Save and apply to this channel',
+    ]) {
+      await userEvent.click(screen.getByRole('button', { name }))
+    }
+    expect(mocks.save).toHaveBeenCalledTimes(1)
+    const saved = await mocks.save.mock.results[0].value
+    expect(saved.bindings.A).not.toHaveProperty('first_frame')
+    expect(saved.bindings.A.frames.capabilities).toMatchObject({
+      firstFrameReference: true,
+      lastFrame: true,
+    })
+    view.unmount()
+    const reopened = await open(structuredClone(saved))
+    expect(
+      within(reopened.dialog).getByRole('checkbox', {
+        name: /resolution: 1080p/,
+      })
+    ).not.toBeChecked()
+  }, 30000)
+
   it('opens the current capability with newly applied shared parameters and keeps individual edits isolated', async () => {
     baseline.groups.original.modes.audio_ref.enabled = true
     mount('old')

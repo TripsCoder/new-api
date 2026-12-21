@@ -70,8 +70,12 @@ export function MappingPreview(props: {
   const names = parameterKeys({ ...props.mode, mapping: {} }).filter(
     (key) =>
       !props.capability ||
-      relevantParameter(key, props.capability, props.mode.parameters?.[key]) ||
-      requiredParameter(props.mode, key)
+      relevantParameter(
+        key,
+        props.capability,
+        props.mode.parameters?.[key],
+        requiredParameter(props.mode, key)
+      )
   )
   function target(key: string) {
     return (

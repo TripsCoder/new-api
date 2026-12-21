@@ -102,10 +102,8 @@ import { UnconfirmedInterfaces } from './unconfirmed-interface'
 import {
   missingExisting,
   effectiveMode,
-  VIDEO_CAPABILITY_VIEWS,
   capabilityMode,
-  capabilityEnabled,
-  IMAGE_MODES,
+  parameterCapabilityViews,
 } from './workflow'
 import {
   MissingModels,
@@ -319,18 +317,9 @@ export function ModelConfigurationDialog(props: {
         linked[0] ??
         scopeModels[0] ??
         '')
-  const viewKeys = (
-    kind === 'image' ? IMAGE_MODES : VIDEO_CAPABILITY_VIEWS
-  ).filter(
-    (key) =>
-      capabilityEnabled(
-        draft ?? ({ groups: {}, bindings: {} } as Configuration),
-        typeSelected,
-        groupId,
-        key
-      ) &&
-      typeSelected.some((name) => draft?.bindings[name]?.[capabilityMode(key)])
-  )
+  const viewKeys = draft
+    ? parameterCapabilityViews(draft, typeSelected, { kind, groupId })
+    : []
   const testKey = `${testModel}|${capabilityKey || modeKey}`
   const example: Record<string, unknown> = {
     model: testModel,
@@ -744,13 +733,11 @@ export function ModelConfigurationDialog(props: {
       return
     }
     if (step === 1) {
-      const keys = kind === 'image' ? IMAGE_MODES : VIDEO_CAPABILITY_VIEWS
-      if (!keys.some((key) => group?.modes[capabilityMode(key)]?.enabled)) {
+      const active = viewKeys[0]
+      if (!active) {
         toast.error(t('Enable at least one generation mode'))
         return
       }
-      const active =
-        keys.find((key) => group?.modes[capabilityMode(key)]?.enabled) ?? ''
       setAllParameters(true)
       setCapabilityKey(active)
       setModeKey(capabilityMode(active))
@@ -2190,7 +2177,7 @@ export function ModelConfigurationDialog(props: {
             model={editingModel}
             document={draft}
             catalog={catalog}
-            initialModeKey={allParameters ? 'all' : modeKey}
+            initialModeKey={allParameters ? 'all' : capabilityKey}
             initialKind={kind}
             onCancel={() => setEditingModel(null)}
             onApply={(next) => {

@@ -57,7 +57,12 @@ import {
   type Binding,
 } from './types'
 import { UnconfirmedInterfaces } from './unconfirmed-interface'
-import { applyIndividualFields, effectiveMode } from './workflow'
+import {
+  applyIndividualFields,
+  capabilityMode,
+  effectiveMode,
+  parameterCapabilityViews,
+} from './workflow'
 
 export function IndividualModelDialog(props: {
   model: string
@@ -93,18 +98,18 @@ export function IndividualModelDialog(props: {
     }
     return next
   })
-  const [modeKey, setModeKey] = useState(
-    () =>
-      (props.initialModeKey &&
-      working.bindings[props.model]?.[props.initialModeKey]
-        ? props.initialModeKey
-        : undefined) ??
-      Object.keys(working.bindings[props.model] ?? {}).find(
-        (key) => effectiveMode(working, props.model, key)?.enabled
-      ) ??
-      Object.keys(working.bindings[props.model] ?? {})[0] ??
-      ''
-  )
+  const viewKeys = parameterCapabilityViews(working, [props.model])
+  const [selectedView, setSelectedView] = useState(props.initialModeKey)
+  const capabilityKey =
+    selectedView && viewKeys.includes(selectedView)
+      ? selectedView
+      : (viewKeys.find(
+          (key) =>
+            effectiveMode(working, props.model, capabilityMode(key))?.enabled
+        ) ??
+        viewKeys[0] ??
+        '')
+  const modeKey = capabilityMode(capabilityKey)
   const [editor, setEditor] = useState<'fields' | 'json'>('fields')
   const [allParameters, setAllParameters] = useState(
     props.initialModeKey === 'all'
@@ -283,12 +288,12 @@ export function IndividualModelDialog(props: {
         </Alert>
       )}
       <Select
-        value={allParameters ? 'all' : modeKey}
+        value={allParameters ? 'all' : capabilityKey}
         onValueChange={(value) => {
           try {
             if (editor === 'json') setWorking(fromJSON())
             setAllParameters(value === 'all')
-            if (value !== 'all') setModeKey(String(value))
+            if (value !== 'all') setSelectedView(String(value))
             setEditor('fields')
             setError('')
           } catch (error) {
@@ -301,20 +306,18 @@ export function IndividualModelDialog(props: {
             {t(
               allParameters
                 ? 'All selected functions'
-                : (MODE_LABELS[modeKey] ?? modeKey)
+                : (MODE_LABELS[capabilityKey] ?? capabilityKey)
             )}
           </SelectValue>
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
             <SelectItem value='all'>{t('All selected functions')}</SelectItem>
-            {Object.keys(working.bindings[props.model] ?? {})
-              .filter((key) => key !== 'mixed_ref')
-              .map((key) => (
-                <SelectItem key={key} value={key}>
-                  {t(MODE_LABELS[key] ?? key)}
-                </SelectItem>
-              ))}
+            {viewKeys.map((key) => (
+              <SelectItem key={key} value={key}>
+                {t(MODE_LABELS[key] ?? key)}
+              </SelectItem>
+            ))}
           </SelectGroup>
         </SelectContent>
       </Select>
@@ -370,7 +373,7 @@ export function IndividualModelDialog(props: {
                   : []
             )
           )}
-          capability={allParameters ? undefined : modeKey}
+          capability={allParameters ? undefined : capabilityKey}
           advanced
           overrides={overrides}
           onClearOverride={clear}

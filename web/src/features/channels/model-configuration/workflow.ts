@@ -17,6 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import {
+  capabilityMode,
   clone,
   merge,
   modeFromDocument,
@@ -24,7 +25,7 @@ import {
 } from './configuration'
 import type { Catalog, Configuration, Mode, ReferenceInput } from './types'
 
-export { relevantParameter } from './configuration'
+export { capabilityMode, relevantParameter } from './configuration'
 
 export const IMAGE_MODES = ['text_image', 'edit_image']
 export const VIDEO_MODES = [
@@ -303,16 +304,41 @@ export function documentedReferenceSupport(
   return false
 }
 
+const FRAME_VIEWS = ['first_frame', 'frames']
 export const VIDEO_CAPABILITY_VIEWS = [
   'text_video',
-  'first_frame',
-  'frames',
+  ...FRAME_VIEWS,
   'image_video',
   'video_ref',
   'audio_ref',
 ]
-export function capabilityMode(key: string): string {
-  return key === 'first_frame' ? 'frames' : key
+
+// A frame binding can expose two parameter views, but edits always target
+// the same protocol. Individual settings may span several shared groups.
+export function parameterCapabilityViews(
+  document: Configuration,
+  models: string[],
+  scope?: { kind: 'image' | 'video'; groupId: string }
+): string[] {
+  let candidates: string[]
+  if (scope) {
+    candidates = scope.kind === 'image' ? IMAGE_MODES : VIDEO_CAPABILITY_VIEWS
+  } else {
+    candidates = Object.keys(document.bindings[models[0]] ?? {}).flatMap(
+      (key) => (key === 'frames' ? FRAME_VIEWS : [key])
+    )
+  }
+  return candidates.filter((key) => {
+    const mode = capabilityMode(key)
+    if (mode === 'mixed_ref') return false
+    return models.some((name) => {
+      const binding = document.bindings[name]?.[mode]
+      if (!binding || (scope && binding.groupId !== scope.groupId)) return false
+      // Keep non-frame individual overrides editable even for inactive modes.
+      if (!scope && mode !== 'frames') return true
+      return capabilityEnabled(document, [name], binding.groupId, key)
+    })
+  })
 }
 
 function frameChoices(mode: Mode | undefined): {

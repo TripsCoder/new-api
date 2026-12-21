@@ -149,11 +149,24 @@ export function parameterDefinition(
   }
   return parameter
 }
+export function capabilityMode(key: string): string {
+  return key === 'first_frame' ? 'frames' : key
+}
+
+function isTailFrameField(key: string): boolean {
+  return ['end_image_url', 'last_frame', 'first_last_frame'].includes(
+    key.toLowerCase()
+  )
+}
+
 export function relevantParameter(
   key: string,
   capability: string,
-  parameter?: { definition?: unknown }
+  parameter?: { definition?: unknown },
+  required = false
 ): boolean {
+  if (capability === 'first_frame' && isTailFrameField(key)) return false
+  if (required) return true
   const membership = isObject(parameter?.definition)
     ? parameter.definition['x-channel-parameter']
     : undefined
@@ -161,10 +174,14 @@ export function relevantParameter(
     const requiredIn = Array.isArray(membership.requiredIn)
       ? membership.requiredIn
       : []
+    const mode = capabilityMode(capability)
     return (
       membership.capabilities.includes('base') ||
-      membership.capabilities.includes(capability) ||
-      requiredIn.includes(capability)
+      membership.capabilities.includes(mode) ||
+      requiredIn.includes(mode) ||
+      (mode !== capability &&
+        (membership.capabilities.includes(capability) ||
+          requiredIn.includes(capability)))
     )
   }
   const lower = key.toLowerCase()
@@ -196,17 +213,14 @@ export function relevantParameter(
     'extra_audios',
     'audio_durations',
   ].includes(lower)
-  const frame = [
-    'start_image_url',
-    'end_image_url',
-    'first_frame',
-    'last_frame',
-    'first_last_frame',
-  ].includes(lower)
+  const frame =
+    lower === 'start_image_url' ||
+    lower === 'first_frame' ||
+    isTailFrameField(lower)
   if (!image && !video && !audio && !frame) return true
   if (capability === 'text_image' || capability === 'text_video') return false
   if (capability === 'first_frame') {
-    return (image || frame) && !/last|end_image/.test(lower)
+    return image || frame
   }
   if (capability === 'frames') return image || frame
   if (capability === 'image_video' || capability === 'edit_image') {
