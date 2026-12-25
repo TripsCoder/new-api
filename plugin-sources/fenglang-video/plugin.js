@@ -151,7 +151,7 @@ export function extractUsage(ctx) {
   // Preserve omission instead of inventing a supplier default or a free tier.
   // Unknown account models retain their existing seconds-only usage contract
   // for unreviewed labels; do not invent a tier or reject a seconds-only price.
-  const resolutions=resolutionAliasModels.has(model)?meta.usageSchema.resolution.enum:Object.values(meta.parameterInterfaces[interfaceID].modelRules).flatMap(rule=>rule.parameters.resolution.enum);
+  const resolutions=resolutionAliasModels.has(model)?meta.usageSchema.resolution.enum:Object.entries(meta.parameterInterfaces[interfaceID].modelRules).filter(([name])=>!resolutionAliasModels.has(name)).flatMap(([,rule])=>rule.parameters.resolution.enum);
   const resolution=resolutions.includes(input.resolution)?input.resolution:undefined;
   return {request_count:1,seconds:input.seconds,...(resolution===undefined?{}:{resolution})};
 }

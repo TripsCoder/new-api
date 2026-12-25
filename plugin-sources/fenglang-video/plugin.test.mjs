@@ -13,6 +13,18 @@ const descriptor=body=>({url:'https://supplier.example/open/v1/videos',method:'P
 const cases=[];
 const add=(name,hook,args,expected,expectedError,path)=>cases.push({name,hook,args,...(path?{path}:{}),...(expectedError?{expectedError}:{expected})});
 const image='https://media.example/a.png?sig=a%2Fb%2B';
+for (const [model, tiers, counts] of [
+  ['seedance-2.6', ['720p','1080p','4k'], [30,10,10]],
+  ['seedance-2.6-flash', ['720p','1080p'], [10,5,5]],
+]) {
+  const rule=plugin.meta.parameterInterfaces[id].modelRules[model];
+  assert.ok(rule, 'missing documented model '+model);
+  assert.deepEqual(Array.from(rule.parameters.resolution.enum), tiers);
+  assert.deepEqual([rule.parameters.images,rule.parameters.videos,rule.parameters.audios].map(p=>p.definition.maxItems), counts);
+  assert.equal(rule.parameters.seconds.minimum, 4);
+  assert.equal(rule.parameters.seconds.maximum, 30);
+  assert.equal(rule.parameters.resolution.source.readAt, '2026-12-21');
+}
 add('no example defaults forwarded','buildSubmitRequest',[ctx()],descriptor({}));
 add('false and zero survive','buildSubmitRequest',[ctx({seconds:'5',generate_audio:false,watermark:false,seed:0,resolution:'720p',aspect_ratio:'16:9',output_format:'mov'})],descriptor({seconds:5,generate_audio:false,watermark:false,seed:0,resolution:'720p',aspect_ratio:'16:9',output_format:'mov'}));
 add('i2v has independent first frame','buildSubmitRequest',[ctx({input_reference:image,seconds:4})],descriptor({mode:'i2v',input_reference:image,seconds:4}));

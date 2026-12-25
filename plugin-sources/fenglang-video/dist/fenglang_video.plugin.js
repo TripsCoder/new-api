@@ -3,7 +3,7 @@ export const meta = {
   "apiVersion": 1,
   "key": "fenglang_video",
   "name": "风浪云视频",
-  "version": "2.1.6",
+  "version": "2.1.7",
   "author": {
     "name": "TripsCoder"
   },
@@ -486,6 +486,1002 @@ export const meta = {
         }
       },
       "modelRules": {
+        "seedance-2.6": {
+          "parameters": {
+            "model": {
+              "type": "string",
+              "required": true,
+              "description": "账号实际可用模型",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "账号实际可用模型",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "model"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "prompt": {
+              "type": "string",
+              "required": true,
+              "description": "视频提示词",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "视频提示词",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "prompt"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "minLength": 1
+              }
+            },
+            "mode": {
+              "type": "string",
+              "required": false,
+              "description": "上游生成模式",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "上游生成模式",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "mode"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "enum": [
+                  "t2v",
+                  "i2v",
+                  "firstlast",
+                  "reference"
+                ]
+              }
+            },
+            "seconds": {
+              "type": "integer",
+              "required": false,
+              "description": "视频时长",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "integer",
+                "description": "视频时长",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "seconds",
+                    "duration"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "minimum": 4,
+                "maximum": 30
+              },
+              "minimum": 4,
+              "maximum": 30
+            },
+            "resolution": {
+              "type": "string",
+              "required": false,
+              "description": "分辨率，按模型文档确认",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "分辨率，按模型文档确认",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "resolution"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "enum": [
+                  "720p",
+                  "1080p",
+                  "4k"
+                ]
+              },
+              "enum": [
+                "720p",
+                "1080p",
+                "4k"
+              ]
+            },
+            "aspect_ratio": {
+              "type": "string",
+              "required": false,
+              "description": "画面比例",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "画面比例",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "aspect_ratio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "generate_audio": {
+              "type": "boolean",
+              "required": false,
+              "description": "生成音频",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "boolean",
+                "description": "生成音频",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "generate_audio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "watermark": {
+              "type": "boolean",
+              "required": false,
+              "description": "添加水印",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "boolean",
+                "description": "添加水印",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "watermark"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "seed": {
+              "type": "integer",
+              "required": false,
+              "description": "随机种子",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "integer",
+                "description": "随机种子",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "seed"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "minimum": -1,
+                "maximum": 9007199254740991
+              }
+            },
+            "output_format": {
+              "type": "string",
+              "required": false,
+              "description": "输出格式",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "输出格式",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "output_format"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "enum": [
+                  "mp4",
+                  "mov"
+                ]
+              }
+            },
+            "start_image_url": {
+              "type": "string",
+              "required": false,
+              "description": "首帧 HTTPS URL",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "首帧 HTTPS URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "input_reference"
+                  ],
+                  "capabilities": [
+                    "image_video",
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "format": "uri"
+              }
+            },
+            "end_image_url": {
+              "type": "string",
+              "required": false,
+              "description": "尾帧 HTTPS URL",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "尾帧 HTTPS URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "last_frame"
+                  ],
+                  "capabilities": [
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "format": "uri"
+              }
+            },
+            "images": {
+              "type": "array",
+              "required": false,
+              "description": "公网 HTTPS 素材 URL 数组",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "array",
+                "description": "公网 HTTPS 素材 URL 数组",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "reference_image_urls"
+                  ],
+                  "capabilities": [
+                    "image_video",
+                    "mixed_ref",
+                    "video_ref",
+                    "audio_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "maxItems": 30
+              }
+            },
+            "videos": {
+              "type": "array",
+              "required": false,
+              "description": "公网 HTTPS 素材 URL 数组",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "array",
+                "description": "公网 HTTPS 素材 URL 数组",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "reference_video_urls"
+                  ],
+                  "capabilities": [
+                    "video_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "maxItems": 10
+              }
+            },
+            "audios": {
+              "type": "array",
+              "required": false,
+              "description": "公网 HTTPS 素材 URL 数组",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "array",
+                "description": "公网 HTTPS 素材 URL 数组",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "reference_audio_urls"
+                  ],
+                  "capabilities": [
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "maxItems": 10
+              }
+            }
+          },
+          "unsupportedFields": [],
+          "source": {
+            "file": "evidence/models-20261221.js.txt",
+            "url": "https://fenglang.cloud/js/models.js",
+            "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+            "readAt": "2026-12-21",
+            "status": "public-documentation-resolution-aliases"
+          },
+          "id": "interface:86f3f84ab8539ca5",
+          "title": "风浪云创建视频任务",
+          "kind": "video",
+          "path": "/open/v1/videos",
+          "method": "POST",
+          "status": "documented-interface-not-account-verification",
+          "mapping": {
+            "model": "model",
+            "prompt": "prompt",
+            "mode": "mode",
+            "seconds": "seconds",
+            "resolution": "resolution",
+            "aspect_ratio": "aspect_ratio",
+            "generate_audio": "generate_audio",
+            "watermark": "watermark",
+            "seed": "seed",
+            "output_format": "output_format",
+            "start_image_url": "start_image_url",
+            "end_image_url": "end_image_url",
+            "images": "images",
+            "videos": "videos",
+            "audios": "audios"
+          },
+          "modes": {
+            "text_video": {
+              "required": []
+            },
+            "image_video": {
+              "required": []
+            },
+            "frames": {
+              "required": []
+            },
+            "video_ref": {
+              "required": []
+            },
+            "audio_ref": {
+              "required": []
+            },
+            "mixed_ref": {
+              "required": []
+            }
+          },
+          "capabilities": {
+            "multipleReferences": true
+          }
+        },
+        "seedance-2.6-flash": {
+          "parameters": {
+            "model": {
+              "type": "string",
+              "required": true,
+              "description": "账号实际可用模型",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "账号实际可用模型",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "model"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "prompt": {
+              "type": "string",
+              "required": true,
+              "description": "视频提示词",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "视频提示词",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "prompt"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "minLength": 1
+              }
+            },
+            "mode": {
+              "type": "string",
+              "required": false,
+              "description": "上游生成模式",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "上游生成模式",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "mode"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "enum": [
+                  "t2v",
+                  "i2v",
+                  "firstlast",
+                  "reference"
+                ]
+              }
+            },
+            "seconds": {
+              "type": "integer",
+              "required": false,
+              "description": "视频时长",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "integer",
+                "description": "视频时长",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "seconds",
+                    "duration"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "minimum": 4,
+                "maximum": 30
+              },
+              "minimum": 4,
+              "maximum": 30
+            },
+            "resolution": {
+              "type": "string",
+              "required": false,
+              "description": "分辨率，按模型文档确认",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "分辨率，按模型文档确认",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "resolution"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "enum": [
+                  "720p",
+                  "1080p"
+                ]
+              },
+              "enum": [
+                "720p",
+                "1080p"
+              ]
+            },
+            "aspect_ratio": {
+              "type": "string",
+              "required": false,
+              "description": "画面比例",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "画面比例",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "aspect_ratio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "generate_audio": {
+              "type": "boolean",
+              "required": false,
+              "description": "生成音频",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "boolean",
+                "description": "生成音频",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "generate_audio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "watermark": {
+              "type": "boolean",
+              "required": false,
+              "description": "添加水印",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "boolean",
+                "description": "添加水印",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "watermark"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "seed": {
+              "type": "integer",
+              "required": false,
+              "description": "随机种子",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "integer",
+                "description": "随机种子",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "seed"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "minimum": -1,
+                "maximum": 9007199254740991
+              }
+            },
+            "output_format": {
+              "type": "string",
+              "required": false,
+              "description": "输出格式",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "输出格式",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "output_format"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "enum": [
+                  "mp4",
+                  "mov"
+                ]
+              }
+            },
+            "start_image_url": {
+              "type": "string",
+              "required": false,
+              "description": "首帧 HTTPS URL",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "首帧 HTTPS URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "input_reference"
+                  ],
+                  "capabilities": [
+                    "image_video",
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "format": "uri"
+              }
+            },
+            "end_image_url": {
+              "type": "string",
+              "required": false,
+              "description": "尾帧 HTTPS URL",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "尾帧 HTTPS URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "last_frame"
+                  ],
+                  "capabilities": [
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "format": "uri"
+              }
+            },
+            "images": {
+              "type": "array",
+              "required": false,
+              "description": "公网 HTTPS 素材 URL 数组",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "array",
+                "description": "公网 HTTPS 素材 URL 数组",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "reference_image_urls"
+                  ],
+                  "capabilities": [
+                    "image_video",
+                    "mixed_ref",
+                    "video_ref",
+                    "audio_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "maxItems": 10
+              }
+            },
+            "videos": {
+              "type": "array",
+              "required": false,
+              "description": "公网 HTTPS 素材 URL 数组",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "array",
+                "description": "公网 HTTPS 素材 URL 数组",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "reference_video_urls"
+                  ],
+                  "capabilities": [
+                    "video_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "maxItems": 5
+              }
+            },
+            "audios": {
+              "type": "array",
+              "required": false,
+              "description": "公网 HTTPS 素材 URL 数组",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "array",
+                "description": "公网 HTTPS 素材 URL 数组",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "reference_audio_urls"
+                  ],
+                  "capabilities": [
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "maxItems": 5
+              }
+            }
+          },
+          "unsupportedFields": [],
+          "source": {
+            "file": "evidence/models-20261221.js.txt",
+            "url": "https://fenglang.cloud/js/models.js",
+            "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+            "readAt": "2026-12-21",
+            "status": "public-documentation-resolution-aliases"
+          },
+          "id": "interface:86f3f84ab8539ca5",
+          "title": "风浪云创建视频任务",
+          "kind": "video",
+          "path": "/open/v1/videos",
+          "method": "POST",
+          "status": "documented-interface-not-account-verification",
+          "mapping": {
+            "model": "model",
+            "prompt": "prompt",
+            "mode": "mode",
+            "seconds": "seconds",
+            "resolution": "resolution",
+            "aspect_ratio": "aspect_ratio",
+            "generate_audio": "generate_audio",
+            "watermark": "watermark",
+            "seed": "seed",
+            "output_format": "output_format",
+            "start_image_url": "start_image_url",
+            "end_image_url": "end_image_url",
+            "images": "images",
+            "videos": "videos",
+            "audios": "audios"
+          },
+          "modes": {
+            "text_video": {
+              "required": []
+            },
+            "image_video": {
+              "required": []
+            },
+            "frames": {
+              "required": []
+            },
+            "video_ref": {
+              "required": []
+            },
+            "audio_ref": {
+              "required": []
+            },
+            "mixed_ref": {
+              "required": []
+            }
+          },
+          "capabilities": {
+            "multipleReferences": true
+          }
+        },
         "seedance-2.5": {
           "parameters": {
             "model": {
@@ -493,9 +1489,9 @@ export const meta = {
               "required": true,
               "description": "账号实际可用模型",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -519,9 +1515,9 @@ export const meta = {
               "required": true,
               "description": "视频提示词",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -546,9 +1542,9 @@ export const meta = {
               "required": false,
               "description": "上游生成模式",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -578,9 +1574,9 @@ export const meta = {
               "required": false,
               "description": "视频时长",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -609,9 +1605,9 @@ export const meta = {
               "required": false,
               "description": "分辨率，按模型文档确认",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -645,9 +1641,9 @@ export const meta = {
               "required": false,
               "description": "画面比例",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -671,9 +1667,9 @@ export const meta = {
               "required": false,
               "description": "生成音频",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -697,9 +1693,9 @@ export const meta = {
               "required": false,
               "description": "添加水印",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -723,9 +1719,9 @@ export const meta = {
               "required": false,
               "description": "随机种子",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -751,9 +1747,9 @@ export const meta = {
               "required": false,
               "description": "输出格式",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -781,9 +1777,9 @@ export const meta = {
               "required": false,
               "description": "首帧 HTTPS URL",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -809,9 +1805,9 @@ export const meta = {
               "required": false,
               "description": "尾帧 HTTPS URL",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -836,9 +1832,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -870,9 +1866,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -902,9 +1898,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -992,9 +1988,9 @@ export const meta = {
               "required": true,
               "description": "账号实际可用模型",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1018,9 +2014,9 @@ export const meta = {
               "required": true,
               "description": "视频提示词",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1045,9 +2041,9 @@ export const meta = {
               "required": false,
               "description": "上游生成模式",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1077,9 +2073,9 @@ export const meta = {
               "required": false,
               "description": "视频时长",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1108,9 +2104,9 @@ export const meta = {
               "required": false,
               "description": "分辨率，按模型文档确认",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1144,9 +2140,9 @@ export const meta = {
               "required": false,
               "description": "画面比例",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1170,9 +2166,9 @@ export const meta = {
               "required": false,
               "description": "生成音频",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1196,9 +2192,9 @@ export const meta = {
               "required": false,
               "description": "添加水印",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1222,9 +2218,9 @@ export const meta = {
               "required": false,
               "description": "随机种子",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1250,9 +2246,9 @@ export const meta = {
               "required": false,
               "description": "输出格式",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1280,9 +2276,9 @@ export const meta = {
               "required": false,
               "description": "首帧 HTTPS URL",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1308,9 +2304,9 @@ export const meta = {
               "required": false,
               "description": "尾帧 HTTPS URL",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1335,9 +2331,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1369,9 +2365,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1401,9 +2397,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1491,9 +2487,9 @@ export const meta = {
               "required": true,
               "description": "账号实际可用模型",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1517,9 +2513,9 @@ export const meta = {
               "required": true,
               "description": "视频提示词",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1544,9 +2540,9 @@ export const meta = {
               "required": false,
               "description": "上游生成模式",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1576,9 +2572,9 @@ export const meta = {
               "required": false,
               "description": "视频时长",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1607,9 +2603,9 @@ export const meta = {
               "required": false,
               "description": "分辨率，按模型文档确认",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1641,9 +2637,9 @@ export const meta = {
               "required": false,
               "description": "画面比例",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1667,9 +2663,9 @@ export const meta = {
               "required": false,
               "description": "生成音频",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1693,9 +2689,9 @@ export const meta = {
               "required": false,
               "description": "添加水印",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1719,9 +2715,9 @@ export const meta = {
               "required": false,
               "description": "随机种子",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1747,9 +2743,9 @@ export const meta = {
               "required": false,
               "description": "输出格式",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1777,9 +2773,9 @@ export const meta = {
               "required": false,
               "description": "首帧 HTTPS URL",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1805,9 +2801,9 @@ export const meta = {
               "required": false,
               "description": "尾帧 HTTPS URL",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1832,9 +2828,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1866,9 +2862,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1898,9 +2894,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1988,9 +2984,9 @@ export const meta = {
               "required": true,
               "description": "账号实际可用模型",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2014,9 +3010,9 @@ export const meta = {
               "required": true,
               "description": "视频提示词",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2041,9 +3037,9 @@ export const meta = {
               "required": false,
               "description": "上游生成模式",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2073,9 +3069,9 @@ export const meta = {
               "required": false,
               "description": "视频时长",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2104,9 +3100,9 @@ export const meta = {
               "required": false,
               "description": "分辨率，按模型文档确认",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2138,9 +3134,9 @@ export const meta = {
               "required": false,
               "description": "画面比例",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2164,9 +3160,9 @@ export const meta = {
               "required": false,
               "description": "生成音频",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2190,9 +3186,9 @@ export const meta = {
               "required": false,
               "description": "添加水印",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2216,9 +3212,9 @@ export const meta = {
               "required": false,
               "description": "随机种子",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2244,9 +3240,9 @@ export const meta = {
               "required": false,
               "description": "输出格式",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2274,9 +3270,9 @@ export const meta = {
               "required": false,
               "description": "首帧 HTTPS URL",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2302,9 +3298,9 @@ export const meta = {
               "required": false,
               "description": "尾帧 HTTPS URL",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2329,9 +3325,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2363,9 +3359,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2395,9 +3391,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2485,9 +3481,9 @@ export const meta = {
               "required": true,
               "description": "账号实际可用模型",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2511,9 +3507,9 @@ export const meta = {
               "required": true,
               "description": "视频提示词",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2538,9 +3534,9 @@ export const meta = {
               "required": false,
               "description": "上游生成模式",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2570,9 +3566,9 @@ export const meta = {
               "required": false,
               "description": "视频时长",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2601,9 +3597,9 @@ export const meta = {
               "required": false,
               "description": "分辨率，按模型文档确认",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2635,9 +3631,9 @@ export const meta = {
               "required": false,
               "description": "画面比例",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2661,9 +3657,9 @@ export const meta = {
               "required": false,
               "description": "首帧 HTTPS URL",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2689,9 +3685,9 @@ export const meta = {
               "required": false,
               "description": "尾帧 HTTPS URL",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2716,9 +3712,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2750,9 +3746,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2782,9 +3778,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -9752,15 +10748,15 @@ export const meta = {
     },
     "resolution": {
       "enum": [
-        "480p",
         "720p",
         "1080p",
+        "4k",
+        "480p",
         "768p",
         "2k",
         "720P",
         "1080P",
-        "4K",
-        "4k"
+        "4K"
       ],
       "description": {
         "en": "Requested video resolution",
@@ -10468,7 +11464,7 @@ export function extractUsage(ctx) {
   // Preserve omission instead of inventing a supplier default or a free tier.
   // Unknown account models retain their existing seconds-only usage contract
   // for unreviewed labels; do not invent a tier or reject a seconds-only price.
-  const resolutions=resolutionAliasModels.has(model)?meta.usageSchema.resolution.enum:Object.values(meta.parameterInterfaces[interfaceID].modelRules).flatMap(rule=>rule.parameters.resolution.enum);
+  const resolutions=resolutionAliasModels.has(model)?meta.usageSchema.resolution.enum:Object.entries(meta.parameterInterfaces[interfaceID].modelRules).filter(([name])=>!resolutionAliasModels.has(name)).flatMap(([,rule])=>rule.parameters.resolution.enum);
   const resolution=resolutions.includes(input.resolution)?input.resolution:undefined;
   return {request_count:1,seconds:input.seconds,...(resolution===undefined?{}:{resolution})};
 }

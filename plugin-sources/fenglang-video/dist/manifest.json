@@ -1,11 +1,11 @@
 {
   "format": "fenglang-video-build/v1",
   "key": "fenglang_video",
-  "version": "2.1.6",
+  "version": "2.1.7",
   "interface": "interface:86f3f84ab8539ca5",
   "inputs": {
-    "build.mjs": "218f80a92cbe4f8e3546a75fe48326545830c37e04fbfea2c289b09c84b694d3",
-    "plugin.js": "b5b29ed9666e473689b58ebb0b8f5d04786e480a68cb2ae801484a306da10f27",
+    "build.mjs": "82f94cc04e133de6ea772e114429deb0721168cc7979b0ea24e1cff0e4e43a9d",
+    "plugin.js": "e3f1dfe743e1fe5a0c577decd592c3028444e72f98e3ee8135053394bd416027",
     "official.js": "0b0483e0ecdb23c330cbac1cedf26986919d8a7dd9161b53c4560e8f74756974",
     "official-contract.mjs": "13a8f4149d4954f7a385f02ccd46af37188b663a5300a9ef7522d51207b55eac",
     "evidence/discovery-20261102-models.js.txt": "01182c2449da9a476ce86994f81deb8dc449b8046e14f5ab8298d6166a3aca90",
@@ -19,6 +19,6 @@
     "evidence/official-20261111-models.js.txt": "2ec5282aff96d12038db30a9f0f154e797fd1c9eb2ba547bfc8197c13c88fac9"
   },
   "file": "fenglang_video.plugin.js",
-  "sha256": "28238d96b0e98360fc59112f67eeda34b0b6bf421366c9f195963a561870117e",
+  "sha256": "ac4f11de8dad1a28f24c50bd1624c66607c80e289ec4c749f7a4f910079acce2",
   "status": "account-models-and-pricing-not-configured"
 }
