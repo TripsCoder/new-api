@@ -97,7 +97,7 @@ func ApplySixConfigurationInitialization(ctx context.Context, actorID int, plan 
 			if err := lockForUpdate(tx).Select("id", "key", "version", "source_hash", "active", "enabled").Where(map[string]any{"key": setting.TaskPluginKey, "active": true}).First(&plugin).Error; err != nil {
 				return err
 			}
-			if !modelconfig.ReviewedPluginVersion(plugin.Version) || !plugin.Enabled || plugin.SourceHash != item.PluginSHA256 {
+			if !modelconfig.ReviewedProviderPluginVersion(setting.TaskPluginKey, plugin.Version) || !plugin.Enabled || plugin.SourceHash != item.PluginSHA256 {
 				return errors.New("the reviewed version 2 plugin build must be active before configuration initialization")
 			}
 			if err := guardReviewedProviderVersionReplacement(tx, setting.TaskPluginKey, plugin.Version); err != nil {

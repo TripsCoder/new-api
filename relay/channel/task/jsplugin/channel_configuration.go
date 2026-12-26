@@ -117,7 +117,7 @@ func (a *TaskAdaptor) applyChannelModelConfiguration(c *gin.Context, info *relay
 	}
 	// Manual contracts can be staged while a legacy version remains active.
 	// They must not change or disable its existing request/price behavior.
-	if !modelconfig.ReviewedPluginVersion(a.plugin.Meta.Version) {
+	if !modelconfig.ReviewedProviderPluginVersion(a.plugin.Meta.Key, a.plugin.Meta.Version) {
 		for mode, binding := range document.Bindings[selected] {
 			if binding.Protocol != nil || document.Groups[binding.GroupID].Modes[mode].Protocol != nil {
 				return nil
@@ -173,7 +173,7 @@ func (a *TaskAdaptor) applyChannelModelConfiguration(c *gin.Context, info *relay
 	delete(body, "protocolTemplate")
 	delete(body, "manualInterfaceFields")
 	if definition.Protocol != nil {
-		if !modelconfig.ReviewedPluginVersion(a.plugin.Meta.Version) {
+		if !modelconfig.ReviewedProviderPluginVersion(a.plugin.Meta.Key, a.plugin.Meta.Version) {
 			return errors.New("manual protocol binding requires the reviewed version 2 plugin")
 		}
 		if err := modelconfig.ValidateProtocolBinding(document.Provider, mode, definition.Protocol); err != nil {

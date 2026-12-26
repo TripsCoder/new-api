@@ -293,7 +293,7 @@ func CheckChannelModelConfiguration(c *gin.Context) {
 		body["unrestrictedValueFields"] = unrestricted
 	}
 	if definition.Protocol != nil {
-		if !modelconfig.ReviewedPluginVersion(loaded.Meta.Version) {
+		if !modelconfig.ReviewedProviderPluginVersion(request.Configuration.Provider, loaded.Meta.Version) {
 			common.ApiError(c, modelConfigurationInputError(request.Model, common.NewMessage("Model {{model}} / field {{field}}: plugin version {{version}} is not supported by this host; update the host and plugin to compatible versions", map[string]any{"model": request.Model, "field": "plugin_version", "version": loaded.Meta.Version})))
 			return
 		}

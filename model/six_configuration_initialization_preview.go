@@ -95,7 +95,7 @@ func PreviewSixConfigurationInitialization(ctx context.Context, plan []SixConfig
 		if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
 			return result, err
 		}
-		entry.PluginMatches = err == nil && modelconfig.ReviewedPluginVersion(plugin.Version) && plugin.Enabled && plugin.SourceHash == item.PluginSHA256
+		entry.PluginMatches = err == nil && modelconfig.ReviewedProviderPluginVersion(entry.Provider, plugin.Version) && plugin.Enabled && plugin.SourceHash == item.PluginSHA256
 		if !result.AlreadyApplied && !entry.PluginMatches {
 			result.Blockers = append(result.Blockers, "reviewed version 2 plugin is not active for "+entry.Provider)
 		}

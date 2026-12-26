@@ -59,7 +59,7 @@ func TryChannelModelConfiguration(c *gin.Context) {
 		return
 	}
 	plugin, ok := jsplugin.DefaultRegistry.Get(key)
-	if !ok || !jsplugin.DefaultRegistry.Enabled() || !modelconfig.ReviewedPluginVersion(plugin.Meta.Version) || (!slices.Contains(plugin.Meta.Models, modelconfig.CanonicalReviewedModelName(key, request.Model)) && modelconfig.ManualProtocolFor(document, request.Model, request.Mode) == nil) {
+	if !ok || !jsplugin.DefaultRegistry.Enabled() || !modelconfig.ReviewedProviderPluginVersion(key, plugin.Meta.Version) || (!slices.Contains(plugin.Meta.Models, modelconfig.CanonicalReviewedModelName(key, request.Model)) && modelconfig.ManualProtocolFor(document, request.Model, request.Mode) == nil) {
 		common.ApiErrorMsg(c, "Activate the reviewed version 2 plugin before a real call")
 		return
 	}
