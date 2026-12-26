@@ -15,10 +15,14 @@ func TestReviewedPluginVersionKeepsExplicitCompatibilityWindow(t *testing.T) {
 	}
 }
 
-func TestFenglang218ReviewIsProviderScoped(t *testing.T) {
-	assert.True(t, ReviewedProviderPluginVersion("fenglang_video", "2.1.8"))
-	assert.False(t, ReviewedProviderPluginVersion("xcmapi_media", "2.1.8"))
-	assert.False(t, ReviewedProviderPluginVersion("fenglang_video", "2.1.9"))
+func TestFenglangReviewIsProviderScoped(t *testing.T) {
+	for _, version := range []string{"2.1.8", "2.1.9"} {
+		assert.True(t, ReviewedProviderPluginVersion("fenglang_video", version))
+		assert.False(t, ReviewedProviderPluginVersion("xcmapi_media", version))
+	}
+	for _, version := range []string{"2.1.10", "2.1.9-beta.1", "v2.1.9", " 2.1.9"} {
+		assert.False(t, ReviewedProviderPluginVersion("fenglang_video", version))
+	}
 }
 
 func TestReviewedCompatibilityNamesAreExplicitAndProviderScoped(t *testing.T) {

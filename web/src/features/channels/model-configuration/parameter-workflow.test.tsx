@@ -106,10 +106,7 @@ describe('document to parameter configuration workflow', () => {
     ['doubao-seedance-2-0-260128', ['480p', '720p', '1080p', '4k']],
     ['doubao-seedance-2-0-fast-260128', ['480p', '720p']],
     ['doubao-seedance-2-0-mini-260615', ['480p', '720p']],
-    ['doubao-seedance-2-5-260628-s', ['720p', '1080p']],
-    ['doubao-seedance-2-0-260128-s', ['720p', '1080p']],
-    ['doubao-seedance-2-0-fast-260128-s', ['720p']],
-    ['doubao-seedance-2-0-mini-260615-s', ['720p']],
+    ['doubao-seedance-2-6-261215', ['720p', '1080p', '4k']],
   ])(
     'edits required resolution choices and defaults for %s without relaxing presence',
     async (model, choices) => {

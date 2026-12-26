@@ -38,7 +38,7 @@ func interfaceFixture(t *testing.T) Document {
 	return document
 }
 
-func TestFenglangOfficial26CanSaveFramesWithoutExplicitResolution(t *testing.T) {
+func TestFenglangOfficial26FramesRequireDocumentedResolution(t *testing.T) {
 	raw, err := ProviderCatalog("fenglang_video")
 	require.NoError(t, err)
 	interfaces := raw.(map[string]any)["interfaces"].(map[string]any)
@@ -57,13 +57,14 @@ func TestFenglangOfficial26CanSaveFramesWithoutExplicitResolution(t *testing.T) 
 	require.NoError(t, common.Unmarshal(data, &parameters))
 	resolution := parameters["resolution"]
 	require.NotNil(t, resolution.Required)
-	require.False(t, *resolution.Required)
+	require.True(t, *resolution.Required)
 	document := Empty("fenglang_video")
 	document.Groups["g"] = Group{Modes: map[string]Mode{"frames": {Enabled: true, Parameters: parameters}}}
 	document.Bindings["doubao-seedance-2-6-261215"] = map[string]Binding{"frames": {GroupID: "g", Protocol: &ProtocolBinding{TemplateModel: id, Confirmed: true}}}
 	require.NoError(t, validateInterfaceParameters(document))
 	delete(parameters, "resolution")
-	require.NoError(t, validateInterfaceParameters(document))
+	require.ErrorContains(t, validateInterfaceParameters(document), "/frames/resolution: required document rules must be retained")
+	parameters["resolution"] = resolution
 	delete(parameters, "prompt")
 	require.ErrorContains(t, validateInterfaceParameters(document), "/frames/prompt: required document rules must be retained")
 }

@@ -128,7 +128,7 @@ describe('document interfaces and actual model IDs', () => {
         'utf8'
       )
     ) as Catalog
-    const model = 'doubao-seedance-2-0-fast-260128-s'
+    const model = 'doubao-seedance-2-0-fast-260128'
     const projected = projectDocumentInterfaces(
       catalog,
       [model, 'seedance-2.5'],
@@ -137,7 +137,10 @@ describe('document interfaces and actual model IDs', () => {
     expect(projected.models[model].path).toBe(
       '/api/v3/contents/generations/tasks'
     )
-    expect(projected.models[model].parameters.resolution.enum).toEqual(['720p'])
+    expect(projected.models[model].parameters.resolution.enum).toEqual([
+      '480p',
+      '720p',
+    ])
     expect(projected.models[model].parameters.resolution.required).toBe(true)
     expect(projected.models['seedance-2.5'].path).toBe('/open/v1/videos')
     const document = createSharedGroup(
@@ -153,6 +156,24 @@ describe('document interfaces and actual model IDs', () => {
     ).toHaveProperty('default', 4)
     expect(catalog.models).toEqual({})
     expect(catalog.documents).toHaveLength(2)
+    const old = JSON.parse(
+      readFileSync(
+        path.join(root, 'controller/testdata/fenglang_corp_ui_save.json'),
+        'utf8'
+      )
+    ).configuration as Configuration
+    const before = structuredClone(old)
+    const oldModel = 'doubao-seedance-2-5-260628-corp'
+    const retained = projectDocumentInterfaces(
+      catalog,
+      [oldModel],
+      'video',
+      old
+    ) as Catalog
+    expect(retained.models[oldModel].path).toBe(
+      '/api/v3/contents/generations/tasks'
+    )
+    expect(old).toEqual(before)
   })
   it('matches backend save fixtures to actual UI-generated model and prompt rules', () => {
     const fixtures: Record<string, Configuration> = {}

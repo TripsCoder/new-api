@@ -55,12 +55,15 @@ func TestFenglangOfficial26ParametersResolveAndBuildNativeRequest(t *testing.T) 
 		input map[string]any
 		valid bool
 	}{
-		{"native defaults omitted", map[string]any{"prompt": "Fixture"}, true},
-		{"automatic duration and explicit false", map[string]any{"prompt": "Fixture", "seconds": -1, "resolution": "4k", "aspect_ratio": "adaptive", "watermark": false, "priority": 0}, true},
+		{"supplier optional fields omitted", map[string]any{"prompt": "Fixture", "resolution": "720p"}, true},
+		{"explicit false and zero", map[string]any{"prompt": "Fixture", "seconds": 4, "resolution": "4k", "aspect_ratio": "16:9", "watermark": false, "priority": 0}, true},
 		{"explicit positive duration", map[string]any{"prompt": "Fixture", "seconds": 4, "resolution": "720p", "aspect_ratio": "16:9"}, true},
-		{"zero rejected by native union", map[string]any{"prompt": "Fixture", "seconds": 0}, false},
-		{"short duration rejected by native union", map[string]any{"prompt": "Fixture", "seconds": 3}, false},
-		{"long duration rejected", map[string]any{"prompt": "Fixture", "seconds": 31}, false},
+		{"missing required resolution", map[string]any{"prompt": "Fixture"}, false},
+		{"automatic duration rejected", map[string]any{"prompt": "Fixture", "seconds": -1, "resolution": "720p"}, false},
+		{"adaptive ratio rejected", map[string]any{"prompt": "Fixture", "resolution": "720p", "aspect_ratio": "adaptive"}, false},
+		{"zero duration rejected", map[string]any{"prompt": "Fixture", "seconds": 0, "resolution": "720p"}, false},
+		{"short duration rejected", map[string]any{"prompt": "Fixture", "seconds": 3, "resolution": "720p"}, false},
+		{"long duration rejected", map[string]any{"prompt": "Fixture", "seconds": 31, "resolution": "720p"}, false},
 		{"unsupported resolution rejected", map[string]any{"prompt": "Fixture", "resolution": "480p"}, false},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -90,11 +93,11 @@ func TestFenglangOfficial26ParametersResolveAndBuildNativeRequest(t *testing.T) 
 			assert.Equal(t, name, decoded["model"])
 			if tc.input["seconds"] == nil {
 				assert.NotContains(t, decoded, "duration")
-				assert.NotContains(t, decoded, "resolution")
 				assert.NotContains(t, decoded, "ratio")
 			} else {
 				assert.Equal(t, float64(tc.input["seconds"].(int)), decoded["duration"])
 			}
+			assert.Equal(t, tc.input["resolution"], decoded["resolution"])
 			if tc.input["watermark"] != nil {
 				assert.Equal(t, false, decoded["watermark"])
 				assert.Equal(t, float64(0), decoded["priority"])
