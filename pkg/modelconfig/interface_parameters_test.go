@@ -2,6 +2,7 @@ package modelconfig
 
 import (
 	"github.com/QuantumNous/new-api/common"
+	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"testing"
 )
@@ -102,16 +103,84 @@ func TestFenglangOfficialResolutionAndModelID(t *testing.T) {
 	document.Bindings[model] = map[string]Binding{"frames": {GroupID: "shared", Protocol: &ProtocolBinding{TemplateModel: official, Confirmed: true}}}
 	require.ErrorContains(t, validateInterfaceParameters(document), "invalid option for parameter resolution")
 	document.Bindings["seedance-2.6-flash"] = map[string]Binding{"frames": {GroupID: "shared", Protocol: &ProtocolBinding{TemplateModel: open, Confirmed: true}}}
-	normalized := NormalizeFenglangOfficialResolutions(document)
+	normalized := NormalizeFenglangResolutions(document)
 	require.Equal(t, "1080p", normalized.Bindings[model]["frames"].Input["resolution"])
 	require.Equal(t, []any{"720p", "1080p"}, normalized.Bindings[model]["frames"].Parameters["resolution"].Enum)
 	require.JSONEq(t, `"720p"`, string(normalized.Bindings[model]["frames"].Parameters["resolution"].Default))
 	require.Equal(t, "1080P", document.Groups["shared"].Modes["frames"].Input["resolution"])
-	require.Empty(t, normalized.Bindings["seedance-2.6-flash"]["frames"].Parameters)
+	require.Equal(t, []any{"720p", "1080p"}, normalized.Bindings["seedance-2.6-flash"]["frames"].Parameters["resolution"].Enum)
 	delete(normalized.Bindings, "seedance-2.6-flash")
 	require.NoError(t, validateInterfaceParameters(normalized))
 	normalized.Bindings["seedance-2.6-flash"] = map[string]Binding{"frames": {GroupID: "shared", Protocol: &ProtocolBinding{TemplateModel: official, Confirmed: true}}}
 	require.ErrorContains(t, validateInterfaceParameters(normalized), "no documented model ID")
+}
+
+func TestFenglangSiteResolutionAliasesPreserveDraftAndLimits(t *testing.T) {
+	const template = "interface:86f3f84ab8539ca5"
+	for _, sample := range []struct {
+		model            string
+		values, expected []any
+	}{
+		{"seedance-2.6", []any{"720P", "1080P", "4K"}, []any{"720p", "1080p", "4k"}},
+		{"seedance-2.6-flash", []any{"720P", "1080P"}, []any{"720p", "1080p"}},
+	} {
+		t.Run(sample.model, func(t *testing.T) {
+			contract, err := InterfaceContract("fenglang_video", template, sample.model)
+			require.NoError(t, err)
+			raw, err := common.Marshal(contract["parameters"])
+			require.NoError(t, err)
+			parameters := map[string]Parameter{}
+			require.NoError(t, common.Unmarshal(raw, &parameters))
+			resolution := parameters["resolution"]
+			resolution.Enum = sample.values
+			resolution.Definition["enum"] = sample.values
+			resolution.Definition["default"] = "720P"
+			resolution.Default = []byte(`"720P"`)
+			parameters["resolution"] = resolution
+			draft := Empty("fenglang_video")
+			draft.Groups["shared"] = Group{Modes: map[string]Mode{"audio_ref": {
+				Enabled: true, Parameters: parameters,
+				Input:    map[string]any{"resolution": "720P", "watermark": false, "seed": float64(0)},
+				Protocol: &ProtocolBinding{TemplateModel: template, Confirmed: true},
+			}}}
+			draft.Bindings[sample.model] = map[string]Binding{"audio_ref": {GroupID: "shared"}}
+			before, err := common.Marshal(draft)
+			require.NoError(t, err)
+			normalized := NormalizeFenglangResolutions(draft)
+			require.NoError(t, Validate(normalized))
+			p := normalized.Bindings[sample.model]["audio_ref"].Parameters["resolution"]
+			assert.Equal(t, sample.expected, p.Enum)
+			assert.Equal(t, sample.expected, p.Definition["enum"])
+			assert.Equal(t, "720p", p.Definition["default"])
+			assert.JSONEq(t, `"720p"`, string(p.Default))
+			assert.Equal(t, "720p", normalized.Bindings[sample.model]["audio_ref"].Input["resolution"])
+			assert.Equal(t, "720P", normalized.Groups["shared"].Modes["audio_ref"].Input["resolution"])
+			checked, err := InputCheckDocument(draft, sample.model)
+			require.NoError(t, err)
+			require.NoError(t, Validate(checked))
+			request := map[string]any{"prompt": "fixture", "resolution": "1080P"}
+			for _, document := range []Document{draft, normalized} {
+				input, _, _, unified, err := ResolveUnified(document, sample.model, "video_generate", request, false)
+				require.NoError(t, err)
+				require.True(t, unified)
+				assert.Equal(t, "1080p", input["resolution"])
+				assert.Equal(t, false, input["watermark"])
+				assert.Equal(t, float64(0), input["seed"])
+			}
+			assert.Equal(t, "1080P", request["resolution"])
+			after, err := common.Marshal(draft)
+			require.NoError(t, err)
+			assert.JSONEq(t, string(before), string(after))
+			for _, invalid := range []string{"8K", "720 P"} {
+				_, _, _, _, err := ResolveUnified(normalized, sample.model, "video_generate", map[string]any{"prompt": "fixture", "resolution": invalid}, false)
+				require.Error(t, err)
+			}
+			if sample.model == "seedance-2.6-flash" {
+				_, _, _, _, err := ResolveUnified(normalized, sample.model, "video_generate", map[string]any{"prompt": "fixture", "resolution": "4K"}, false)
+				require.Error(t, err)
+			}
+		})
+	}
 }
 
 func TestInterfaceAliasesRespectTheSameOptionalPolicy(t *testing.T) {

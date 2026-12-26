@@ -292,6 +292,7 @@ func validateValue(value any, depth int, count *int) error {
 // Resolve preserves explicit false/zero and request values. Arrays replace atomically.
 // Group edits remain shared references; a model binding contains only its exceptions.
 func Resolve(document Document, model, mode string, request map[string]any, formInput ...bool) (map[string]any, Mode, error) {
+	document = NormalizeFenglangResolutions(document)
 	binding, exists := document.Bindings[model][mode]
 	if !exists && len(document.Bindings[model]) > 0 {
 		// Capability configuration accepts documented request subsets, while
@@ -487,6 +488,11 @@ func Resolve(document Document, model, mode string, request map[string]any, form
 	if err := validateInputCapabilities(input, definition.Capabilities); err != nil {
 		return nil, definition, err
 	}
+	resolutionOptions := fenglangResolutionOptions(document.Provider, model, definition.Protocol)
+	resolutionTarget := "resolution"
+	if target, mapped := mapping[resolutionTarget]; mapped {
+		resolutionTarget = target
+	}
 	for key, parameter := range definition.Parameters {
 		if key == "model" || parameter.Definition["serverGenerated"] == true {
 			continue
@@ -529,6 +535,12 @@ func Resolve(document Document, model, mode string, request map[string]any, form
 				if err := setPath(input, key, value); err != nil {
 					return nil, definition, err
 				}
+			}
+		}
+		if key == resolutionTarget && len(resolutionOptions) > 0 {
+			value = canonicalFenglangResolution(value, resolutionOptions)
+			if err := setPath(input, key, value); err != nil {
+				return nil, definition, err
 			}
 		}
 		if err := validateParameter(key, value, parameter); err != nil {

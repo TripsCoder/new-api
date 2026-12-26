@@ -72,7 +72,7 @@ func saveChannelModelConfigurationWithRoutes(db *gorm.DB, ctx context.Context, c
 			delete(document.Bindings, name)
 		}
 	}
-	document = modelconfig.NormalizeFenglangOfficialResolutions(document)
+	document = modelconfig.NormalizeFenglangResolutions(document)
 	if err := modelconfig.Validate(document); err != nil {
 		return document, err
 	}

@@ -171,6 +171,83 @@ func TestChannelModelConfigurationDatabaseMatrix(t *testing.T) {
 			require.Equal(t, "isolated-only-other", otherRow.Key)
 			require.Equal(t, "keep", otherRow.Models)
 			require.Equal(t, 2, otherRow.Status)
+			testFenglangResolutionSaveReopen(t)
 		})
 	}
+}
+
+func testFenglangResolutionSaveReopen(t *testing.T) {
+	t.Helper()
+	const channelID = 18100303
+	const template = "interface:86f3f84ab8539ca5"
+	require.NoError(t, DB.Where("channel_id = ?", channelID).Delete(&ChannelModelConfiguration{}).Error)
+	require.NoError(t, DB.Where("id = ?", channelID).Delete(&Channel{}).Error)
+	require.NoError(t, DB.Create(&Channel{Id: channelID, Type: 61, Key: "isolated-resolution-fixture", Models: "seedance-2.6,seedance-2.6-flash", Status: 1}).Error)
+	defer DB.Where("channel_id = ?", channelID).Delete(&ChannelModelConfiguration{})
+	defer DB.Where("id = ?", channelID).Delete(&Channel{})
+	draft := modelconfig.Empty("fenglang_video")
+	draft.Revision = 1
+	for _, name := range []string{"seedance-2.6", "seedance-2.6-flash"} {
+		contract, err := modelconfig.InterfaceContract(draft.Provider, template, name)
+		require.NoError(t, err)
+		raw, err := common.Marshal(contract["parameters"])
+		require.NoError(t, err)
+		parameters := map[string]modelconfig.Parameter{}
+		require.NoError(t, common.Unmarshal(raw, &parameters))
+		resolution := parameters["resolution"]
+		for i, value := range resolution.Enum {
+			resolution.Enum[i] = strings.ToUpper(value.(string))
+		}
+		resolution.Definition["enum"] = resolution.Enum
+		resolution.Definition["default"] = "720P"
+		resolution.Default = []byte(`"720P"`)
+		parameters["resolution"] = resolution
+		draft.Groups[name] = modelconfig.Group{Modes: map[string]modelconfig.Mode{"audio_ref": {
+			Enabled: true, Parameters: parameters,
+			Input:    map[string]any{"resolution": "720P", "watermark": false, "seed": float64(0)},
+			Protocol: &modelconfig.ProtocolBinding{TemplateModel: template, Confirmed: true},
+		}}}
+		draft.Bindings[name] = map[string]modelconfig.Binding{"audio_ref": {GroupID: name}}
+	}
+	before, err := common.Marshal(draft)
+	require.NoError(t, err)
+	// A legacy row is retained byte-for-byte; normalization belongs to the new
+	// save and never rewrites an existing revision or the caller's draft.
+	require.NoError(t, DB.Create(&ChannelModelConfiguration{ChannelID: channelID, Revision: 1, Payload: LongText(before), ActorID: 1}).Error)
+	saved, err := SaveChannelModelConfiguration(t.Context(), channelID, 1, draft, 1)
+	require.NoError(t, err)
+	require.Equal(t, int64(2), saved.Revision)
+	reopened, err := GetChannelModelConfiguration(t.Context(), channelID, 0)
+	require.NoError(t, err)
+	for name := range draft.Bindings {
+		binding := reopened.Bindings[name]["audio_ref"]
+		require.Equal(t, "720p", binding.Input["resolution"])
+		require.JSONEq(t, `"720p"`, string(binding.Parameters["resolution"].Default))
+		require.Equal(t, "720P", reopened.Groups[name].Modes["audio_ref"].Input["resolution"])
+		input, _, _, unified, err := modelconfig.ResolveUnified(reopened, name, "video_generate", map[string]any{"prompt": "fixture", "resolution": "1080P"}, false)
+		require.NoError(t, err)
+		require.True(t, unified)
+		require.Equal(t, "1080p", input["resolution"])
+		require.Equal(t, false, input["watermark"])
+		require.Equal(t, float64(0), input["seed"])
+	}
+	var historical ChannelModelConfiguration
+	require.NoError(t, DB.Where("channel_id = ? AND revision = ?", channelID, 1).First(&historical).Error)
+	require.JSONEq(t, string(before), string(historical.Payload))
+	after, err := common.Marshal(draft)
+	require.NoError(t, err)
+	require.JSONEq(t, string(before), string(after))
+	var channel Channel
+	require.NoError(t, DB.First(&channel, channelID).Error)
+	require.Equal(t, "isolated-resolution-fixture", channel.Key)
+	require.Equal(t, "seedance-2.6,seedance-2.6-flash", channel.Models)
+	mode := draft.Groups["seedance-2.6-flash"].Modes["audio_ref"]
+	resolution := mode.Parameters["resolution"]
+	resolution.Enum = append(resolution.Enum, "4K")
+	mode.Parameters["resolution"] = resolution
+	_, err = SaveChannelModelConfiguration(t.Context(), channelID, 1, draft, 2)
+	require.ErrorContains(t, err, "candidate exceeds documentation")
+	latest, err := GetChannelModelConfiguration(t.Context(), channelID, 0)
+	require.NoError(t, err)
+	require.Equal(t, int64(2), latest.Revision)
 }

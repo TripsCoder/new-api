@@ -12,18 +12,13 @@ import (
 
 const fenglangOfficialPath = "/api/v3/contents/generations/tasks"
 
-// NormalizeFenglangOfficialResolutions canonicalizes documented resolution
-// spelling when an existing configuration is switched to the official API.
-// Per-binding overrides keep shared configurations on other APIs unchanged.
-func NormalizeFenglangOfficialResolutions(document Document) Document {
+// NormalizeFenglangResolutions accepts equivalent spelling only within the
+// selected model's documented interface. Per-binding overrides leave shared
+// definitions and the caller's draft untouched.
+func NormalizeFenglangResolutions(document Document) Document {
 	if document.Provider != "fenglang_video" {
 		return document
 	}
-	raw, err := ProviderCatalog(document.Provider)
-	if err != nil {
-		return document
-	}
-	interfaces, _ := raw.(map[string]any)["interfaces"].(map[string]any)
 	document.Bindings = maps.Clone(document.Bindings)
 	for model, bindings := range document.Bindings {
 		bindings = maps.Clone(bindings)
@@ -34,54 +29,31 @@ func NormalizeFenglangOfficialResolutions(document Document) Document {
 			if protocol == nil {
 				protocol = mode.Protocol
 			}
-			if protocol == nil {
-				continue
-			}
-			entry, _ := interfaces[protocol.TemplateModel].(map[string]any)
-			if entry["path"] != fenglangOfficialPath {
-				continue
-			}
-			rules, _ := entry["modelRules"].(map[string]any)
-			rule, _ := rules[model].(map[string]any)
-			parameters, _ := rule["parameters"].(map[string]any)
-			resolution, _ := parameters["resolution"].(map[string]any)
-			allowed, _ := resolution["enum"].([]any)
+			allowed := fenglangResolutionOptions(document.Provider, model, protocol)
 			if len(allowed) == 0 {
 				continue
-			}
-			canonical := func(value any) any {
-				s, ok := value.(string)
-				if !ok {
-					return value
-				}
-				for _, option := range allowed {
-					if text, ok := option.(string); ok && strings.EqualFold(s, text) {
-						return text
-					}
-				}
-				return value
 			}
 			parameter, exists := mergeParameters(mode.Parameters, binding.Parameters)["resolution"]
 			if exists {
 				original := parameter
 				parameter.Enum = slices.Clone(parameter.Enum)
 				for i, value := range parameter.Enum {
-					parameter.Enum[i] = canonical(value)
+					parameter.Enum[i] = canonicalFenglangResolution(value, allowed)
 				}
 				parameter.Definition = maps.Clone(parameter.Definition)
 				if values, ok := parameter.Definition["enum"].([]any); ok {
 					values = slices.Clone(values)
 					for i, value := range values {
-						values[i] = canonical(value)
+						values[i] = canonicalFenglangResolution(value, allowed)
 					}
 					parameter.Definition["enum"] = values
 				}
 				if value, ok := parameter.Definition["default"]; ok {
-					parameter.Definition["default"] = canonical(value)
+					parameter.Definition["default"] = canonicalFenglangResolution(value, allowed)
 				}
 				var value any
-				if len(parameter.Default) > 0 && common.Unmarshal(parameter.Default, &value) == nil && !reflect.DeepEqual(value, canonical(value)) {
-					if encoded, err := common.Marshal(canonical(value)); err == nil {
+				if len(parameter.Default) > 0 && common.Unmarshal(parameter.Default, &value) == nil && !reflect.DeepEqual(value, canonicalFenglangResolution(value, allowed)) {
+					if encoded, err := common.Marshal(canonicalFenglangResolution(value, allowed)); err == nil {
 						parameter.Default = encoded
 					}
 				}
@@ -94,17 +66,44 @@ func NormalizeFenglangOfficialResolutions(document Document) Document {
 				}
 			}
 			input, ok := merge(mode.Input, binding.Input)["resolution"]
-			if ok && !reflect.DeepEqual(input, canonical(input)) {
+			if ok && !reflect.DeepEqual(input, canonicalFenglangResolution(input, allowed)) {
 				binding.Input = maps.Clone(binding.Input)
 				if binding.Input == nil {
 					binding.Input = map[string]any{}
 				}
-				binding.Input["resolution"] = canonical(input)
+				binding.Input["resolution"] = canonicalFenglangResolution(input, allowed)
 			}
 			bindings[key] = binding
 		}
 	}
 	return document
+}
+
+func fenglangResolutionOptions(provider, model string, protocol *ProtocolBinding) []any {
+	if provider != "fenglang_video" || protocol == nil {
+		return nil
+	}
+	contract, err := InterfaceContract(provider, protocol.TemplateModel, model)
+	if err != nil || contract["path"] != fenglangOfficialPath && contract["path"] != "/open/v1/videos" {
+		return nil
+	}
+	parameters, _ := contract["parameters"].(map[string]any)
+	resolution, _ := parameters["resolution"].(map[string]any)
+	allowed, _ := resolution["enum"].([]any)
+	return allowed
+}
+
+func canonicalFenglangResolution(value any, allowed []any) any {
+	text, ok := value.(string)
+	if !ok {
+		return value
+	}
+	for _, option := range allowed {
+		if candidate, ok := option.(string); ok && strings.EqualFold(text, candidate) {
+			return candidate
+		}
+	}
+	return value
 }
 
 // Only the new interface flow canonicalizes its documented aliases before the

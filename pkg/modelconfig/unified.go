@@ -13,6 +13,7 @@ import (
 // Conflicting saved rules are reported rather than picking a map iteration's
 // price, default, mapping or constraint.
 func UnifiedModel(document Document, model, operation string) (Mode, string, bool, error) {
+	document = NormalizeFenglangResolutions(document)
 	keys := make([]string, 0, len(document.Bindings[model]))
 	for key := range document.Bindings[model] {
 		if strings.HasSuffix(key, "image") == (operation == "image_generate" || operation == "image_edit") {
