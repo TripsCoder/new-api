@@ -137,6 +137,35 @@ add('official failure cannot settle usage','extractUsageOnComplete',[officialQue
 add('official content is credentialless','buildContentRequest',[{...officialQuery,status:'SUCCESS',artifactKey:'video',data:officialSuccess,clientRequest:{method:'HEAD'}}],{url:'https://cdn.example/v.mp4',method:'HEAD',credentialless:true});
 add('official last frame is credentialless','buildContentRequest',[{...officialQuery,status:'SUCCESS',artifactKey:'last_frame',data:officialSuccess}],{url:image,method:'GET',credentialless:true});
 add('official exposes last frame only when present','listArtifacts',[{status:'SUCCESS',data:officialSuccess}],[{key:'video',type:'video'},{key:'last_frame',type:'image'}]);
+const native26Model='doubao-seedance-2-6-261215';
+const native26=(input={})=>official(input,native26Model);
+const native26Body={model:native26Model,content:[{type:'text',text:'Fixture'}],resolution:'720p'};
+const native26Descriptor=body=>officialDescriptor({...native26Body,...body});
+assert.equal(plugin.meta.parameterInterfaces[officialID].modelRules[native26Model+'-s'],undefined);
+assert.equal(plugin.meta.parameterInterfaces[officialID].modelRules[native26Model+'-corp'],undefined);
+assert.equal(plugin.meta.parameterInterfaces[officialID].modelRules['doubao-seedance-2-6-flash-261215'],undefined);
+for(const [resolution,area] of [['720p',927408],['1080p',2086876],['4k',8295044]]) {
+  add('native 2.6 resolution '+resolution,'buildSubmitRequest',[native26({resolution,seconds:30})],native26Descriptor({resolution,duration:30}));
+  add('native 2.6 automatic reservation '+resolution,'extractUsage',[native26({resolution,seconds:-1})],{tokens:Math.ceil(area/1024*24*30),resolution,video_input:'none'});
+}
+const omitted26=native26();delete omitted26.requestBody.input.resolution;
+const omitted26Descriptor=native26Descriptor({});delete omitted26Descriptor.body.resolution;
+add('native 2.6 omitted native defaults stay omitted','buildSubmitRequest',[omitted26],omitted26Descriptor);
+add('native 2.6 omitted defaults reserve safely','extractUsage',[omitted26],{tokens:652084,resolution:'720p',video_input:'none'});
+add('native 2.6 controls preserve false and zero','buildSubmitRequest',[native26({seconds:'-1',aspect_ratio:'adaptive',resolution:'4K',seed:0,generate_audio:false,watermark:false,return_last_frame:false,priority:0,output_format:'mov',execution_expires_after:3600,safety_identifier:'user_hash',callback_url:'https://callback.example/status',omni_reference_task_type:'reference',draft:true,tools:[{type:'web_search'}]})],native26Descriptor({resolution:'4k',duration:-1,ratio:'adaptive',seed:0,generate_audio:false,watermark:false,return_last_frame:false,priority:0,output_format:'mov',execution_expires_after:3600,safety_identifier:'user_hash',callback_url:'https://callback.example/status',omni_reference_task_type:'reference'}));
+add('native 2.6 video edit roles','buildSubmitRequest',[native26({seconds:-1,aspect_ratio:'adaptive',videos:['https://media.example/input.mp4'],omni_reference_task_type:'edit'})],native26Descriptor({duration:-1,ratio:'adaptive',omni_reference_task_type:'edit',content:[{type:'text',text:'Fixture'},{type:'video_url',video_url:{url:'https://media.example/input.mp4'},role:'reference_video'}]}));
+add('native 2.6 video extension','buildSubmitRequest',[native26({seconds:6,aspect_ratio:'adaptive',videos:['https://media.example/input.mp4'],omni_reference_task_type:'extend'})],native26Descriptor({duration:6,ratio:'adaptive',omni_reference_task_type:'extend',content:[{type:'text',text:'Fixture'},{type:'video_url',video_url:{url:'https://media.example/input.mp4'},role:'reference_video'}]}));
+add('native 2.6 reference duration reservation uses aggregate bounds','extractUsage',[native26({seconds:4,aspect_ratio:'16:9',images:[image],videos:['https://media.example/v.mp4'],audios:['https://media.example/a.wav']})],{tokens:762300,resolution:'720p',video_input:'video'});
+for(const [input,error] of [
+  [{seconds:0},'seconds'],[{seconds:1},'seconds'],[{seconds:3},'seconds'],[{seconds:-2},'seconds'],[{seconds:31},'seconds'],
+  [{resolution:'480p'},'resolution'],[{images:Array(31).fill(image)},'数量'],[{videos:Array(11).fill(image)},'数量'],[{audios:Array(11).fill(image)},'数量'],
+  [{start_image_url:image,aspect_ratio:'16:9'},'adaptive'],[{omni_reference_task_type:'edit'},'参考视频'],
+  [{videos:[image],omni_reference_task_type:'edit',seconds:6},'seconds'],[{videos:[image],omni_reference_task_type:'extend',aspect_ratio:'16:9'},'adaptive'],
+  [{execution_expires_after:3599},'execution_expires_after'],[{execution_expires_after:259201},'execution_expires_after'],
+  [{safety_identifier:'x'.repeat(65)},'长度'],[{safety_identifier:'中文'},'格式'],[{callback_url:'http://callback.example/status'},'HTTPS'],
+]) add('native 2.6 validation '+JSON.stringify(input),'buildSubmitRequest',[native26(input)],null,error);
+add('legacy official still rejects automatic duration','buildSubmitRequest',[official({seconds:-1})],null,'seconds');
+add('legacy official still rejects adaptive ratio','buildSubmitRequest',[official({aspect_ratio:'adaptive'})],null,'aspect_ratio');
 for(const entry of cases) {
   const args=structuredClone(entry.args),before=JSON.stringify(args);
   let fn=plugin[entry.hook];for(const member of entry.path || []) fn=fn[member];
@@ -163,7 +192,7 @@ try {
     fs.mkdirSync(path.join(provider,'evidence'),{recursive:true});
     fs.mkdirSync(path.join(provider,'dist'),{recursive:true});
     fs.mkdirSync(path.join(root,'pkg/modelconfig'),{recursive:true});
-    for(const name of ['build.mjs','plugin.js','official.js','official-contract.mjs','evidence/models-20261221.js.txt','evidence/discovery-20261102-models.js.txt','evidence/openapi.js.txt','evidence/models.js.txt','evidence/official-20261102-official.html.txt','evidence/official-20261102-models.js.txt','evidence/official-20261102-openapi.js.txt','evidence/ark-create-20261102.md.txt','evidence/official-20261111-models.js.txt']) {
+    for(const name of ['build.mjs','plugin.js','official.js','official-contract.mjs','evidence/models-20261221.js.txt','evidence/discovery-20261102-models.js.txt','evidence/openapi.js.txt','evidence/models.js.txt','evidence/official-20261102-official.html.txt','evidence/official-20261102-models.js.txt','evidence/official-20261102-openapi.js.txt','evidence/ark-create-20261102.md.txt','evidence/official-20261111-models.js.txt','evidence/official-20261226-models.js.txt','evidence/ark-create-20261226.md.txt']) {
       const value=fs.readFileSync(new URL(name,import.meta.url),'utf8').replace(/\r\n/g,'\n').replace(/\n/g,newline);
       fs.writeFileSync(path.join(provider,name),value);
     }

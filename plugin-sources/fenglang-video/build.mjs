@@ -15,13 +15,18 @@ for(const model of ['seedance-2.6','seedance-2.6-flash']) if(!read(resolutionSou
 const officialSources=[['official.html','https://fenglang.cloud/docs/seedance-official.html'],['models.js','https://fenglang.cloud/js/models.js'],['openapi.js','https://fenglang.cloud/js/openapi.js']].map(([file,url])=>({file:'evidence/official-20261102-'+file+'.txt',url,sha256:digest(read('evidence/official-20261102-'+file+'.txt')),readAt:'2026-11-02',status:'public-documentation'}));
 officialSources.push({file:'evidence/ark-create-20261102.md.txt',url:'https://ark.volcengine.com/region:cn-beijing/docs/create-video-generation-task-api.md',sha256:digest(read('evidence/ark-create-20261102.md.txt')),readAt:'2026-11-02',status:'official-protocol-reference'});
 const corporateSource={file:'evidence/official-20261111-models.js.txt',url:'https://fenglang.cloud/js/models.js',sha256:digest(read('evidence/official-20261111-models.js.txt')),readAt:'2026-11-11',status:'public-documentation'};
-const official=officialContract(officialSources[0],digest,corporateSource);
+const native26Sources={
+  catalog:{file:'evidence/official-20261226-models.js.txt',url:'https://fenglang.cloud/js/models.js',sha256:digest(read('evidence/official-20261226-models.js.txt')),readAt:'2026-12-26',status:'public-documentation'},
+  protocol:{file:'evidence/ark-create-20261226.md.txt',url:'https://ark.volcengine.com/region:cn-beijing/docs/create-video-generation-task-api.md',sha256:digest(read('evidence/ark-create-20261226.md.txt')),readAt:'2026-12-26',status:'official-protocol-reference'},
+};
+const official=officialContract(officialSources[0],digest,corporateSource,native26Sources);
 for(const rule of Object.values(official.modelRules)) {
-  rule.parameters.priority.source=officialSources[3];
+  if(rule.source!==native26Sources.catalog) rule.parameters.priority.source=officialSources[3];
 }
-for(const model of Object.keys(official.modelRules)) if(!read(model.endsWith('-corp')?corporateSource.file:officialSources[1].file).toString().includes("['"+model+"',")) throw new Error('Missing reviewed official ID '+model);
-for(const [model,rule] of Object.entries(official.modelRules)) for(const field of ['images','videos','audios']) rule.parameters[field].source=model.endsWith('-corp')?corporateSource:officialSources[1];
+for(const model of Object.keys(official.modelRules)) if(!read(model==='doubao-seedance-2-6-261215'?native26Sources.catalog.file:model.endsWith('-corp')?corporateSource.file:officialSources[1].file).toString().includes("['"+model+"',")) throw new Error('Missing reviewed official ID '+model);
+for(const [model,rule] of Object.entries(official.modelRules)) if(model!=='doubao-seedance-2-6-261215') for(const field of ['images','videos','audios']) rule.parameters[field].source=model.endsWith('-corp')?corporateSource:officialSources[1];
 officialSources.push(corporateSource);
+officialSources.push(native26Sources.catalog,native26Sources.protocol);
 const parameter=(type,vendorFields,capabilities,description,extra={})=>({type,required:false,description,source,definition:{type,description,'x-channel-parameter':{vendorFields,capabilities,requiredIn:[],status:'documented'},...extra}});
 const refs=(field,capabilities)=>parameter('array',[field],capabilities,'公网 HTTPS 素材 URL 数组',{items:{type:'string',format:'uri'}});
 const parameters={
@@ -92,7 +97,7 @@ for (const [model,rule] of Object.entries(modelRules)) {
 // Usage labels describe pricing dimensions, not per-model request candidates.
 // Each request still passes the exact modelRules above before usage extraction.
 const usageSchema={request_count:{type:'number',unit:'count',description:{en:'Video generation unit price',zh:'视频生成单价'}},seconds:{type:'number',unit:'second',description:{en:'Video generation unit price',zh:'视频生成单价'}},resolution:{enum:[...new Set([...documented.flatMap(([, , , values])=>values),'720P','1080P','4K','4k'])],description:{en:'Requested video resolution',zh:'请求视频分辨率'}}};
-const meta={apiVersion:1,key:'fenglang_video',name:'风浪云视频',version:'2.1.7',author:{name:'TripsCoder'},icon:'text:FL',description:{en:'Video generation through the Fenglang Cloud API',zh:'通过风浪云接口生成视频'},website:'https://fenglang.cloud/',baseUrl:'https://fenglang.cloud/open/v1',auth:'api_key',models:['seedance-2.5',...Object.keys(official.modelRules)],fetchMode:'per_task',protocols:['openai_video'],modelDiscovery:{path:'/pricing',format:'fenglang_video_catalog',sourceUrl:discoverySource.url,sourceSha256:discoverySource.sha256},parameterInterfaces:{[id]:contract,[official.id]:official},usageSchema,
+const meta={apiVersion:1,key:'fenglang_video',name:'风浪云视频',version:'2.1.8',author:{name:'TripsCoder'},icon:'text:FL',description:{en:'Video generation through the Fenglang Cloud API',zh:'通过风浪云接口生成视频'},website:'https://fenglang.cloud/',baseUrl:'https://fenglang.cloud/open/v1',auth:'api_key',models:['seedance-2.5',...Object.keys(official.modelRules)],fetchMode:'per_task',protocols:['openai_video'],requiredCapabilities:['duration-auto@1'],modelDiscovery:{path:'/pricing',format:'fenglang_video_catalog',sourceUrl:discoverySource.url,sourceSha256:discoverySource.sha256},parameterInterfaces:{[id]:contract,[official.id]:official},usageSchema,
   usageProfiles:Object.entries(official.modelRules).map(([model,rule])=>({models:[model],schema:{tokens:{type:'number',unit:'token',description:{en:'Video generation token unit price',zh:'视频生成 Token 单价'}},resolution:{enum:rule.parameters.resolution.enum,description:{en:'Output video resolution',zh:'输出视频分辨率'}},video_input:{enum:['none','video'],description:{en:'Reference video input',zh:'参考视频输入'}}},examples:[{label:'720p · 4s',facts:{tokens:86400,resolution:'720p',video_input:'none'}}]})),
 };
 // The configuration UI consumes both the execution interface and its source
@@ -106,7 +111,7 @@ const projection = {
     source:entry.source,
     schema:{type:'object',properties:Object.fromEntries(Object.entries(entry.parameters).map(([name,rule])=>[name,rule.definition])),required:Object.entries(entry.parameters).filter(([,rule])=>rule.required).map(([name])=>name)},
   })),
-  warnings:[...contract.pending,...official.pending],
+  warnings:[...contract.pending,...official.pending,...official.modelRules['doubao-seedance-2-6-261215'].pending],
 };
 const catalogFile=new URL('../../pkg/modelconfig/fenglang_video.catalog.json',root);
 if (process.argv.includes('--sync-catalog')) fs.writeFileSync(catalogFile,JSON.stringify(projection,null,2)+'\n');

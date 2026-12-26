@@ -1,13 +1,13 @@
 {
   "format": "fenglang-video-build/v1",
   "key": "fenglang_video",
-  "version": "2.1.7",
+  "version": "2.1.8",
   "interface": "interface:86f3f84ab8539ca5",
   "inputs": {
-    "build.mjs": "82f94cc04e133de6ea772e114429deb0721168cc7979b0ea24e1cff0e4e43a9d",
+    "build.mjs": "544dd43b86f98a01c0ac39ddbb8cae6ed9b2d74d8515b2d14be3c0fb0f48c9bd",
     "plugin.js": "e3f1dfe743e1fe5a0c577decd592c3028444e72f98e3ee8135053394bd416027",
-    "official.js": "0b0483e0ecdb23c330cbac1cedf26986919d8a7dd9161b53c4560e8f74756974",
-    "official-contract.mjs": "13a8f4149d4954f7a385f02ccd46af37188b663a5300a9ef7522d51207b55eac",
+    "official.js": "165044871ed9a02dbe7319485281c6d5cf6dd02859cfc6801b757cff4ad85ee4",
+    "official-contract.mjs": "1ef0256ed4c0419b7c70959355cb4834dd0ddf4d64a0bcc57a1c675eaf9cd68a",
     "evidence/discovery-20261102-models.js.txt": "01182c2449da9a476ce86994f81deb8dc449b8046e14f5ab8298d6166a3aca90",
     "evidence/models-20261221.js.txt": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
     "evidence/openapi.js.txt": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
@@ -16,9 +16,11 @@
     "evidence/official-20261102-models.js.txt": "86ec685eae3f54cf8e5fe08603178df4e6cec0d796cd3fb22ef8b67e01fe8491",
     "evidence/official-20261102-openapi.js.txt": "1865fc3a930393d0f09c2fa2926b11e2c1efd34a2ca6e7886c1a69b930ddf39e",
     "evidence/ark-create-20261102.md.txt": "a779514c668fc18272275f07351034078e5aeec9da98cb1352b11a083751f324",
-    "evidence/official-20261111-models.js.txt": "2ec5282aff96d12038db30a9f0f154e797fd1c9eb2ba547bfc8197c13c88fac9"
+    "evidence/official-20261111-models.js.txt": "2ec5282aff96d12038db30a9f0f154e797fd1c9eb2ba547bfc8197c13c88fac9",
+    "evidence/official-20261226-models.js.txt": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+    "evidence/ark-create-20261226.md.txt": "c8da0b266d97b6e298f31585697bc70df9cb7763f7b19f9f94661d4ed35cb717"
   },
   "file": "fenglang_video.plugin.js",
-  "sha256": "ac4f11de8dad1a28f24c50bd1624c66607c80e289ec4c749f7a4f910079acce2",
+  "sha256": "a8587fd5b7f21f13749d681afe709663d6887fa79d9c1ec1f3c6b46fdd76f42c",
   "status": "account-models-and-pricing-not-configured"
 }

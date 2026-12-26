@@ -1,6 +1,7 @@
 package jsplugin
 
 import (
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -10,12 +11,100 @@ import (
 	"github.com/QuantumNous/new-api/model"
 	"github.com/QuantumNous/new-api/pkg/billingexpr"
 	pluginruntime "github.com/QuantumNous/new-api/pkg/jsplugin"
+	"github.com/QuantumNous/new-api/pkg/modelconfig"
 	relaycommon "github.com/QuantumNous/new-api/relay/common"
 	"github.com/QuantumNous/new-api/setting/billing_setting"
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
+
+func TestFenglangOfficial26ParametersResolveAndBuildNativeRequest(t *testing.T) {
+	source, err := os.ReadFile("../../../../plugin-sources/fenglang-video/dist/fenglang_video.plugin.js")
+	require.NoError(t, err)
+	fixture, err := os.ReadFile("../../../../plugin-sources/fenglang-video/fixture.json")
+	require.NoError(t, err)
+	report, err := pluginruntime.ReplayFixture(t.Context(), string(source), fixture)
+	require.NoError(t, err)
+	assert.Equal(t, report.Total, report.Passed)
+	plugin, err := pluginruntime.CompilePlugin(string(source), pluginruntime.Options{})
+	require.NoError(t, err)
+	const name = "doubao-seedance-2-6-261215"
+	var template string
+	for id, definition := range plugin.Meta.ParameterInterfaces {
+		if definition.(map[string]any)["path"] == "/api/v3/contents/generations/tasks" {
+			template = id
+		}
+	}
+	require.NotEmpty(t, template)
+	contract, err := modelconfig.InterfaceContract("fenglang_video", template, name)
+	require.NoError(t, err)
+	raw, err := common.Marshal(contract["parameters"])
+	require.NoError(t, err)
+	parameters := map[string]modelconfig.Parameter{}
+	require.NoError(t, common.Unmarshal(raw, &parameters))
+	document := modelconfig.Empty("fenglang_video")
+	document.Groups["official26"] = modelconfig.Group{Modes: map[string]modelconfig.Mode{"text_video": {
+		Enabled: true, StrictMapping: true, Parameters: parameters,
+		Protocol: &modelconfig.ProtocolBinding{TemplateModel: template, Confirmed: true},
+	}}}
+	document.Bindings[name] = map[string]modelconfig.Binding{"text_video": {GroupID: "official26"}}
+	require.NoError(t, modelconfig.Validate(document))
+	for _, tc := range []struct {
+		name  string
+		input map[string]any
+		valid bool
+	}{
+		{"native defaults omitted", map[string]any{"prompt": "Fixture"}, true},
+		{"automatic duration and explicit false", map[string]any{"prompt": "Fixture", "seconds": -1, "resolution": "4k", "aspect_ratio": "adaptive", "watermark": false, "priority": 0}, true},
+		{"explicit positive duration", map[string]any{"prompt": "Fixture", "seconds": 4, "resolution": "720p", "aspect_ratio": "16:9"}, true},
+		{"zero rejected by native union", map[string]any{"prompt": "Fixture", "seconds": 0}, false},
+		{"short duration rejected by native union", map[string]any{"prompt": "Fixture", "seconds": 3}, false},
+		{"long duration rejected", map[string]any{"prompt": "Fixture", "seconds": 31}, false},
+		{"unsupported resolution rejected", map[string]any{"prompt": "Fixture", "resolution": "480p"}, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			input, _, _, unified, err := modelconfig.ResolveUnified(document, name, "video_generate", tc.input, false)
+			if !tc.valid {
+				require.Error(t, err)
+				return
+			}
+			require.NoError(t, err)
+			require.True(t, unified)
+			c, _ := gin.CreateTestContext(httptest.NewRecorder())
+			c.Request = httptest.NewRequest(http.MethodPost, "/v1/videos", nil)
+			c.Set("task_request", map[string]any{"operation": "video_generate", "protocolTemplate": template, "input": input})
+			info := &relaycommon.RelayInfo{OriginModelName: name, ChannelMeta: &relaycommon.ChannelMeta{UpstreamModelName: name, ChannelBaseUrl: "https://supplier.example/open/v1", ApiKey: "fixture-only"}, TaskRelayInfo: &relaycommon.TaskRelayInfo{}}
+			adaptor := New(plugin)
+			adaptor.Init(info)
+			require.Nil(t, adaptor.ValidateRequestAndSetAction(c, info))
+			facts, err := adaptor.ExtractUsageFactsValidated(c, info)
+			require.NoError(t, err)
+			assert.Greater(t, facts["tokens"].(float64), float64(0))
+			body, err := adaptor.BuildRequestBody(c, info)
+			require.NoError(t, err)
+			wire, err := io.ReadAll(body)
+			require.NoError(t, err)
+			var decoded map[string]any
+			require.NoError(t, common.Unmarshal(wire, &decoded))
+			assert.Equal(t, name, decoded["model"])
+			if tc.input["seconds"] == nil {
+				assert.NotContains(t, decoded, "duration")
+				assert.NotContains(t, decoded, "resolution")
+				assert.NotContains(t, decoded, "ratio")
+			} else {
+				assert.Equal(t, float64(tc.input["seconds"].(int)), decoded["duration"])
+			}
+			if tc.input["watermark"] != nil {
+				assert.Equal(t, false, decoded["watermark"])
+				assert.Equal(t, float64(0), decoded["priority"])
+			}
+			url, err := adaptor.BuildRequestURL(info)
+			require.NoError(t, err)
+			assert.Equal(t, "https://supplier.example/api/v3/contents/generations/tasks", url)
+		})
+	}
+}
 
 func TestFenglangOfficialTokenReservationAndPollingSettlement(t *testing.T) {
 	source, err := os.ReadFile("../../../../plugin-sources/fenglang-video/dist/fenglang_video.plugin.js")

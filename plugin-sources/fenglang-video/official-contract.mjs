@@ -1,5 +1,5 @@
 // Additive supplier contract. The existing /open/v1 interface stays immutable.
-export function officialContract(source, digest, corporateSource) {
+export function officialContract(source, digest, corporateSource, native26Sources) {
   const id = 'interface:' + digest('fenglang_video:POST:/api/v3/contents/generations/tasks').slice(0, 16);
   const parameter = (type, vendorFields, capabilities, description, definition = {}) => ({
     type, required: false, description, source,
@@ -69,6 +69,52 @@ export function officialContract(source, digest, corporateSource) {
       }
       contract.modelRules[model + '-corp'] = rule;
     }
+  }
+  // Only this exact official ID is present in the reviewed supplier catalog.
+  // Do not infer a Flash, -s or -corp variant from the existing older models.
+  if (native26Sources) {
+    const {catalog, protocol} = native26Sources;
+    const values = structuredClone(parameters);
+    for (const value of Object.values(values)) value.source = protocol;
+    // The proxy's required prompt and seed passthrough remain grounded in its
+    // own document; the current native reference does not specify those rules.
+    values.prompt.source = source;
+    values.seed.source = source;
+    delete values.draft; // The native API documents draft only for Seedance 2.5.
+    values.resolution.required = false;
+    values.resolution.enum = ['720p','1080p','4k'];
+    Object.assign(values.resolution.definition, {enum: values.resolution.enum, default: '720p'});
+    Object.assign(values.seconds, {minimum: -1, maximum: 30});
+    Object.assign(values.seconds.definition, {minimum: -1, maximum: 30, default: -1,
+      anyOf: [{const: -1}, {type: 'integer', minimum: 4, maximum: 30}]});
+    values.aspect_ratio.definition.enum.push('adaptive');
+    values.aspect_ratio.definition.default = 'adaptive';
+    for (const [field, value] of [['generate_audio',true],['watermark',false],['return_last_frame',false],['output_format','mp4'],['priority',0]]) {
+      values[field].definition.default = value;
+    }
+    for (const [field, count] of [['images',30],['videos',10],['audios',10]]) {
+      values[field].source = catalog;
+      values[field].definition.maxItems = count;
+    }
+    for (const [field, type, description, definition] of [
+      ['omni_reference_task_type','string','参考任务类型',{enum: ['auto','reference','edit','extend'], default: 'auto'}],
+      ['execution_expires_after','integer','任务超时秒数',{minimum: 3600, maximum: 259200, default: 172800}],
+      ['safety_identifier','string','终端用户标识',{maxLength: 64, pattern: '^[\\x20-\\x7E]*$'}],
+      ['callback_url','string','任务状态回调地址',{format: 'uri'}],
+    ]) {
+      values[field] = parameter(type, [field], ['base'], description, definition);
+      values[field].source = protocol;
+    }
+    contract.modelRules['doubao-seedance-2-6-261215'] = {
+      ...contract, source: catalog, parameters: values, modelRules: undefined,
+      mapping: Object.fromEntries(Object.keys(values).map(key => [key,key])),
+      pending: [
+        'Exact official 2.6 ID and media counts come from the live supplier catalog; native optional controls come from the reviewed Ark API reference',
+        'Automatic duration reserves 30 output seconds; adaptive ratio reserves the largest documented frame area, without injecting request defaults',
+        'URL-only reference media use conservative duration bounds for reservation; completion settles on reported total_tokens',
+        'Draft continuation and web_search tools are not exposed; supplier account access and native optional controls have not been verified by a paid call',
+      ],
+    };
   }
   return contract;
 }

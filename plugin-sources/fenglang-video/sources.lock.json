@@ -52,6 +52,20 @@
       "status": "public-documentation"
     },
     {
+      "file": "evidence/official-20261226-models.js.txt",
+      "url": "https://fenglang.cloud/js/models.js",
+      "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+      "readAt": "2026-12-26",
+      "status": "public-documentation"
+    },
+    {
+      "file": "evidence/ark-create-20261226.md.txt",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/create-video-generation-task-api.md",
+      "sha256": "c8da0b266d97b6e298f31585697bc70df9cb7763f7b19f9f94661d4ed35cb717",
+      "readAt": "2026-12-26",
+      "status": "official-protocol-reference"
+    },
+    {
       "file": "evidence/discovery-20261102-models.js.txt",
       "url": "https://fenglang.cloud/js/models.js",
       "sha256": "01182c2449da9a476ce86994f81deb8dc449b8046e14f5ab8298d6166a3aca90",
@@ -88,7 +102,8 @@
       "doubao-seedance-2-0-mini-260615-corp",
       "doubao-seedance-2-5-260628",
       "doubao-seedance-2-5-260628-s",
-      "doubao-seedance-2-5-260628-corp"
+      "doubao-seedance-2-5-260628-corp",
+      "doubao-seedance-2-6-261215"
     ],
     "exactPublicIDs": [
       "seedance-2.6",
@@ -109,7 +124,8 @@
       "doubao-seedance-2-0-mini-260615-corp",
       "doubao-seedance-2-5-260628",
       "doubao-seedance-2-5-260628-s",
-      "doubao-seedance-2-5-260628-corp"
+      "doubao-seedance-2-5-260628-corp",
+      "doubao-seedance-2-6-261215"
     ]
   },
   "pending": [
