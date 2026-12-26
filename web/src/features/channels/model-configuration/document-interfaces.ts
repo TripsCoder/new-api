@@ -69,6 +69,18 @@ export function interfaceReference(
   }
 }
 
+export function supportsDocumentInterface(
+  catalog: Catalog,
+  template: CatalogModel,
+  models: string[]
+): boolean {
+  return (
+    catalog.key !== 'fenglang_video' ||
+    template.path !== '/api/v3/contents/generations/tasks' ||
+    models.every((name) => !!template.modelRules?.[name])
+  )
+}
+
 export function applyDocumentInterface(
   document: Configuration,
   catalog: Catalog,
@@ -77,7 +89,9 @@ export function applyDocumentInterface(
   interfaceId: string
 ): Configuration {
   const template = catalog.interfaces?.[interfaceId]
-  if (!template) return document
+  if (!template || !supportsDocumentInterface(catalog, template, models)) {
+    return document
+  }
   const next = clone(document)
   const members = Object.keys(next.bindings).filter((name) =>
     Object.values(next.bindings[name]).some(
@@ -123,6 +137,21 @@ export function applyDocumentInterface(
       mode.input = Object.fromEntries(
         Object.entries(old?.input ?? {}).filter(([field]) => allowed(field))
       )
+      if (
+        catalog.key === 'fenglang_video' &&
+        template.path === '/api/v3/contents/generations/tasks'
+      ) {
+        const resolution = mode.input.resolution
+        const options = mode.parameters?.resolution?.enum
+        if (typeof resolution === 'string') {
+          const canonical = options?.find(
+            (option) =>
+              typeof option === 'string' &&
+              option.toLowerCase() === resolution.toLowerCase()
+          )
+          if (canonical !== undefined) mode.input.resolution = canonical
+        }
+      }
       mode.mapping = {
         ...mode.mapping,
         ...Object.fromEntries(

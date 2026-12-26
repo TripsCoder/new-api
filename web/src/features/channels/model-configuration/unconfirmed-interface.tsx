@@ -38,6 +38,7 @@ import {
   applyDocumentInterface,
   interfaceReference,
   projectDocumentInterfaces,
+  supportsDocumentInterface,
 } from './document-interfaces'
 import type { Catalog, Configuration } from './types'
 
@@ -142,6 +143,17 @@ export function UnconfirmedInterfaces(props: {
         )
       )
   )
+  const interfaceLabel = (
+    model: (typeof templates)[number],
+    names: string[]
+  ) => {
+    const label = model.title
+      ? `${model.title} · ${model.path ?? ''}`
+      : model.id
+    return supportsDocumentInterface(props.catalog, model, names)
+      ? label
+      : `${label} · ${t('Official protocol requires a documented model ID')}`
+  }
   return (
     <section className='space-y-3 rounded-md border p-4'>
       <h4 className='font-medium'>
@@ -173,10 +185,18 @@ export function UnconfirmedInterfaces(props: {
                 {t('Choose a documented interface')}
               </SelectItem>
               {templates.map((model) => (
-                <SelectItem key={model.id} value={model.id}>
-                  {model.title
-                    ? `${model.title} · ${model.path ?? ''}`
-                    : model.id}
+                <SelectItem
+                  key={model.id}
+                  value={model.id}
+                  disabled={
+                    !supportsDocumentInterface(
+                      props.catalog,
+                      model,
+                      props.models
+                    )
+                  }
+                >
+                  {interfaceLabel(model, props.models)}
                 </SelectItem>
               ))}
             </SelectGroup>
@@ -215,10 +235,14 @@ export function UnconfirmedInterfaces(props: {
                     {t('Choose a documented interface')}
                   </SelectItem>
                   {templates.map((model) => (
-                    <SelectItem key={model.id} value={model.id}>
-                      {model.title
-                        ? `${model.title} · ${model.path ?? ''}`
-                        : model.id}
+                    <SelectItem
+                      key={model.id}
+                      value={model.id}
+                      disabled={
+                        !supportsDocumentInterface(props.catalog, model, [name])
+                      }
+                    >
+                      {interfaceLabel(model, [name])}
                     </SelectItem>
                   ))}
                 </SelectGroup>

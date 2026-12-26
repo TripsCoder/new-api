@@ -68,6 +68,51 @@ func TestFenglangOfficial26CanSaveFramesWithoutExplicitResolution(t *testing.T) 
 	require.ErrorContains(t, validateInterfaceParameters(document), "/frames/prompt: required document rules must be retained")
 }
 
+func TestFenglangOfficialResolutionAndModelID(t *testing.T) {
+	raw, err := ProviderCatalog("fenglang_video")
+	require.NoError(t, err)
+	var official, open string
+	for id, value := range raw.(map[string]any)["interfaces"].(map[string]any) {
+		switch value.(map[string]any)["path"] {
+		case fenglangOfficialPath:
+			official = id
+		case "/open/v1/videos":
+			open = id
+		}
+	}
+	require.NotEmpty(t, official)
+	require.NotEmpty(t, open)
+	const model = "doubao-seedance-2-6-261215"
+	contract, err := InterfaceContract("fenglang_video", official, model)
+	require.NoError(t, err)
+	data, err := common.Marshal(contract["parameters"])
+	require.NoError(t, err)
+	parameters := map[string]Parameter{}
+	require.NoError(t, common.Unmarshal(data, &parameters))
+	resolution := parameters["resolution"]
+	resolution.Enum = []any{"720P", "1080P"}
+	resolution.Definition["enum"] = []any{"720P", "1080P"}
+	resolution.Default = []byte(`"720P"`)
+	parameters["resolution"] = resolution
+	document := Empty("fenglang_video")
+	document.Groups["shared"] = Group{Modes: map[string]Mode{"frames": {
+		Enabled: true, Parameters: parameters, Input: map[string]any{"resolution": "1080P"},
+	}}}
+	document.Bindings[model] = map[string]Binding{"frames": {GroupID: "shared", Protocol: &ProtocolBinding{TemplateModel: official, Confirmed: true}}}
+	require.ErrorContains(t, validateInterfaceParameters(document), "invalid option for parameter resolution")
+	document.Bindings["seedance-2.6-flash"] = map[string]Binding{"frames": {GroupID: "shared", Protocol: &ProtocolBinding{TemplateModel: open, Confirmed: true}}}
+	normalized := NormalizeFenglangOfficialResolutions(document)
+	require.Equal(t, "1080p", normalized.Bindings[model]["frames"].Input["resolution"])
+	require.Equal(t, []any{"720p", "1080p"}, normalized.Bindings[model]["frames"].Parameters["resolution"].Enum)
+	require.JSONEq(t, `"720p"`, string(normalized.Bindings[model]["frames"].Parameters["resolution"].Default))
+	require.Equal(t, "1080P", document.Groups["shared"].Modes["frames"].Input["resolution"])
+	require.Empty(t, normalized.Bindings["seedance-2.6-flash"]["frames"].Parameters)
+	delete(normalized.Bindings, "seedance-2.6-flash")
+	require.NoError(t, validateInterfaceParameters(normalized))
+	normalized.Bindings["seedance-2.6-flash"] = map[string]Binding{"frames": {GroupID: "shared", Protocol: &ProtocolBinding{TemplateModel: official, Confirmed: true}}}
+	require.ErrorContains(t, validateInterfaceParameters(normalized), "no documented model ID")
+}
+
 func TestInterfaceAliasesRespectTheSameOptionalPolicy(t *testing.T) {
 	document := interfaceFixture(t)
 	require.NoError(t, Validate(document))
