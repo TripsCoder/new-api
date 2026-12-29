@@ -7,7 +7,7 @@ original=json.loads((out/'evidence/public-catalog.json').read_text(encoding='utf
 profiles=json.loads((out/'profiles.json').read_text(encoding='utf-8'))
 selected = next((arg.split('=',1)[1] for arg in sys.argv if arg.startswith('--provider=')), None)
 if selected:
- assert selected in ['yuxibox_media','xcmapi_media']
+ assert selected == 'xcmapi_media'
  catalog=json.loads((root/'pkg/modelconfig/catalog.json').read_text(encoding='utf8'))
  catalog['providers'][selected]['interfaces']=copy.deepcopy(profiles[selected]['interfaces'])
  (root/'pkg/modelconfig/catalog.json').write_bytes((json.dumps(catalog,ensure_ascii=False,indent=2)+'\n').encode())
@@ -16,6 +16,7 @@ if selected:
 paisioCompat=json.loads((out/'evidence/paisio-compatibility-openapi.json').read_text(encoding='utf-8'))
 h3Schema=json.loads((out/'evidence/native-h3-reviewed-schema.json').read_text(encoding='utf-8'))['schema']
 catalog=copy.deepcopy(original)
+catalog['providers']={key:catalog['providers'][key] for key in profiles}
 for key,provider in profiles.items():
  target=catalog['providers'][key];old=target['models'];models={}
  for name,p in provider['models'].items():
@@ -174,5 +175,5 @@ for key,provider in profiles.items():
  target['parameterSource']='plugin-interface-contract/v1'
  if key=='paisio_media':target['documents'].append({'id':'paisio-explicit-compat-video-models','title':'Paisio exact seventeen-model compatibility contract','method':'POST','path':'/v1/contents/generations/tasks','schema':{'$ref':'#/components/schemas/VideoRequest'},'components':paisioCompat['submit']['components'],'description':paisioCompat['submit']['components']['schemas']['VideoRequest']['properties']['model']['description'],'source':provider['models']['video-pro-720p']['source']})
  if key=='xcmapi_media':target['documents'].append({'id':'native-h3-current-contract','title':'Native h3 independent protocol (reviewed documented subset)','method':'POST','path':'/v1/videos/generations','schema':copy.deepcopy(h3Schema),'description':'Native h3 is not minimax-h3. Current selected-key visibility is required. Preset voices eve/leo only; no uploaded/custom audio contract. Reference 1080p remains pending.','source':provider['models']['h3']['source']})
-(root/'pkg/modelconfig/catalog.json').write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+(root/'pkg/modelconfig/catalog.json').write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
 print(json.dumps({key:{'models':len(p['models']),'documentedModes':sum(len(m['modes'])for m in p['models'].values())}for key,p in catalog['providers'].items()}))

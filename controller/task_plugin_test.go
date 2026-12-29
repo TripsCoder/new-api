@@ -406,6 +406,35 @@ func TestUploadTaskPluginAcceptsSourcesUpToEightMiB(t *testing.T) {
 	assert.ErrorIs(t, err, gorm.ErrRecordNotFound)
 }
 
+func TestRetiredTaskPluginsKeepHistoryWithoutReturningToService(t *testing.T) {
+	setupTaskPluginControllerTest(t)
+	keys := []string{"apipath_video", "yuxibox_media", "lxmone_media", "zhangyuge_media"}
+	for _, key := range keys {
+		source := taskPluginControllerTestSource(key, "1.0.0")
+		require.NoError(t, model.DB.Create(&model.TaskPlugin{
+			Key: key, Version: "1.0.0", APIVersion: 1, Active: true, Enabled: true, Source: model.LongText(source),
+		}).Error)
+	}
+	snapshot, err := model.GetTaskPluginSyncSnapshot()
+	require.NoError(t, err)
+	assert.Empty(t, snapshot.Plugins)
+
+	recorder := httptest.NewRecorder()
+	ctx, _ := gin.CreateTestContext(recorder)
+	ctx.Request = httptest.NewRequest(http.MethodGet, "/api/plugin/task", nil)
+	ListTaskPlugins(ctx)
+	require.Contains(t, recorder.Body.String(), `"success":true`)
+	for _, key := range keys {
+		assert.NotContains(t, recorder.Body.String(), key)
+		status := postTaskPluginStatus(t, key, "", `{"enabled":true}`)
+		assert.Contains(t, status.Body.String(), "task plugin is retired")
+		stored, err := model.GetTaskPluginVersion(key, "1.0.0")
+		require.NoError(t, err)
+		assert.Equal(t, taskPluginControllerTestSource(key, "1.0.0"), string(stored.Source))
+		assert.True(t, stored.Active && stored.Enabled)
+	}
+}
+
 func TestListTaskPluginsIncludesFactoryWithoutDatabaseRows(t *testing.T) {
 	setupTaskPluginControllerTest(t)
 	recorder := httptest.NewRecorder()

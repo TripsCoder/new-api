@@ -29,11 +29,12 @@ export function projectDocumentInterfaces(
       .find((entry) => entry?.kind === kind)
     // Suppliers can publish several video request tables. An exact documented ID
     // can select its table; a saved operator selection still takes precedence.
-    const documented = ['yuxibox_media', 'fenglang_video'].includes(catalog.key)
-      ? Object.values(catalog.interfaces).find(
-          (entry) => entry.kind === kind && entry.modelRules?.[name]
-        )
-      : undefined
+    const documented =
+      catalog.key === 'fenglang_video'
+        ? Object.values(catalog.interfaces).find(
+            (entry) => entry.kind === kind && entry.modelRules?.[name]
+          )
+        : undefined
     const reference = selected ?? documented ?? fallback
     if (reference) {
       actual[name] = supplementReference(

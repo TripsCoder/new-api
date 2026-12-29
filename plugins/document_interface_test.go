@@ -167,7 +167,7 @@ func TestManualMissingReferenceCapabilitySurvivesConfigurationAndWireConversion(
 
 // Exercise the real Go JS engine, not a page label or JavaScript-only replay.
 func TestDocumentInterfacesConvertActualIDsWithoutExampleModelTemplates(t *testing.T) {
-	for _, key := range []string{"paisio_media", "yuxibox_media", "xcmapi_media", "artbox_media", "lxmone_media", "zhangyuge_media"} {
+	for _, key := range []string{"paisio_media", "xcmapi_media", "artbox_media"} {
 		source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "dist", key+".plugin.js"))
 		require.NoError(t, err)
 		plugin, err := jsplugin.CompilePlugin(string(source), jsplugin.Options{Key: key})

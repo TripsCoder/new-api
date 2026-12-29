@@ -1408,7 +1408,7 @@ func testReviewedVideoUIModelConfigurationSave(t *testing.T, corporate bool) {
 	require.NoError(t, err)
 	fixtures := map[string]modelconfig.Document{}
 	require.NoError(t, common.Unmarshal(raw, &fixtures))
-	for index, provider := range []string{"aotian_video", "fenglang_video", "apipath_video"} {
+	for index, provider := range []string{"aotian_video", "fenglang_video"} {
 		if corporate && provider != "fenglang_video" {
 			continue
 		}
@@ -1481,34 +1481,29 @@ func testReviewedVideoUIModelConfigurationSave(t *testing.T, corporate bool) {
 			var abilities []model.Ability
 			require.NoError(t, db.Where("channel_id = ?", channel.Id).Find(&abilities).Error)
 			assert.Len(t, abilities, 2)
-			if provider != "apipath_video" && provider != "fenglang_video" {
+			if provider != "fenglang_video" {
 				return
 			}
 			// Unlike the projection fixture above, this envelope is captured from
 			// the real five-stage dialog's Save action and production API serializer.
-			fixtureName, sourceFolder := "apipath_video_ui_save.json", "apipath-video"
-			if provider == "fenglang_video" {
-				fixtureName, sourceFolder, name = "fenglang_official_ui_save.json", "fenglang-video", "doubao-seedance-2-5-260628"
-				if corporate {
-					fixtureName, name = "fenglang_corp_ui_save.json", name+"-corp"
-				}
+			fixtureName, sourceFolder, name := "fenglang_official_ui_save.json", "fenglang-video", "doubao-seedance-2-5-260628"
+			if corporate {
+				fixtureName, name = "fenglang_corp_ui_save.json", name+"-corp"
 			}
 			serialized, err := os.ReadFile(filepath.Join("testdata", fixtureName))
 			require.NoError(t, err)
 			var ui channelConfigurationSave
 			require.NoError(t, common.Unmarshal(serialized, &ui))
-			if provider == "fenglang_video" {
-				// The parameter editor can narrow required resolution choices and
-				// explicitly supply a default without making the field optional.
-				for _, mode := range ui.Configuration.Groups["dialog-0"].Modes {
-					resolution := mode.Parameters["resolution"]
-					resolution.Enum = []any{"720p", "1080p"}
-					mode.Parameters["resolution"] = resolution
-					mode.Input["resolution"] = "720p"
-				}
-				serialized, err = common.Marshal(ui)
-				require.NoError(t, err)
+			// The parameter editor can narrow required resolution choices and
+			// explicitly supply a default without making the field optional.
+			for _, mode := range ui.Configuration.Groups["dialog-0"].Modes {
+				resolution := mode.Parameters["resolution"]
+				resolution.Enum = []any{"720p", "1080p"}
+				mode.Parameters["resolution"] = resolution
+				mode.Input["resolution"] = "720p"
 			}
+			serialized, err = common.Marshal(ui)
+			require.NoError(t, err)
 			source, err := os.ReadFile(filepath.Join("..", "plugin-sources", sourceFolder, "dist", provider+".plugin.js"))
 			require.NoError(t, err)
 			compiled, err := jsplugin.DefaultRegistry.Register(string(source), jsplugin.Options{})
@@ -1524,7 +1519,7 @@ func testReviewedVideoUIModelConfigurationSave(t *testing.T, corporate bool) {
 			ctx.Request = httptest.NewRequest("PUT", "/api/channel/configuration", bytes.NewReader(serialized))
 			ctx.Request.Header.Set("Content-Type", "application/json")
 			SaveChannelModelConfiguration(ctx)
-			if corporate && provider == "fenglang_video" {
+			if corporate {
 				// The old serialized draft remains available, but a new save must
 				// not activate an ID absent from the current supplier model list.
 				require.Contains(t, recorder.Body.String(), `"success":false`)
@@ -1542,11 +1537,9 @@ func testReviewedVideoUIModelConfigurationSave(t *testing.T, corporate bool) {
 			require.NoError(t, err)
 			assert.Equal(t, int64(1), readback.Revision)
 			assert.Equal(t, ui.Configuration.Groups, readback.Groups)
-			if provider == "fenglang_video" {
-				assert.Equal(t, `2 * u("tokens") / 1000000`, readback.Bindings[name]["text_video"].Billing.Expression)
-				assert.True(t, *readback.Groups["dialog-0"].Modes["text_video"].Parameters["resolution"].Required)
-				assert.False(t, *readback.Groups["dialog-0"].Modes["text_video"].Parameters["model"].Required)
-			}
+			assert.Equal(t, `2 * u("tokens") / 1000000`, readback.Bindings[name]["text_video"].Billing.Expression)
+			assert.True(t, *readback.Groups["dialog-0"].Modes["text_video"].Parameters["resolution"].Required)
+			assert.False(t, *readback.Groups["dialog-0"].Modes["text_video"].Parameters["model"].Required)
 			expectedBindings, err := common.Marshal(ui.Configuration.Bindings)
 			require.NoError(t, err)
 			actualBindings, err := common.Marshal(readback.Bindings)
@@ -1557,13 +1550,11 @@ func testReviewedVideoUIModelConfigurationSave(t *testing.T, corporate bool) {
 			require.True(t, unified)
 			assert.EqualValues(t, 5, input["seconds"])
 			assert.Equal(t, "720p", input["resolution"])
-			if provider == "fenglang_video" {
-				withDefault, _, _, _, err := modelconfig.ResolveUnified(readback, name, "video_generate", map[string]any{"prompt": "Offline fixture", "seconds": 5}, false)
-				require.NoError(t, err)
-				assert.Equal(t, "720p", withDefault["resolution"])
-				_, _, _, _, err = modelconfig.ResolveUnified(readback, name, "video_generate", map[string]any{"prompt": "Offline fixture", "seconds": 5, "resolution": "480p"}, false)
-				require.Error(t, err)
-			}
+			withDefault, _, _, _, err := modelconfig.ResolveUnified(readback, name, "video_generate", map[string]any{"prompt": "Offline fixture", "seconds": 5}, false)
+			require.NoError(t, err)
+			assert.Equal(t, "720p", withDefault["resolution"])
+			_, _, _, _, err = modelconfig.ResolveUnified(readback, name, "video_generate", map[string]any{"prompt": "Offline fixture", "seconds": 5, "resolution": "480p"}, false)
+			require.Error(t, err)
 			require.NoError(t, db.First(&channel, channel.Id).Error)
 			assert.Equal(t, name, channel.Models)
 			// Reopen through the production read handler, including installed
@@ -1592,21 +1583,19 @@ func testReviewedVideoUIModelConfigurationSave(t *testing.T, corporate bool) {
 			reject.Request.Header.Set("Content-Type", "application/json")
 			SaveChannelModelConfiguration(reject)
 			require.Contains(t, rejectedRecorder.Body.String(), `"success":false`)
-			if provider == "fenglang_video" {
-				textMode.Mapping["prompt"] = "prompt"
-				textMode.Mapping["resolution"] = "@ignore"
-				invalidResolution, err := common.Marshal(ui)
-				require.NoError(t, err)
-				resolutionRecorder := httptest.NewRecorder()
-				resolutionContext, _ := gin.CreateTestContext(resolutionRecorder)
-				resolutionContext.Params = ctx.Params
-				resolutionContext.Set("id", 1)
-				resolutionContext.Request = httptest.NewRequest("PUT", "/api/channel/configuration", bytes.NewReader(invalidResolution))
-				resolutionContext.Request.Header.Set("Content-Type", "application/json")
-				SaveChannelModelConfiguration(resolutionContext)
-				assert.Contains(t, resolutionRecorder.Body.String(), `"success":false`)
-				assert.Contains(t, resolutionRecorder.Body.String(), "/resolution: required document rules must be retained")
-			}
+			textMode.Mapping["prompt"] = "prompt"
+			textMode.Mapping["resolution"] = "@ignore"
+			invalidResolution, err := common.Marshal(ui)
+			require.NoError(t, err)
+			resolutionRecorder := httptest.NewRecorder()
+			resolutionContext, _ := gin.CreateTestContext(resolutionRecorder)
+			resolutionContext.Params = ctx.Params
+			resolutionContext.Set("id", 1)
+			resolutionContext.Request = httptest.NewRequest("PUT", "/api/channel/configuration", bytes.NewReader(invalidResolution))
+			resolutionContext.Request.Header.Set("Content-Type", "application/json")
+			SaveChannelModelConfiguration(resolutionContext)
+			assert.Contains(t, resolutionRecorder.Body.String(), `"success":false`)
+			assert.Contains(t, resolutionRecorder.Body.String(), "/resolution: required document rules must be retained")
 			unchanged, err := model.GetChannelModelConfiguration(context.Background(), channel.Id, 0)
 			require.NoError(t, err)
 			assert.Equal(t, readback, unchanged)
@@ -1623,18 +1612,18 @@ func TestChannelModelConfigurationReviewedPluginVersion(t *testing.T) {
 	model.DB = db
 	t.Cleanup(func() { model.DB = previous })
 	require.NoError(t, db.AutoMigrate(&model.Channel{}, &model.TaskPlugin{}))
-	setting := `{"task_plugin_key":"yuxibox_media"}`
-	baseURL := "https://yuxibox.cn"
+	setting := `{"task_plugin_key":"artbox_media"}`
+	baseURL := "https://artbox.example.com"
 	require.NoError(t, db.Create(&model.Channel{Id: 1, Type: 61, Name: "version regression", Setting: &setting, BaseURL: &baseURL, Key: "secret-must-not-appear", Status: 1}).Error)
-	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "dist", "yuxibox_media.plugin.js"))
+	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "dist", "artbox_media.plugin.js"))
 	require.NoError(t, err)
-	compiled, err := jsplugin.CompilePlugin(string(source), jsplugin.Options{Key: "yuxibox_media"})
+	compiled, err := jsplugin.CompilePlugin(string(source), jsplugin.Options{Key: "artbox_media"})
 	require.NoError(t, err)
 	require.Equal(t, "2.1.5", compiled.Meta.Version)
-	plugin := model.TaskPlugin{Key: "yuxibox_media", APIVersion: 1, Version: compiled.Meta.Version, Source: model.LongText(source), Active: true, Enabled: true}
+	plugin := model.TaskPlugin{Key: "artbox_media", APIVersion: 1, Version: compiled.Meta.Version, Source: model.LongText(source), Active: true, Enabled: true}
 	require.NoError(t, db.Create(&plugin).Error)
-	name := "seedance-2.0（YX）"
-	contract, err := modelconfig.InterfaceContract("yuxibox_media", "interface:cd545ac5f694b3b2", name)
+	name := "Artdance 2.5-720p"
+	contract, err := modelconfig.InterfaceContract("artbox_media", "interface:9e9160b62a9c9c9e", name)
 	require.NoError(t, err)
 	parameters := map[string]modelconfig.Parameter{}
 	raw, err := common.Marshal(contract["parameters"])
@@ -1644,14 +1633,14 @@ func TestChannelModelConfigurationReviewedPluginVersion(t *testing.T) {
 	for field := range parameters {
 		mapping[field] = field
 	}
-	draft := modelconfig.Empty("yuxibox_media")
+	draft := modelconfig.Empty("artbox_media")
 	draft.Groups["g"] = modelconfig.Group{Modes: map[string]modelconfig.Mode{"text_video": {Enabled: true, StrictMapping: true, Input: map[string]any{}, Parameters: parameters, Mapping: mapping}}}
-	draft.Bindings[name] = map[string]modelconfig.Binding{"text_video": {GroupID: "g", Protocol: &modelconfig.ProtocolBinding{TemplateModel: "interface:cd545ac5f694b3b2"}}}
+	draft.Bindings[name] = map[string]modelconfig.Binding{"text_video": {GroupID: "g", Protocol: &modelconfig.ProtocolBinding{TemplateModel: "interface:9e9160b62a9c9c9e"}}}
 	for _, version := range []string{"2.1.5", "2.1.99"} {
 		t.Run(version, func(t *testing.T) {
 			fixture := strings.ReplaceAll(string(source), `"2.1.5"`, `"`+version+`"`)
 			require.NoError(t, db.Model(&plugin).Updates(map[string]any{"version": version, "source": fixture}).Error)
-			raw, err := common.Marshal(map[string]any{"configuration": draft, "model": name, "mode": "text_video", "input": map[string]any{"model": name, "prompt": "offline version regression"}})
+			raw, err := common.Marshal(map[string]any{"configuration": draft, "model": name, "mode": "text_video", "input": map[string]any{"model": name, "prompt": "offline version regression", "seconds": 5}})
 			require.NoError(t, err)
 			recorder := httptest.NewRecorder()
 			c, _ := gin.CreateTestContext(recorder)

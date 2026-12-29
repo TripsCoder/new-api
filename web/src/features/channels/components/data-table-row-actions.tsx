@@ -428,14 +428,10 @@ function canEditConfiguration(type: number, key: string): boolean {
     type === 61 &&
     [
       'paisio_media',
-      'yuxibox_media',
       'xcmapi_media',
       'artbox_media',
-      'lxmone_media',
-      'zhangyuge_media',
       'aotian_video',
       'fenglang_video',
-      'apipath_video',
       'kuaizi_video',
       'xiaoxiao_video',
       'monkeyapi_image',

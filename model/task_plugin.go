@@ -165,6 +165,11 @@ func ListTaskPlugins() ([]TaskPlugin, error) {
 }
 
 func GetTaskPluginVersion(key, version string) (*TaskPlugin, error) {
+	// Historical tasks request a pinned version. Unversioned lookups must not
+	// resurrect retired overrides through the dry-run or pricing paths.
+	if version == "" && modelconfig.RetiredProvider(key) {
+		return nil, gorm.ErrRecordNotFound
+	}
 	var plugin TaskPlugin
 	query := DB.Where(&TaskPlugin{Key: key})
 	if version == "" {
@@ -218,6 +223,9 @@ func GetTaskPluginSyncSnapshot() (TaskPluginSyncSnapshot, error) {
 	entries := make([]revisionEntry, 0, len(activePlugins))
 	enabledPlugins := make([]TaskPlugin, 0, len(activePlugins))
 	for _, plugin := range activePlugins {
+		if modelconfig.RetiredProvider(plugin.Key) {
+			continue
+		}
 		entries = append(entries, revisionEntry{
 			Key:        plugin.Key,
 			APIVersion: plugin.APIVersion,
@@ -296,7 +304,7 @@ type TaskPluginDeleteResult struct {
 func DeleteTaskPluginVersion(key, version string) (TaskPluginDeleteResult, error) {
 	result := TaskPluginDeleteResult{}
 	err := DB.Transaction(func(tx *gorm.DB) error {
-		if modelconfig.SupportedProvider(key) {
+		if modelconfig.VersionedProvider(key) {
 			history, err := reviewedProviderTaskHistory(tx, key)
 			if err != nil {
 				return err

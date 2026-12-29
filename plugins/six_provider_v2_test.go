@@ -10,17 +10,14 @@ import (
 	"testing"
 )
 
-func TestSixProviderV2FinalSourcesCompileAndBuild(t *testing.T) {
+func TestMediaProviderV2FinalSourcesCompileAndBuild(t *testing.T) {
 	cases := []struct {
 		key, model, operation string
 		input                 map[string]any
 	}{
 		{"paisio_media", "gpt-image2-high", "image_generate", map[string]any{"n": 1, "async": false}},
-		{"yuxibox_media", "seedance-2.0（官渠）", "video_generate", map[string]any{"seconds": 5}},
 		{"xcmapi_media", "minimax-h3", "video_generate", map[string]any{"seconds": 5, "videos": []any{map[string]any{"url": "https://media.example.com/ref.mp4", "duration_seconds": 4}}}},
 		{"artbox_media", "Artdance 2.5-720p", "video_generate", map[string]any{"seconds": 5}},
-		{"lxmone_media", "seedance2.5-720s", "video_generate", map[string]any{"seconds": 5, "images": []any{"https://media.example.com/ref.png"}}},
-		{"zhangyuge_media", "seedance-2.5-10s", "video_generate", map[string]any{"seconds": 10}},
 	}
 	for _, test := range cases {
 		t.Run(test.key, func(t *testing.T) {
@@ -52,7 +49,7 @@ func TestSixProviderV2FinalSourcesCompileAndBuild(t *testing.T) {
 
 // Individual compilation cannot detect global spelling conflicts with factory
 // contracts. Exercise the actual factory/legacy/updated provider combination.
-func TestSixProviderUpdatesCoexistWithFactoryAndLegacyProviders(t *testing.T) {
+func TestMediaProviderUpdatesCoexistWithFactoryAndLegacyProviders(t *testing.T) {
 	registry := jsplugin.NewRegistry()
 	entries, err := taskPlugins.ReadDir("tasks")
 	require.NoError(t, err)
@@ -65,7 +62,7 @@ func TestSixProviderUpdatesCoexistWithFactoryAndLegacyProviders(t *testing.T) {
 		_, err = registry.RegisterFactory(source, jsplugin.Options{Key: entry.Name()})
 		require.NoError(t, err)
 	}
-	oldKeys := []string{"paisio_media", "yuxibox_media", "xcmapi_media", "artbox_media", "lxmone_media", "zhangyuge_media", "cangyuan_media"}
+	oldKeys := []string{"paisio_media", "xcmapi_media", "artbox_media", "cangyuan_media"}
 	for _, key := range oldKeys {
 		source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "installed", key, "plugin.js"))
 		require.NoError(t, err)
@@ -75,7 +72,7 @@ func TestSixProviderUpdatesCoexistWithFactoryAndLegacyProviders(t *testing.T) {
 	untouched, ok := registry.Get("cangyuan_media")
 	require.True(t, ok)
 	untouchedHash := untouched.SourceSHA256
-	for _, key := range []string{"paisio_media", "yuxibox_media", "lxmone_media", "zhangyuge_media", "xcmapi_media", "artbox_media"} {
+	for _, key := range []string{"paisio_media", "xcmapi_media", "artbox_media"} {
 		source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "dist", key+".plugin.js"))
 		require.NoError(t, err)
 		_, err = registry.Register(string(source), jsplugin.Options{Key: key})
@@ -94,14 +91,12 @@ func TestSixProviderUpdatesCoexistWithFactoryAndLegacyProviders(t *testing.T) {
 	untouched, ok = registry.Get("cangyuan_media")
 	require.True(t, ok)
 	require.Equal(t, untouchedHash, untouched.SourceSHA256)
-	for _, key := range []string{"xcmapi_media", "zhangyuge_media"} {
-		plugin, ok := registry.Get(key)
-		require.True(t, ok)
-		body := map[string]any{"operation": "video_generate", "input": map[string]any{"prompt": "fixture", "seconds": 5}}
-		canonical, ok := plugin.Meta.CanonicalModel("MINIMAX-H3")
-		require.True(t, ok)
-		var descriptor map[string]any
-		require.NoError(t, plugin.Engine.CallInto(context.Background(), &descriptor, "buildSubmitRequest", map[string]any{"model": canonical, "upstreamModel": canonical, "publicTaskId": "task_six_coexistence_fixture_00001", "baseUrl": "https://provider.invalid", "apiKey": "isolated", "requestBody": body}))
-		require.Equal(t, "minimax-h3", descriptor["body"].(map[string]any)["model"])
-	}
+	plugin, ok := registry.Get("xcmapi_media")
+	require.True(t, ok)
+	body := map[string]any{"operation": "video_generate", "input": map[string]any{"prompt": "fixture", "seconds": 5}}
+	canonical, ok := plugin.Meta.CanonicalModel("MINIMAX-H3")
+	require.True(t, ok)
+	var descriptor map[string]any
+	require.NoError(t, plugin.Engine.CallInto(context.Background(), &descriptor, "buildSubmitRequest", map[string]any{"model": canonical, "upstreamModel": canonical, "publicTaskId": "task_six_coexistence_fixture_00001", "baseUrl": "https://provider.invalid", "apiKey": "isolated", "requestBody": body}))
+	require.Equal(t, "minimax-h3", descriptor["body"].(map[string]any)["model"])
 }

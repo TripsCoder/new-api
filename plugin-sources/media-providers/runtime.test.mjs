@@ -95,7 +95,8 @@ test('Paisio Ark pins the original task id and delivers signed content while usa
 
 test('parameter corrections preserve pricing schemas, routes and discovery',()=>{
  const baseline=JSON.parse(fs.readFileSync(new URL('./evidence/parameter-workflow-preservation-20261017.json',import.meta.url),'utf8'));
- for(const [key,expected]of Object.entries(baseline)){
+ for(const key of Object.keys(profiles)){
+  const expected=baseline[key];
   const {meta}=load(key);
   for(const prior of expected.usageProfiles){const current=plain(meta.usageProfiles.find(p=>p.models[0]===prior.models[0]).schema);const previous=structuredClone(prior.schema);if(profiles[key].models[prior.models[0]].kind==='video'){assert.ok(['480p','720p','1080p'].every(value=>current.resolution.enum.includes(value)));for(const value of previous.resolution?.enum||[])assert.ok(current.resolution.enum.includes(value));delete current.resolution;delete previous.resolution;}assert.deepEqual(current,previous,key+' pricing quantities');}
   assert.deepEqual(plain(meta.routes),expected.routes,key+' routes');assert.deepEqual(plain(meta.modelDiscovery),expected.modelDiscovery,key+' discovery');
@@ -105,22 +106,10 @@ test('parameter corrections preserve pricing schemas, routes and discovery',()=>
 test('reviewed parameter gaps use the exact supplier definitions without network',()=>{
  const paisio=load('paisio_media');
  for(const quality of ['low','medium','high','xhigh','max','auto'])assert.equal(paisio.buildSubmitRequest(context('gpt-image2.5-flare',{quality},'image_generate')).body.quality,quality);
- const zex=load('zhangyuge_media');
- assert.throws(()=>zex.buildSubmitRequest(context('nano_banana_2',{images:Array(9).fill('https://media.example/ref.png')},'image_generate')),/reference images/);
- assert.throws(()=>zex.buildSubmitRequest(context('nano_banana_2',{prompt:'x'.repeat(10001)},'image_generate')),/prompt/);
- assert.equal(zex.buildSubmitRequest(context('nano_banana_2',{aspect_ratio:'auto'},'image_generate')).body.aspect_ratio,'auto');
- assert.equal(zex.buildSubmitRequest(context('minimax-h3',{seconds:5,aspect_ratio:'16:9',resolution:'720p'})).body.resolution,'720p');
- const lxm=load('lxmone_media');
- for(const model of ['minimax-h3-b','minimax-h3-c','minimax-h3-d','minimax-h3-e'])assert.throws(()=>lxm.buildSubmitRequest(context(model,{seconds:5})),/reference/);
- assert.throws(()=>lxm.buildSubmitRequest(context('sd-2.5',{seconds:8})),/seconds/);
- const h3=lxm.buildSubmitRequest(context('minimax-h3-d',{seconds:5,images:['https://media.example/ref.png'],audios:['https://media.example/ref.mp3']}));assert.equal(h3.body.reference_audios.length,1);
- const yuxi=load('yuxibox_media');
- assert.equal(yuxi.buildSubmitRequest(context('wan3.0-video',{seconds:2,resolution:'1080p',aspect_ratio:'adaptive'})).body.seconds,2);
- assert.equal(yuxi.buildSubmitRequest(context('minimax-h3-fast',{seconds:5,seed:0,images:['https://media.example/ref.png']})).body.seed,0);
  assert.throws(()=>paisio.buildSubmitRequest(context('sd2-720p',{seconds:5,seed:0})),/unsupported field/);
 });
-test('exactly six final artifacts match their build manifest',()=>{const manifest=JSON.parse(fs.readFileSync(new URL('./dist/manifest.json',import.meta.url),'utf8'));assert.equal(manifest.plugins.length,6);for(const item of manifest.plugins){const source=fs.readFileSync(new URL('./dist/'+item.file,import.meta.url));assert.equal(crypto.createHash('sha256').update(source).digest('hex'),item.sha256);const expected=['xcmapi_media','paisio_media'].includes(item.key)?'2.1.7':'2.1.5';assert.equal(load(item.key).meta.version,expected);assert.equal(item.version,expected)}});
-test('every final artifact model builds declared usage facts without network',()=>{let count=0;for(const [key,provider]of Object.entries(profiles)){const plugin=load(key);for(const [model,p]of Object.entries(provider.models)){const input={};if(p.secondsField||p.fixedSeconds)input.seconds=p.defaultSeconds??p.secondsChoices?.[0]??p.minSeconds;if(p.minImages||p.firstLastOnly)input.images=Array(p.minImages||1).fill('https://media.example.com/ref.png');if(p.minAudios)input.audios=Array(p.minAudios).fill('https://media.example.com/ref.mp3');if(p.anyImageOrAudio&&!input.images&&!input.audios)input.images=['https://media.example.com/ref.png'];const ctx=context(model,input,p.kind==='image'?'image_generate':'video_generate');let request;try{request=plugin.buildSubmitRequest(ctx)}catch(error){throw new Error(key+' '+model+': '+error.message)}assert.ok(request.url.startsWith('https://provider.invalid/'));assert.equal(request.method,'POST');const facts=plugin.extractUsage(ctx);const schema=plugin.meta.usageProfiles.find(profile=>profile.models.some(name=>name.toLowerCase()===(p.canonicalModel||model).toLowerCase())).schema;for(const name of Object.keys(facts))assert.ok(Object.hasOwn(schema,name),key+' '+model+' '+name);count++}}assert.ok(count>190)});
+test('exactly three final artifacts match their build manifest',()=>{const manifest=JSON.parse(fs.readFileSync(new URL('./dist/manifest.json',import.meta.url),'utf8'));assert.equal(manifest.plugins.length,3);for(const item of manifest.plugins){const source=fs.readFileSync(new URL('./dist/'+item.file,import.meta.url));assert.equal(crypto.createHash('sha256').update(source).digest('hex'),item.sha256);const expected=['xcmapi_media','paisio_media'].includes(item.key)?'2.1.7':'2.1.5';assert.equal(load(item.key).meta.version,expected);assert.equal(item.version,expected)}});
+test('every final artifact model builds declared usage facts without network',()=>{let count=0;for(const [key,provider]of Object.entries(profiles)){const plugin=load(key);for(const [model,p]of Object.entries(provider.models)){const input={};if(p.secondsField||p.fixedSeconds)input.seconds=p.defaultSeconds??p.secondsChoices?.[0]??p.minSeconds;if(p.minImages||p.firstLastOnly)input.images=Array(p.minImages||1).fill('https://media.example.com/ref.png');if(p.minAudios)input.audios=Array(p.minAudios).fill('https://media.example.com/ref.mp3');if(p.anyImageOrAudio&&!input.images&&!input.audios)input.images=['https://media.example.com/ref.png'];const ctx=context(model,input,p.kind==='image'?'image_generate':'video_generate');let request;try{request=plugin.buildSubmitRequest(ctx)}catch(error){throw new Error(key+' '+model+': '+error.message)}assert.ok(request.url.startsWith('https://provider.invalid/'));assert.equal(request.method,'POST');const facts=plugin.extractUsage(ctx);const schema=plugin.meta.usageProfiles.find(profile=>profile.models.some(name=>name.toLowerCase()===(p.canonicalModel||model).toLowerCase())).schema;for(const name of Object.keys(facts))assert.ok(Object.hasOwn(schema,name),key+' '+model+' '+name);count++}}assert.equal(count,72)});
 test('Paisio image explicit async false is not forced to async true',()=>{const plugin=load('paisio_media');const ctx=context('gpt-image2-high',{n:1,async:false},'image_generate');assert.equal(plugin.buildSubmitRequest(ctx).body.async,false);ctx.requestBody.input.async=true;assert.equal(plugin.buildSubmitRequest(ctx).body.async,true)});
 
 test('every reviewed Paisio main-image video contract preserves first and extra image order',()=>{
@@ -167,7 +156,7 @@ test('Paisio multi-image video splitting does not change image edits or other pr
  const edit=plain(load('paisio_media').buildSubmitRequest(context('gpt-image2-high',{images},'image_edit')));
  assert.equal(edit.url,'https://provider.invalid/v1/images/edits');assert.deepEqual(edit.body.image,images);
  assert.equal(edit.body.image_url,undefined);assert.equal(edit.body.extra_images,undefined);
- const video=plain(load('yuxibox_media').buildSubmitRequest(context('wan3.0-video',{seconds:5,images})).body);
+ const video=plain(load('artbox_media').buildSubmitRequest(context('Artdance 2.5-720p',{seconds:5,images})).body);
  assert.deepEqual(video.image_urls,images);assert.equal(video.image_url,undefined);assert.equal(video.extra_images,undefined);
 });
 
@@ -182,8 +171,6 @@ test('Paisio decoded standard video input and manually selected templates retain
  assert.equal(manualBody.model,'operator-confirmed-model');assert.equal(manualBody.image_url,images[0]);assert.deepEqual(manualBody.extra_images,[images[1]]);
 });
 test('XCM stable identity and typed reference duration survive serialization',()=>{const plugin=load('xcmapi_media');const ctx=context('minimax-h3',{duration:5,videos:[{url:'https://media.example.com/ref.mp4',duration_seconds:4}]});const request=plugin.buildSubmitRequest(ctx);assert.equal(request.body.client_request_id,ctx.publicTaskId);assert.equal(request.body.videos[0].duration_seconds,4);assert.equal(plugin.buildSubmitRequest(ctx).body.client_request_id,ctx.publicTaskId);ctx.requestBody.input.videos=['https://media.example.com/ref.mp4'];assert.throws(()=>plugin.buildSubmitRequest(ctx),/duration_seconds/);ctx.requestBody.input.videos=[{url:'https://127.0.0.1/ref.mp4',duration_seconds:4}];assert.throws(()=>plugin.buildSubmitRequest(ctx),/public HTTPS/)});
-test('LXM exact legacy asset contract keeps category and duration fields',()=>{const request=load('lxmone_media').buildSubmitRequest(context('seedance2.5-720s',{seconds:5,images:['https://media.example.com/ref.png']}));assert.equal(request.body.duration,5);assert.deepEqual(plain(request.body.assets),[{category:'image',url:'https://media.example.com/ref.png'}]);assert.equal(request.body.seconds,undefined)});
-test('Zex seconds stay strings and mode-specific duration is enforced',()=>{const plugin=load('zhangyuge_media');const request=plugin.buildSubmitRequest(context('seedance-2.5-10s',{seconds:10}));assert.equal(request.body.seconds,'10');assert.throws(()=>plugin.buildSubmitRequest(context('seedance-2.5-10s',{seconds:15})),/between/)});
 test('ArtBox unknown final result field cannot become fake success',()=>{const plugin=load('artbox_media');const ctx=context('Artdance 2.5-720p',{seconds:5});const result=plugin.parseTaskResult(ctx,{status:'completed',url:'https://media.example.com/guessed.mp4'});assert.equal(result.status,'UNKNOWN');assert.deepEqual(plain(plugin.listArtifacts({status:'SUCCESS',action:'video_generate',data:{url:'https://media.example.com/guessed.mp4'}})),[])});
 test('new decoder defers strict validation until the host applies the overlay',()=>{const plugin=load('paisio_media');const decoded=plugin.protocols.openai_image.decodeRequest({model:'gpt-image2-high',body:{kind:'json',value:{model:'gpt-image2-high',custom_size:'2K',prompt:'fixture'}}});assert.equal(decoded.requestBody.input.custom_size,'2K');assert.throws(()=>plugin.buildSubmitRequest({...context('gpt-image2-high',{},'image_generate'),requestBody:decoded.requestBody}),/unsupported field/)});
 
@@ -202,16 +189,6 @@ test('native XCM h3 keeps its independent protocol, preset voices and terminal c
  assert.equal(plugin.parseTaskResult(ctx,{status:'completed',video:{url:'https://media.example.com/result.mp4'}}).status,'SUCCESS');
  assert.ok(plugin.buildQueryRequest({...ctx,taskId:'upstream_fixture_task'}).url.endsWith('/v1/videos/upstream_fixture_task'));
 });
-test('three explicit Zex gateway compatibility names submit canonical documented model IDs',()=>{
- const plugin=load('zhangyuge_media');
- for(const [alias,canonical]of Object.entries({'MiniMax-H3':'minimax-h3','gpt-image-2-2k':'gpt-image-2-2K','gpt-image-2-4k':'gpt-image-2-4K'})){
-  const p=profiles.zhangyuge_media.models[alias];assert.equal(p.compatibilityAlias,true);assert.equal(p.canonicalModel,canonical);
-  const request=plugin.buildSubmitRequest(context(alias,p.kind==='video'?{seconds:5}:{},p.kind==='video'?'video_generate':'image_generate'));
-  assert.equal(request.body.model,canonical);assert.notEqual(request.body.model,alias);
- }
- assert.throws(()=>plugin.buildSubmitRequest(context('MiniMax-h3',{seconds:5})),/interface settings/);
-});
-
 test('seventeen Paisio legacy names use the explicit compatibility contract and published exceptions',()=>{
  const plugin=load('paisio_media');const names=Object.entries(profiles.paisio_media.models).filter(([,p])=>p.paisioCompat);assert.equal(names.length,17);
  for(const [name,p]of names){
@@ -247,7 +224,7 @@ test('manual unknown IDs use only selected compiled contracts and pin polling ac
  assert.equal(decoded.requestBody.protocolTemplate,undefined);
 });
 
-test('all six artifacts retain explicit discovery declarations with truthful evidence status',()=>{for(const key of Object.keys(profiles)){const d=load(key).meta.modelDiscovery;assert.equal(d.path,'/v1/models');assert.equal(d.format,'openai');if(key==='artbox_media'){assert.equal(d.sourceStatus,'standard_unverified');assert.equal(d.sourceSha256,undefined)}else{assert.match(d.sourceSha256,/^[a-f0-9]{64}$/);assert.ok(d.sourceUrl.startsWith('https://'))}if(['paisio_media','yuxibox_media','xcmapi_media'].includes(key))assert.equal(d.sourceStatus,'historical_declaration')}});
+test('all current artifacts retain explicit discovery declarations with truthful evidence status',()=>{for(const key of Object.keys(profiles)){const d=load(key).meta.modelDiscovery;assert.equal(d.path,'/v1/models');assert.equal(d.format,'openai');if(key==='artbox_media'){assert.equal(d.sourceStatus,'standard_unverified');assert.equal(d.sourceSha256,undefined)}else{assert.match(d.sourceSha256,/^[a-f0-9]{64}$/);assert.ok(d.sourceUrl.startsWith('https://'))}if(['paisio_media','xcmapi_media'].includes(key))assert.equal(d.sourceStatus,'historical_declaration')}});
 
 test('XCM pending IDs do not disable confirmed h3 or minimax-h3 contracts',()=>{const p=load('xcmapi_media');for(const name of ['h3','minimax-h3'])assert.ok(p.buildSubmitRequest(context(name,{seconds:5})).url.includes('/v1/'));for(const name of ['gpt-image-2','seedance2.5-pro-G1'])assert.throws(()=>p.buildSubmitRequest(context(name,{seconds:5})),/interface settings/);assert.ok(p.buildSubmitRequest(context('h3',{seconds:5})).url.includes('/v1/videos/generations'))});
 
@@ -292,8 +269,8 @@ test('HTTP 200 parameter errors retain supplier message and terminate without re
 });
 
 test('configured video interfaces carry resolution facts without changing supplier fields',()=>{
- const plugin=load('lxmone_media');
- const [id]=Object.entries(profiles.lxmone_media.interfaces).find(([,entry])=>entry.kind==='video' && entry.parameters.resolution);
+ const plugin=load('xcmapi_media');
+ const [id]=Object.entries(profiles.xcmapi_media.interfaces).find(([,entry])=>entry.kind==='video' && entry.parameters.resolution);
  for(const resolution of ['480p','720p','1080p']){
   const ctx=context('fresh-video',{seconds:6,resolution});ctx.requestBody.protocolTemplate=id;
   const request=plugin.buildSubmitRequest(ctx);assert.equal(request.body.resolution,resolution);
@@ -301,59 +278,7 @@ test('configured video interfaces carry resolution facts without changing suppli
  }
  const ctx=context('fresh-video',{seconds:6});ctx.requestBody.protocolTemplate=id;
  assert.equal(Object.hasOwn(plugin.extractUsage(ctx),'resolution'),false);
- const h3id=Object.entries(profiles.lxmone_media.interfaces).find(([,entry])=>entry.modelRules?.['官方h3-720p']?.parameters.size)?.[0];assert.ok(h3id);
- const h3=context('官方h3-720p',{seconds:6,size:'1280x720'});h3.requestBody.protocolTemplate=h3id;
- assert.equal(plugin.extractUsage(h3).resolution,'720p');assert.equal(plugin.buildSubmitRequest(h3).body.size,'1280x720');assert.equal(plugin.buildSubmitRequest(h3).body.resolution,undefined);
- const image=context('fresh-image',{size:'1280x720'},'image_generate');image.requestBody.protocolTemplate=Object.entries(profiles.lxmone_media.interfaces).find(([,entry])=>entry.kind==='image')[0];
- assert.equal(Object.hasOwn(plugin.extractUsage(image),'resolution'),false);
 });
-
-
-test('YuxiBox ten documented models retain templates, model conditions and arbitrary optional subsets',()=>{
- const provider=profiles.yuxibox_media, plugin=load('yuxibox_media');let count=0;
- for(const [id,entry]of Object.entries(provider.interfaces))for(const [model,rule]of Object.entries(entry.modelRules||{})){
-  const ctx=context(model,rule.codec.yuxibox.minimumImages?{images:['https://media.example/ref.png']}:{});ctx.requestBody.protocolTemplate=id;
-  const request=plain(plugin.buildSubmitRequest(ctx));assert.equal(request.body.model,model);assert.equal(request.body.seconds,undefined,model+' no implicit default');
-  for(const [field,parameter]of Object.entries(rule.parameters))assert.equal(JSON.stringify(parameter).includes('${'),false,model+' resolved '+field);
-  if(rule.codec.yuxibox.group==='yx'){
-   const input={seconds:rule.parameters.seconds.definition.documentedDefault,images:['https://media.example/ref.png'],videos:['https://media.example/ref.mp4'],audios:['https://media.example/ref.wav']};
-   ctx.requestBody.input={prompt:'Fixture',...input};const result=plain(plugin.buildSubmitRequest(ctx).body);
-   assert.deepEqual(result.reference_images,input.images);assert.deepEqual(result.videos,input.videos);assert.deepEqual(result.audios,input.audios);assert.equal(result.first_frame,undefined);
-   ctx.requestBody.input={prompt:'Fixture',videos:input.videos};assert.deepEqual(plain(plugin.buildSubmitRequest(ctx).body.videos),input.videos);
-   ctx.requestBody.input={prompt:'Fixture',videos:['data:video/mp4;base64,YQ=='],audios:['data:audio/mpeg;base64,YQ==']};assert.ok(plugin.buildSubmitRequest(ctx).body.videos);
-   ctx.requestBody.input={prompt:'Fixture',videos:Array(rule.parameters.videos.definition.maxItems+1).fill(input.videos[0])};assert.throws(()=>plugin.buildSubmitRequest(ctx),/limit/);
-  }
-  if(model==='seedance-2.5（YX）-按次'){ctx.requestBody.input={prompt:'Fixture',seconds:15};assert.throws(()=>plugin.buildSubmitRequest(ctx),/shape|candidate/);}
-  if(model==='seedance-2.5（YX）'||model==='seedance2.5-yx-count'){assert.equal(rule.parameters.seconds.minimum,undefined);assert.ok(rule.sourceConflicts.some(c=>c.field==='seconds.minimum'));}
-  if(model==='minimax-h3-15s'){ctx.requestBody.input={prompt:'Fixture',seconds:1};assert.equal(plugin.buildSubmitRequest(ctx).body.seconds,1);}
-  count++;
- }
- assert.equal(count,10);
-});
-
-test('YuxiBox uploads satisfy conditional images and retain per-kind multipart fields and joint limits',()=>{
- const plugin=load('yuxibox_media');
- const make=(model,input,files)=>{const [id]=Object.entries(profiles.yuxibox_media.interfaces).find(([,entry])=>entry.modelRules?.[model]);const ctx=context(model,input);ctx.requestBody.protocolTemplate=id;ctx.files=files;ctx.requestBody.uploads=files.map(({ref,field})=>({ref,field}));return ctx;};
- const image={ref:'image-ref',field:'input_reference',mimeType:'image/png',filename:'x.png',size:10};
- for(const model of ['minimax-h3-fast','minimax-h3-quality']){
-  assert.throws(()=>plugin.buildSubmitRequest(make(model,{},[])),/at least one image/);
-  const request=plain(plugin.buildSubmitRequest(make(model,{},[image])));assert.equal(request.bodyType,'multipart');assert.equal(request.parts.find(p=>p.fileRef)?.name,'input_reference');
-  assert.ok(plugin.buildSubmitRequest(make(model,{images:['https://media.example/x.png']},[])).body.reference_images);
-  assert.throws(()=>plugin.buildSubmitRequest(make(model,{images:Array(9).fill('https://media.example/x.png')},[image])),/combined.*limit/);
- }
- const files=[image,{ref:'video-ref',field:'videos',mimeType:'video/mp4',filename:'x.mp4',size:25*1024*1024},{ref:'audio-ref',field:'audios',mimeType:'audio/wav',filename:'x.wav',size:10}];
- for(const model of ['wan3.0-video','wan3.0-video-prime']){
-  const request=plain(plugin.buildSubmitRequest(make(model,{videos:['https://media.example/a.mp4'],audios:['https://media.example/a.wav']},files)));
-  assert.deepEqual(request.parts.filter(p=>p.fileRef).map(p=>p.name),['input_reference','videos','audios']);
-  assert.equal(JSON.parse(request.parts.find(p=>p.name==='videos'&&p.value).value).length,1);
-  assert.throws(()=>plugin.buildSubmitRequest(make(model,{last_frame:'https://media.example/last.png'},[])),/requires first/);
-  assert.throws(()=>plugin.buildSubmitRequest(make(model,{first_frame:'https://media.example/first.png',videos:['https://media.example/a.mp4']},[])),/mutually exclusive/);
-  assert.throws(()=>plugin.buildSubmitRequest(make(model,{videos:Array(5).fill('https://media.example/a.mp4')},[files[1]])),/combined.*limit/);
- }
- assert.throws(()=>plugin.buildSubmitRequest(make('seedance-2.0（官渠）',{},[image])),/absent/);
-});
-
-// Result download regression: no submission and no credentials sent to the CDN.
 test('Paisio prefers saved public video URL and preserves authenticated fallback',()=>{
  const plugin=load('paisio_media');
  const ctx={artifactKey:'video',upstreamTaskId:'original',baseUrl:'https://provider.invalid',apiKey:'private',authHeader:'Bearer private',clientRequest:{method:'GET'},data:{video_url:'https://cdn.example/video.mp4'}};

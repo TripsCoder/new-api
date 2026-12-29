@@ -3,7 +3,7 @@
   "reviewedOn": "2026-10-15",
   "status": "candidate-not-installed",
   "inputs": {
-    "build.mjs": "4f8bfff52c4913434f7433664a95be5039c3c994f3f7c04775196ddb4ef89f4f",
+    "build.mjs": "5374a829eb303d45ed6845ac550381964bc0ffe787060722d86ceb5f58591231",
     "profiles.json": "f6e889e102a1d09c37fb32255888608fe6e16f5245eadb8fe31a1cd4065c7307",
     "runtime.js": "0022d68d6a932405951af492d05fb159c603f4d1277320ed6a02409ddf727a9b",
     "sources.lock.json": "aec809219f45a0a0c49f428312152913e3beeba63b0ef5a3e0b470d76b8e897f"

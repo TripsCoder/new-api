@@ -315,7 +315,6 @@ export const channelFormSchema = z
       [
         'aotian_video',
         'fenglang_video',
-        'apipath_video',
         'kuaizi_video',
         'xiaoxiao_video',
         'monkeyapi_image',

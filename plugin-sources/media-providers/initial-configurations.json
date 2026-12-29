@@ -1,7 +1,7 @@
 {
   "format": "six-provider-initialization-drafts/v1",
   "status": "review-plan-requires-real-discovery-and-interface-confirmation",
-  "catalogSHA256": "9d105b0256dd17747f28a6db4c1f72fc9ac9ab948fe29344bc944b7a444339c0",
+  "catalogSHA256": "0aeb85c7384f89f2862c0b793f17d9984e4e3ac9fb05d0c4928dd3a55fa7b6e6",
   "preserveKeys": true,
   "mutatesDatabase": false,
   "summary": [
@@ -9,12 +9,6 @@
       "provider": "paisio_media",
       "selectedRealModels": 0,
       "documentedInterfaces": 4,
-      "accountPriceVerified": false
-    },
-    {
-      "provider": "yuxibox_media",
-      "selectedRealModels": 0,
-      "documentedInterfaces": 6,
       "accountPriceVerified": false
     },
     {
@@ -28,18 +22,6 @@
       "selectedRealModels": 0,
       "documentedInterfaces": 1,
       "accountPriceVerified": false
-    },
-    {
-      "provider": "lxmone_media",
-      "selectedRealModels": 0,
-      "documentedInterfaces": 3,
-      "accountPriceVerified": false
-    },
-    {
-      "provider": "zhangyuge_media",
-      "selectedRealModels": 0,
-      "documentedInterfaces": 8,
-      "accountPriceVerified": false
     }
   ],
   "configurations": {
@@ -47,14 +29,6 @@
       "format": "channel-model-configuration/v1",
       "revision": 0,
       "provider": "paisio_media",
-      "groups": {},
-      "bindings": {},
-      "sources": []
-    },
-    "yuxibox_media": {
-      "format": "channel-model-configuration/v1",
-      "revision": 0,
-      "provider": "yuxibox_media",
       "groups": {},
       "bindings": {},
       "sources": []
@@ -71,22 +45,6 @@
       "format": "channel-model-configuration/v1",
       "revision": 0,
       "provider": "artbox_media",
-      "groups": {},
-      "bindings": {},
-      "sources": []
-    },
-    "lxmone_media": {
-      "format": "channel-model-configuration/v1",
-      "revision": 0,
-      "provider": "lxmone_media",
-      "groups": {},
-      "bindings": {},
-      "sources": []
-    },
-    "zhangyuge_media": {
-      "format": "channel-model-configuration/v1",
-      "revision": 0,
-      "provider": "zhangyuge_media",
       "groups": {},
       "bindings": {},
       "sources": []

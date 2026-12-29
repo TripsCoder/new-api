@@ -26,8 +26,8 @@ func TestSixConfigurationInitializationAtomicRestore(t *testing.T) {
 func runSixConfigurationInitializationRehearsal(t *testing.T) {
 	var err error
 	require.NoError(t, DB.AutoMigrate(&Channel{}, &ChannelModelConfiguration{}, &TaskPlugin{}, &SixConfigurationInitializationRun{}, &Task{}))
-	providers := []string{"paisio_media", "yuxibox_media", "xcmapi_media", "artbox_media", "lxmone_media", "zhangyuge_media"}
-	plan := make([]SixConfigurationInitialization, 0, 6)
+	providers := modelconfig.InitializationProviders()
+	plan := make([]SixConfigurationInitialization, 0, len(providers))
 	for i, key := range providers {
 		setting := `{"task_plugin_key":"` + key + `"}`
 		id := i + 1
@@ -42,23 +42,45 @@ func runSixConfigurationInitializationRehearsal(t *testing.T) {
 		plan = append(plan, SixConfigurationInitialization{ChannelID: id, Configuration: document, DocumentSHA256: hex.EncodeToString(hash[:]), PluginSHA256: strings.Repeat("a", 64)})
 	}
 	require.NoError(t, DB.Create(&Channel{Id: 100, Type: 1, Key: "other-key", Models: "other-model", Status: 2}).Error)
+	// A pre-retirement database may still contain active overrides. They
+	// remain accessible only by version, even after a runtime refresh.
+	for _, key := range []string{"yuxibox_media", "lxmone_media", "zhangyuge_media", "apipath_video"} {
+		require.NoError(t, DB.Create(&TaskPlugin{Key: key, Version: "1.0.0", APIVersion: 1, Source: "historical fixture", Active: true, Enabled: true}).Error)
+		_, err = GetTaskPluginVersion(key, "")
+		require.ErrorIs(t, err, gorm.ErrRecordNotFound)
+		retained, err := GetTaskPluginVersion(key, "1.0.0")
+		require.NoError(t, err)
+		require.Equal(t, LongText("historical fixture"), retained.Source)
+	}
+	snapshot, err := GetTaskPluginSyncSnapshot()
+	require.NoError(t, err)
+	require.Len(t, snapshot.Plugins, len(providers))
+	for _, plugin := range snapshot.Plugins {
+		require.Contains(t, providers, plugin.Key)
+	}
+	retired := append([]SixConfigurationInitialization(nil), plan...)
+	retired[0].Configuration.Provider = "yuxibox_media"
+	_, err = PreviewSixConfigurationInitialization(t.Context(), retired)
+	require.Error(t, err)
+	_, err = ApplySixConfigurationInitialization(t.Context(), 1, retired)
+	require.Error(t, err)
 	// Last-channel mismatch must roll back earlier inserts as well.
-	plan[5].PluginSHA256 = strings.Repeat("b", 64)
+	plan[len(plan)-1].PluginSHA256 = strings.Repeat("b", 64)
 	_, err = ApplySixConfigurationInitialization(t.Context(), 1, plan)
 	require.Error(t, err)
 	var count int64
 	require.NoError(t, DB.Model(&ChannelModelConfiguration{}).Count(&count).Error)
 	require.Zero(t, count)
-	plan[5].PluginSHA256 = strings.Repeat("a", 64)
+	plan[len(plan)-1].PluginSHA256 = strings.Repeat("a", 64)
 	receipts, err := ApplySixConfigurationInitialization(t.Context(), 1, plan)
 	require.NoError(t, err)
-	require.Len(t, receipts, 6)
+	require.Len(t, receipts, len(providers))
 
 	repeat, err := ApplySixConfigurationInitialization(t.Context(), 1, plan)
 	require.NoError(t, err)
 	require.Equal(t, receipts, repeat)
 	badReceipt := append([]SixConfigurationInitializationReceipt(nil), receipts...)
-	badReceipt[5].AppliedRevision++
+	badReceipt[len(badReceipt)-1].AppliedRevision++
 	require.ErrorIs(t, RestoreSixConfigurationInitialization(t.Context(), 1, badReceipt), ErrModelConfigurationConflict)
 	for _, item := range receipts {
 		current, err := GetChannelModelConfiguration(t.Context(), item.ChannelID, 0)
@@ -78,7 +100,7 @@ func runSixConfigurationInitializationRehearsal(t *testing.T) {
 		require.NoError(t, err)
 		require.Len(t, versions, 2)
 	}
-	for i := 1; i <= 6; i++ {
+	for i := 1; i <= len(providers); i++ {
 		var row Channel
 		require.NoError(t, DB.First(&row, i).Error)
 		require.Equal(t, "preserve-test-only", row.Key)

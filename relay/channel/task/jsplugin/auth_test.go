@@ -36,11 +36,8 @@ func TestReviewedMediaBearerHeadersReachLocalReceiver(t *testing.T) {
 	t.Cleanup(server.Close)
 	for _, tc := range []struct{ key, model string }{
 		{"artbox_media", "Artdance 2 Mini-720p"},
-		{"lxmone_media", "grok-imagine-video"},
 		{"paisio_media", "gpt-image2-low"},
 		{"xcmapi_media", "dola-seedance-2.0-900"},
-		{"yuxibox_media", "seedance-2.0（YX）"},
-		{"zhangyuge_media", "veo_3_1"},
 	} {
 		t.Run(tc.key, func(t *testing.T) {
 			source, err := os.ReadFile(filepath.Join("..", "..", "..", "..", "plugin-sources", "media-providers", "dist", tc.key+".plugin.js"))
@@ -48,7 +45,7 @@ func TestReviewedMediaBearerHeadersReachLocalReceiver(t *testing.T) {
 			plugin, err := pluginruntime.NewRegistry().Register(string(source), pluginruntime.Options{Key: tc.key})
 			require.NoError(t, err)
 			a := New(plugin)
-			info := &relaycommon.RelayInfo{OriginModelName: tc.model, ChannelMeta: &relaycommon.ChannelMeta{ChannelType: constant.ChannelTypeTaskPlugin, ChannelBaseUrl: server.URL, ApiKey: key, UpstreamModelName: tc.model}, TaskRelayInfo: &relaycommon.TaskRelayInfo{}}
+			info := &relaycommon.RelayInfo{OriginModelName: tc.model, ChannelMeta: &relaycommon.ChannelMeta{ChannelType: constant.ChannelTypeTaskPlugin, ChannelBaseUrl: server.URL, ApiKey: key, UpstreamModelName: tc.model}, TaskRelayInfo: &relaycommon.TaskRelayInfo{PublicTaskID: "task_xcm_fixture_12345678"}}
 			a.Init(info)
 			task := &model.Task{Properties: model.Properties{OriginModelName: tc.model, UpstreamModelName: tc.model}, PrivateData: model.TaskPrivateData{UpstreamTaskID: "fixture_task_12345678"}}
 			ctx, err := a.queryContext(task, key, server.URL, "")
@@ -64,13 +61,13 @@ func TestReviewedMediaBearerHeadersReachLocalReceiver(t *testing.T) {
 			require.NoError(t, err)
 			response.Body.Close()
 			assert.Equal(t, http.StatusNoContent, response.StatusCode)
-			if tc.key != "lxmone_media" {
+			if tc.key != "xcmapi_media" {
 				return
 			}
 			c, _ := gin.CreateTestContext(httptest.NewRecorder())
 			c.Request = httptest.NewRequest(http.MethodPost, "/v1/videos", nil)
-			info.OriginModelName, info.UpstreamModelName = "minimax-h3-a", "minimax-h3-a"
-			c.Set("task_request", map[string]any{"operation": "video_generate", "protocolTemplate": "interface:d5712463006900d8", "input": map[string]any{"model": "minimax-h3-a", "prompt": "local receiver fixture", "seconds": 5, "resolution": "720p"}})
+			info.OriginModelName, info.UpstreamModelName = "fresh-video", "fresh-video"
+			c.Set("task_request", map[string]any{"operation": "video_generate", "protocolTemplate": "interface:1e862884de01a7c1", "input": map[string]any{"model": "fresh-video", "prompt": "local receiver fixture", "seconds": 5, "resolution": "720p"}})
 			body, err := a.BuildRequestBody(c, info)
 			require.NoError(t, err)
 			url, err := a.BuildRequestURL(info)
@@ -89,7 +86,7 @@ func TestReviewedMediaBearerHeadersReachLocalReceiver(t *testing.T) {
 }
 
 func TestReviewedMediaBearerScopeAndInvalidKeys(t *testing.T) {
-	for _, pluginKey := range []string{"artbox_media", "cangyuan_media", "lxmone_media", "newapi_video_generations", "paisio_media", "xcmapi_media", "yuxibox_media", "zhangyuge_media"} {
+	for _, pluginKey := range []string{"artbox_media", "cangyuan_media", "newapi_video_generations", "paisio_media", "xcmapi_media"} {
 		t.Run(pluginKey, func(t *testing.T) {
 			a := New(&pluginruntime.LoadedPlugin{Meta: pluginruntime.Meta{Key: pluginKey}})
 			for _, key := range []string{"fixture-key", "Bearer fixture-key"} {

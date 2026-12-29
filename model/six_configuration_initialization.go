@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"errors"
+	"slices"
 	"sort"
 
 	"github.com/QuantumNous/new-api/common"
@@ -27,12 +28,13 @@ type SixConfigurationInitializationReceipt struct {
 	Before          modelconfig.Document `json:"before"`
 }
 
-// ApplySixConfigurationInitialization checks all six preconditions under one
+// ApplySixConfigurationInitialization checks all channel preconditions under one
 // transaction. Missing channels, stale revisions, disabled/wrong plugin builds,
 // or any invalid document leave every channel and revision unchanged.
 func ApplySixConfigurationInitialization(ctx context.Context, actorID int, plan []SixConfigurationInitialization) ([]SixConfigurationInitializationReceipt, error) {
-	if len(plan) != 6 {
-		return nil, errors.New("initialization requires exactly the six reviewed channels")
+	allowed := modelconfig.InitializationProviders()
+	if len(plan) != len(allowed) {
+		return nil, errors.New("initialization requires exactly the reviewed channels")
 	}
 	ordered := append([]SixConfigurationInitialization(nil), plan...)
 	sort.Slice(ordered, func(i, j int) bool { return ordered[i].ChannelID < ordered[j].ChannelID })
@@ -42,7 +44,7 @@ func ApplySixConfigurationInitialization(ctx context.Context, actorID int, plan 
 		if len(item.Configuration.Bindings) == 0 {
 			return nil, errors.New("initialization requires reviewed actual model selections; empty discovery drafts cannot be applied")
 		}
-		if !modelconfig.SupportedProvider(item.Configuration.Provider) || seen[item.Configuration.Provider] || item.ChannelID <= 0 || ids[item.ChannelID] {
+		if !slices.Contains(allowed, item.Configuration.Provider) || seen[item.Configuration.Provider] || item.ChannelID <= 0 || ids[item.ChannelID] {
 			return nil, errors.New("initialization must select one distinct channel for each reviewed provider")
 		}
 		seen[item.Configuration.Provider] = true
@@ -63,7 +65,7 @@ func ApplySixConfigurationInitialization(ctx context.Context, actorID int, plan 
 	if err != nil {
 		return nil, err
 	}
-	receipts := make([]SixConfigurationInitializationReceipt, 0, 6)
+	receipts := make([]SixConfigurationInitializationReceipt, 0, len(plan))
 	err = DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		// Lock in one stable order before the first receipt lookup. This also
 		// serializes identical retries on MySQL and PostgreSQL.
@@ -131,15 +133,20 @@ func ApplySixConfigurationInitialization(ctx context.Context, actorID int, plan 
 // Restore appends revisions. An intervening operator edit causes an atomic
 // conflict rather than overwriting it; history and task snapshots remain intact.
 func RestoreSixConfigurationInitialization(ctx context.Context, actorID int, receipts []SixConfigurationInitializationReceipt) error {
-	if len(receipts) != 6 {
-		return errors.New("restore requires the complete six-channel receipt")
+	allowed := modelconfig.InitializationProviders()
+	// Complete receipts issued before retirement remain restorable.
+	if len(receipts) == 6 {
+		allowed = append(allowed, "yuxibox_media", "lxmone_media", "zhangyuge_media")
+	}
+	if len(receipts) != len(allowed) {
+		return errors.New("restore requires the complete channel receipt")
 	}
 	ordered := append([]SixConfigurationInitializationReceipt(nil), receipts...)
 	sort.Slice(ordered, func(i, j int) bool { return ordered[i].ChannelID < ordered[j].ChannelID })
 	seen := map[int]bool{}
 	providers := map[string]bool{}
 	for _, item := range ordered {
-		if item.ChannelID <= 0 || seen[item.ChannelID] || !modelconfig.SupportedProvider(item.Before.Provider) || providers[item.Before.Provider] || item.AppliedRevision <= 0 {
+		if item.ChannelID <= 0 || seen[item.ChannelID] || !slices.Contains(allowed, item.Before.Provider) || providers[item.Before.Provider] || item.AppliedRevision <= 0 {
 			return errors.New("invalid initialization restore receipt")
 		}
 		seen[item.ChannelID] = true
@@ -185,7 +192,7 @@ func RestoreSixConfigurationInitialization(ctx context.Context, actorID int, rec
 	})
 }
 
-// SixConfigurationInitializationRun is committed with the six revisions. Its
+// SixConfigurationInitializationRun is committed with the channel revisions. Its
 // content-derived operation key makes exact apply/restore retries return the
 // original result even after an uncertain client response.
 type SixConfigurationInitializationRun struct {

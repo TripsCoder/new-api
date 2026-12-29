@@ -407,7 +407,11 @@ describe('document to parameter configuration workflow', () => {
         'utf8'
       )
     ) as { configurations: Record<string, Configuration> }
-    expect(Object.keys(plan.configurations)).toHaveLength(6)
+    expect(Object.keys(plan.configurations).sort()).toEqual([
+      'artbox_media',
+      'paisio_media',
+      'xcmapi_media',
+    ])
     for (const document of Object.values(plan.configurations)) {
       expect(document.bindings).toEqual({})
       expect(document.groups).toEqual({})

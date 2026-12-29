@@ -180,7 +180,6 @@ describe('document interfaces and actual model IDs', () => {
     for (const [provider, model] of [
       ['aotian_video', '特价seedance-2.5-720p'],
       ['fenglang_video', 'seedance-2.5'],
-      ['apipath_video', 'seedance-2.5-YZ'],
     ]) {
       const catalog = JSON.parse(
         readFileSync(
@@ -307,51 +306,6 @@ describe('document interfaces and actual model IDs', () => {
     expect(mode?.protocol?.confirmed).toBe(false)
     expect(mode?.parameters).not.toHaveProperty('start_image_url')
   })
-  it('recognizes all ten exact YuxiBox video IDs and preserves saved interface choices', () => {
-    const source = catalogs.yuxibox_media
-    const entries = Object.values(source.interfaces ?? {}).filter(
-      (entry) => entry.kind === 'video'
-    )
-    const names = entries.flatMap((entry) =>
-      Object.keys(entry.modelRules ?? {})
-    )
-    expect(names).toHaveLength(10)
-    const projected = projectDocumentInterfaces(
-      source,
-      names,
-      'video'
-    ) as Catalog
-    for (const entry of entries) {
-      for (const name of Object.keys(entry.modelRules ?? {})) {
-        expect(projected.models[name].interfaceId).toBe(entry.id)
-        expect(
-          projected.models[name].parameters.images.definition
-        ).toHaveProperty('maxItems')
-        if (
-          name.startsWith('seedance-2.5') ||
-          name === 'seedance2.5-yx-count'
-        ) {
-          expect(projected.models[name].parameters).toHaveProperty('videos')
-          expect(projected.models[name].parameters).toHaveProperty('audios')
-        }
-      }
-    }
-    const name = 'seedance-2.5（YX）'
-    const document = empty('yuxibox_media')
-    document.bindings[name] = {
-      text_video: {
-        groupId: 'saved',
-        protocol: { templateModel: entries[0].id, confirmed: true },
-      },
-    }
-    const preserved = projectDocumentInterfaces(
-      source,
-      [name],
-      'video',
-      document
-    ) as Catalog
-    expect(preserved.models[name].interfaceId).toBe(entries[0].id)
-  })
   it('initializes every provider/category from request fields without a matching example model', () => {
     for (const provider of Object.values(catalogs)) {
       for (const kind of ['image', 'video'] as const) {
@@ -376,13 +330,7 @@ describe('document interfaces and actual model IDs', () => {
         )
         const base = kind === 'image' ? 'text_image' : 'text_video'
         const mode = effectiveMode(document, 'fetched-A', base)
-        if (provider.key === 'lxmone_media') {
-          expect(
-            mode?.parameters?.prompt?.definition?.['x-channel-parameter']
-          ).toHaveProperty('requiredStatus', 'manual-verification-required')
-        } else {
-          expect(mode?.parameters?.prompt?.required, provider.key).toBe(true)
-        }
+        expect(mode?.parameters?.prompt?.required, provider.key).toBe(true)
         expect(mode?.protocol?.templateModel).toMatch(/^interface:/)
         expect(mode?.input).toEqual({})
         if (kind === 'video') {

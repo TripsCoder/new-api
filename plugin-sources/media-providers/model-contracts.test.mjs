@@ -9,24 +9,6 @@ const profiles = {
 };
 const runtime = fs.readFileSync(new URL('./runtime.js', import.meta.url), 'utf8');
 
-test('verified compatible model lists are declared independently of static adaptation', () => {
-  const proof = JSON.parse(fs.readFileSync(new URL('./model-discovery-20261015.lock.json', import.meta.url), 'utf8'));
-  for (const key of ['lxmone_media', 'zhangyuge_media']) {
-    const provider = profiles[key];
-    const evidence = proof.sources.find(item => item.plugin === key);
-
-    assert.equal(provider.modelDiscovery.path, '/v1/models');
-    assert.equal(provider.modelDiscovery.format, 'openai');
-    assert.equal(provider.modelDiscovery.sourceUrl, evidence.url);
-    assert.equal(provider.modelDiscovery.sourceSha256, evidence.sha256);
-    assert.equal(evidence.status, 200);
-    assert.equal(typeof evidence.models, 'number');
-    // The dynamic-list capture is provenance, never the adapted-model list.
-    assert.notEqual(evidence.models, Object.keys(provider.models).length);
-    assert.equal(Object.hasOwn(provider.modelDiscovery, 'models'), false);
-  }
-});
-
 function loadRuntime(providerKey, configure = () => {}) {
   const provider = structuredClone(Object.values(profiles).find(value => value.key === providerKey));
   assert.ok(provider, `missing provider ${providerKey}`);
@@ -94,15 +76,6 @@ test('reviewed profiles enable only exact documented model changes', () => {
   assert.equal(body.mask,'https://media.invalid/mask.png');
   ctx.requestBody.input.n=11;
   assert.throws(()=>cangyuan.buildSubmitRequest(ctx),/between/);
-  const lxm=loadRuntime('lxmone_media');
-  for (const model of ['seedance-933','seedance2.0-933-V','seedance2.5']) {
-    const c=requestContext(model);
-    c.requestBody.input.resolution='720p';
-    c.requestBody.input.seconds=model==='seedance2.5'?4:5;
-    assert.equal(lxm.buildSubmitRequest(c).body.resolution,'720p');
-    delete c.requestBody.input.resolution;
-    assert.equal(lxm.buildSubmitRequest(c).body.resolution,'480p');
-  }
 });
 
 test('XCM reviewed Gway profile uses the same gateway identity on every attempt', () => {
@@ -158,15 +131,6 @@ test('XCM requires gateway identity for current models and rejects unmapped name
   }
 });
 
-test('Yuxibox and lxmone requests remain unchanged without explicit profile opt-in', () => {
-  for (const [provider, model] of [['yuxibox_media', 'seedance-2.0（YX）'], ['lxmone_media', 'seedance2.5']]) {
-    const plugin = loadRuntime(provider);
-    const ctx = requestContext(model);
-    delete ctx.publicTaskId;
-    assert.equal(Object.hasOwn(plugin.buildSubmitRequest(ctx).body, 'client_request_id'), false, provider);
-  }
-});
-
 test('only a profile explicitly allowing mixed frames accepts references together with first and last frames', () => {
   const plugin = loadRuntime('artbox_media', provider => {
     for (const name of ['Artdance 2.5-720p','Artdance 2.5-480p']) {
@@ -210,17 +174,6 @@ function imageContext(model, input = {}) {
   ctx.requestBody = {operation: 'image_generate', input: {model, prompt: 'Offline image test', ...input}};
   return ctx;
 }
-
-test('reviewed Zhangyuge image ratios accept auto without relaxing sibling models', () => {
-  const plugin = loadRuntime('zhangyuge_media', provider => {
-    provider.models['gpt-image-2'].imageRatios = ['auto', '1:1', '16:9', '9:16', '3:2', '2:3', '4:3', '3:4', '5:4', '4:5', '21:9'];
-  });
-  assert.equal(plugin.buildSubmitRequest(imageContext('gpt-image-2', {aspect_ratio: 'auto'})).body.aspect_ratio, 'auto');
-  assert.equal(plugin.buildSubmitRequest(imageContext('gpt-image-2', {aspect_ratio: '9:16'})).body.aspect_ratio, '9:16');
-  assert.throws(() => plugin.buildSubmitRequest(imageContext('gpt-image-2', {aspect_ratio: '9:99'})), /aspect ratio must be/);
-  assert.throws(() => plugin.buildSubmitRequest(imageContext('gpt-image-2', {aspect_ratio: 'auto', size: '1024x1024'})), /mutually exclusive/);
-  assert.throws(() => plugin.buildSubmitRequest(imageContext('gpt-image-2.5-flare', {aspect_ratio: 'auto'})), /aspect ratio must be/);
-});
 
 const flare1kConstraints = {minPixels: 655360, maxPixels: 1048576, maxDimension: 3840, multiple: 16, maxAspectRatio: 3};
 
@@ -323,44 +276,7 @@ test('Paisio legacy output formats remain supported without enabling other model
   assert.throws(() => plugin.buildSubmitRequest(imageContext('gemini-3.1-flash-image-preview', {output_format: 'png'})), /output_format is unsupported/);
 });
 
-function lxmAudioDurationRuntime() {
-  return loadRuntime('lxmone_media', provider => {
-    provider.models['wan3-720'].audioDurations = true;
-  });
-}
-
-test('reviewed lxmone wan3-720 forwards optional per-audio durations without new billing facts', () => {
-  const plugin = lxmAudioDurationRuntime();
-  const ctx = requestContext('wan3-720');
-  ctx.requestBody.input.seconds = 15;
-  ctx.requestBody.input.reference_audio_urls = ['https://cdn.invalid/a.mp3', 'https://cdn.invalid/b.mp3'];
-  const before = JSON.stringify(plugin.extractUsage(ctx));
-  ctx.requestBody.input.audio_durations = [2.5, 10];
-  const request = plugin.buildSubmitRequest(ctx);
-  assert.equal(JSON.stringify(request.body.audio_durations), '[2.5,10]');
-  assert.equal(request.body.reference_audio_urls.length, 2);
-  assert.equal(JSON.stringify(plugin.extractUsage(ctx)), before);
-  ctx.requestBody.input.audio_durations = '[2.5,10]';
-  assert.equal(JSON.stringify(plugin.buildSubmitRequest(ctx).body.audio_durations), '[2.5,10]');
-  delete ctx.requestBody.input.audio_durations;
-  assert.equal(Object.hasOwn(plugin.buildSubmitRequest(ctx).body, 'audio_durations'), false);
-});
-
-test('lxmone audio duration input is model-scoped, one-to-one and finite positive', () => {
-  const plugin = lxmAudioDurationRuntime();
-  const ctx = requestContext('wan3-720');
-  ctx.requestBody.input.seconds = 15;
-  ctx.requestBody.input.reference_audio_urls = ['https://cdn.invalid/a.mp3'];
-  for (const value of [[], [1, 2], 1, '1', '[', null, [0], [-1], ['2'], [NaN], [Infinity], [Number.MAX_SAFE_INTEGER + 1]]) {
-    ctx.requestBody.input.audio_durations = value;
-    assert.throws(() => plugin.buildSubmitRequest(ctx), /audio_durations/, String(value));
-  }
-  ctx.requestBody.input.audio_durations = [1];
-  ctx.model = ctx.upstreamModel = ctx.requestBody.input.model = 'seedance2.5';
-  assert.throws(() => plugin.buildSubmitRequest(ctx), /unsupported field: audio_durations/);
-});
-
-test('six-provider decoding permits channel aliases but final request validation still rejects unmapped fields',()=>{
+test('media provider decoding permits channel aliases but final request validation still rejects unmapped fields',()=>{
  const key='paisio_media',p=profiles[key];
  const model=Object.keys(p.models).find(name=>p.models[name].kind==='image');
  const plugin=loadRuntime(key);

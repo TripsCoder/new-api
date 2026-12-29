@@ -10,7 +10,7 @@ import (
 	"testing"
 )
 
-func TestSixProviderFinalArtifactsRetainLegacySavedConfiguration(t *testing.T) {
+func TestMediaProviderFinalArtifactsRetainLegacySavedConfiguration(t *testing.T) {
 	root := filepath.Join("..", "plugin-sources", "media-providers")
 	raw, err := os.ReadFile(filepath.Join(root, "evidence", "legacy-initial-configurations-2.0.2.json"))
 	require.NoError(t, err)
@@ -24,7 +24,7 @@ func TestSixProviderFinalArtifactsRetainLegacySavedConfiguration(t *testing.T) {
 		Models map[string]map[string]any `json:"models"`
 	}
 	require.NoError(t, common.Unmarshal(raw, &providers))
-	require.Len(t, providers, 6)
+	require.Len(t, providers, len(modelconfig.InitializationProviders()))
 	count := 0
 	for key, provider := range providers {
 		document := drafts.Configurations[key]
@@ -95,22 +95,5 @@ func TestSixProviderFinalArtifactsRetainLegacySavedConfiguration(t *testing.T) {
 			})
 		}
 	}
-	require.Equal(t, 220, count)
-}
-
-func TestZexCompatibilityNamesUseExistingCanonicalRoutingWithoutMetadataCollisions(t *testing.T) {
-	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "dist", "zhangyuge_media.plugin.js"))
-	require.NoError(t, err)
-	registry := jsplugin.NewRegistry()
-	plugin, err := registry.Register(string(source), jsplugin.Options{Key: "zhangyuge_media"})
-	require.NoError(t, err)
-	require.Len(t, plugin.Meta.Models, 45)
-	for alias, target := range map[string]string{"MiniMax-H3": "minimax-h3", "gpt-image-2-2k": "gpt-image-2-2K", "gpt-image-2-4k": "gpt-image-2-4K"} {
-		canonical, ok := registry.Generation().CanonicalModel(alias)
-		require.True(t, ok)
-		require.Equal(t, target, canonical)
-		require.Equal(t, target, modelconfig.CanonicalReviewedModelName("zhangyuge_media", alias))
-		schema, _ := plugin.Meta.UsageForModels(alias)
-		require.NotEmpty(t, schema)
-	}
+	require.Equal(t, 72, count)
 }

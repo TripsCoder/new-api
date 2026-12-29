@@ -308,10 +308,10 @@ func TestReviewedMediaCandidatesCompileAndCoexist(t *testing.T) {
 	}
 	require.Empty(t, registry.RoutingErrors())
 	require.ElementsMatch(t, []string{
-		"aotian_video", "apipath_video", "artbox_media", "cangyuan_media", "fenglang_video",
-		"jianwei_video", "kuaizi_video", "lxmone_media", "minimax-meta", "monkeyapi_image",
+		"aotian_video", "artbox_media", "cangyuan_media", "fenglang_video",
+		"jianwei_video", "kuaizi_video", "minimax-meta", "monkeyapi_image",
 		"newapi_video_generations", "newtoken_video", "paisio_media", "xcmapi_media",
-		"xiaoxiao_video", "yuxibox_media", "zhangyuge_media",
+		"xiaoxiao_video",
 	}, slices.Collect(maps.Keys(versions)))
 	for key, version := range versions {
 		plugin, ok := registry.Get(key)

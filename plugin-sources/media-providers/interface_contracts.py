@@ -9,7 +9,7 @@ import hashlib
 import json
 import re
 from pathlib import Path
-from parameter_contracts import INDEX, OPENAPI, EVIDENCE, resolve, markdown_parameters, yuxi_parameters
+from parameter_contracts import INDEX, OPENAPI, EVIDENCE, resolve, markdown_parameters
 
 ROOT = Path(__file__).resolve().parent
 ALIASES = {'duration': 'seconds', 'duration_seconds': 'seconds', 'ratio': 'aspect_ratio', 'aspectRatio': 'aspect_ratio', 'imageSize': 'image_size'}
@@ -23,7 +23,14 @@ MEDIA = {
 def evidence(url):
     item = next(x for x in INDEX if x['url'] == url)
     raw = (EVIDENCE / item['file']).read_bytes()
-    assert hashlib.sha256(raw).hexdigest() == item['sha256'], url
+    if hashlib.sha256(raw).hexdigest() != item['sha256']:
+        raw = raw.replace(b'\r\n', b'\n')
+        expected = item['sha256']
+        # Git normalized the mixed line endings of this archived HTML page.
+        if expected == 'f87c7ed51455644b45f610ffffc81b64f930ea394499c941f19a50ffbf30ba0e':
+            expected = '3c1628e9b71111a94a2a5d345f54167693c2558572acb2256c57b98d7f5cb9e4'
+        if hashlib.sha256(raw).hexdigest() != expected:
+            raise ValueError('Unexpected document content: ' + url)
     return raw.decode('utf8'), {'url': url, 'sha256': item['sha256'], 'readAt': '2026-10-17', 'status': 'public-documentation'}
 
 
@@ -45,45 +52,6 @@ def capabilities(field, kind):
     if name == 'audios': return ['audio_ref', 'mixed_ref']
     if field == 'materials': return ['image_video', 'frames', 'video_ref', 'audio_ref', 'mixed_ref']
     return ['base']
-
-
-def lxm_request_fields(text, model, original):
-    """Transcribe documented request branches, not defaults from sample IDs."""
-    fields = copy.deepcopy(original); codec = {}
-    name = model['name'].lower()
-    def names(constant):
-        literal = re.search(r'const '+constant+r' = new Set\((\[[^\]]+\])\)', text)
-        return set(ast.literal_eval(literal[1]))
-    common = {'model': {'type':'string','required':True}, 'prompt': {'type':'string','description':'Vendor requiredness is not explicitly stated in the retained request documentation; choose handling manually'}}
-    def video(duration, ratio='aspect_ratio', images='reference_images', videos='reference_videos', audios='reference_audios', size=False):
-        result = {**copy.deepcopy(common), duration:{'type':'integer','required':False}, ratio:{'type':'string','required':False}, 'size' if size else 'resolution':{'type':'string','required':False}}
-        for field in [images,videos,audios]:
-            if field: result[field]={'type':'array','required':False}
-        return result
-    if name in names('SNUMOM_SEEDANCE_VIDEO_MODELS'):
-        fields = video('seconds')
-    elif name in names('URL_ONLY_SEEDANCE_MODELS') or name == 'wan3-720':
-        prefix = 'reference_' if name == 'wan3-720' else ''
-        fields = video('seconds', 'aspect_ratio' if name=='wan3-720' else 'ratio', prefix+'image_urls', prefix+'video_urls', prefix+'audio_urls')
-        if name=='seedance2.0-933': fields.pop('resolution',None)
-        if name=='wan3-720': fields['audio_durations']={'type':'array','items':{'type':'number','exclusiveMinimum':0},'required':False}
-    elif name in names('NATIVE_ASSETS_MODELS'):
-        fields = video('duration', 'size', 'reference_images', None, 'reference_audios', size=True)
-        codec['assets'] = True
-    elif name in names('SNUMOM_GROK_VIDEO_MODELS'):
-        fields = video('seconds', images='reference_images', videos=None, audios=None, size=True)
-        codec['referenceRole'] = 'first_frame' if name=='grok-imagine-video-1.5-lite' else 'reference_image'
-    else:
-        seconds = name in ['wan3.0-image','wan3.0-image-prime','wan30-720p','omni-flash-720p','seedance2.5-480v','seedance2.5-720v']
-        if seconds:
-            fields = {('seconds' if normalized(k)=='seconds' else k):v for k,v in fields.items()}
-        if name.startswith('官方h3-') or name in ['wan3.0-image','wan3.0-image-prime']:
-            fields.pop('resolution',None);fields.pop('aspect_ratio',None);fields['size']={'type':'string','required':False}
-        if name in ['seedance2.5-480v','seedance2.5-720v']:
-            fields = {k.removeprefix('reference_') if k.startswith('reference_') else k:v for k,v in fields.items()}
-        if name in ['wan3.0-video-p','wan3.0-video-prime-p']: codec['nestedWan'] = True
-        if name=='seedance2.5d': codec['camelReferences'] = True
-    return fields, codec
 
 
 def contract(title, kind, submit, query, fields, source, **codec):
@@ -166,14 +134,15 @@ def restricted_rule(entry, changes):
 
 
 def attach_interfaces(providers):
-    for data in providers.values(): data['interfaces'] = {}; data['version'] = '2.1.0'
+    for data in providers.values(): data['interfaces'] = {}; data['version'] = '2.1.1'
     def add(provider, *args, **kwargs):
         key, value = contract(*args, **kwargs)
         providers[provider]['interfaces'][key] = value
         return value
     # Apifox request schemas/descriptions define independent endpoint contracts.
     for url, document in OPENAPI.items():
-        provider = 'paisio_media' if 'y5dprsil1i' in url else 'zhangyuge_media'
+        if 'y5dprsil1i' not in url: continue
+        provider = 'paisio_media'
         _, source = evidence(url)
         for path, methods in document.get('paths', {}).items():
             op = methods.get('post')
@@ -196,7 +165,7 @@ def attach_interfaces(providers):
                 fields['aspect_ratio']['enum'] = ['16:9', '9:16', '1:1', '21:9', '3:4', '4:3']
                 fields['prompt']['maxLength'] = 2500
                 for f, n in [('extra_images', 9), ('extra_videos', 3), ('extra_audios', 3)]: fields[f]['maxItems'] = n
-            entry = add(provider, op.get('summary', path), kind, path, query if kind == 'video' or provider == 'paisio_media' or path == '/v1/videos' else None, fields, source, mainImage=provider == 'paisio_media' and kind == 'video', framesInImages=provider=='zhangyuge_media' and kind=='video' and '首尾帧' in op.get('description',''), uploadFields=['input_reference'] if 'input_reference' in op.get('description', '') else [])
+            entry = add(provider, op.get('summary', path), kind, path, query, fields, source, mainImage=kind == 'video', framesInImages=False, uploadFields=['input_reference'] if 'input_reference' in op.get('description', '') else [])
             entry['modelRules'] = {}
             if provider=='paisio_media' and '475784237' in url:
                 for name in ['gpt-image2.5-flare','gpt-image2.5-sunburst']:
@@ -207,96 +176,7 @@ def attach_interfaces(providers):
                 entry['modelRules']['grok-imagine-video-1.5']['parameters']['images']['definition']['maxItems']=1
                 entry['modelRules']['grok-imagine-video-1.5-fast'] = restricted_rule(entry, {'duration':{'enum':[6,10]}})
                 entry['modelRules']['grok-imagine-video-1.5-fast']['parameters']['images']['definition']['maxItems']=7
-            if provider=='zhangyuge_media' and 'seconds' in fields:
-                # Only explicit request/model table cells declare restrictions;
-                # digits embedded in a model name are never parsed as defaults.
-                for line in op.get('description','').splitlines():
-                    cells=[v.strip() for v in line.strip().strip('|').split('|')]
-                    if len(cells)<3 or not cells[0].startswith('`'): continue
-                    values=re.findall(r'"(\d+)"', cells[-1])
-                    if not values: continue
-                    rule={'minimum':int(values[0]),'maximum':int(values[-1])} if re.search(r'[～–~]', cells[-1]) else {'enum':values}
-                    for name in re.findall(r'`([^`]+)`',cells[0]): entry['modelRules'][name]=restricted_rule(entry,{'seconds':rule})
             if entry['modelRules']: entry['codec']['modelRules']=entry['modelRules']
-    # Yuxi publishes six *interface sections* in its documentation bundle. The
-    # section index selects documentation, never a fetched model name.
-    url = next(x['url'] for x in INDEX if '63071' in x['url'])
-    _, source = evidence(url)
-    for index, title in enumerate(['Gemini 图片接口', 'OpenAI 图片接口', '视频接口（官渠请求格式）', '视频接口（Wan 请求格式）', '视频接口（MiniMax 请求格式）', '视频接口（参考素材请求格式）']):
-        fields = yuxi_parameters(index)
-        if not fields: raise ValueError('Missing Yuxi documentation section '+str(index))
-        kind = 'image' if index < 2 else 'video'
-        for name, rule in fields.items():
-            description = rule.get('description', '')
-            if '例如' in description: rule.pop('enum', None)
-            if name in ['seconds', 'duration']:
-                bounds = re.search(r'(\d+)\s*[–～-]\s*(\d+)\s*秒', description)
-                if bounds: rule.update(minimum=int(bounds[1]), maximum=int(bounds[2]))
-            if rule.get('type') == 'array':
-                limit = re.search(r'最多\s*(\d+)\s*[张个条]', description)
-                if limit: rule['maxItems'] = int(limit[1])
-            if name == 'size':
-                values = re.findall(r'\b\d{3,4}x\d{3,4}\b', description)
-                if values: rule['enum'] = list(dict.fromkeys(values))
-            if name == 'response_format': rule['enum'] = ['b64_json', 'url']
-        path = '/v1beta/models/{model}:generateContent' if index == 0 else '/v1/images/generations' if index == 1 else '/v1/videos'
-        add('yuxibox_media', title, kind, path, None if kind == 'image' else '/v1/videos/', fields, source, gemini=index == 0)
-    # Keep interface identities and legacy execution intact. Only replace the
-    # video documentation with a complete, statically extracted revision.
-    from yuxibox_contracts import video_documents, fields_for, EVIDENCE as YUXI_EVIDENCE
-    documents, snapshots = video_documents()
-    conflicts = json.loads((YUXI_EVIDENCE/'conflicts.json').read_text(encoding='utf8'))
-    yuxi = providers['yuxibox_media']
-    yuxi['pluginVersion'] = '2.1.4'
-    for group, title in zip(['official','wan','minimax','yx'], ['视频接口（官渠请求格式）','视频接口（Wan 请求格式）','视频接口（MiniMax 请求格式）','视频接口（参考素材请求格式）']):
-        key = next(k for k,v in yuxi['interfaces'].items() if v['title']==title)
-        previous = yuxi['interfaces'][key]
-        rules = {}
-        for model, document in documents.items():
-            if document['kind'] != group: continue
-            fields, uploads = fields_for(document)
-            unresolved = [c for c in conflicts if c['model']==model]
-            # Conflicting duration minima remain evidence, never a newly chosen
-            # restriction. Saved operator constraints are not rewritten.
-            if any(c['field']=='seconds.minimum' for c in unresolved): fields['seconds'].pop('minimum',None)
-            fresh_source = {'url':snapshots[1]['url'], 'sha256':snapshots[1]['sha256'], 'readAt':'2026-10-18','status':'public-documentation','model':model,'snapshots':snapshots}
-            _, rule = contract(title, 'video', '/v1/videos', '/v1/videos/', fields, fresh_source, uploadFields=list(uploads), yuxibox={'group':group,'uploads':uploads,'minimumImages':1 if group=='minimax' and any(r['name']=='reference_images' and r['required'] for r in document['rows']) else 0})
-            rule['id']=key
-            rule['sourceConflicts']=unresolved
-            rule['codec']['yuxibox']['conflicts']=unresolved
-            rule['codec']['yuxibox']['documentedDefaults']={}
-            for field, raw in fields.items():
-                description=raw.get('description','')
-                default = re.search(r'(?:默认|default[：:]?)\s*(\d+)',description)
-                if field=='seconds' and document['registry']: default_value=document['registry']['defaultSeconds']
-                elif field=='seconds' and default: default_value=int(default[1])
-                else: continue
-                rule['parameters'][field]['definition']['documentedDefault']=default_value
-                rule['codec']['yuxibox']['documentedDefaults'][field]=default_value
-            for upload, detail in uploads.items():
-                canonical = 'videos' if detail['kind']=='video' else 'audios' if detail['kind']=='audio' else 'images'
-                if canonical in rule['parameters']:
-                    metadata=rule['parameters'][canonical]['definition']['x-channel-parameter']
-                    metadata.setdefault('uploadAlternatives',{})[upload]=detail
-                    if upload not in metadata['vendorFields']: metadata['vendorFields'].append(upload)
-            for field, parameter in rule['parameters'].items():
-                parameter['definition']['x-channel-parameter']['sourceConflicts']=[c for c in unresolved if c['field'].startswith(field+'.')]
-            rules[model]={k:rule[k] for k in ['parameters','mapping','modes','capabilities','codec','source','sourceConflicts']}
-        base=copy.deepcopy(next(iter(rules.values())))
-        # Unknown model IDs get the documented field shapes without inheriting
-        # one example model's bounds or conditional requirements.
-        def common_shape(schema):
-            if not isinstance(schema,dict): return
-            for field in ['minimum','maximum','enum','minItems','maxItems','minLength','maxLength']: schema.pop(field,None)
-            for field in ['anyOf','oneOf','allOf']:
-                for branch in schema.get(field,[]): common_shape(branch)
-        for p in base['parameters'].values():
-            common_shape(p);common_shape(p['definition'])
-            p['definition'].pop('documentedDefault',None)
-        for wire in base['codec']['wire'].values(): common_shape(wire['schema'])
-        base['codec']['yuxibox']['minimumImages']=0
-        base['codec']['modelRules']=rules
-        yuxi['interfaces'][key]={**previous, **base, 'modelRules':rules, 'sourceConflicts':[c for c in conflicts if c['model'] in rules]}
     from xcm_contracts import documented_xcm_video
     xcm = documented_xcm_video(providers['xcmapi_media'], contract)
     _, source = evidence('https://xcmapi.org/docs/QuickStart.html')
@@ -319,42 +199,4 @@ def attach_interfaces(providers):
     fields['generate_audio'] = {'type':'boolean','required':False,'description':'Only the documented 2.5 family supports native generated audio; verify other models manually'}
     for field in ['video_urls','audio_urls']: fields[field]['maxItems']=3
     add('artbox_media', '视频生成接口', 'video', '/v1/video/generations', '/v1/video/generations/', fields, source)
-    # Fresh request documentation provides the fields; the public model catalog
-    # only supplies explicitly declared per-model limits, never a model preset.
-    raw, model_source = evidence('https://lxmone.xyz/api/v1/docs/model-catalog')
-    declared = json.loads(raw)['data']['models']
-    text, source = evidence('https://lxmone.xyz/docs/assets/catalog.js?v=20261011-task-tabs')
-    for kind, path in [('image', '/v1/images/generations'), ('video', '/v1/videos/generations'), ('video', '/v1/videos')]:
-        fields = {'model': {'type': 'string', 'required': True}, 'prompt': {'type': 'string', 'description':'Vendor requiredness is not explicitly stated in the request documentation; choose handling manually'}}
-        if kind == 'video':
-            duration = 'duration_seconds' if path.endswith('generations') else 'duration'
-            for field, typ in [(duration, 'integer'), ('resolution', 'string'), ('aspect_ratio', 'string'), ('generate_audio', 'boolean'), ('reference_images', 'array'), ('reference_videos', 'array'), ('reference_audios', 'array')]:
-                assert field in text; fields[field] = {'type': typ, 'required': False}
-        else:
-            _, source = evidence('https://lxmone.xyz/docs')
-            fields.update(size={'type': 'string', 'required': False}, n={'type': 'integer', 'required': False}, response_format={'type': 'string', 'required': False}, images={'type': 'array', 'items': {'type': 'string'}, 'maxItems': 3, 'required': False})
-        entry = add('lxmone_media', '图片接口' if kind == 'image' else '视频接口 '+path, kind, path, None if kind == 'image' else '/v1/videos/', fields, source, edit='/v1/images/edits' if kind == 'image' else None, uploadFields=['image', 'image[]'] if kind == 'image' else [])
-        entry['modelRules'] = {}
-        for model in declared:
-            if model.get('purpose') != kind: continue
-            expected = 'openai-images' if kind == 'image' else 'async-video-generations' if path.endswith('generations') else 'async-video-videos'
-            if model.get('protocol_id') != expected: continue
-            limits = model.get('capabilities', {})
-            specific, model_codec = lxm_request_fields(text, model, fields) if kind=='video' else (copy.deepcopy(fields), {})
-            if kind == 'video':
-                duration = next(k for k in specific if normalized(k)=='seconds')
-                for name, key in [('minimum', 'min_seconds'), ('maximum', 'max_seconds'), ('enum', 'fixed_seconds')]:
-                    if key in limits: specific[duration][name] = limits[key]
-                if limits.get('resolutions') and 'resolution' in specific: specific['resolution']['enum'] = limits['resolutions']
-                if limits.get('aspect_ratios') and 'aspect_ratio' in specific: specific['aspect_ratio']['enum'] = limits['aspect_ratios']
-                if not limits.get('audio_output'): specific.pop('generate_audio', None)
-                for media in ['images', 'videos', 'audios']:
-                    for field in [f for f in specific if normalized(f)==media]:
-                        if not limits.get('reference_'+media): specific.pop(field, None)
-                        elif limits.get('max_reference_'+media): specific[field]['maxItems'] = limits['max_reference_'+media]
-            _, rule = contract(entry['title'], kind, path, '/v1/videos/' if kind=='video' else None, specific, model_source, edit='/v1/images/edits' if kind=='image' else None, **model_codec)
-            entry['modelRules'][model['name']] = {k: rule[k] for k in ['parameters', 'mapping', 'modes', 'capabilities', 'codec']}
-        entry['codec']['modelRules'] = entry['modelRules']
-    for provider in providers.values():
-        assert provider['interfaces'], provider['key']
     return providers

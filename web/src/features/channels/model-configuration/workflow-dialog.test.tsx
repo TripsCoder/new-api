@@ -517,7 +517,6 @@ describe('actual channel workflow dialog', () => {
     ['aotian_video', 'seedance2.0'],
     ['fenglang_video', 'seedance-2.5'],
     ['fenglang_video', 'doubao-seedance-2-5-260628'],
-    ['apipath_video', 'seedance-2.5-YZ'],
     ['kuaizi_video', 'wan3.0-video'],
     ['kuaizi_video', 'wan3.0-video-prime'],
     ['xiaoxiao_video', 'h3-video'],
@@ -658,7 +657,6 @@ describe('actual channel workflow dialog', () => {
         monkeyapi ||
         jianwei ||
         arkVideo ||
-        provider === 'apipath_video' ||
         model.startsWith('doubao-seedance-')
       if (monkeyapi) {
         await userEvent.click(
@@ -895,14 +893,10 @@ describe('actual channel workflow dialog', () => {
           )
           const serialized = JSON.stringify(put.mock.calls[0][1])
           const payload = JSON.parse(serialized)
-          let fixture = 'apipath_video'
-          let update = process.env.UPDATE_APIPATH_UI_SAVE_FIXTURE
-          if (model.startsWith('doubao-seedance-')) {
-            fixture = model.endsWith('-corp')
-              ? 'fenglang_corp'
-              : 'fenglang_official'
-            update = process.env.UPDATE_FENGLANG_UI_SAVE_FIXTURE
-          }
+          let fixture = model.endsWith('-corp')
+            ? 'fenglang_corp'
+            : 'fenglang_official'
+          let update = process.env.UPDATE_FENGLANG_UI_SAVE_FIXTURE
           if (kuaizi) {
             fixture = model.endsWith('-prime')
               ? 'kuaizi_prime'

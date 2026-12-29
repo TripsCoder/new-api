@@ -13,9 +13,9 @@ import (
 )
 
 func TestDynamicResolutionPriceEstimateAndSettlement(t *testing.T) {
-	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "dist", "lxmone_media.plugin.js"))
+	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "dist", "xcmapi_media.plugin.js"))
 	require.NoError(t, err)
-	plugin, err := jsplugin.CompilePlugin(string(source), jsplugin.Options{Key: "lxmone_media"})
+	plugin, err := jsplugin.CompilePlugin(string(source), jsplugin.Options{Key: "xcmapi_media"})
 	require.NoError(t, err)
 	expression := `lower(string(u("resolution"))) == "768px" ? tier("768px", 0 * u("seconds")) : lower(string(u("resolution"))) == "2k" ? tier("2K", 0.2 * u("seconds")) : lower(string(u("resolution"))) == "4k" ? tier("4K", 0.4 * u("seconds")) : nil`
 	require.NoError(t, modelconfig.ValidateBilling(&modelconfig.Billing{Expression: expression, Currency: "USD", Confirmed: true}))
@@ -24,7 +24,7 @@ func TestDynamicResolutionPriceEstimateAndSettlement(t *testing.T) {
 		rate       float64
 	}{{"768px", 0}, {"2K", 0.2}, {"4K", 0.4}, {"4k", 0.4}} {
 		t.Run(tc.resolution, func(t *testing.T) {
-			ctx := map[string]any{"model": "fresh-video", "upstreamModel": "fresh-video", "requestBody": map[string]any{"operation": "video_generate", "protocolTemplate": "interface:d5712463006900d8", "unrestrictedValueFields": []string{"resolution"}, "input": map[string]any{"model": "fresh-video", "prompt": "offline fixture", "seconds": 6, "resolution": tc.resolution}}}
+			ctx := map[string]any{"model": "fresh-video", "upstreamModel": "fresh-video", "requestBody": map[string]any{"operation": "video_generate", "protocolTemplate": "interface:1e862884de01a7c1", "unrestrictedValueFields": []string{"resolution"}, "input": map[string]any{"model": "fresh-video", "prompt": "offline fixture", "seconds": 6, "resolution": tc.resolution}}}
 			var facts map[string]any
 			require.NoError(t, plugin.Engine.CallInto(t.Context(), &facts, "extractUsage", ctx))
 			cost, _, err := billingexpr.RunExprWithRequest(expression, billingexpr.TokenParams{}, billingexpr.RequestInput{Usage: facts})

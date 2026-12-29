@@ -31,9 +31,9 @@ import (
 )
 
 func TestVideoResolutionPriceSubmissionAndSettlement(t *testing.T) {
-	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "dist", "lxmone_media.plugin.js"))
+	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "dist", "xcmapi_media.plugin.js"))
 	require.NoError(t, err)
-	plugin, err := jsplugin.CompilePlugin(string(source), jsplugin.Options{Key: "lxmone_media"})
+	plugin, err := jsplugin.CompilePlugin(string(source), jsplugin.Options{Key: "xcmapi_media"})
 	require.NoError(t, err)
 	expression := `u("resolution") == "480p" ? tier("480p", 0 * u("seconds")) : u("resolution") == "720p" ? tier("720p", 0.2 * u("seconds")) : u("resolution") == "1080p" ? tier("1080p", 0.3 * u("seconds")) : tier("base", 0.5 * u("seconds"))`
 	require.NoError(t, modelconfig.ValidateBilling(&modelconfig.Billing{Expression: expression, Currency: "USD", Confirmed: true}))
@@ -46,7 +46,7 @@ func TestVideoResolutionPriceSubmissionAndSettlement(t *testing.T) {
 			if tc.resolution != "" {
 				input["resolution"] = tc.resolution
 			}
-			ctx := map[string]any{"model": "fresh-video", "upstreamModel": "fresh-video", "requestBody": map[string]any{"operation": "video_generate", "input": input, "protocolTemplate": "interface:d5712463006900d8"}}
+			ctx := map[string]any{"model": "fresh-video", "upstreamModel": "fresh-video", "requestBody": map[string]any{"operation": "video_generate", "input": input, "protocolTemplate": "interface:1e862884de01a7c1"}}
 			var facts map[string]any
 			require.NoError(t, plugin.Engine.CallInto(t.Context(), &facts, "extractUsage", ctx))
 			cost, _, err := billingexpr.RunExprWithRequest(expression, billingexpr.TokenParams{}, billingexpr.RequestInput{Usage: facts})

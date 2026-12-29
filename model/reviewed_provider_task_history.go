@@ -27,7 +27,7 @@ func InventoryReviewedProviderTaskHistory(ctx context.Context, key string) (Revi
 func reviewedProviderTaskHistory(db *gorm.DB, key string) (ReviewedProviderTaskHistory, error) {
 	result := ReviewedProviderTaskHistory{Versions: map[string]int{}, MissingSourceVersions: []string{}}
 	hashes := map[string]map[string]bool{}
-	if !modelconfig.SupportedProvider(key) {
+	if !modelconfig.VersionedProvider(key) {
 		return result, nil
 	}
 	var tasks []Task
@@ -94,7 +94,7 @@ func reviewedProviderTaskHistory(db *gorm.DB, key string) (ReviewedProviderTaskH
 	return result, nil
 }
 func guardReviewedProviderVersionReplacement(tx *gorm.DB, key, _ string) error {
-	if !modelconfig.SupportedProvider(key) {
+	if !modelconfig.VersionedProvider(key) {
 		return nil
 	}
 	history, err := reviewedProviderTaskHistory(tx, key)

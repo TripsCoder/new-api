@@ -4,7 +4,7 @@
 
 在仓库根目录运行 `node plugin-sources/build.mjs`，生成每个插件唯一的候选文件和 `candidates.json`。使用 `--check` 仅读校验。构建不会安装、启用插件或修改渠道。根目录的 `manifest.json` 和 `installed/` 保留历史安装快照。
 
-`media-providers/build.mjs` 共用一份运行代码和元数据生成逻辑。六家支持渠道初始化的供应商仍使用独立的审核清单，`cangyuan-media/` 和 `newapi-video-generations/` 使用独立的型号配置和输出目录。已发布的六家版本按 `published.json` 核验原始文件摘要，变更运行行为时需单独更新对应插件版本。
+`media-providers/build.mjs` 共用一份运行代码和元数据生成逻辑。Paisio、XCM 和 ArtBox 三家支持渠道初始化的供应商仍使用独立的审核清单，`cangyuan-media/` 和 `newapi-video-generations/` 使用独立的型号配置和输出目录。保留的已发布版本按 `published.json` 核验原始文件摘要，变更运行行为时需单独更新对应插件版本。
 
 ## 历史开发决定（2026-10-15，未安装/部署）
 

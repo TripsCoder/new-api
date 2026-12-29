@@ -91,74 +91,6 @@ def markdown_parameters(text):
     return result
 
 
-def yuxi_parameters(name):
-    """Extract literal documentation arrays; never execute the downloaded JS."""
-    entry = next(e for e in INDEX if '63071' in e['url'])
-    text = (EVIDENCE / entry['file']).read_text(encoding='utf-8')
-    text = text[text.index('function x(e)'):]
-    arrays = []
-    for match in list(re.finditer(r'parameters:\[', text))[:6]:
-        start = match.end()
-        cursor, depth, quote, escaped = start, 1, '', False
-        while depth and cursor < len(text):
-            char = text[cursor]
-            if quote:
-                if escaped:
-                    escaped = False
-                elif char == '\\':
-                    escaped = True
-                elif char == quote:
-                    quote = ''
-            elif char in ['"', "'", '`']:
-                quote = char
-            elif char == '[':
-                depth += 1
-            elif char == ']':
-                depth -= 1
-            cursor += 1
-        arrays.append(text[start:cursor - 1])
-    if isinstance(name, int):
-        index = name
-        name = ''
-    elif name.startswith('nano-banana'):
-        index = 0
-    elif name in ['gpt-image-2', 'gpt-image-2.5']:
-        index = 1
-    elif name == 'seedance-2.0（官渠）':
-        index = 2
-    elif name in ['wan3.0-video', 'wan3.0-video-prime']:
-        index = 3
-    elif name in ['minimax-h3-fast', 'minimax-h3-quality', 'minimax-h3-15s']:
-        index = 4
-    elif name.startswith('seedance-'):
-        index = 5
-    else:
-        return {}
-    fields = {}
-    pattern = r'\{name:("(?:[^"\\]|\\.)*"),type:("(?:[^"\\]|\\.)*"),required:(![01]|true|false),description:("(?:[^"\\]|\\.)*")'
-    for match in re.finditer(pattern, arrays[index]):
-        field, typ, description = [json.loads(match.group(i)) for i in [1, 2, 4]]
-        required = match.group(3) in ['!0', 'true']
-        schema = {'type': 'array' if '[]' in typ else 'integer' if typ in ['int', 'integer'] else 'number' if typ == 'number' else 'string', 'description': description, 'required': required}
-        if schema['type'] == 'array':
-            schema['items'] = {'type': 'string'}
-        if field in ['ratio', 'aspect_ratio', 'generationConfig.imageConfig.aspectRatio']:
-            choices = re.findall(r'(?<![0-9])[0-9]{1,2}:[0-9]{1,2}|adaptive|auto', description)
-            if choices: schema['enum'] = list(dict.fromkeys(choices))
-        if field in ['resolution','generationConfig.imageConfig.imageSize']:
-            choices = re.findall(r'480[Pp]|720[Pp]|768[Pp]|1080[Pp]|[124]K', description)
-            if choices: schema['enum'] = list(dict.fromkeys(choices))
-        if field == 'size' and name.startswith('seedance-'):
-            choices = re.findall(r'[0-9]{3,4}x[0-9]{3,4}', description)
-            if choices: schema['enum'] = list(dict.fromkeys(choices))
-        if ' / ' in field:
-            for part in field.split(' / '):
-                fields[part] = copy.deepcopy(schema)
-        else:
-            fields[field] = schema
-    return fields
-
-
 def document_fields(provider, name, profile):
     old = BASE['providers'][provider]['models'].get(profile.get('canonicalModel', name), {})
     raw = copy.deepcopy(old.get('parameters', {}))
@@ -188,9 +120,6 @@ def document_fields(provider, name, profile):
     if profile.get('nativeH3'):
         schema = json.loads((ROOT / 'evidence/native-h3-reviewed-schema.json').read_text(encoding='utf-8'))['schema']
         raw = {k: {'definition': v, 'type': v.get('type'), 'required': k in schema.get('required', [])} for k, v in schema['properties'].items()}
-    if provider == 'yuxibox_media':
-        fresh = yuxi_parameters(name)
-        if fresh: raw = fresh
     # This exact six-option table is explicit in the retained image endpoint.
     if provider == 'paisio_media' and name in ['gpt-image2.5-flare', 'gpt-image2.5-sunburst']:
         raw['quality'] = {'type': 'string', 'enum': ['low', 'medium', 'high', 'xhigh', 'max', 'auto'], 'default': 'auto', 'required': False}
@@ -255,8 +184,6 @@ def attach(providers):
                     item['condition'] = raw['requiredCondition']
                 if normalized in SYSTEM:
                     item.update(required=False, systemGenerated=True)
-                if provider == 'zhangyuge_media' and '424561006' in p['source']['url'] and normalized == 'image_size' and name != 'nano-banana-2.1':
-                    item.update(workflowManaged=True, condition='Resolution is fixed by the model; image_size is selectable only for nano-banana-2.1')
                 if original == 'response_format':
                     item.update(workflowManaged=True, condition='The existing asynchronous artifact workflow requests URL results')
             p['parameterContract'] = {'fields': fields, 'source': source, 'status': 'documented-with-explicit-unknowns'}

@@ -68,7 +68,7 @@ const channel = channelSchema.parse({
   models: 'A,B',
   status: 1,
   group: 'default',
-  setting: '{"task_plugin_key":"lxmone_media"}',
+  setting: '{"task_plugin_key":"xcmapi_media"}',
   created_time: 0,
   test_time: 0,
   response_time: 0,
@@ -84,7 +84,7 @@ beforeEach(() => {
     channelModels: 'A,B',
     versions: [],
     catalog: {
-      key: 'lxmone_media',
+      key: 'xcmapi_media',
       name: 'fixture',
       baseURL: 'https://fixture.invalid',
       docsURL: 'https://docs.invalid',
@@ -95,7 +95,7 @@ beforeEach(() => {
     configuration: {
       format: 'channel-model-configuration/v1',
       revision: 8,
-      provider: 'lxmone_media',
+      provider: 'xcmapi_media',
       groups: {
         g: {
           name: 'shared',

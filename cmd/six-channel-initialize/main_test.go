@@ -111,12 +111,12 @@ func TestMaintenanceCommandPreparePreviewApplyRestoreIsIdempotent(t *testing.T) 
 	defer connection.Close()
 	var count int64
 	require.NoError(t, db.Model(&model.ChannelModelConfiguration{}).Count(&count).Error)
-	require.Equal(t, int64(12), count)
+	require.Equal(t, int64(2*len(providerKeys)), count)
 	require.NoError(t, db.Model(&model.SixConfigurationInitializationRun{}).Count(&count).Error)
 	require.Equal(t, int64(2), count)
 	var stored []model.Channel
 	require.NoError(t, db.Find(&stored).Error)
-	require.Len(t, stored, 6)
+	require.Len(t, stored, len(providerKeys))
 	for _, channel := range stored {
 		require.Equal(t, "preserve-original-test-key", channel.Key)
 		require.Equal(t, "existing-models", channel.Models)

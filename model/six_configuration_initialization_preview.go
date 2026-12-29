@@ -8,6 +8,7 @@ import (
 	"github.com/QuantumNous/new-api/common"
 	"github.com/QuantumNous/new-api/pkg/modelconfig"
 	"gorm.io/gorm"
+	"slices"
 	"sort"
 )
 
@@ -29,8 +30,9 @@ type SixConfigurationInitializationPreviewChannel struct {
 // Preview performs only SELECTs. Apply rechecks the same facts under locks.
 func PreviewSixConfigurationInitialization(ctx context.Context, plan []SixConfigurationInitialization) (SixConfigurationInitializationPreview, error) {
 	result := SixConfigurationInitializationPreview{Channels: []SixConfigurationInitializationPreviewChannel{}, Blockers: []string{}}
-	if len(plan) != 6 {
-		return result, errors.New("initialization requires exactly the six reviewed channels")
+	allowed := modelconfig.InitializationProviders()
+	if len(plan) != len(allowed) {
+		return result, errors.New("initialization requires exactly the reviewed channels")
 	}
 	ordered := append([]SixConfigurationInitialization(nil), plan...)
 	sort.Slice(ordered, func(i, j int) bool { return ordered[i].ChannelID < ordered[j].ChannelID })
@@ -39,7 +41,7 @@ func PreviewSixConfigurationInitialization(ctx context.Context, plan []SixConfig
 		if len(item.Configuration.Bindings) == 0 {
 			result.Blockers = append(result.Blockers, "initialization requires reviewed actual model selections for "+item.Configuration.Provider)
 		}
-		if item.ChannelID <= 0 || ids[item.ChannelID] || !modelconfig.SupportedProvider(item.Configuration.Provider) || seen[item.Configuration.Provider] {
+		if item.ChannelID <= 0 || ids[item.ChannelID] || !slices.Contains(allowed, item.Configuration.Provider) || seen[item.Configuration.Provider] {
 			return result, errors.New("select one distinct existing channel for each reviewed provider")
 		}
 		ids[item.ChannelID] = true

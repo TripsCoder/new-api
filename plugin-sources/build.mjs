@@ -14,7 +14,7 @@ if (process.argv.length !== 2 + args.length) throw new Error('Usage: node plugin
 // A single builder may emit several manifests. Never execute build scripts
 // discovered in unreviewed downloads, fixtures or installed snapshots.
 const builders = [
-  'aotian-video', 'apipath-video', 'fenglang-video', 'jianwei-video',
+  'aotian-video', 'fenglang-video', 'jianwei-video',
   'kuaizi-video', 'media-providers', 'minimax-meta/base-url-compat',
   'monkeyapi-image', 'newtoken-video', 'xiaoxiao-video',
 ]

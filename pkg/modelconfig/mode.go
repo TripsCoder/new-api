@@ -2,9 +2,26 @@ package modelconfig
 
 import "errors"
 
+// RetiredProvider reserves these keys for historical task snapshots only.
+func RetiredProvider(key string) bool {
+	switch key {
+	case "yuxibox_media", "lxmone_media", "zhangyuge_media", "apipath_video":
+		return true
+	}
+	return false
+}
+
+func VersionedProvider(key string) bool {
+	return SupportedProvider(key) || RetiredProvider(key)
+}
+
+func InitializationProviders() []string {
+	return []string{"paisio_media", "xcmapi_media", "artbox_media"}
+}
+
 func SupportedProvider(key string) bool {
 	switch key {
-	case "paisio_media", "yuxibox_media", "xcmapi_media", "artbox_media", "lxmone_media", "zhangyuge_media", "aotian_video", "fenglang_video", "apipath_video", "kuaizi_video", "xiaoxiao_video", "monkeyapi_image", "jianwei_video", "newtoken_video":
+	case "paisio_media", "xcmapi_media", "artbox_media", "aotian_video", "fenglang_video", "kuaizi_video", "xiaoxiao_video", "monkeyapi_image", "jianwei_video", "newtoken_video":
 		return true
 	}
 	return false

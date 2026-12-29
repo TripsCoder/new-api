@@ -11,7 +11,7 @@ import (
 //go:embed catalog.json
 var catalogJSON []byte
 
-// AoTian is projected by its own plugin build; the six-provider generator
+// AoTian is projected by its own plugin build; the media provider generator
 // continues to own catalog.json and its existing initialization artifacts.
 //
 //go:embed aotian_video.catalog.json
@@ -19,9 +19,6 @@ var aotianCatalogJSON []byte
 
 //go:embed fenglang_video.catalog.json
 var fenglangCatalogJSON []byte
-
-//go:embed apipath_video.catalog.json
-var apipathCatalogJSON []byte
 
 //go:embed kuaizi_video.catalog.json
 var kuaiziCatalogJSON []byte
@@ -69,14 +66,6 @@ func ProviderCatalog(key string) (any, error) {
 		catalogError = common.Unmarshal(fenglangCatalogJSON, &fenglang)
 		if catalogError == nil {
 			catalogs["fenglang_video"] = fenglang
-		}
-		if catalogError != nil {
-			return
-		}
-		var apipath map[string]any
-		catalogError = common.Unmarshal(apipathCatalogJSON, &apipath)
-		if catalogError == nil {
-			catalogs["apipath_video"] = apipath
 		}
 		if catalogError != nil {
 			return

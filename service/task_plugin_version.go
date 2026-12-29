@@ -15,7 +15,7 @@ import (
 // platforms retain their existing adaptor policy. A missing historical snapshot
 // must be reported by initialization rather than guessed from model names.
 func VersionedProviderTask(task *model.Task) bool {
-	return task != nil && task.PrivateData.Execution != nil && task.PrivateData.Execution.TaskPlugin != nil && modelconfig.SupportedProvider(task.PrivateData.Execution.TaskPlugin.Key) && task.PrivateData.Execution.TaskPlugin.Version != ""
+	return task != nil && task.PrivateData.Execution != nil && task.PrivateData.Execution.TaskPlugin != nil && modelconfig.VersionedProvider(task.PrivateData.Execution.TaskPlugin.Key) && task.PrivateData.Execution.TaskPlugin.Version != ""
 }
 
 type historicalPluginEntry struct {
@@ -102,5 +102,5 @@ func ResolvePinnedTaskPlugin(task *model.Task) (*pluginruntime.LoadedPlugin, err
 // ReviewedProviderTask includes snapshotless legacy tasks so callers never
 // accidentally fall back to today's plugin when provenance is unavailable.
 func ReviewedProviderTask(task *model.Task) bool {
-	return task != nil && (modelconfig.SupportedProvider(string(task.Platform)) || (task.PrivateData.Execution != nil && task.PrivateData.Execution.TaskPlugin != nil && modelconfig.SupportedProvider(task.PrivateData.Execution.TaskPlugin.Key)))
+	return task != nil && (modelconfig.VersionedProvider(string(task.Platform)) || (task.PrivateData.Execution != nil && task.PrivateData.Execution.TaskPlugin != nil && modelconfig.VersionedProvider(task.PrivateData.Execution.TaskPlugin.Key)))
 }

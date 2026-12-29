@@ -44,7 +44,10 @@ afterEach(() => {
 test.each([
   ['aotian_video', true],
   ['fenglang_video', true],
-  ['apipath_video', true],
+  ['yuxibox_media', false],
+  ['lxmone_media', false],
+  ['zhangyuge_media', false],
+  ['apipath_video', false],
   ['kuaizi_video', true],
   ['unknown_unreviewed_plugin', false],
 ])(

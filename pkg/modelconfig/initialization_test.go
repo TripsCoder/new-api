@@ -21,7 +21,7 @@ func TestSixProviderInitializationDrafts(t *testing.T) {
 	if err = common.Unmarshal(raw, &file); err != nil {
 		t.Fatal(err)
 	}
-	if file.Status != "review-plan-requires-real-discovery-and-interface-confirmation" || !file.PreserveKeys || file.MutatesDatabase || len(file.Configurations) != 6 {
+	if file.Status != "review-plan-requires-real-discovery-and-interface-confirmation" || !file.PreserveKeys || file.MutatesDatabase || len(file.Configurations) != len(InitializationProviders()) {
 		t.Fatal("unsafe initialization artifact")
 	}
 	for key, document := range file.Configurations {

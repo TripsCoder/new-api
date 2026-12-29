@@ -454,7 +454,7 @@
   "interfaceParameters": {
     "format": "plugin-interface-contract/v1",
     "legacyExecutionSHA256": "5d886ba687a54c3032ee88830b177968888287d3f59ed2f9e6aa0ec1bc862a11",
-    "builderSHA256": "7f486364fffa831f46023e9a7551cb991e4dd4c2e38734ec2b61e2e80c3a8499",
+    "builderSHA256": "b41e11bb857fb43b2d583e2e04e7a46d23d868cc3167f5e3307f9f3959e5786f",
     "documentIndexSHA256": "453e21b4f611213c10e8fe6d594f1233ca58424f654dc7fa7756290c10c6cdad",
     "modelExamplesCreateBindings": false
   },

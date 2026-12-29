@@ -7,12 +7,6 @@
       "sha256": "6cce81b6eeb86790c76dcc15e2a0d07b24e3d4821b0a4deac53fb1c8b5e168ca"
     },
     {
-      "key": "apipath_video",
-      "version": "2.1.2",
-      "file": "apipath-video/dist/apipath_video.plugin.js",
-      "sha256": "02478458415596866acd270b8d2b0aaad337767a166ee5d715cc47cddb982192"
-    },
-    {
       "key": "artbox_media",
       "version": "2.1.5",
       "file": "media-providers/dist/artbox_media.plugin.js",
@@ -41,12 +35,6 @@
       "version": "2.1.2",
       "file": "kuaizi-video/dist/kuaizi_video.plugin.js",
       "sha256": "3aac43d8c45ec8774e431c6b952055eaf0cc071dd04b9bd4ce5256cc58820b45"
-    },
-    {
-      "key": "lxmone_media",
-      "version": "2.1.5",
-      "file": "media-providers/dist/lxmone_media.plugin.js",
-      "sha256": "7960737784a090e51f6dce36d4bac4a6ead9f7d7c672223fc79ce23ed5a00a98"
     },
     {
       "key": "minimax-meta",
@@ -89,18 +77,6 @@
       "version": "2.1.4",
       "file": "xiaoxiao-video/dist/xiaoxiao_video.plugin.js",
       "sha256": "06e8f51fde11b6656e3a3e2c49a95b9ac30fc950315fafd84b7e1e838801a7a0"
-    },
-    {
-      "key": "yuxibox_media",
-      "version": "2.1.5",
-      "file": "media-providers/dist/yuxibox_media.plugin.js",
-      "sha256": "800ccbdef6ae0313fe0b4f29ca50c6dc41151b40266985cf252de04bc0b7f84c"
-    },
-    {
-      "key": "zhangyuge_media",
-      "version": "2.1.5",
-      "file": "media-providers/dist/zhangyuge_media.plugin.js",
-      "sha256": "c9a98501e7b27bd9f4a51e8ac7b8ef8113f4a376cd291b8acd5af4f2b53ffeac"
     }
   ]
 }

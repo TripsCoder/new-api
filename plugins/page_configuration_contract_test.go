@@ -12,7 +12,7 @@ import (
 )
 
 func TestPageConfigurationLegitimateSubsetsReachActualPluginContractWithoutNetwork(t *testing.T) {
-	const key = "yuxibox_media"
+	const key = "artbox_media"
 	rawCatalog, err := modelconfig.ProviderCatalog(key)
 	require.NoError(t, err)
 	catalog := rawCatalog.(map[string]any)
@@ -21,9 +21,7 @@ func TestPageConfigurationLegitimateSubsetsReachActualPluginContractWithoutNetwo
 	var entry map[string]any
 	for name, raw := range models {
 		m := raw.(map[string]any)
-		// Use the variable-duration profile; map iteration can otherwise pick
-		// its fixed-30-second sibling for a five-second request.
-		if _, ok := m["modes"].(map[string]any)["mixed_ref"]; ok && name == "seedance2.5-yx-count" {
+		if _, ok := m["modes"].(map[string]any)["mixed_ref"]; ok && name == "Artdance 2.5-720p" {
 			modelName = name
 			entry = m
 			break

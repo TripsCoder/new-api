@@ -21,6 +21,7 @@ import (
 	"github.com/QuantumNous/new-api/logger"
 	"github.com/QuantumNous/new-api/model"
 	"github.com/QuantumNous/new-api/pkg/jsplugin"
+	"github.com/QuantumNous/new-api/pkg/modelconfig"
 	"github.com/QuantumNous/new-api/plugins"
 	"github.com/QuantumNous/new-api/relay/requestplugin"
 	"github.com/QuantumNous/new-api/relaykit/dto"
@@ -135,6 +136,10 @@ func UploadTaskPlugin(c *gin.Context) {
 	loaded, err := temporary.Register(request.Source, jsplugin.Options{})
 	if err != nil {
 		taskPluginCompileError(c, err)
+		return
+	}
+	if modelconfig.RetiredProvider(loaded.Meta.Key) {
+		common.ApiErrorMsg(c, "task plugin is retired")
 		return
 	}
 	if err = jsplugin.ValidateV1Meta(loaded.Meta); err != nil {
@@ -313,6 +318,9 @@ func ListTaskPlugins(c *gin.Context) {
 		keys[key] = struct{}{}
 	}
 	for _, plugin := range databasePlugins {
+		if modelconfig.RetiredProvider(plugin.Key) {
+			continue
+		}
 		keys[plugin.Key] = struct{}{}
 		if plugin.Active {
 			activeRows[plugin.Key] = plugin
@@ -667,6 +675,10 @@ type taskPluginActivateRequest struct {
 }
 
 func ActivateTaskPlugin(c *gin.Context) {
+	if modelconfig.RetiredProvider(c.Param("key")) {
+		common.ApiErrorMsg(c, "task plugin is retired")
+		return
+	}
 	var request taskPluginActivateRequest
 	if err := c.ShouldBindJSON(&request); err != nil {
 		common.ApiErrorMsg(c, err.Error())
@@ -720,6 +732,10 @@ func SetTaskPluginStatus(c *gin.Context) {
 		return
 	}
 	key := c.Param("key")
+	if modelconfig.RetiredProvider(key) {
+		common.ApiErrorMsg(c, "task plugin is retired")
+		return
+	}
 	disabledChannels := 0
 	unboundChannels := 0
 	if !*request.Enabled {

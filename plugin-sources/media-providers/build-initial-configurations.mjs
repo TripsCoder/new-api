@@ -8,11 +8,14 @@ const root=path.dirname(fileURLToPath(import.meta.url));
 const catalogPath=path.resolve(root,'../../pkg/modelconfig/catalog.json');
 const text=fs.readFileSync(catalogPath,'utf8');
 const catalog=JSON.parse(text);
-const expected=['paisio_media','yuxibox_media','xcmapi_media','artbox_media','lxmone_media','zhangyuge_media'];
-if(JSON.stringify(Object.keys(catalog.providers).sort())!==JSON.stringify([...expected].sort()))throw new Error('Exactly the six reviewed providers are required');
+const expected=['paisio_media','xcmapi_media','artbox_media'];
+if(JSON.stringify(Object.keys(catalog.providers).sort())!==JSON.stringify([...expected].sort()))throw new Error('Exactly the three reviewed providers are required');
 // Inputs must be reviewed real-discovery selections, never model examples.
 const selectionArg=process.argv.indexOf('--models-file');
 const selection=selectionArg<0 ? {} : JSON.parse(fs.readFileSync(process.argv[selectionArg+1],'utf8'));
+for (const key of Object.keys(selection)) {
+ if (!expected.includes(key)) throw new Error('Unknown initialization provider: '+key);
+}
 const configurations={};
 const summary=[];
 for(const key of expected){

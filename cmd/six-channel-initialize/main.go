@@ -12,6 +12,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 
@@ -25,7 +26,7 @@ import (
 	"gorm.io/gorm/logger"
 )
 
-var providerKeys = []string{"paisio_media", "yuxibox_media", "xcmapi_media", "artbox_media", "lxmone_media", "zhangyuge_media"}
+var providerKeys = modelconfig.InitializationProviders()
 
 type receiptFile struct {
 	Format       string                                        `json:"format"`
@@ -47,7 +48,7 @@ func run(ctx context.Context, args []string, output io.Writer) error {
 	sourceDir := flags.String("source-dir", "plugin-sources/media-providers", "reviewed source artifact directory")
 	draftsFile := flags.String("drafts", "", "reviewed actual-model drafts; defaults to the source artifact's empty draft")
 	channelFile := flags.String("channels", "", "explicit provider-to-channel-ID JSON file")
-	planFile := flags.String("plan", "", "reviewable six-channel plan JSON file")
+	planFile := flags.String("plan", "", "reviewable channel plan JSON file")
 	receiptPath := flags.String("receipt", "", "new receipt file for apply; existing receipt file for restore")
 	database := flags.String("database", "", "sqlite, mysql, or postgres; DSN comes only from SIX_CHANNEL_INITIALIZATION_DSN")
 	actorID := flags.Int("actor", 0, "existing active administrator ID for audit")
@@ -110,7 +111,7 @@ func run(ctx context.Context, args []string, output io.Writer) error {
 			var setting struct {
 				Key string `json:"task_plugin_key"`
 			}
-			if channel.Setting != nil && common.Unmarshal([]byte(*channel.Setting), &setting) == nil && modelconfig.SupportedProvider(setting.Key) {
+			if channel.Setting != nil && common.Unmarshal([]byte(*channel.Setting), &setting) == nil && slices.Contains(providerKeys, setting.Key) {
 				ids[setting.Key] = append(ids[setting.Key], channel.Id)
 			}
 		}
@@ -289,8 +290,8 @@ func preparePlan(root, channelPath, draftsPath string) ([]model.SixConfiguration
 	if err := readJSON(filepath.Join(root, "dist", "manifest.json"), &manifest); err != nil {
 		return nil, err
 	}
-	if !modelconfig.ReviewedPluginVersion(manifest.Version) || len(manifest.Plugins) != 6 || len(drafts.Configurations) != 6 || len(channels) != 6 {
-		return nil, errors.New("prepare requires exactly the six reviewed provider artifacts and channel IDs")
+	if !modelconfig.ReviewedPluginVersion(manifest.Version) || len(manifest.Plugins) != len(providerKeys) || len(drafts.Configurations) != len(providerKeys) || len(channels) != len(providerKeys) {
+		return nil, errors.New("prepare requires exactly the reviewed provider artifacts and channel IDs")
 	}
 	for name, expected := range manifest.Inputs {
 		// The reviewed manifest includes one nested evidence file.
@@ -310,7 +311,7 @@ func preparePlan(root, channelPath, draftsPath string) ([]model.SixConfiguration
 	for _, plugin := range manifest.Plugins {
 		// The 2.1.5 bundle ships independent Ark and XCM runtime updates.
 		patched := manifest.Version == "2.1.5" && plugin.Version == "2.1.7" && (plugin.Key == "paisio_media" || plugin.Key == "xcmapi_media")
-		if !modelconfig.SupportedProvider(plugin.Key) || (plugin.Version != manifest.Version && !patched) || plugin.File != plugin.Key+".plugin.js" || hashes[plugin.Key] != "" {
+		if !slices.Contains(providerKeys, plugin.Key) || (plugin.Version != manifest.Version && !patched) || plugin.File != plugin.Key+".plugin.js" || hashes[plugin.Key] != "" {
 			return nil, errors.New("invalid six-provider build manifest")
 		}
 		raw, err := os.ReadFile(filepath.Join(root, "dist", plugin.File))
@@ -323,7 +324,7 @@ func preparePlan(root, channelPath, draftsPath string) ([]model.SixConfiguration
 		}
 		hashes[plugin.Key] = plugin.SHA256
 	}
-	plan := make([]model.SixConfigurationInitialization, 0, 6)
+	plan := make([]model.SixConfigurationInitialization, 0, len(providerKeys))
 	for _, key := range providerKeys {
 		if channels[key] <= 0 {
 			return nil, fmt.Errorf("missing existing channel ID for %s; do not invent or replace its key", key)
