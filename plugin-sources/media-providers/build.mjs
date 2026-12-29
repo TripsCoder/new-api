@@ -22,7 +22,13 @@ function schemaFor(p, configurable) {
   if (configurable && p.kind === 'video') schema.resolution = {enum:[...new Set([...(p.resolutions || []).map(v => v.toLowerCase()), '480p', '720p', '1080p'])],description:localized('Output video resolution','输出视频分辨率')};
   if (p.billImageSize) schema.image_size = {enum:p.imageSizes || [...new Set(Object.values(p.sizeTiers))],description:localized('Image resolution','图片分辨率')};
   if (p.qualityTier) schema.quality_tier = {enum:['standard','enhanced'],description:localized('Image quality','图片画质'),enumLabels:{standard:localized('Standard','标准'),enhanced:localized('Enhanced','增强')}};
-  if (p.audio) schema.generate_audio = {type:'boolean',description:localized('Generate audio','生成音频')};
+  if (p.audio) {
+    // Keep the original display label in immutable, published interface plugins.
+    const description = configurable
+      ? localized('Generate audio','生成音频')
+      : localized('Whether audio is generated','是否生成音频');
+    schema.generate_audio = {type:'boolean',description};
+  }
   return schema;
 }
 function exampleFor(p, schema) {

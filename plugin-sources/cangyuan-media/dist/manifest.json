@@ -3,7 +3,7 @@
   "reviewedOn": "2026-10-15",
   "status": "candidate-not-installed",
   "inputs": {
-    "build.mjs": "e5bf0aff3949b3dda34e2fe4a7c74e3e6bd4af7baf09db0f25c75106d89e1f29",
+    "build.mjs": "4f8bfff52c4913434f7433664a95be5039c3c994f3f7c04775196ddb4ef89f4f",
     "profiles.json": "07e73a7eda61792aa1426a27a2a900507869c0c83b1ab091d3bbfcebc97af718",
     "runtime.js": "0022d68d6a932405951af492d05fb159c603f4d1277320ed6a02409ddf727a9b",
     "sources.lock.json": "7b5d29aad25458b3e5948155c37ac1e747c379d00fef0f7cc5cc938d4c5ada87"
@@ -14,7 +14,7 @@
       "version": "1.1.1",
       "file": "cangyuan_media.plugin.js",
       "models": 20,
-      "sha256": "05e648dc2152824c90be1bf7768533ac0490be85fa2233a1c5c18b2d321bfa8a",
+      "sha256": "ffc7440afcccd82c30f580e2b13741201860a8cfaf83a8535a2f6bd4fc0f6d30",
       "modelDiscovery": true
     }
   ]

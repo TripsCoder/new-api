@@ -777,8 +777,8 @@ export const meta = {
         "generate_audio": {
           "type": "boolean",
           "description": {
-            "en": "Generate audio",
-            "zh-CN": "生成音频"
+            "en": "Whether audio is generated",
+            "zh-CN": "是否生成音频"
           }
         }
       },
