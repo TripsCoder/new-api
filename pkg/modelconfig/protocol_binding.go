@@ -15,17 +15,17 @@ func unconfirmedModelInterface(model string) error {
 // URLs, credentials or output selectors. Confirmation is a contract assertion,
 // not account availability or a successful supplier test.
 func ValidateProtocolBinding(provider, mode string, binding *ProtocolBinding) error {
-	return validateProtocolBinding(provider, mode, binding, true)
+	return Document{Provider: provider}.validateProtocolBinding(mode, binding, true)
 }
 
-func validateProtocolBinding(provider, mode string, binding *ProtocolBinding, requireConfirmation bool) error {
+func (d Document) validateProtocolBinding(mode string, binding *ProtocolBinding, requireConfirmation bool) error {
 	if binding == nil {
 		return nil
 	}
 	if requireConfirmation && !binding.Confirmed {
 		return errors.New("confirm protocol applicability before saving a manual binding")
 	}
-	raw, err := ProviderCatalog(provider)
+	raw, err := ProviderCatalog(d.Provider)
 	if err != nil {
 		return err
 	}
@@ -35,7 +35,7 @@ func validateProtocolBinding(provider, mode string, binding *ProtocolBinding, re
 	}
 	models, _ := catalog["models"].(map[string]any)
 	entry, _ := models[binding.TemplateModel].(map[string]any)
-	if interfaces, ok := catalog["interfaces"].(map[string]any); ok {
+	if interfaces := d.parameterInterfaces(catalog); interfaces != nil {
 		if value, exists := interfaces[binding.TemplateModel].(map[string]any); exists {
 			entry = value
 		}
@@ -76,7 +76,7 @@ func ManualProtocolFor(document Document, model, mode string) *ProtocolBinding {
 	if !ok || !definition.Enabled || binding.Enabled != nil && !*binding.Enabled || definition.Protocol == nil {
 		return nil
 	}
-	if ValidateProtocolBinding(document.Provider, mode, definition.Protocol) != nil {
+	if document.validateProtocolBinding(mode, definition.Protocol, true) != nil {
 		return nil
 	}
 	return definition.Protocol
@@ -91,17 +91,21 @@ func XCMExplicitlyUnavailable(status string) bool {
 // ProtocolContractHint carries a compiled frame-only contract's private mode
 // distinction through the host overlay without accepting a client mode switch.
 func ProtocolContractHint(provider string, binding *ProtocolBinding) string {
+	return Document{Provider: provider}.contractHint(binding)
+}
+
+func (d Document) contractHint(binding *ProtocolBinding) string {
 	if binding == nil {
 		return ""
 	}
-	raw, err := ProviderCatalog(provider)
+	raw, err := ProviderCatalog(d.Provider)
 	if err != nil {
 		return ""
 	}
 	catalog, _ := raw.(map[string]any)
 	models, _ := catalog["models"].(map[string]any)
 	entry, _ := models[binding.TemplateModel].(map[string]any)
-	if interfaces, ok := catalog["interfaces"].(map[string]any); ok {
+	if interfaces := d.parameterInterfaces(catalog); interfaces != nil {
 		if value, exists := interfaces[binding.TemplateModel].(map[string]any); exists {
 			entry = value
 		}

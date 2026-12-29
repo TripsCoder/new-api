@@ -152,7 +152,7 @@ func InferConfiguredMode(document Document, model, operation string, input map[s
 		if binding.Protocol != nil {
 			protocol = binding.Protocol
 		}
-		if hint := ProtocolContractHint(document.Provider, protocol); hint != "" {
+		if hint := document.contractHint(protocol); hint != "" {
 			hints = []string{hint}
 		}
 		actual := InferContractMode(operation, mapped, uploads, hints...)

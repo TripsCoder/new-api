@@ -68,8 +68,10 @@ func saveChannelModelConfigurationWithRoutes(db *gorm.DB, ctx context.Context, c
 	// revisions and shared definitions remain available to pinned tasks.
 	if len(removeModels) > 0 {
 		document.Bindings = maps.Clone(document.Bindings)
+		document.ExtraFields = maps.Clone(document.ExtraFields)
 		for _, name := range removeModels {
 			delete(document.Bindings, name)
+			delete(document.ExtraFields, name)
 		}
 	}
 	if err := modelconfig.Validate(document); err != nil {

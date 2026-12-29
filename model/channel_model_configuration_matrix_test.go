@@ -123,10 +123,12 @@ func TestChannelModelConfigurationDatabaseMatrix(t *testing.T) {
 				break
 			}
 			require.NotEmpty(t, manual.Bindings)
+			manual.ExtraFields = map[string]modelconfig.ModelFields{"actual-model": {TemplateModel: manual.Bindings["actual-model"]["video_ref"].Protocol.TemplateModel, Confirmed: true, Fields: map[string]string{"camera_lock": "boolean"}}}
 			_, err = SaveChannelModelConfiguration(t.Context(), other, 1, manual, 0)
 			require.NoError(t, err)
 			reopened, err := GetChannelModelConfiguration(t.Context(), other, 0)
 			require.NoError(t, err)
+			require.Equal(t, manual.ExtraFields, reopened.ExtraFields)
 			require.Equal(t, manual.Bindings["actual-model"]["video_ref"].Protocol.Supplement, reopened.Bindings["actual-model"]["video_ref"].Protocol.Supplement)
 			_, err = SaveChannelModelConfiguration(t.Context(), other, 1, reopened, 1)
 			require.NoError(t, err)

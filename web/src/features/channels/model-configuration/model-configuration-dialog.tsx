@@ -80,6 +80,7 @@ import {
 import { DocumentRefreshPanel } from './document-refresh-panel'
 import { IndividualModelDialog } from './individual-model-dialog'
 import { MappingPreview } from './mapping-preview'
+import { ModelFieldsEditor } from './model-fields-editor'
 import { ModelReview } from './model-review'
 import { ParameterFields } from './parameter-fields'
 import { ParameterImport } from './parameter-import'
@@ -369,6 +370,8 @@ export function ModelConfigurationDialog(props: {
         revision: draft.revision,
         group,
         membership: draft.bindings[testModel],
+        extraFields: draft.extraFields?.[testModel],
+        rejectUnknownFields: draft.rejectUnknownFields,
         mode: modeKey,
         sampleInput,
       })
@@ -1181,6 +1184,13 @@ export function ModelConfigurationDialog(props: {
                     </Field>
                   </FieldGroup>
 
+                  <ModelFieldsEditor
+                    key={testModel}
+                    draft={draft}
+                    models={linked}
+                    initialModel={testModel}
+                    onChange={setDraft}
+                  />
                   <UnconfirmedInterfaces
                     draft={draft}
                     catalog={catalog}

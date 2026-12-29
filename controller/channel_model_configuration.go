@@ -53,6 +53,36 @@ func GetChannelModelConfiguration(c *gin.Context) {
 		common.ApiError(c, err)
 		return
 	}
+	// Keep the existing channel-read permission. A configuration client may
+	// fetch one model without receiving other models, prices or credentials.
+	if c.Query("view") == "capabilities" {
+		name := c.Query("model")
+		if name == "" || document.Provider != key || len(document.Bindings[name]) == 0 {
+			common.ApiErrorMsg(c, "Select a configured model and generation mode")
+			return
+		}
+		plugin, err := configurationPlugin(key)
+		if err != nil {
+			common.ApiError(c, err)
+			return
+		}
+		if plugin == nil || !modelconfig.ReviewedPluginVersion(plugin.Meta.Version) || len(plugin.Meta.ParameterInterfaces) == 0 {
+			common.ApiErrorMsg(c, "Activate the reviewed version 2 plugin before a real call")
+			return
+		}
+		scoped, err := modelconfig.InputCheckDocument(document.WithInterfaces(plugin.Meta.ParameterInterfaces), name)
+		if err != nil {
+			common.ApiError(c, err)
+			return
+		}
+		contracts, err := scoped.InputContracts(name)
+		if err != nil {
+			common.ApiError(c, err)
+			return
+		}
+		common.ApiSuccess(c, gin.H{"model": name, "revision": document.Revision, "pluginVersion": plugin.Meta.Version, "pluginSourceSHA256": plugin.SourceSHA256, "inputs": contracts})
+		return
+	}
 	versions, err := model.ListChannelModelConfigurationVersions(c.Request.Context(), channel.Id)
 	if err != nil {
 		common.ApiError(c, err)
@@ -76,24 +106,49 @@ func GetChannelModelConfiguration(c *gin.Context) {
 	}
 	delete(projection, "interfaces")
 	pluginVersion := ""
-	if installed, lookupErr := model.GetTaskPluginVersion(key, ""); lookupErr == nil {
-		pluginVersion = installed.Version
-		compiled, ok := jsplugin.DefaultRegistry.Generation().Get(key)
-		if !ok || compiled.SourceSHA256 != installed.SourceHash || compiled.Meta.Version != installed.Version {
-			var compileErr error
-			compiled, compileErr = jsplugin.CompilePlugin(string(installed.Source), jsplugin.Options{Key: key})
-			if compileErr != nil {
-				common.ApiError(c, compileErr)
-				return
-			}
-		}
+	compiled, err := configurationPlugin(key)
+	if err != nil {
+		common.ApiError(c, err)
+		return
+	}
+	if compiled != nil {
+		pluginVersion = compiled.Meta.Version
 		if len(compiled.Meta.ParameterInterfaces) > 0 {
 			projection["interfaces"] = compiled.Meta.ParameterInterfaces
 			projection["models"] = map[string]any{}
 		}
 	}
-	catalog = projection
-	common.ApiSuccess(c, gin.H{"configuration": document, "versions": versions, "catalog": catalog, "pluginVersion": pluginVersion, "channelModels": channel.Models})
+	common.ApiSuccess(c, gin.H{"configuration": document, "versions": versions, "catalog": projection, "pluginVersion": pluginVersion, "channelModels": channel.Models})
+}
+
+// Use the active source, including during a registry refresh. Never take a
+// parameter schema from the editor or another channel's request.
+func configurationPlugin(key string) (*jsplugin.LoadedPlugin, error) {
+	installed, err := model.GetTaskPluginVersion(key, "")
+	if errors.Is(err, gorm.ErrRecordNotFound) || (err == nil && installed.Source == "" && installed.SourceHash == "") {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	if compiled, ok := jsplugin.DefaultRegistry.Generation().Get(key); ok && compiled.SourceSHA256 == installed.SourceHash && compiled.Meta.Version == installed.Version {
+		return compiled, nil
+	}
+	return jsplugin.CompilePlugin(string(installed.Source), jsplugin.Options{Key: key})
+}
+
+func configurationForSave(d modelconfig.Document) (modelconfig.Document, error) {
+	plugin, err := configurationPlugin(d.Provider)
+	if err != nil {
+		return d, err
+	}
+	if plugin == nil || len(plugin.Meta.ParameterInterfaces) == 0 {
+		if len(d.ExtraFields) > 0 {
+			return d, errors.New("activate a plugin with documented interfaces before adding fields")
+		}
+		return d, nil
+	}
+	return d.WithInterfaces(plugin.Meta.ParameterInterfaces), nil
 }
 
 type channelConfigurationSave struct {
@@ -119,6 +174,11 @@ func SaveChannelModelConfiguration(c *gin.Context) {
 	}
 	if request.Configuration.Provider != key {
 		common.ApiErrorMsg(c, "Configuration does not belong to this channel provider")
+		return
+	}
+	request.Configuration, err = configurationForSave(request.Configuration)
+	if err != nil {
+		common.ApiError(c, err)
 		return
 	}
 	var batch [][]string
@@ -163,6 +223,11 @@ func RestoreChannelModelConfiguration(c *gin.Context) {
 		common.ApiErrorMsg(c, "Configuration does not belong to this channel provider")
 		return
 	}
+	document, err = configurationForSave(document)
+	if err != nil {
+		common.ApiError(c, err)
+		return
+	}
 	result, err := model.SaveChannelModelConfiguration(c.Request.Context(), channel.Id, c.GetInt("id"), document, request.ExpectedRevision)
 	if errors.Is(err, model.ErrModelConfigurationConflict) {
 		c.JSON(http.StatusConflict, gin.H{"success": false, "message": "Channel model configuration changed; reload before saving"})
@@ -196,25 +261,21 @@ func CheckChannelModelConfiguration(c *gin.Context) {
 		common.ApiError(c, modelConfigurationInputError(request.Model, errors.New("Configuration does not belong to this channel provider")))
 		return
 	}
-	request.Configuration, err = modelconfig.InputCheckDocument(request.Configuration, request.Model)
-	if err != nil {
-		common.ApiError(c, modelConfigurationInputError(request.Model, err))
-		return
-	}
-	source := ""
-	plugin, err := model.GetTaskPluginVersion(key, "")
-	if err == nil {
-		source = string(plugin.Source)
-	} else if errors.Is(err, gorm.ErrRecordNotFound) {
+	loaded, err := configurationPlugin(key)
+	if err == nil && loaded == nil {
+		var source string
 		source, err = plugins.Source(key)
+		if err == nil {
+			loaded, err = jsplugin.CompilePlugin(source, jsplugin.Options{Key: key})
+		}
 	}
-	if err != nil {
-		common.ApiError(c, modelConfigurationInputError(request.Model, errors.New("Task plugin is not installed")))
-		return
-	}
-	loaded, err := jsplugin.NewRegistry().Register(source, jsplugin.Options{Key: key})
 	if err != nil {
 		common.ApiError(c, modelConfigurationInputError(request.Model, errors.New("Task plugin could not be loaded")))
+		return
+	}
+	request.Configuration, err = modelconfig.InputCheckDocument(request.Configuration.WithInterfaces(loaded.Meta.ParameterInterfaces), request.Model)
+	if err != nil {
+		common.ApiError(c, modelConfigurationInputError(request.Model, err))
 		return
 	}
 	operation := "video_generate"
@@ -256,53 +317,18 @@ func CheckChannelModelConfiguration(c *gin.Context) {
 		common.ApiError(c, modelConfigurationInputError(request.Model, errors.New("Invalid decoded task input")))
 		return
 	}
-	contractMode, _ := body["contractMode"].(string)
-	input, definition, actualMode, unified, err := modelconfig.ResolveUnified(request.Configuration, request.Model, operation, original, false)
-	if !unified && err == nil {
-		actualMode, err = modelconfig.InferConfiguredMode(request.Configuration, request.Model, operation, original, body["uploads"], contractMode)
-		if err == nil && actualMode != request.Mode && !request.Capabilities {
-			err = errors.New("Input references do not match the selected generation mode")
-		}
-		if err == nil {
-			input, definition, err = modelconfig.Resolve(request.Configuration, request.Model, actualMode, original)
-		}
-	}
+	body["operation"] = operation
+	prepared, err := request.Configuration.PrepareRequest(request.Model, body, false, true, loaded.Meta.Version)
 	if err != nil {
 		common.ApiError(c, modelConfigurationInputError(request.Model, err))
 		return
 	}
-	if hint := modelconfig.ProtocolContractHint(request.Configuration.Provider, definition.Protocol); hint != "" {
-		contractMode = hint
-	}
-	if !unified && modelconfig.InferContractMode(operation, input, body["uploads"], contractMode) != actualMode {
-		common.ApiError(c, modelConfigurationInputError(request.Model, errors.New("Configuration changes the generation mode")))
+	if !prepared.Unified && prepared.Mode != request.Mode && !request.Capabilities {
+		common.ApiError(c, modelConfigurationInputError(request.Model, errors.New("Input references do not match the selected generation mode")))
 		return
 	}
-	body["contractMode"] = contractMode
-	body["input"] = input
-	// As in the live relay, only the resolved configuration supplies policy.
-	// Neither the sample JSON nor other model bindings can grant unrestricted values.
-	delete(body, "unrestrictedValueFields")
-	delete(body, "manualInterfaceFields")
-	unrestricted := []string{}
-	for field, parameter := range definition.Parameters {
-		if modelconfig.UnrestrictedValueLimits(parameter) {
-			unrestricted = append(unrestricted, field)
-		}
-	}
-	if len(unrestricted) > 0 {
-		body["unrestrictedValueFields"] = unrestricted
-	}
-	if definition.Protocol != nil {
-		if !modelconfig.ReviewedPluginVersion(loaded.Meta.Version) {
-			common.ApiError(c, modelConfigurationInputError(request.Model, common.NewMessage("Model {{model}} / field {{field}}: plugin version {{version}} is not supported by this host; update the host and plugin to compatible versions", map[string]any{"model": request.Model, "field": "plugin_version", "version": loaded.Meta.Version})))
-			return
-		}
-		body["protocolTemplate"] = definition.Protocol.TemplateModel
-		if fields := modelconfig.ManualInterfaceFields(definition.Protocol); len(fields) > 0 {
-			body["manualInterfaceFields"] = fields
-		}
-	}
+	body = prepared.Body
+	input, definition, actualMode := prepared.Input, prepared.Definition, prepared.Mode
 	// No WithFetcher is installed: hooks cannot send network requests. Real
 	// credentials are neither read from the channel nor included in results.
 	ctx := map[string]any{"model": request.Model, "upstreamModel": request.Model, "baseUrl": channel.GetBaseURL(), "apiKey": "configuration-check-placeholder", "publicTaskId": "task_configuration_check_0001", "requestBody": body, "files": body["uploads"]}
@@ -311,6 +337,14 @@ func CheckChannelModelConfiguration(c *gin.Context) {
 	if err != nil {
 		common.ApiError(c, modelConfigurationInputError(request.Model, err))
 		return
+	}
+	bodyType, _ := output["bodyType"].(string)
+	if err := modelconfig.ApplyExtraFields(prepared.Extra, output["body"], bodyType, loaded.Meta.PreservesJSONOrder()); err != nil {
+		common.ApiError(c, modelConfigurationInputError(request.Model, err))
+		return
+	}
+	for field, value := range prepared.Extra {
+		input[field] = value
 	}
 	delete(output, "headers")
 	delete(output, "credentialless")

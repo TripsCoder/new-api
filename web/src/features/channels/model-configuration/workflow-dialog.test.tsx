@@ -42,6 +42,7 @@ import {
 } from './document-interfaces'
 import { MappingPreview } from './mapping-preview'
 import { ModelConfigurationDialog } from './model-configuration-dialog'
+import { ModelFieldsEditor } from './model-fields-editor'
 import { ParameterFields } from './parameter-fields'
 import type { Catalog, Configuration } from './types'
 import { ParameterComparison, FunctionChoice } from './workflow-panels'
@@ -2211,6 +2212,50 @@ describe('actual channel workflow dialog', () => {
     expect(
       screen.getByRole('checkbox', { name: /^Use reference video/ })
     ).toBeChecked()
+  })
+  it('keeps optional vendor fields scoped to one model and requires confirmation after edits', async () => {
+    const initial = createSharedGroup(baseline, catalog, ['A', 'B'], 'shared')
+    for (const model of ['A', 'B']) {
+      for (const binding of Object.values(initial.bindings[model])) {
+        binding.protocol = { templateModel: 'interface:video', confirmed: true }
+      }
+    }
+    let current = initial
+    function Harness() {
+      const [draft, setDraft] = useState(initial)
+      return (
+        <ModelFieldsEditor
+          draft={draft}
+          initialModel='A'
+          models={['A', 'B']}
+          onChange={(next) => {
+            current = next
+            setDraft(next)
+          }}
+        />
+      )
+    }
+    render(<Harness />)
+    await userEvent.click(screen.getByText(/Optional upstream JSON fields/))
+    await userEvent.type(
+      screen.getByLabelText('Upstream field name'),
+      'camera_lock'
+    )
+    await userEvent.click(screen.getByRole('button', { name: 'Add field' }))
+    expect(current.extraFields).toEqual({
+      A: {
+        templateModel: 'interface:video',
+        confirmed: false,
+        fields: { camera_lock: 'boolean' },
+      },
+    })
+    await userEvent.click(
+      screen.getByRole('checkbox', { name: /I confirmed these fields/ })
+    )
+    expect(current.extraFields?.A.confirmed).toBe(true)
+    await userEvent.click(screen.getByRole('button', { name: 'Remove' }))
+    expect(current.extraFields).toBeUndefined()
+    expect(current.bindings).toEqual(initial.bindings)
   })
   it('allows every video capability checkbox to be selected alone and then cancelled', async () => {
     const initial = createSharedGroup(baseline, catalog, ['A'], 'single')

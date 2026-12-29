@@ -8392,6 +8392,13 @@
     "Keep saved parameters": "Keep saved parameters",
     "Apply refresh to draft": "Apply refresh to draft",
     "Only generic interface fields are available; model-specific specifications are not documented for these models": "Only generic interface fields are available; model-specific specifications are not documented for these models",
+    "Optional upstream JSON fields": "Champs JSON facultatifs du fournisseur",
+    "Only add fields missing from this plugin. Names must match the upstream JSON exactly. Billing and routing fields are reserved.": "Ajoutez uniquement les champs absents du plugin avec le nom JSON exact du fournisseur. Les champs de facturation et de routage sont réservés.",
+    "The interface changed. Remove the old fields before adding new ones.": "L’interface a changé. Supprimez les anciens champs avant d’en ajouter.",
+    "Upstream field name": "Nom du champ fournisseur",
+    "Field type": "Type de champ",
+    "Add field": "Ajouter un champ",
+    "I confirmed these fields are optional and do not affect billing for this model.": "Je confirme que ces champs sont facultatifs et sans effet sur la facturation de ce modèle.",
     "Reject unknown fields for all strictly mapped models on this channel": "Refuser les champs inconnus pour tous les modèles à correspondance stricte de ce canal",
     "Unknown fields removed before submission": "Champs inconnus supprimés avant l’envoi"
   }

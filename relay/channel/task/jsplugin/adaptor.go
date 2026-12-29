@@ -50,6 +50,7 @@ const maxTaskPluginPersistedJSONBytes = 1 << 20
 const maxTaskPluginLargeSubmitJSONBytes = 64 << 20
 
 type TaskAdaptor struct {
+	extraFields    map[string]any
 	submissionTime int64
 	plugin         *pluginruntime.LoadedPlugin
 	info           *relaycommon.RelayInfo
@@ -1543,6 +1544,9 @@ func (a *TaskAdaptor) buildSubmit(c *gin.Context, info *relaycommon.RelayInfo) (
 			reason,
 			time.Since(started).Milliseconds(),
 		)
+		return nil, err
+	}
+	if err := modelconfig.ApplyExtraFields(a.extraFields, descriptor.Body, descriptor.BodyType, descriptor.BodyText != nil); err != nil {
 		return nil, err
 	}
 	if descriptor.ResponseType == "" {

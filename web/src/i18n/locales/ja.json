@@ -8392,6 +8392,13 @@
     "Keep saved parameters": "Keep saved parameters",
     "Apply refresh to draft": "Apply refresh to draft",
     "Only generic interface fields are available; model-specific specifications are not documented for these models": "Only generic interface fields are available; model-specific specifications are not documented for these models",
+    "Optional upstream JSON fields": "上流の任意の JSON 項目",
+    "Only add fields missing from this plugin. Names must match the upstream JSON exactly. Billing and routing fields are reserved.": "プラグインにない項目のみ、上流の JSON と同じ名前で追加してください。課金とルーティングの項目は予約済みです。",
+    "The interface changed. Remove the old fields before adding new ones.": "インターフェースが変更されました。古い項目を削除してから追加してください。",
+    "Upstream field name": "上流の項目名",
+    "Field type": "項目の型",
+    "Add field": "項目を追加",
+    "I confirmed these fields are optional and do not affect billing for this model.": "このモデルではこれらの項目が任意で、課金に影響しないことを確認しました。",
     "Reject unknown fields for all strictly mapped models on this channel": "このチャネルで厳密にマッピングされた全モデルの未定義フィールドを拒否する",
     "Unknown fields removed before submission": "送信前に削除された未定義フィールド"
   }

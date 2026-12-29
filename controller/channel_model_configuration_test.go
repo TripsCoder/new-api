@@ -1768,6 +1768,50 @@ func TestChannelModelConfigurationControllerBoundary(t *testing.T) {
 		require.Contains(t, checked.Body.String(), `"actualCall":false`)
 		require.Contains(t, checked.Body.String(), `"duration":6`)
 		require.Contains(t, checked.Body.String(), `actual-fetched-only`)
+		draft.ExtraFields = map[string]modelconfig.ModelFields{"actual-fetched-only": {TemplateModel: id, Fields: map[string]string{"camera_lock": "boolean", "camera_offset": "integer"}}}
+		checked = call(CheckChannelModelConfiguration, map[string]any{"configuration": draft, "model": "actual-fetched-only", "mode": "text_video", "input": map[string]any{"prompt": "fixture", "duration": float64(6), "camera_lock": false, "camera_offset": float64(0), "unknown_flag": true}})
+		var preview struct {
+			Success bool
+			Data    struct {
+				Request        struct{ Body map[string]any }
+				FilteredFields []string
+			}
+		}
+		require.NoError(t, common.Unmarshal(checked.Body.Bytes(), &preview))
+		require.True(t, preview.Success, checked.Body.String())
+		require.Equal(t, false, preview.Data.Request.Body["camera_lock"])
+		require.Equal(t, float64(0), preview.Data.Request.Body["camera_offset"])
+		require.Equal(t, []string{"unknown_flag"}, preview.Data.FilteredFields)
+		require.NotContains(t, preview.Data.Request.Body, "unknown_flag")
+		require.ErrorContains(t, modelconfig.Validate(draft), "confirm")
+		// A machine-readable capability view must not leak channel settings,
+		// prices or other models. Reading it does not add a model to routing.
+		spec := draft.ExtraFields["actual-fetched-only"]
+		spec.Confirmed = true
+		draft.ExtraFields["actual-fetched-only"] = spec
+		require.NoError(t, db.Create(&model.Channel{Id: 2, Type: 61, Name: "capability view", Setting: &setting, Key: "isolated-secret-must-not-appear", Models: "existing", Status: 1}).Error)
+		_, err = model.SaveChannelModelConfiguration(t.Context(), 2, 1, draft.WithInterfaces(compiled.Meta.ParameterInterfaces), 0)
+		require.NoError(t, err)
+		view := httptest.NewRecorder()
+		ctx, _ := gin.CreateTestContext(view)
+		ctx.Params = gin.Params{{Key: "id", Value: "2"}}
+		ctx.Request = httptest.NewRequest("GET", "/api/channel/2/model-configuration?view=capabilities&model=actual-fetched-only", nil)
+		GetChannelModelConfiguration(ctx)
+		var contract struct {
+			Success bool
+			Data    struct {
+				Inputs   map[string]modelconfig.InputContract
+				Revision int64
+			}
+		}
+		require.NoError(t, common.Unmarshal(view.Body.Bytes(), &contract))
+		require.True(t, contract.Success, view.Body.String())
+		require.Equal(t, int64(1), contract.Data.Revision)
+		require.Equal(t, "extension", contract.Data.Inputs["video"].Fields["camera_lock"].Policy)
+		require.NotContains(t, view.Body.String(), "isolated-secret")
+		require.NotContains(t, view.Body.String(), "billing")
+		require.NotContains(t, view.Body.String(), "channelModels")
+		draft.ExtraFields = nil
 		// Other models and shared modes must not block this model's offline check.
 		draft.Bindings["actual-fetched-only"]["text_video"].Protocol.Confirmed = false
 		group := draft.Groups["g"]

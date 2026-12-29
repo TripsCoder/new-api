@@ -94,7 +94,13 @@ export type ProtocolBinding = {
   confirmed: boolean
   supplement?: Record<string, CapabilitySupplement>
 }
+export type ModelFields = {
+  templateModel: string
+  fields: Record<string, string>
+  confirmed: boolean
+}
 export type Configuration = {
+  extraFields?: Record<string, ModelFields>
   rejectUnknownFields?: boolean
   format: 'channel-model-configuration/v1'
   revision: number

@@ -37,6 +37,7 @@ func copyNormalizedRequest(value any) (map[string]any, error) {
 	return result, nil
 }
 func (a *TaskAdaptor) applyChannelModelConfiguration(c *gin.Context, info *relaycommon.RelayInfo) error {
+	a.extraFields = nil
 	if !modelconfig.SupportedProvider(a.plugin.Meta.Key) || info.ChannelId <= 0 {
 		return nil
 	}
@@ -97,11 +98,6 @@ func (a *TaskAdaptor) applyChannelModelConfiguration(c *gin.Context, info *relay
 			return err
 		}
 	}
-	input, ok := normalized["input"].(map[string]any)
-	if !ok {
-		return errors.New("normalized input is missing")
-	}
-	operation, _ := normalized["operation"].(string)
 	selected := info.OriginModelName
 	if _, exists := document.Bindings[selected]; !exists {
 		selected = info.UpstreamModelName
@@ -124,66 +120,20 @@ func (a *TaskAdaptor) applyChannelModelConfiguration(c *gin.Context, info *relay
 			}
 		}
 	}
-	contractMode, _ := normalized["contractMode"].(string)
-	effective, definition, mode, unified, err := modelconfig.ResolveUnified(*document, selected, operation, input, strings.HasPrefix(c.ContentType(), "multipart/") || c.ContentType() == "application/x-www-form-urlencoded")
-	if !unified && err == nil {
-		mode, err = modelconfig.InferConfiguredMode(*document, selected, operation, input, normalized["uploads"], contractMode)
-	}
+	scoped := document.WithInterfaces(a.plugin.Meta.ParameterInterfaces)
+	form := strings.HasPrefix(c.ContentType(), "multipart/") || c.ContentType() == "application/x-www-form-urlencoded"
+	prepared, err := scoped.PrepareRequest(selected, normalized, form, false, a.plugin.Meta.Version)
 	if err != nil {
 		return err
 	}
-	// Saved configurations are partial overlays. Only explicitly edited bindings
-	// are affected; an explicitly disabled binding is rejected by Resolve.
-	if _, exists := document.Bindings[selected][mode]; !unified && !exists {
+	if prepared.Body == nil {
 		return nil
 	}
 	if a.plugin.Meta.PreservesJSONOrder() {
 		return errors.New("channel configuration is not supported by JSON-order-preserving task plugins")
 	}
-	if !unified {
-		effective, definition, err = modelconfig.Resolve(*document, selected, mode, input, strings.HasPrefix(c.ContentType(), "multipart/") || c.ContentType() == "application/x-www-form-urlencoded")
-	}
-	if err != nil {
-		return err
-	}
-	if hint := modelconfig.ProtocolContractHint(document.Provider, definition.Protocol); hint != "" {
-		contractMode = hint
-	}
-	if !unified && modelconfig.InferContractMode(operation, effective, normalized["uploads"], contractMode) != mode {
-		return errors.New("configuration changes the generation mode; configure the actual reference mode explicitly")
-	}
-	// Resolve clones input. The wrapper is shallow-copied, leaving the original
-	// decoded request and opaque uploads untouched for the relay's next decoder.
-	body := maps.Clone(normalized)
-	body["contractMode"] = contractMode
-	body["input"] = effective
-	// This control metadata comes only from the resolved saved configuration.
-	// Never trust a similarly named field supplied by the API client.
-	delete(body, "unrestrictedValueFields")
-	unrestricted := []string{}
-	for field, parameter := range definition.Parameters {
-		if modelconfig.UnrestrictedValueLimits(parameter) {
-			unrestricted = append(unrestricted, field)
-		}
-	}
-	if len(unrestricted) > 0 {
-		body["unrestrictedValueFields"] = unrestricted
-	}
-
-	delete(body, "protocolTemplate")
-	delete(body, "manualInterfaceFields")
-	if definition.Protocol != nil {
-		if !modelconfig.ReviewedPluginVersion(a.plugin.Meta.Version) {
-			return errors.New("manual protocol binding requires the reviewed version 2 plugin")
-		}
-		if err := modelconfig.ValidateProtocolBinding(document.Provider, mode, definition.Protocol); err != nil {
-			return err
-		}
-		body["protocolTemplate"] = definition.Protocol.TemplateModel
-		if fields := modelconfig.ManualInterfaceFields(definition.Protocol); len(fields) > 0 {
-			body["manualInterfaceFields"] = fields
-		}
-	}
+	a.extraFields = prepared.Extra
+	body, definition, mode := prepared.Body, prepared.Definition, prepared.Mode
 	pin.Original = normalized
 	pin.Applied = true
 	c.Set("task_request", body)

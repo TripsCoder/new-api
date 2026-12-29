@@ -56,6 +56,13 @@ export async function saveModelConfiguration(
     requestConfiguration = {
       ...configuration,
       bindings,
+      ...(configuration.extraFields && {
+        extraFields: Object.fromEntries(
+          Object.entries(configuration.extraFields).filter(
+            ([name]) => !removed.has(name)
+          )
+        ),
+      }),
       groups: Object.fromEntries(
         Object.entries(configuration.groups).filter(([id]) =>
           referencedGroups.has(id)

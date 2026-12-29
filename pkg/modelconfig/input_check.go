@@ -12,6 +12,10 @@ func InputCheckDocument(document Document, model string) (Document, error) {
 	}
 	scoped := document
 	scoped.Groups = map[string]Group{}
+	scoped.ExtraFields = nil
+	if fields, ok := document.ExtraFields[model]; ok {
+		scoped.ExtraFields = map[string]ModelFields{model: fields}
+	}
 	scoped.Bindings = map[string]map[string]Binding{model: {}}
 	// Keep all modes of this model: actual reference inputs can select a richer
 	// enabled mode. Unrelated modes in a shared group belong to other models.

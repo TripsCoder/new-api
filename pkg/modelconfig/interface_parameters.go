@@ -114,11 +114,28 @@ func parameterAliases(field string, parameter Parameter) []string {
 // InterfaceContract projects documentation for an actual model, without ever
 // adding that model to discovery, routing, billing or an enabled channel.
 func InterfaceContract(provider, id, model string) (map[string]any, error) {
-	raw, err := ProviderCatalog(provider)
+	return Document{Provider: provider}.interfaceContract(id, model)
+}
+
+// WithInterfaces binds this copy to the installed plugin rather than a
+// process-wide catalog. Older plugins without declarations keep their catalog.
+func (d Document) WithInterfaces(interfaces map[string]any) Document {
+	d.interfaces = interfaces
+	return d
+}
+func (d Document) parameterInterfaces(catalog map[string]any) map[string]any {
+	if len(d.interfaces) > 0 {
+		return d.interfaces
+	}
+	interfaces, _ := catalog["interfaces"].(map[string]any)
+	return interfaces
+}
+func (d Document) interfaceContract(id, model string) (map[string]any, error) {
+	raw, err := ProviderCatalog(d.Provider)
 	if err != nil {
 		return nil, err
 	}
-	interfaces, _ := raw.(map[string]any)["interfaces"].(map[string]any)
+	interfaces := d.parameterInterfaces(raw.(map[string]any))
 	entry, ok := interfaces[id].(map[string]any)
 	if !ok {
 		return nil, fmt.Errorf("documented parameter interface not found")
@@ -146,7 +163,7 @@ func validateInterfaceParameters(document Document) error {
 			if protocol == nil || !strings.HasPrefix(protocol.TemplateModel, "interface:") || !mode.Enabled || binding.Enabled != nil && !*binding.Enabled {
 				continue
 			}
-			contract, err := InterfaceContract(document.Provider, protocol.TemplateModel, model)
+			contract, err := document.interfaceContract(protocol.TemplateModel, model)
 			if err != nil {
 				return err
 			}

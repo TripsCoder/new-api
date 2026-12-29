@@ -8392,6 +8392,13 @@
     "Keep saved parameters": "保留原参数",
     "Apply refresh to draft": "应用刷新到草稿",
     "Only generic interface fields are available; model-specific specifications are not documented for these models": "以下型号只有通用接口字段，当前插件文档尚未登记其专用规格",
+    "Optional upstream JSON fields": "上游 JSON 扩展参数",
+    "Only add fields missing from this plugin. Names must match the upstream JSON exactly. Billing and routing fields are reserved.": "仅添加当前插件尚未声明的字段，名称须与上游 JSON 一致。计费和路由字段不能在这里添加。",
+    "The interface changed. Remove the old fields before adding new ones.": "接口已变化，请先移除原有扩展参数。",
+    "Upstream field name": "上游字段名",
+    "Field type": "字段类型",
+    "Add field": "添加字段",
+    "I confirmed these fields are optional and do not affect billing for this model.": "我已确认这些字段对当前模型可选且不影响计费。",
     "Reject unknown fields for all strictly mapped models on this channel": "对本渠道所有严格映射的模型拒绝未声明字段",
     "Unknown fields removed before submission": "提交前已移除的未声明字段"
   }

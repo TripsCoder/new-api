@@ -8392,6 +8392,13 @@
     "Keep saved parameters": "Keep saved parameters",
     "Apply refresh to draft": "Apply refresh to draft",
     "Only generic interface fields are available; model-specific specifications are not documented for these models": "Only generic interface fields are available; model-specific specifications are not documented for these models",
+    "Optional upstream JSON fields": "上游 JSON 擴充參數",
+    "Only add fields missing from this plugin. Names must match the upstream JSON exactly. Billing and routing fields are reserved.": "僅新增目前外掛尚未宣告的欄位，名稱須與上游 JSON 一致。計費和路由欄位不能在此新增。",
+    "The interface changed. Remove the old fields before adding new ones.": "介面已變更，請先移除原有擴充參數。",
+    "Upstream field name": "上游欄位名稱",
+    "Field type": "欄位類型",
+    "Add field": "新增欄位",
+    "I confirmed these fields are optional and do not affect billing for this model.": "我已確認這些欄位對目前模型為選填且不影響計費。",
     "Reject unknown fields for all strictly mapped models on this channel": "拒絕此管道所有嚴格映射模型的未宣告欄位",
     "Unknown fields removed before submission": "提交前已移除的未宣告欄位"
   }

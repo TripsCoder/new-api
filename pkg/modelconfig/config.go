@@ -115,6 +115,10 @@ type Binding struct {
 	Mapping      map[string]string    `json:"mapping,omitempty"`
 }
 type Document struct {
+	// Only the host supplies declarations from the pinned plugin. They are not persisted or read from drafts.
+	interfaces  map[string]any
+	ExtraFields map[string]ModelFields `json:"extraFields,omitempty"`
+
 	RejectUnknownFields bool                          `json:"rejectUnknownFields,omitempty"`
 	Format              string                        `json:"format"`
 	Revision            int64                         `json:"revision"`
@@ -157,7 +161,7 @@ func validateDocument(document Document, requireConfirmation bool) error {
 				}
 				return unconfirmedModelInterface(strings.Join(models, ", "))
 			}
-			if err := validateProtocolBinding(document.Provider, mode, value.Protocol, requireConfirmation); err != nil {
+			if err := document.validateProtocolBinding(mode, value.Protocol, requireConfirmation); err != nil {
 				return err
 			}
 			if !SupportedMode(mode) {
@@ -201,7 +205,7 @@ func validateDocument(document Document, requireConfirmation bool) error {
 			if requireConfirmation && binding.Protocol != nil && !binding.Protocol.Confirmed {
 				return unconfirmedModelInterface(model)
 			}
-			if err := validateProtocolBinding(document.Provider, key, binding.Protocol, requireConfirmation); err != nil {
+			if err := document.validateProtocolBinding(key, binding.Protocol, requireConfirmation); err != nil {
 				return err
 			}
 			group, ok := document.Groups[binding.GroupID]
@@ -254,6 +258,9 @@ func validateDocument(document Document, requireConfirmation bool) error {
 	}
 	var value any
 	if err = common.Unmarshal(raw, &value); err != nil {
+		return err
+	}
+	if err := document.validateExtraFields(requireConfirmation); err != nil {
 		return err
 	}
 	if err := validateInterfaceParameters(document); err != nil {
@@ -403,29 +410,7 @@ func Resolve(document Document, model, mode string, request map[string]any, form
 	if interfaceProtocol {
 		// Capability switches and explicit ignore policies apply before alias
 		// conflicts, type checks, defaults and provider request construction.
-		if cap := definition.Capabilities; cap != nil {
-			families := []struct {
-				enabled bool
-				fields  []string
-			}{
-				{cap.Images, []string{"images", "image", "image_url", "image_urls", "reference_images", "reference_image_urls", "input_reference", "extra_images"}},
-				{cap.Videos, []string{"videos", "video_urls", "reference_videos", "reference_video_urls", "extra_videos"}},
-				{cap.Audios, []string{"audios", "audio_urls", "reference_audios", "reference_audio_urls", "extra_audios", "audio_durations"}},
-				{cap.FirstFrame, []string{"first_frame", "start_image_url"}},
-				{cap.LastFrame, []string{"last_frame", "end_image_url", "first_last_frame"}},
-			}
-			for _, family := range families {
-				if family.enabled {
-					continue
-				}
-				for _, field := range family.fields {
-					parameter := definition.Parameters[field]
-					if mapping[field] != "@reject" && (parameter.Required == nil || !*parameter.Required) {
-						mapping[field] = "@ignore"
-					}
-				}
-			}
-		}
+		definition.applyCapabilityPolicy(mapping)
 		aliases := mergeParameters(definition.Parameters, nil)
 		request = cloneMap(request)
 		for field, policy := range mapping {
@@ -1019,4 +1004,31 @@ func validateInputCapabilities(input map[string]any, cap *InputCapabilities) err
 		}
 	}
 	return nil
+}
+
+// Resolve and the model capability view must agree on disabled reference inputs.
+func (definition Mode) applyCapabilityPolicy(mapping map[string]string) {
+	if cap := definition.Capabilities; cap != nil {
+		families := []struct {
+			enabled bool
+			fields  []string
+		}{
+			{cap.Images, []string{"images", "image", "image_url", "image_urls", "reference_images", "reference_image_urls", "input_reference", "extra_images"}},
+			{cap.Videos, []string{"videos", "video_urls", "reference_videos", "reference_video_urls", "extra_videos"}},
+			{cap.Audios, []string{"audios", "audio_urls", "reference_audios", "reference_audio_urls", "extra_audios", "audio_durations"}},
+			{cap.FirstFrame, []string{"first_frame", "start_image_url"}},
+			{cap.LastFrame, []string{"last_frame", "end_image_url", "first_last_frame"}},
+		}
+		for _, family := range families {
+			if family.enabled {
+				continue
+			}
+			for _, field := range family.fields {
+				parameter := definition.Parameters[field]
+				if mapping[field] != "@reject" && (parameter.Required == nil || !*parameter.Required) {
+					mapping[field] = "@ignore"
+				}
+			}
+		}
+	}
 }

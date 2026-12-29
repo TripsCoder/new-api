@@ -268,3 +268,46 @@ func TestUnifiedFieldPolicyDistinguishesUnknownFromIgnoredAndDefaults(t *testing
 	_, _, _, _, err = ResolveUnified(doc, "dynamic-model", "video_generate", input, false)
 	require.NoError(t, err)
 }
+
+func TestInstalledInterfaceScopeAndExtraFieldGuards(t *testing.T) {
+	d := unifiedFixture()
+	const model = "dynamic-model"
+	const id = "interface:fixture"
+	declarations := map[string]any{id: map[string]any{"kind": "video", "modes": map[string]any{"text_video": true, "image_video": true, "video_ref": true}, "parameters": map[string]any{
+		"prompt": map[string]any{"type": "string"}, "seconds": map[string]any{"type": "integer"}, "images": map[string]any{"type": "array"}, "videos": map[string]any{"type": "array"}, "new_control": map[string]any{"type": "boolean"},
+	}}}
+	mode := d.Groups["g"].Modes["text_video"]
+	mode.Parameters["new_control"] = Parameter{Type: "boolean"}
+	d.Groups["g"].Modes["text_video"] = mode
+	require.Error(t, Validate(d))
+	scoped := d.WithInterfaces(declarations)
+	require.NoError(t, Validate(scoped))
+	raw, err := common.Marshal(scoped)
+	require.NoError(t, err)
+	var reloaded Document
+	require.NoError(t, common.Unmarshal(raw, &reloaded))
+	require.Error(t, Validate(reloaded), "an imported document cannot grant itself an interface")
+	scoped.RejectUnknownFields = true
+	scoped.ExtraFields = map[string]ModelFields{model: {TemplateModel: id, Fields: map[string]string{"return_last_frame": "boolean"}, Confirmed: true}}
+	require.NoError(t, Validate(scoped))
+	original := map[string]any{"operation": "video_generate", "input": map[string]any{"prompt": "fixture", "return_last_frame": false, "new_control": false}}
+	prepared, err := scoped.PrepareRequest(model, original, false, false, "2.1.7")
+	require.NoError(t, err)
+	require.Equal(t, false, prepared.Input["new_control"])
+	require.NotContains(t, prepared.Input, "return_last_frame")
+	require.Equal(t, false, prepared.Extra["return_last_frame"])
+	require.Contains(t, original["input"], "return_last_frame")
+	for _, bad := range []string{"n", "duration", "quality", "max_tokens", "model", "url", "__proto__", "auth", "callback_url", "images", "config.foo", "new_control", "seconds", "metadata", "prompt", "api_key", "output_count", "batchSize"} {
+		spec := scoped.ExtraFields[model]
+		spec.Fields = map[string]string{bad: "integer"}
+		scoped.ExtraFields[model] = spec
+		require.Error(t, Validate(scoped), bad)
+	}
+	body := map[string]any{"camera_lock": true}
+	require.Error(t, ApplyExtraFields(map[string]any{"camera_lock": false}, body, "json", false))
+	require.Equal(t, true, body["camera_lock"])
+	require.Error(t, ApplyExtraFields(prepared.Extra, body, "multipart", false))
+	require.Error(t, ApplyExtraFields(prepared.Extra, body, "json", true))
+	require.NoError(t, ApplyExtraFields(prepared.Extra, body, "json", false))
+	require.Equal(t, false, body["return_last_frame"])
+}

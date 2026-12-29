@@ -40,6 +40,7 @@ func ManualProtocolCandidates(ctx context.Context, generation *pluginruntime.Rou
 		if !ok || !modelconfig.ReviewedPluginVersion(plugin.Meta.Version) || ch.GetSetting().TaskPluginKey != document.Provider {
 			continue
 		}
+		document = document.WithInterfaces(plugin.Meta.ParameterInterfaces)
 		for mode := range document.Bindings[name] {
 			manual := modelconfig.ManualProtocolFor(document, name, mode)
 			if manual == nil {

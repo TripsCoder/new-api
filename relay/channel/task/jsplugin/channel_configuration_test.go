@@ -40,7 +40,9 @@ func TestChannelConfigurationUpstreamDefaultsReachRealPlugin(t *testing.T) {
 		},
 	}}}
 	document.Bindings["seedance-2.5"] = map[string]modelconfig.Binding{"text_video": {GroupID: "g"}}
-	for _, supplied := range []map[string]any{{}, {"generate_audio": true, "seed": 12345}, {"generate_audio": "invalid", "seed": false}} {
+	document.ExtraFields = map[string]modelconfig.ModelFields{"seedance-2.5": {TemplateModel: template, Confirmed: true, Fields: map[string]string{"camera_lock": "boolean", "camera_offset": "integer"}}}
+	document.RejectUnknownFields = true
+	for _, supplied := range []map[string]any{{}, {"camera_lock": false, "camera_offset": float64(0)}, {"generate_audio": true, "seed": 12345}, {"generate_audio": "invalid", "seed": false}} {
 		c, _ := gin.CreateTestContext(httptest.NewRecorder())
 		c.Request = httptest.NewRequest("POST", "/v1/videos", nil)
 		input := map[string]any{"prompt": "Offline fixture"}
@@ -59,6 +61,13 @@ func TestChannelConfigurationUpstreamDefaultsReachRealPlugin(t *testing.T) {
 		require.NoError(t, err)
 		var wire map[string]any
 		require.NoError(t, common.Unmarshal(raw, &wire))
+		for key := range document.ExtraFields["seedance-2.5"].Fields {
+			if expected, present := supplied[key]; present {
+				require.Equal(t, expected, wire[key])
+			} else {
+				require.NotContains(t, wire, key)
+			}
+		}
 		require.Equal(t, false, wire["generate_audio"])
 		require.Equal(t, float64(0), wire["seed"])
 		require.Equal(t, float64(5), wire["seconds"])

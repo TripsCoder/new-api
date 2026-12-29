@@ -108,3 +108,85 @@ func ResolveUnified(document Document, model, operation string, request map[stri
 	input, resolved, err := Resolve(scoped, model, mode, request, form)
 	return input, resolved, mode, true, err
 }
+
+// InputContract is a projection of the configured request, never a full
+// configuration or a price quote. No default values or credentials are exposed.
+type InputContract struct {
+	Interface     string                `json:"interface"`
+	Fields        map[string]InputField `json:"fields"`
+	UnknownFields string                `json:"unknownFields"`
+	References    *InputCapabilities    `json:"references,omitempty"`
+}
+
+type InputField struct {
+	Type     string   `json:"type,omitempty"`
+	Required bool     `json:"required"`
+	Policy   string   `json:"policy"`
+	Choices  []any    `json:"choices,omitempty"`
+	Minimum  *float64 `json:"minimum,omitempty"`
+	Maximum  *float64 `json:"maximum,omitempty"`
+	Aliases  []string `json:"aliases,omitempty"`
+}
+
+// InputContracts reports the same model-level union used by ResolveUnified.
+// A partial legacy overlay is not a complete declaration of plugin support.
+func (d Document) InputContracts(model string) (map[string]InputContract, error) {
+	contracts := map[string]InputContract{}
+	for _, op := range []string{"video_generate", "image_generate"} {
+		def, _, ok, err := UnifiedModel(d, model, op)
+		if err != nil {
+			return nil, err
+		}
+		if !ok {
+			continue
+		}
+		c := InputContract{Interface: def.Protocol.TemplateModel, Fields: map[string]InputField{}, UnknownFields: "filter", References: def.Capabilities}
+		if d.RejectUnknownFields {
+			c.UnknownFields = "reject"
+		}
+		for key, p := range def.Parameters {
+			if key == "model" || p.Definition["serverGenerated"] == true {
+				continue
+			}
+			if UnrestrictedValueLimits(p) {
+				p = withoutValueLimits(p)
+			}
+			field := InputField{Type: p.Type, Policy: "accept", Required: p.Required != nil && *p.Required, Choices: p.Enum, Minimum: p.Minimum, Maximum: p.Maximum}
+			_, hasDefault := getPath(def.Input, key)
+			if hasDefault || len(p.Default) > 0 {
+				field.Required = false
+			}
+			if p.InputPolicy == InputPolicyUpstreamDefault {
+				field = InputField{Policy: "upstream_default"}
+			} else {
+				field.Aliases = parameterAliases(key, p)
+			}
+			c.Fields[key] = field
+		}
+		def.applyCapabilityPolicy(def.Mapping)
+		for key, target := range def.Mapping {
+			switch target {
+			case "@ignore", "@reject":
+				c.Fields[key] = InputField{Policy: strings.TrimPrefix(target, "@")}
+			default:
+				if _, exists := c.Fields[key]; !exists {
+					c.Fields[key] = InputField{Policy: "mapped"}
+				}
+			}
+		}
+		if extra, exists := d.ExtraFields[model]; exists && extra.TemplateModel == c.Interface {
+			if err := d.checkFields(model, extra, true); err != nil {
+				return nil, err
+			}
+			for key, kind := range extra.Fields {
+				c.Fields[key] = InputField{Type: kind, Policy: "extension"}
+			}
+		}
+		family := strings.TrimSuffix(op, "_generate")
+		contracts[family] = c
+	}
+	if len(contracts) == 0 {
+		return nil, errors.New("no unified interface configured for this model")
+	}
+	return contracts, nil
+}

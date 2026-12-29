@@ -8392,6 +8392,13 @@
     "Keep saved parameters": "Keep saved parameters",
     "Apply refresh to draft": "Apply refresh to draft",
     "Only generic interface fields are available; model-specific specifications are not documented for these models": "Only generic interface fields are available; model-specific specifications are not documented for these models",
+    "Optional upstream JSON fields": "Дополнительные поля JSON поставщика",
+    "Only add fields missing from this plugin. Names must match the upstream JSON exactly. Billing and routing fields are reserved.": "Добавляйте только отсутствующие в плагине поля с точными именами из JSON поставщика. Поля оплаты и маршрутизации зарезервированы.",
+    "The interface changed. Remove the old fields before adding new ones.": "Интерфейс изменился. Удалите старые поля перед добавлением новых.",
+    "Upstream field name": "Имя поля поставщика",
+    "Field type": "Тип поля",
+    "Add field": "Добавить поле",
+    "I confirmed these fields are optional and do not affect billing for this model.": "Подтверждаю, что поля необязательны и не влияют на оплату этой модели.",
     "Reject unknown fields for all strictly mapped models on this channel": "Отклонять неизвестные поля для всех моделей со строгим сопоставлением в этом канале",
     "Unknown fields removed before submission": "Неизвестные поля, удалённые перед отправкой"
   }

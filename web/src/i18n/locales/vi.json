@@ -8392,6 +8392,13 @@
     "Keep saved parameters": "Keep saved parameters",
     "Apply refresh to draft": "Apply refresh to draft",
     "Only generic interface fields are available; model-specific specifications are not documented for these models": "Only generic interface fields are available; model-specific specifications are not documented for these models",
+    "Optional upstream JSON fields": "Trường JSON tùy chọn của nhà cung cấp",
+    "Only add fields missing from this plugin. Names must match the upstream JSON exactly. Billing and routing fields are reserved.": "Chỉ thêm các trường chưa có trong plugin, dùng đúng tên trong JSON của nhà cung cấp. Các trường tính phí và định tuyến được dành riêng.",
+    "The interface changed. Remove the old fields before adding new ones.": "Giao diện đã thay đổi. Hãy xóa trường cũ trước khi thêm trường mới.",
+    "Upstream field name": "Tên trường của nhà cung cấp",
+    "Field type": "Kiểu trường",
+    "Add field": "Thêm trường",
+    "I confirmed these fields are optional and do not affect billing for this model.": "Tôi xác nhận các trường này là tùy chọn và không ảnh hưởng đến phí của mô hình này.",
     "Reject unknown fields for all strictly mapped models on this channel": "Từ chối trường chưa khai báo cho mọi mô hình ánh xạ nghiêm ngặt trên kênh này",
     "Unknown fields removed before submission": "Trường chưa khai báo đã bị loại bỏ trước khi gửi"
   }
