@@ -6,8 +6,9 @@
   "file": "kuaizi_video.plugin.js",
   "sha256": "3aac43d8c45ec8774e431c6b952055eaf0cc071dd04b9bd4ce5256cc58820b45",
   "inputs": {
-    "build.mjs": "dfbda66900aff8067dc02bb1124c5e97555abfed3f6c13c8d67f99b7cd87a5b9",
+    "build.mjs": "2ecd4ce0ad31777b2bb8b16366e4becfc4c5e64a4a9dde17a2f81e77c14f1eca",
     "plugin.js": "7719f23670e1da53ee2d2f31d4f86a7daa2c3972c990ce1fe886a41eefb4e1e5",
+    "../provider-build.mjs": "845b40c659e112a35c9e91a500d4085a7107033535dc43e18c20a63767c5a90c",
     "evidence/yuque-video-v1.2-20261115.txt": "952a005a692e573a1746b156e6dbeac18ddb8b4f30085a537d68ef92a76a1ce0"
   }
 }

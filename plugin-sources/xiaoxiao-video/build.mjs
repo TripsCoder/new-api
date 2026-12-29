@@ -1,10 +1,6 @@
-import { createHash } from 'node:crypto'
-import fs from 'node:fs'
+import { digest, json, providerBuild } from '../provider-build.mjs'
 
-const root = new URL('./', import.meta.url)
-const read = (name) => fs.readFileSync(new URL(name, root), 'utf8').replace(/\r\n/g, '\n')
-const digest = (bytes) => createHash('sha256').update(bytes).digest('hex')
-const json = (value) => JSON.stringify(value, null, 2) + '\n'
+const { read, inputs, emit } = providerBuild(import.meta.url)
 const key = 'xiaoxiao_video'
 const baseURL = 'https://xiaoxiaowangluo.store'
 const docsURL = baseURL + '/about'
@@ -200,14 +196,6 @@ const artifacts = {
   'sources.lock.json': json(lock),
   [`dist/${filename}`]: compiled,
   'dist/manifest.json': json({ key, version: meta.version, interface: interfaceId, file: filename, sha256: digest(compiled),
-    inputs: Object.fromEntries(['build.mjs', 'plugin.js', evidence, unifiedEvidence].map((name) => [name, digest(read(name))])) }),
+    inputs: inputs(evidence, unifiedEvidence) }),
 }
-for (const [name, value] of Object.entries(artifacts)) {
-  if (process.argv.includes('--check')) {
-    if (read(name) !== value) throw new Error('Stale artifact ' + name)
-  } else {
-    const file = new URL(name, root)
-    fs.mkdirSync(new URL('.', file), { recursive: true })
-    fs.writeFileSync(file, value)
-  }
-}
+emit(artifacts)

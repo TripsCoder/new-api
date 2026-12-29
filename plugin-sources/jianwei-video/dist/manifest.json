@@ -5,8 +5,9 @@
   "file": "jianwei_video.plugin.js",
   "sha256": "92f7f090d3d8a59a1fbee0f92a5c8b434e27af0d78b019c2f3dc346800e4bcf9",
   "inputs": {
-    "build.mjs": "b4ad2121c221eabfd5f6a235196e6a7a424332b84cf3a4d632be3bfeb8c25b79",
+    "build.mjs": "a6258f0df6c6d4d60ef8fce8f220ec721bc7ffe2f2ed5b693b5cd3ecd2154e73",
     "plugin.js": "d84315ac1738b6cc350b1d01f064838a05f6534de27337e9662b199553a49bab",
+    "../provider-build.mjs": "845b40c659e112a35c9e91a500d4085a7107033535dc43e18c20a63767c5a90c",
     "evidence/video-20261203.json": "46166f772c46dd1c0c7a757b5a895c07b2cd92026c90c136c046f2c199ba09ed"
   }
 }

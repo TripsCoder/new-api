@@ -1,10 +1,6 @@
-import { createHash } from 'node:crypto'
-import fs from 'node:fs'
+import { digest, json, providerBuild } from '../provider-build.mjs'
 
-const root = new URL('./', import.meta.url)
-const read = name => fs.readFileSync(new URL(name, root), 'utf8').replace(/\r\n/g, '\n')
-const digest = data => createHash('sha256').update(data).digest('hex')
-const json = value => JSON.stringify(value, null, 2) + '\n'
+const { read, inputs, emit } = providerBuild(import.meta.url)
 const key = 'monkeyapi_image'
 const baseURL = 'https://stable.monkeyapi.net'
 const paths = { generate: '/v1/images/generations', edit: '/v1/images/edits' }
@@ -136,15 +132,7 @@ const artifacts = {
   [`dist/${filename}`]: compiled,
   'dist/manifest.json': json({
     key, version: meta.version, file: filename, interface: interfaceId, sha256: digest(compiled),
-    configuration: 'common', source, inputs: Object.fromEntries(['build.mjs', 'plugin.js'].map(name => [name, digest(read(name))])),
+    configuration: 'common', source, inputs: inputs(),
   }),
 }
-for (const [name, value] of Object.entries(artifacts)) {
-  if (process.argv.includes('--check')) {
-    if (read(name) !== value) throw new Error('Stale artifact ' + name)
-  } else {
-    const file = new URL(name, root)
-    fs.mkdirSync(new URL('.', file), { recursive: true })
-    fs.writeFileSync(file, value)
-  }
-}
+emit(artifacts)

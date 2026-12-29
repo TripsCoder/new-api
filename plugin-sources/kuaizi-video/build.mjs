@@ -1,10 +1,6 @@
-import { createHash } from 'node:crypto'
-import fs from 'node:fs'
+import { digest as sha256, json, providerBuild } from '../provider-build.mjs'
 
-const root = new URL('./', import.meta.url)
-const read = (name) => fs.readFileSync(new URL(name, root), 'utf8').replace(/\r\n/g, '\n')
-const sha256 = (value) => createHash('sha256').update(value).digest('hex')
-const json = (value) => JSON.stringify(value, null, 2) + '\n'
+const { read, inputs, emit } = providerBuild(import.meta.url)
 const key = 'kuaizi_video'
 const baseURL = 'https://aiopenapi.kuaizi.cn/ai-open-platform-api'
 const createPath = '/api/v1/services/aigc/video-generation/video-synthesis'
@@ -209,7 +205,7 @@ const manifest = {
   interface: interfaceId,
   file: key + '.plugin.js',
   sha256: sha256(compiled),
-  inputs: Object.fromEntries(['build.mjs', 'plugin.js', evidence].map((name) => [name, sha256(read(name))])),
+  inputs: inputs(evidence),
 }
 const artifacts = {
   '../../pkg/modelconfig/kuaizi_video.catalog.json': json(catalog),
@@ -217,12 +213,4 @@ const artifacts = {
   'dist/kuaizi_video.plugin.js': compiled,
   'dist/manifest.json': json(manifest),
 }
-for (const [name, content] of Object.entries(artifacts)) {
-  const file = new URL(name, root)
-  if (process.argv.includes('--check')) {
-    if (read(name) !== content) throw new Error('Stale artifact ' + name)
-  } else {
-    fs.mkdirSync(new URL('.', file), { recursive: true })
-    fs.writeFileSync(file, content)
-  }
-}
+emit(artifacts)

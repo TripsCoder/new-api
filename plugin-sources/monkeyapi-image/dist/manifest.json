@@ -13,7 +13,8 @@
     "status": "supplied-client-review"
   },
   "inputs": {
-    "build.mjs": "27c57a7c908f24c617ef6b1068634a20980d81080d817cd6b6e187e566324c4a",
-    "plugin.js": "683b068d4a2663df50120d5e5f72cfcb3ab186930eda87f446564727f2e92373"
+    "build.mjs": "7ca2f07623639180a8e35f6f0023b5a2cf16235b4d67d0da872dcbbb594b3ae1",
+    "plugin.js": "683b068d4a2663df50120d5e5f72cfcb3ab186930eda87f446564727f2e92373",
+    "../provider-build.mjs": "845b40c659e112a35c9e91a500d4085a7107033535dc43e18c20a63767c5a90c"
   }
 }

@@ -1,10 +1,6 @@
-import { createHash } from 'node:crypto'
-import fs from 'node:fs'
+import { digest, json, providerBuild } from '../provider-build.mjs'
 
-const root = new URL('./', import.meta.url)
-const read = (name) => fs.readFileSync(new URL(name, root), 'utf8').replace(/\r\n/g, '\n')
-const digest = (value) => createHash('sha256').update(value).digest('hex')
-const json = (value) => JSON.stringify(value, null, 2) + '\n'
+const { read, inputs, emit } = providerBuild(import.meta.url)
 const evidencePath = 'evidence/video-20261203.json'
 const evidence = JSON.parse(read(evidencePath))
 const { submit, task, discovery } = evidence
@@ -149,14 +145,6 @@ const artifacts = {
   'sources.lock.json': json({ configuration: 'common', sources: [{ ...source, evidence: evidencePath, evidenceSha256: digest(read(evidencePath)), publishedAsset: evidence.publishedAsset.url }], publicCatalog: evidence.publicCatalog, discovery: { ...discovery, authenticated: false }, deferred: evidence.deferred }),
   [`dist/${filename}`]: compiled,
   'dist/manifest.json': json({ key, version: meta.version, interface: interfaceId, file: filename, sha256: digest(compiled),
-    inputs: Object.fromEntries(['build.mjs', 'plugin.js', evidencePath].map((file) => [file, digest(read(file))])) }),
+    inputs: inputs(evidencePath) }),
 }
-for (const [name, content] of Object.entries(artifacts)) {
-  if (process.argv.includes('--check')) {
-    if (read(name) !== content) throw new Error(`Stale artifact ${name}`)
-  } else {
-    const file = new URL(name, root)
-    fs.mkdirSync(new URL('.', file), { recursive: true })
-    fs.writeFileSync(file, content)
-  }
-}
+emit(artifacts)

@@ -5,10 +5,11 @@
   "file": "newtoken_video.plugin.js",
   "sha256": "33bd337d7c86ed0b4d88cbf34f7727de5d4fdfc33f8275c3897df20728ebce20",
   "inputs": {
-    "build.mjs": "dbc5b455365a68fa2fe28e44302c85661c75fb605af8d263a22723d91f7f2b65",
+    "build.mjs": "0bf728762368a6bdee2184d73007849114f69a3ccf95de6124d9d3c18cbb2ea8",
     "plugin.js": "b575a032d7283e256f9fc843b32f1db03e4e2a2904be5991306cc1c4a68e369c",
+    "../provider-build.mjs": "845b40c659e112a35c9e91a500d4085a7107033535dc43e18c20a63767c5a90c",
     "evidence/seedance-20261206.json": "015f0e208dd93c1ddd8adf215564b871d8df3cc934ba4b7c29ea97f724d317aa",
     "evidence/mini-duration-20261207.json": "d760a1144d6a1c6e04282195207db9ce271dc6d1957697406f788e25155e6b90",
-    "../../plugins/tasks/doubao/plugin.js": "b3ad4a16dfbf582bb2917c7a631fc46a8b36d5a8b2ad26c6dd160fd6f9ea3f1c"
+    "ark-video.js": "256ce9f3b179507614ec337a8fb7f8370feb5f2d5f1963663fe85a2a8cbad57e"
   }
 }
