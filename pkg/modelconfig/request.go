@@ -213,7 +213,7 @@ func (d Document) PrepareRequest(model string, normalized map[string]any, form, 
 		body["unrestrictedValueFields"] = unrestricted
 	}
 	if def.Protocol != nil {
-		if !ReviewedPluginVersion(version) {
+		if !ReviewedProviderPluginVersion(d.Provider, version) {
 			return out, common.NewMessage("Model {{model}} / field {{field}}: plugin version {{version}} is not supported by this host; update the host and plugin to compatible versions", map[string]any{"model": model, "field": "plugin_version", "version": version})
 		}
 		if err := d.validateProtocolBinding(mode, def.Protocol, !preview); err != nil {

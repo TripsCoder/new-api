@@ -517,7 +517,6 @@ describe('actual channel workflow dialog', () => {
     ['aotian_video', 'seedance2.0'],
     ['fenglang_video', 'seedance-2.5'],
     ['fenglang_video', 'doubao-seedance-2-5-260628'],
-    ['fenglang_video', 'doubao-seedance-2-5-260628-corp'],
     ['apipath_video', 'seedance-2.5-YZ'],
     ['kuaizi_video', 'wan3.0-video'],
     ['kuaizi_video', 'wan3.0-video-prime'],

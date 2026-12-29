@@ -3,7 +3,7 @@ export const meta = {
   "apiVersion": 1,
   "key": "fenglang_video",
   "name": "风浪云视频",
-  "version": "2.1.6",
+  "version": "2.1.9",
   "author": {
     "name": "TripsCoder"
   },
@@ -18,17 +18,10 @@ export const meta = {
   "models": [
     "seedance-2.5",
     "doubao-seedance-2-0-260128",
-    "doubao-seedance-2-0-260128-s",
-    "doubao-seedance-2-0-260128-corp",
     "doubao-seedance-2-0-fast-260128",
-    "doubao-seedance-2-0-fast-260128-s",
-    "doubao-seedance-2-0-fast-260128-corp",
     "doubao-seedance-2-0-mini-260615",
-    "doubao-seedance-2-0-mini-260615-s",
-    "doubao-seedance-2-0-mini-260615-corp",
     "doubao-seedance-2-5-260628",
-    "doubao-seedance-2-5-260628-s",
-    "doubao-seedance-2-5-260628-corp"
+    "doubao-seedance-2-6-261215"
   ],
   "fetchMode": "per_task",
   "protocols": [
@@ -486,6 +479,1002 @@ export const meta = {
         }
       },
       "modelRules": {
+        "seedance-2.6": {
+          "parameters": {
+            "model": {
+              "type": "string",
+              "required": true,
+              "description": "账号实际可用模型",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "账号实际可用模型",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "model"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "prompt": {
+              "type": "string",
+              "required": true,
+              "description": "视频提示词",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "视频提示词",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "prompt"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "minLength": 1
+              }
+            },
+            "mode": {
+              "type": "string",
+              "required": false,
+              "description": "上游生成模式",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "上游生成模式",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "mode"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "enum": [
+                  "t2v",
+                  "i2v",
+                  "firstlast",
+                  "reference"
+                ]
+              }
+            },
+            "seconds": {
+              "type": "integer",
+              "required": false,
+              "description": "视频时长",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "integer",
+                "description": "视频时长",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "seconds",
+                    "duration"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "minimum": 4,
+                "maximum": 30
+              },
+              "minimum": 4,
+              "maximum": 30
+            },
+            "resolution": {
+              "type": "string",
+              "required": false,
+              "description": "分辨率，按模型文档确认",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "分辨率，按模型文档确认",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "resolution"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "enum": [
+                  "720p",
+                  "1080p",
+                  "4k"
+                ]
+              },
+              "enum": [
+                "720p",
+                "1080p",
+                "4k"
+              ]
+            },
+            "aspect_ratio": {
+              "type": "string",
+              "required": false,
+              "description": "画面比例",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "画面比例",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "aspect_ratio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "generate_audio": {
+              "type": "boolean",
+              "required": false,
+              "description": "生成音频",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "boolean",
+                "description": "生成音频",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "generate_audio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "watermark": {
+              "type": "boolean",
+              "required": false,
+              "description": "添加水印",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "boolean",
+                "description": "添加水印",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "watermark"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "seed": {
+              "type": "integer",
+              "required": false,
+              "description": "随机种子",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "integer",
+                "description": "随机种子",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "seed"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "minimum": -1,
+                "maximum": 9007199254740991
+              }
+            },
+            "output_format": {
+              "type": "string",
+              "required": false,
+              "description": "输出格式",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "输出格式",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "output_format"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "enum": [
+                  "mp4",
+                  "mov"
+                ]
+              }
+            },
+            "start_image_url": {
+              "type": "string",
+              "required": false,
+              "description": "首帧 HTTPS URL",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "首帧 HTTPS URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "input_reference"
+                  ],
+                  "capabilities": [
+                    "image_video",
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "format": "uri"
+              }
+            },
+            "end_image_url": {
+              "type": "string",
+              "required": false,
+              "description": "尾帧 HTTPS URL",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "尾帧 HTTPS URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "last_frame"
+                  ],
+                  "capabilities": [
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "format": "uri"
+              }
+            },
+            "images": {
+              "type": "array",
+              "required": false,
+              "description": "公网 HTTPS 素材 URL 数组",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "array",
+                "description": "公网 HTTPS 素材 URL 数组",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "reference_image_urls"
+                  ],
+                  "capabilities": [
+                    "image_video",
+                    "mixed_ref",
+                    "video_ref",
+                    "audio_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "maxItems": 30
+              }
+            },
+            "videos": {
+              "type": "array",
+              "required": false,
+              "description": "公网 HTTPS 素材 URL 数组",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "array",
+                "description": "公网 HTTPS 素材 URL 数组",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "reference_video_urls"
+                  ],
+                  "capabilities": [
+                    "video_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "maxItems": 10
+              }
+            },
+            "audios": {
+              "type": "array",
+              "required": false,
+              "description": "公网 HTTPS 素材 URL 数组",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "array",
+                "description": "公网 HTTPS 素材 URL 数组",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "reference_audio_urls"
+                  ],
+                  "capabilities": [
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "maxItems": 10
+              }
+            }
+          },
+          "unsupportedFields": [],
+          "source": {
+            "file": "evidence/models-20261221.js.txt",
+            "url": "https://fenglang.cloud/js/models.js",
+            "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+            "readAt": "2026-12-21",
+            "status": "public-documentation-resolution-aliases"
+          },
+          "id": "interface:86f3f84ab8539ca5",
+          "title": "风浪云创建视频任务",
+          "kind": "video",
+          "path": "/open/v1/videos",
+          "method": "POST",
+          "status": "documented-interface-not-account-verification",
+          "mapping": {
+            "model": "model",
+            "prompt": "prompt",
+            "mode": "mode",
+            "seconds": "seconds",
+            "resolution": "resolution",
+            "aspect_ratio": "aspect_ratio",
+            "generate_audio": "generate_audio",
+            "watermark": "watermark",
+            "seed": "seed",
+            "output_format": "output_format",
+            "start_image_url": "start_image_url",
+            "end_image_url": "end_image_url",
+            "images": "images",
+            "videos": "videos",
+            "audios": "audios"
+          },
+          "modes": {
+            "text_video": {
+              "required": []
+            },
+            "image_video": {
+              "required": []
+            },
+            "frames": {
+              "required": []
+            },
+            "video_ref": {
+              "required": []
+            },
+            "audio_ref": {
+              "required": []
+            },
+            "mixed_ref": {
+              "required": []
+            }
+          },
+          "capabilities": {
+            "multipleReferences": true
+          }
+        },
+        "seedance-2.6-flash": {
+          "parameters": {
+            "model": {
+              "type": "string",
+              "required": true,
+              "description": "账号实际可用模型",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "账号实际可用模型",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "model"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "prompt": {
+              "type": "string",
+              "required": true,
+              "description": "视频提示词",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "视频提示词",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "prompt"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "minLength": 1
+              }
+            },
+            "mode": {
+              "type": "string",
+              "required": false,
+              "description": "上游生成模式",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "上游生成模式",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "mode"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "enum": [
+                  "t2v",
+                  "i2v",
+                  "firstlast",
+                  "reference"
+                ]
+              }
+            },
+            "seconds": {
+              "type": "integer",
+              "required": false,
+              "description": "视频时长",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "integer",
+                "description": "视频时长",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "seconds",
+                    "duration"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "minimum": 4,
+                "maximum": 30
+              },
+              "minimum": 4,
+              "maximum": 30
+            },
+            "resolution": {
+              "type": "string",
+              "required": false,
+              "description": "分辨率，按模型文档确认",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "分辨率，按模型文档确认",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "resolution"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "enum": [
+                  "720p",
+                  "1080p"
+                ]
+              },
+              "enum": [
+                "720p",
+                "1080p"
+              ]
+            },
+            "aspect_ratio": {
+              "type": "string",
+              "required": false,
+              "description": "画面比例",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "画面比例",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "aspect_ratio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "generate_audio": {
+              "type": "boolean",
+              "required": false,
+              "description": "生成音频",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "boolean",
+                "description": "生成音频",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "generate_audio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "watermark": {
+              "type": "boolean",
+              "required": false,
+              "description": "添加水印",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "boolean",
+                "description": "添加水印",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "watermark"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "seed": {
+              "type": "integer",
+              "required": false,
+              "description": "随机种子",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "integer",
+                "description": "随机种子",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "seed"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "minimum": -1,
+                "maximum": 9007199254740991
+              }
+            },
+            "output_format": {
+              "type": "string",
+              "required": false,
+              "description": "输出格式",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "输出格式",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "output_format"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "enum": [
+                  "mp4",
+                  "mov"
+                ]
+              }
+            },
+            "start_image_url": {
+              "type": "string",
+              "required": false,
+              "description": "首帧 HTTPS URL",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "首帧 HTTPS URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "input_reference"
+                  ],
+                  "capabilities": [
+                    "image_video",
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "format": "uri"
+              }
+            },
+            "end_image_url": {
+              "type": "string",
+              "required": false,
+              "description": "尾帧 HTTPS URL",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "string",
+                "description": "尾帧 HTTPS URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "last_frame"
+                  ],
+                  "capabilities": [
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "format": "uri"
+              }
+            },
+            "images": {
+              "type": "array",
+              "required": false,
+              "description": "公网 HTTPS 素材 URL 数组",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "array",
+                "description": "公网 HTTPS 素材 URL 数组",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "reference_image_urls"
+                  ],
+                  "capabilities": [
+                    "image_video",
+                    "mixed_ref",
+                    "video_ref",
+                    "audio_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "maxItems": 10
+              }
+            },
+            "videos": {
+              "type": "array",
+              "required": false,
+              "description": "公网 HTTPS 素材 URL 数组",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "array",
+                "description": "公网 HTTPS 素材 URL 数组",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "reference_video_urls"
+                  ],
+                  "capabilities": [
+                    "video_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "maxItems": 5
+              }
+            },
+            "audios": {
+              "type": "array",
+              "required": false,
+              "description": "公网 HTTPS 素材 URL 数组",
+              "source": {
+                "file": "evidence/models-20261221.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+                "readAt": "2026-12-21",
+                "status": "public-documentation-resolution-aliases"
+              },
+              "definition": {
+                "type": "array",
+                "description": "公网 HTTPS 素材 URL 数组",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "reference_audio_urls"
+                  ],
+                  "capabilities": [
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "maxItems": 5
+              }
+            }
+          },
+          "unsupportedFields": [],
+          "source": {
+            "file": "evidence/models-20261221.js.txt",
+            "url": "https://fenglang.cloud/js/models.js",
+            "sha256": "b4693fe756bee90a1cf5b9543a88ae32fa2021f89a24b1779ea458d01fd8183b",
+            "readAt": "2026-12-21",
+            "status": "public-documentation-resolution-aliases"
+          },
+          "id": "interface:86f3f84ab8539ca5",
+          "title": "风浪云创建视频任务",
+          "kind": "video",
+          "path": "/open/v1/videos",
+          "method": "POST",
+          "status": "documented-interface-not-account-verification",
+          "mapping": {
+            "model": "model",
+            "prompt": "prompt",
+            "mode": "mode",
+            "seconds": "seconds",
+            "resolution": "resolution",
+            "aspect_ratio": "aspect_ratio",
+            "generate_audio": "generate_audio",
+            "watermark": "watermark",
+            "seed": "seed",
+            "output_format": "output_format",
+            "start_image_url": "start_image_url",
+            "end_image_url": "end_image_url",
+            "images": "images",
+            "videos": "videos",
+            "audios": "audios"
+          },
+          "modes": {
+            "text_video": {
+              "required": []
+            },
+            "image_video": {
+              "required": []
+            },
+            "frames": {
+              "required": []
+            },
+            "video_ref": {
+              "required": []
+            },
+            "audio_ref": {
+              "required": []
+            },
+            "mixed_ref": {
+              "required": []
+            }
+          },
+          "capabilities": {
+            "multipleReferences": true
+          }
+        },
         "seedance-2.5": {
           "parameters": {
             "model": {
@@ -493,9 +1482,9 @@ export const meta = {
               "required": true,
               "description": "账号实际可用模型",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -519,9 +1508,9 @@ export const meta = {
               "required": true,
               "description": "视频提示词",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -546,9 +1535,9 @@ export const meta = {
               "required": false,
               "description": "上游生成模式",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -578,9 +1567,9 @@ export const meta = {
               "required": false,
               "description": "视频时长",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -609,9 +1598,9 @@ export const meta = {
               "required": false,
               "description": "分辨率，按模型文档确认",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -645,9 +1634,9 @@ export const meta = {
               "required": false,
               "description": "画面比例",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -671,9 +1660,9 @@ export const meta = {
               "required": false,
               "description": "生成音频",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -697,9 +1686,9 @@ export const meta = {
               "required": false,
               "description": "添加水印",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -723,9 +1712,9 @@ export const meta = {
               "required": false,
               "description": "随机种子",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -751,9 +1740,9 @@ export const meta = {
               "required": false,
               "description": "输出格式",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -781,9 +1770,9 @@ export const meta = {
               "required": false,
               "description": "首帧 HTTPS URL",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -809,9 +1798,9 @@ export const meta = {
               "required": false,
               "description": "尾帧 HTTPS URL",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -836,9 +1825,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -870,9 +1859,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -902,9 +1891,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -992,9 +1981,9 @@ export const meta = {
               "required": true,
               "description": "账号实际可用模型",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1018,9 +2007,9 @@ export const meta = {
               "required": true,
               "description": "视频提示词",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1045,9 +2034,9 @@ export const meta = {
               "required": false,
               "description": "上游生成模式",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1077,9 +2066,9 @@ export const meta = {
               "required": false,
               "description": "视频时长",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1108,9 +2097,9 @@ export const meta = {
               "required": false,
               "description": "分辨率，按模型文档确认",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1144,9 +2133,9 @@ export const meta = {
               "required": false,
               "description": "画面比例",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1170,9 +2159,9 @@ export const meta = {
               "required": false,
               "description": "生成音频",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1196,9 +2185,9 @@ export const meta = {
               "required": false,
               "description": "添加水印",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1222,9 +2211,9 @@ export const meta = {
               "required": false,
               "description": "随机种子",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1250,9 +2239,9 @@ export const meta = {
               "required": false,
               "description": "输出格式",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1280,9 +2269,9 @@ export const meta = {
               "required": false,
               "description": "首帧 HTTPS URL",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1308,9 +2297,9 @@ export const meta = {
               "required": false,
               "description": "尾帧 HTTPS URL",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1335,9 +2324,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1369,9 +2358,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1401,9 +2390,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1491,9 +2480,9 @@ export const meta = {
               "required": true,
               "description": "账号实际可用模型",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1517,9 +2506,9 @@ export const meta = {
               "required": true,
               "description": "视频提示词",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1544,9 +2533,9 @@ export const meta = {
               "required": false,
               "description": "上游生成模式",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1576,9 +2565,9 @@ export const meta = {
               "required": false,
               "description": "视频时长",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1607,9 +2596,9 @@ export const meta = {
               "required": false,
               "description": "分辨率，按模型文档确认",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1641,9 +2630,9 @@ export const meta = {
               "required": false,
               "description": "画面比例",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1667,9 +2656,9 @@ export const meta = {
               "required": false,
               "description": "生成音频",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1693,9 +2682,9 @@ export const meta = {
               "required": false,
               "description": "添加水印",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1719,9 +2708,9 @@ export const meta = {
               "required": false,
               "description": "随机种子",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1747,9 +2736,9 @@ export const meta = {
               "required": false,
               "description": "输出格式",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1777,9 +2766,9 @@ export const meta = {
               "required": false,
               "description": "首帧 HTTPS URL",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1805,9 +2794,9 @@ export const meta = {
               "required": false,
               "description": "尾帧 HTTPS URL",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1832,9 +2821,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1866,9 +2855,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1898,9 +2887,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -1988,9 +2977,9 @@ export const meta = {
               "required": true,
               "description": "账号实际可用模型",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2014,9 +3003,9 @@ export const meta = {
               "required": true,
               "description": "视频提示词",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2041,9 +3030,9 @@ export const meta = {
               "required": false,
               "description": "上游生成模式",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2073,9 +3062,9 @@ export const meta = {
               "required": false,
               "description": "视频时长",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2104,9 +3093,9 @@ export const meta = {
               "required": false,
               "description": "分辨率，按模型文档确认",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2138,9 +3127,9 @@ export const meta = {
               "required": false,
               "description": "画面比例",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2164,9 +3153,9 @@ export const meta = {
               "required": false,
               "description": "生成音频",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2190,9 +3179,9 @@ export const meta = {
               "required": false,
               "description": "添加水印",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2216,9 +3205,9 @@ export const meta = {
               "required": false,
               "description": "随机种子",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2244,9 +3233,9 @@ export const meta = {
               "required": false,
               "description": "输出格式",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2274,9 +3263,9 @@ export const meta = {
               "required": false,
               "description": "首帧 HTTPS URL",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2302,9 +3291,9 @@ export const meta = {
               "required": false,
               "description": "尾帧 HTTPS URL",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2329,9 +3318,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2363,9 +3352,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2395,9 +3384,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2485,9 +3474,9 @@ export const meta = {
               "required": true,
               "description": "账号实际可用模型",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2511,9 +3500,9 @@ export const meta = {
               "required": true,
               "description": "视频提示词",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2538,9 +3527,9 @@ export const meta = {
               "required": false,
               "description": "上游生成模式",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2570,9 +3559,9 @@ export const meta = {
               "required": false,
               "description": "视频时长",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2601,9 +3590,9 @@ export const meta = {
               "required": false,
               "description": "分辨率，按模型文档确认",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2635,9 +3624,9 @@ export const meta = {
               "required": false,
               "description": "画面比例",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2661,9 +3650,9 @@ export const meta = {
               "required": false,
               "description": "首帧 HTTPS URL",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2689,9 +3678,9 @@ export const meta = {
               "required": false,
               "description": "尾帧 HTTPS URL",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2716,9 +3705,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2750,9 +3739,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2782,9 +3771,9 @@ export const meta = {
               "required": false,
               "description": "公网 HTTPS 素材 URL 数组",
               "source": {
-                "file": "evidence/openapi.js.txt",
-                "url": "https://fenglang.cloud/js/openapi.js",
-                "sha256": "98f8251039d2d399ae4492d9e8d376e03a473b49cad71a89ef1c72c1e1491ba3",
+                "file": "evidence/models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "5222542c1cfada5c9b19fc424bcfbb04da7bfe878c07ef9eb981218ea794abdb",
                 "readAt": "2026-10-24",
                 "status": "public-documentation"
               },
@@ -2915,11 +3904,11 @@ export const meta = {
       "path": "/api/v3/contents/generations/tasks",
       "status": "documented-interface-not-account-verification",
       "source": {
-        "file": "evidence/official-20261102-official.html.txt",
+        "file": "evidence/official-20261226-contract.json",
         "url": "https://fenglang.cloud/docs/seedance-official.html",
-        "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-        "readAt": "2026-11-02",
-        "status": "public-documentation"
+        "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+        "readAt": "2026-12-26",
+        "status": "authenticated-documentation"
       },
       "parameters": {
         "model": {
@@ -2927,11 +3916,11 @@ export const meta = {
           "required": true,
           "description": "官方协议模型 ID",
           "source": {
-            "file": "evidence/official-20261102-official.html.txt",
+            "file": "evidence/official-20261226-contract.json",
             "url": "https://fenglang.cloud/docs/seedance-official.html",
-            "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-            "readAt": "2026-11-02",
-            "status": "public-documentation"
+            "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+            "readAt": "2026-12-26",
+            "status": "authenticated-documentation"
           },
           "definition": {
             "type": "string",
@@ -2953,11 +3942,11 @@ export const meta = {
           "required": true,
           "description": "视频提示词",
           "source": {
-            "file": "evidence/official-20261102-official.html.txt",
+            "file": "evidence/official-20261226-contract.json",
             "url": "https://fenglang.cloud/docs/seedance-official.html",
-            "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-            "readAt": "2026-11-02",
-            "status": "public-documentation"
+            "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+            "readAt": "2026-12-26",
+            "status": "authenticated-documentation"
           },
           "definition": {
             "type": "string",
@@ -2980,11 +3969,11 @@ export const meta = {
           "required": true,
           "description": "输出分辨率",
           "source": {
-            "file": "evidence/official-20261102-official.html.txt",
+            "file": "evidence/official-20261226-contract.json",
             "url": "https://fenglang.cloud/docs/seedance-official.html",
-            "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-            "readAt": "2026-11-02",
-            "status": "public-documentation"
+            "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+            "readAt": "2026-12-26",
+            "status": "authenticated-documentation"
           },
           "definition": {
             "type": "string",
@@ -3006,11 +3995,11 @@ export const meta = {
           "required": false,
           "description": "输出视频时长",
           "source": {
-            "file": "evidence/official-20261102-official.html.txt",
+            "file": "evidence/official-20261226-contract.json",
             "url": "https://fenglang.cloud/docs/seedance-official.html",
-            "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-            "readAt": "2026-11-02",
-            "status": "public-documentation"
+            "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+            "readAt": "2026-12-26",
+            "status": "authenticated-documentation"
           },
           "definition": {
             "type": "integer",
@@ -3035,11 +4024,11 @@ export const meta = {
           "required": false,
           "description": "画面比例",
           "source": {
-            "file": "evidence/official-20261102-official.html.txt",
+            "file": "evidence/official-20261226-contract.json",
             "url": "https://fenglang.cloud/docs/seedance-official.html",
-            "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-            "readAt": "2026-11-02",
-            "status": "public-documentation"
+            "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+            "readAt": "2026-12-26",
+            "status": "authenticated-documentation"
           },
           "definition": {
             "type": "string",
@@ -3070,11 +4059,11 @@ export const meta = {
           "required": false,
           "description": "随机种子",
           "source": {
-            "file": "evidence/official-20261102-official.html.txt",
+            "file": "evidence/official-20261226-contract.json",
             "url": "https://fenglang.cloud/docs/seedance-official.html",
-            "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-            "readAt": "2026-11-02",
-            "status": "public-documentation"
+            "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+            "readAt": "2026-12-26",
+            "status": "authenticated-documentation"
           },
           "definition": {
             "type": "integer",
@@ -3096,11 +4085,11 @@ export const meta = {
           "required": false,
           "description": "生成音频",
           "source": {
-            "file": "evidence/official-20261102-official.html.txt",
+            "file": "evidence/official-20261226-contract.json",
             "url": "https://fenglang.cloud/docs/seedance-official.html",
-            "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-            "readAt": "2026-11-02",
-            "status": "public-documentation"
+            "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+            "readAt": "2026-12-26",
+            "status": "authenticated-documentation"
           },
           "definition": {
             "type": "boolean",
@@ -3122,11 +4111,11 @@ export const meta = {
           "required": false,
           "description": "添加水印",
           "source": {
-            "file": "evidence/official-20261102-official.html.txt",
+            "file": "evidence/official-20261226-contract.json",
             "url": "https://fenglang.cloud/docs/seedance-official.html",
-            "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-            "readAt": "2026-11-02",
-            "status": "public-documentation"
+            "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+            "readAt": "2026-12-26",
+            "status": "authenticated-documentation"
           },
           "definition": {
             "type": "boolean",
@@ -3148,11 +4137,11 @@ export const meta = {
           "required": false,
           "description": "返回尾帧",
           "source": {
-            "file": "evidence/official-20261102-official.html.txt",
+            "file": "evidence/official-20261226-contract.json",
             "url": "https://fenglang.cloud/docs/seedance-official.html",
-            "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-            "readAt": "2026-11-02",
-            "status": "public-documentation"
+            "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+            "readAt": "2026-12-26",
+            "status": "authenticated-documentation"
           },
           "definition": {
             "type": "boolean",
@@ -3174,11 +4163,11 @@ export const meta = {
           "required": false,
           "description": "生成样片",
           "source": {
-            "file": "evidence/official-20261102-official.html.txt",
+            "file": "evidence/official-20261226-contract.json",
             "url": "https://fenglang.cloud/docs/seedance-official.html",
-            "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-            "readAt": "2026-11-02",
-            "status": "public-documentation"
+            "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+            "readAt": "2026-12-26",
+            "status": "authenticated-documentation"
           },
           "definition": {
             "type": "boolean",
@@ -3200,11 +4189,11 @@ export const meta = {
           "required": false,
           "description": "输出格式",
           "source": {
-            "file": "evidence/official-20261102-official.html.txt",
+            "file": "evidence/official-20261226-contract.json",
             "url": "https://fenglang.cloud/docs/seedance-official.html",
-            "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-            "readAt": "2026-11-02",
-            "status": "public-documentation"
+            "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+            "readAt": "2026-12-26",
+            "status": "authenticated-documentation"
           },
           "definition": {
             "type": "string",
@@ -3230,11 +4219,11 @@ export const meta = {
           "required": false,
           "description": "执行优先级",
           "source": {
-            "file": "evidence/official-20261102-official.html.txt",
+            "file": "evidence/official-20261226-contract.json",
             "url": "https://fenglang.cloud/docs/seedance-official.html",
-            "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-            "readAt": "2026-11-02",
-            "status": "public-documentation"
+            "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+            "readAt": "2026-12-26",
+            "status": "authenticated-documentation"
           },
           "definition": {
             "type": "integer",
@@ -3258,11 +4247,11 @@ export const meta = {
           "required": false,
           "description": "首帧图片 URL",
           "source": {
-            "file": "evidence/official-20261102-official.html.txt",
+            "file": "evidence/official-20261226-contract.json",
             "url": "https://fenglang.cloud/docs/seedance-official.html",
-            "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-            "readAt": "2026-11-02",
-            "status": "public-documentation"
+            "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+            "readAt": "2026-12-26",
+            "status": "authenticated-documentation"
           },
           "definition": {
             "type": "string",
@@ -3286,11 +4275,11 @@ export const meta = {
           "required": false,
           "description": "尾帧图片 URL",
           "source": {
-            "file": "evidence/official-20261102-official.html.txt",
+            "file": "evidence/official-20261226-contract.json",
             "url": "https://fenglang.cloud/docs/seedance-official.html",
-            "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-            "readAt": "2026-11-02",
-            "status": "public-documentation"
+            "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+            "readAt": "2026-12-26",
+            "status": "authenticated-documentation"
           },
           "definition": {
             "type": "string",
@@ -3313,11 +4302,11 @@ export const meta = {
           "required": false,
           "description": "参考图片 URL 数组",
           "source": {
-            "file": "evidence/official-20261102-official.html.txt",
+            "file": "evidence/official-20261226-contract.json",
             "url": "https://fenglang.cloud/docs/seedance-official.html",
-            "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-            "readAt": "2026-11-02",
-            "status": "public-documentation"
+            "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+            "readAt": "2026-12-26",
+            "status": "authenticated-documentation"
           },
           "definition": {
             "type": "array",
@@ -3346,11 +4335,11 @@ export const meta = {
           "required": false,
           "description": "参考视频 URL 数组",
           "source": {
-            "file": "evidence/official-20261102-official.html.txt",
+            "file": "evidence/official-20261226-contract.json",
             "url": "https://fenglang.cloud/docs/seedance-official.html",
-            "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-            "readAt": "2026-11-02",
-            "status": "public-documentation"
+            "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+            "readAt": "2026-12-26",
+            "status": "authenticated-documentation"
           },
           "definition": {
             "type": "array",
@@ -3377,11 +4366,11 @@ export const meta = {
           "required": false,
           "description": "参考音频 URL 数组",
           "source": {
-            "file": "evidence/official-20261102-official.html.txt",
+            "file": "evidence/official-20261226-contract.json",
             "url": "https://fenglang.cloud/docs/seedance-official.html",
-            "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-            "readAt": "2026-11-02",
-            "status": "public-documentation"
+            "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+            "readAt": "2026-12-26",
+            "status": "authenticated-documentation"
           },
           "definition": {
             "type": "array",
@@ -3413,11 +4402,11 @@ export const meta = {
           "path": "/api/v3/contents/generations/tasks",
           "status": "documented-interface-not-account-verification",
           "source": {
-            "file": "evidence/official-20261102-official.html.txt",
+            "file": "evidence/official-20261226-contract.json",
             "url": "https://fenglang.cloud/docs/seedance-official.html",
-            "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-            "readAt": "2026-11-02",
-            "status": "public-documentation"
+            "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+            "readAt": "2026-12-26",
+            "status": "authenticated-documentation"
           },
           "parameters": {
             "model": {
@@ -3425,11 +4414,11 @@ export const meta = {
               "required": true,
               "description": "官方协议模型 ID",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -3451,11 +4440,11 @@ export const meta = {
               "required": true,
               "description": "视频提示词",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -3478,11 +4467,11 @@ export const meta = {
               "required": true,
               "description": "输出分辨率",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -3516,11 +4505,11 @@ export const meta = {
               "required": false,
               "description": "输出视频时长",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "integer",
@@ -3547,11 +4536,11 @@ export const meta = {
               "required": false,
               "description": "画面比例",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -3575,526 +4564,26 @@ export const meta = {
                   "3:4"
                 ],
                 "default": "16:9"
-              }
-            },
-            "seed": {
-              "type": "integer",
-              "required": false,
-              "description": "随机种子",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "integer",
-                "description": "随机种子",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "seed"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "generate_audio": {
-              "type": "boolean",
-              "required": false,
-              "description": "生成音频",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "boolean",
-                "description": "生成音频",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "generate_audio"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "watermark": {
-              "type": "boolean",
-              "required": false,
-              "description": "添加水印",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "boolean",
-                "description": "添加水印",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "watermark"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "return_last_frame": {
-              "type": "boolean",
-              "required": false,
-              "description": "返回尾帧",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "boolean",
-                "description": "返回尾帧",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "return_last_frame"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "priority": {
-              "type": "integer",
-              "required": false,
-              "description": "执行优先级",
-              "source": {
-                "file": "evidence/ark-create-20261102.md.txt",
-                "url": "https://ark.volcengine.com/region:cn-beijing/docs/create-video-generation-task-api.md",
-                "sha256": "a779514c668fc18272275f07351034078e5aeec9da98cb1352b11a083751f324",
-                "readAt": "2026-11-02",
-                "status": "official-protocol-reference"
-              },
-              "definition": {
-                "type": "integer",
-                "description": "执行优先级",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "priority"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "minimum": 0,
-                "maximum": 9
-              }
-            },
-            "start_image_url": {
-              "type": "string",
-              "required": false,
-              "description": "首帧图片 URL",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "首帧图片 URL",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].image_url.url"
-                  ],
-                  "capabilities": [
-                    "image_video",
-                    "frames"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "format": "uri"
-              }
-            },
-            "end_image_url": {
-              "type": "string",
-              "required": false,
-              "description": "尾帧图片 URL",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "尾帧图片 URL",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].image_url.url"
-                  ],
-                  "capabilities": [
-                    "frames"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "format": "uri"
-              }
-            },
-            "images": {
-              "type": "array",
-              "required": false,
-              "description": "参考图片 URL 数组",
-              "source": {
-                "file": "evidence/official-20261102-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "86ec685eae3f54cf8e5fe08603178df4e6cec0d796cd3fb22ef8b67e01fe8491",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "array",
-                "description": "参考图片 URL 数组",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].image_url.url"
-                  ],
-                  "capabilities": [
-                    "image_video",
-                    "mixed_ref",
-                    "video_ref",
-                    "audio_ref"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "items": {
-                  "type": "string",
-                  "format": "uri"
-                },
-                "maxItems": 9
-              }
-            },
-            "videos": {
-              "type": "array",
-              "required": false,
-              "description": "参考视频 URL 数组",
-              "source": {
-                "file": "evidence/official-20261102-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "86ec685eae3f54cf8e5fe08603178df4e6cec0d796cd3fb22ef8b67e01fe8491",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "array",
-                "description": "参考视频 URL 数组",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].video_url.url"
-                  ],
-                  "capabilities": [
-                    "video_ref",
-                    "mixed_ref"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "items": {
-                  "type": "string",
-                  "format": "uri"
-                },
-                "maxItems": 3
-              }
-            },
-            "audios": {
-              "type": "array",
-              "required": false,
-              "description": "参考音频 URL 数组",
-              "source": {
-                "file": "evidence/official-20261102-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "86ec685eae3f54cf8e5fe08603178df4e6cec0d796cd3fb22ef8b67e01fe8491",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "array",
-                "description": "参考音频 URL 数组",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].audio_url.url"
-                  ],
-                  "capabilities": [
-                    "audio_ref",
-                    "mixed_ref"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "items": {
-                  "type": "string",
-                  "format": "uri"
-                },
-                "maxItems": 3
-              }
-            }
-          },
-          "mapping": {
-            "model": "model",
-            "prompt": "prompt",
-            "resolution": "resolution",
-            "seconds": "seconds",
-            "aspect_ratio": "aspect_ratio",
-            "seed": "seed",
-            "generate_audio": "generate_audio",
-            "watermark": "watermark",
-            "return_last_frame": "return_last_frame",
-            "draft": "draft",
-            "output_format": "output_format",
-            "priority": "priority",
-            "start_image_url": "start_image_url",
-            "end_image_url": "end_image_url",
-            "images": "images",
-            "videos": "videos",
-            "audios": "audios"
-          },
-          "modes": {
-            "text_video": {
-              "required": []
-            },
-            "image_video": {
-              "required": []
-            },
-            "frames": {
-              "required": []
-            },
-            "video_ref": {
-              "required": []
-            },
-            "audio_ref": {
-              "required": []
-            },
-            "mixed_ref": {
-              "required": []
-            }
-          },
-          "capabilities": {
-            "firstFrame": true,
-            "lastFrame": true,
-            "multipleReferences": true
-          },
-          "pending": [
-            "Official protocol models are excluded from /open/v1/pricing; discovery also reads the live supplier video catalog without confirming account access or prices; interface confirmation remains required",
-            "Supplier documentation and public UI disagree on discount labels; no cost or selling price is imported",
-            "Supplier proxy requires nonempty text and explicit resolution; omitted duration and ratio retain documented supplier defaults without injecting channel defaults",
-            "Reference video/audio duration is estimated at five seconds per URL as documented; completion settles on positive safe-integer usage.total_tokens",
-            "Draft task continuation, callback and unlisted fields are not implemented; unknown parameters are not forwarded",
-            "The proxy documents positive duration and six fixed ratios, unlike Ark adaptive and automatic-duration workflows; edit and extend are not claimed as verified",
-            "Reference file dimensions, bytes and duration require supplier media inspection; no paid request has verified model permissions or outputs"
-          ]
-        },
-        "doubao-seedance-2-0-260128-s": {
-          "id": "interface:50d8a4ba97672fd1",
-          "title": "sd-官key · 官方协议",
-          "kind": "video",
-          "method": "POST",
-          "path": "/api/v3/contents/generations/tasks",
-          "status": "documented-interface-not-account-verification",
-          "source": {
-            "file": "evidence/official-20261102-official.html.txt",
-            "url": "https://fenglang.cloud/docs/seedance-official.html",
-            "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-            "readAt": "2026-11-02",
-            "status": "public-documentation"
-          },
-          "parameters": {
-            "model": {
-              "type": "string",
-              "required": true,
-              "description": "官方协议模型 ID",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "官方协议模型 ID",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "model"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "prompt": {
-              "type": "string",
-              "required": true,
-              "description": "视频提示词",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "视频提示词",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].text"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "minLength": 1
-              }
-            },
-            "resolution": {
-              "type": "string",
-              "required": true,
-              "description": "输出分辨率",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "输出分辨率",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "resolution"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "enum": [
-                  "720p",
-                  "1080p"
-                ]
               },
               "enum": [
-                "720p",
-                "1080p"
+                "16:9",
+                "9:16",
+                "1:1",
+                "21:9",
+                "4:3",
+                "3:4"
               ]
-            },
-            "seconds": {
-              "type": "integer",
-              "required": false,
-              "description": "输出视频时长",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "integer",
-                "description": "输出视频时长",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "duration"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "minimum": 4,
-                "maximum": 15,
-                "default": 4
-              },
-              "minimum": 4,
-              "maximum": 15
-            },
-            "aspect_ratio": {
-              "type": "string",
-              "required": false,
-              "description": "画面比例",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "画面比例",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "ratio"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "enum": [
-                  "16:9",
-                  "9:16",
-                  "1:1",
-                  "21:9",
-                  "4:3",
-                  "3:4"
-                ],
-                "default": "16:9"
-              }
             },
             "seed": {
               "type": "integer",
               "required": false,
               "description": "随机种子",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "integer",
@@ -4116,11 +4605,11 @@ export const meta = {
               "required": false,
               "description": "生成音频",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "boolean",
@@ -4142,11 +4631,11 @@ export const meta = {
               "required": false,
               "description": "添加水印",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "boolean",
@@ -4168,11 +4657,11 @@ export const meta = {
               "required": false,
               "description": "返回尾帧",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "boolean",
@@ -4194,11 +4683,11 @@ export const meta = {
               "required": false,
               "description": "执行优先级",
               "source": {
-                "file": "evidence/ark-create-20261102.md.txt",
-                "url": "https://ark.volcengine.com/region:cn-beijing/docs/create-video-generation-task-api.md",
-                "sha256": "a779514c668fc18272275f07351034078e5aeec9da98cb1352b11a083751f324",
-                "readAt": "2026-11-02",
-                "status": "official-protocol-reference"
+                "file": "evidence/official-20261226-contract.json",
+                "url": "https://fenglang.cloud/docs/seedance-official.html",
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "integer",
@@ -4222,11 +4711,11 @@ export const meta = {
               "required": false,
               "description": "首帧图片 URL",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -4250,11 +4739,11 @@ export const meta = {
               "required": false,
               "description": "尾帧图片 URL",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -4277,10 +4766,10 @@ export const meta = {
               "required": false,
               "description": "参考图片 URL 数组",
               "source": {
-                "file": "evidence/official-20261102-models.js.txt",
+                "file": "evidence/official-20261226-models.js.txt",
                 "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "86ec685eae3f54cf8e5fe08603178df4e6cec0d796cd3fb22ef8b67e01fe8491",
-                "readAt": "2026-11-02",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
                 "status": "public-documentation"
               },
               "definition": {
@@ -4311,10 +4800,10 @@ export const meta = {
               "required": false,
               "description": "参考视频 URL 数组",
               "source": {
-                "file": "evidence/official-20261102-models.js.txt",
+                "file": "evidence/official-20261226-models.js.txt",
                 "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "86ec685eae3f54cf8e5fe08603178df4e6cec0d796cd3fb22ef8b67e01fe8491",
-                "readAt": "2026-11-02",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
                 "status": "public-documentation"
               },
               "definition": {
@@ -4343,10 +4832,10 @@ export const meta = {
               "required": false,
               "description": "参考音频 URL 数组",
               "source": {
-                "file": "evidence/official-20261102-models.js.txt",
+                "file": "evidence/official-20261226-models.js.txt",
                 "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "86ec685eae3f54cf8e5fe08603178df4e6cec0d796cd3fb22ef8b67e01fe8491",
-                "readAt": "2026-11-02",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
                 "status": "public-documentation"
               },
               "definition": {
@@ -4417,523 +4906,12 @@ export const meta = {
           },
           "pending": [
             "Official protocol models are excluded from /open/v1/pricing; discovery also reads the live supplier video catalog without confirming account access or prices; interface confirmation remains required",
-            "Supplier documentation and public UI disagree on discount labels; no cost or selling price is imported",
+            "Only five current official IDs are declared; the main documentation explicitly retires -s while the detailed page retains obsolete discount text; no prices are imported",
             "Supplier proxy requires nonempty text and explicit resolution; omitted duration and ratio retain documented supplier defaults without injecting channel defaults",
             "Reference video/audio duration is estimated at five seconds per URL as documented; completion settles on positive safe-integer usage.total_tokens",
             "Draft task continuation, callback and unlisted fields are not implemented; unknown parameters are not forwarded",
-            "The proxy documents positive duration and six fixed ratios, unlike Ark adaptive and automatic-duration workflows; edit and extend are not claimed as verified",
-            "Reference file dimensions, bytes and duration require supplier media inspection; no paid request has verified model permissions or outputs"
-          ]
-        },
-        "doubao-seedance-2-0-260128-corp": {
-          "id": "interface:50d8a4ba97672fd1",
-          "title": "sd-官key · 官方协议",
-          "kind": "video",
-          "method": "POST",
-          "path": "/api/v3/contents/generations/tasks",
-          "status": "documented-interface-not-account-verification",
-          "source": {
-            "file": "evidence/official-20261111-models.js.txt",
-            "url": "https://fenglang.cloud/js/models.js",
-            "sha256": "2ec5282aff96d12038db30a9f0f154e797fd1c9eb2ba547bfc8197c13c88fac9",
-            "readAt": "2026-11-11",
-            "status": "public-documentation"
-          },
-          "parameters": {
-            "model": {
-              "type": "string",
-              "required": true,
-              "description": "官方协议模型 ID",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "官方协议模型 ID",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "model"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "prompt": {
-              "type": "string",
-              "required": true,
-              "description": "视频提示词",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "视频提示词",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].text"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "minLength": 1
-              }
-            },
-            "resolution": {
-              "type": "string",
-              "required": true,
-              "description": "输出分辨率",
-              "source": {
-                "file": "evidence/official-20261111-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "2ec5282aff96d12038db30a9f0f154e797fd1c9eb2ba547bfc8197c13c88fac9",
-                "readAt": "2026-11-11",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "输出分辨率",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "resolution"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "enum": [
-                  "480p",
-                  "720p",
-                  "1080p",
-                  "4k"
-                ]
-              },
-              "enum": [
-                "480p",
-                "720p",
-                "1080p",
-                "4k"
-              ]
-            },
-            "seconds": {
-              "type": "integer",
-              "required": false,
-              "description": "输出视频时长",
-              "source": {
-                "file": "evidence/official-20261111-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "2ec5282aff96d12038db30a9f0f154e797fd1c9eb2ba547bfc8197c13c88fac9",
-                "readAt": "2026-11-11",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "integer",
-                "description": "输出视频时长",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "duration"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "minimum": 4,
-                "maximum": 15,
-                "default": 4
-              },
-              "minimum": 4,
-              "maximum": 15
-            },
-            "aspect_ratio": {
-              "type": "string",
-              "required": false,
-              "description": "画面比例",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "画面比例",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "ratio"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "enum": [
-                  "16:9",
-                  "9:16",
-                  "1:1",
-                  "21:9",
-                  "4:3",
-                  "3:4"
-                ],
-                "default": "16:9"
-              }
-            },
-            "seed": {
-              "type": "integer",
-              "required": false,
-              "description": "随机种子",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "integer",
-                "description": "随机种子",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "seed"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "generate_audio": {
-              "type": "boolean",
-              "required": false,
-              "description": "生成音频",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "boolean",
-                "description": "生成音频",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "generate_audio"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "watermark": {
-              "type": "boolean",
-              "required": false,
-              "description": "添加水印",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "boolean",
-                "description": "添加水印",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "watermark"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "return_last_frame": {
-              "type": "boolean",
-              "required": false,
-              "description": "返回尾帧",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "boolean",
-                "description": "返回尾帧",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "return_last_frame"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "priority": {
-              "type": "integer",
-              "required": false,
-              "description": "执行优先级",
-              "source": {
-                "file": "evidence/ark-create-20261102.md.txt",
-                "url": "https://ark.volcengine.com/region:cn-beijing/docs/create-video-generation-task-api.md",
-                "sha256": "a779514c668fc18272275f07351034078e5aeec9da98cb1352b11a083751f324",
-                "readAt": "2026-11-02",
-                "status": "official-protocol-reference"
-              },
-              "definition": {
-                "type": "integer",
-                "description": "执行优先级",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "priority"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "minimum": 0,
-                "maximum": 9
-              }
-            },
-            "start_image_url": {
-              "type": "string",
-              "required": false,
-              "description": "首帧图片 URL",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "首帧图片 URL",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].image_url.url"
-                  ],
-                  "capabilities": [
-                    "image_video",
-                    "frames"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "format": "uri"
-              }
-            },
-            "end_image_url": {
-              "type": "string",
-              "required": false,
-              "description": "尾帧图片 URL",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "尾帧图片 URL",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].image_url.url"
-                  ],
-                  "capabilities": [
-                    "frames"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "format": "uri"
-              }
-            },
-            "images": {
-              "type": "array",
-              "required": false,
-              "description": "参考图片 URL 数组",
-              "source": {
-                "file": "evidence/official-20261111-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "2ec5282aff96d12038db30a9f0f154e797fd1c9eb2ba547bfc8197c13c88fac9",
-                "readAt": "2026-11-11",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "array",
-                "description": "参考图片 URL 数组",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].image_url.url"
-                  ],
-                  "capabilities": [
-                    "image_video",
-                    "mixed_ref",
-                    "video_ref",
-                    "audio_ref"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "items": {
-                  "type": "string",
-                  "format": "uri"
-                },
-                "maxItems": 9
-              }
-            },
-            "videos": {
-              "type": "array",
-              "required": false,
-              "description": "参考视频 URL 数组",
-              "source": {
-                "file": "evidence/official-20261111-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "2ec5282aff96d12038db30a9f0f154e797fd1c9eb2ba547bfc8197c13c88fac9",
-                "readAt": "2026-11-11",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "array",
-                "description": "参考视频 URL 数组",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].video_url.url"
-                  ],
-                  "capabilities": [
-                    "video_ref",
-                    "mixed_ref"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "items": {
-                  "type": "string",
-                  "format": "uri"
-                },
-                "maxItems": 3
-              }
-            },
-            "audios": {
-              "type": "array",
-              "required": false,
-              "description": "参考音频 URL 数组",
-              "source": {
-                "file": "evidence/official-20261111-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "2ec5282aff96d12038db30a9f0f154e797fd1c9eb2ba547bfc8197c13c88fac9",
-                "readAt": "2026-11-11",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "array",
-                "description": "参考音频 URL 数组",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].audio_url.url"
-                  ],
-                  "capabilities": [
-                    "audio_ref",
-                    "mixed_ref"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "items": {
-                  "type": "string",
-                  "format": "uri"
-                },
-                "maxItems": 3
-              }
-            }
-          },
-          "mapping": {
-            "model": "model",
-            "prompt": "prompt",
-            "resolution": "resolution",
-            "seconds": "seconds",
-            "aspect_ratio": "aspect_ratio",
-            "seed": "seed",
-            "generate_audio": "generate_audio",
-            "watermark": "watermark",
-            "return_last_frame": "return_last_frame",
-            "draft": "draft",
-            "output_format": "output_format",
-            "priority": "priority",
-            "start_image_url": "start_image_url",
-            "end_image_url": "end_image_url",
-            "images": "images",
-            "videos": "videos",
-            "audios": "audios"
-          },
-          "modes": {
-            "text_video": {
-              "required": []
-            },
-            "image_video": {
-              "required": []
-            },
-            "frames": {
-              "required": []
-            },
-            "video_ref": {
-              "required": []
-            },
-            "audio_ref": {
-              "required": []
-            },
-            "mixed_ref": {
-              "required": []
-            }
-          },
-          "capabilities": {
-            "firstFrame": true,
-            "lastFrame": true,
-            "multipleReferences": true
-          },
-          "pending": [
-            "Official protocol models are excluded from /open/v1/pricing; discovery also reads the live supplier video catalog without confirming account access or prices; interface confirmation remains required",
-            "Supplier documentation and public UI disagree on discount labels; no cost or selling price is imported",
-            "Supplier proxy requires nonempty text and explicit resolution; omitted duration and ratio retain documented supplier defaults without injecting channel defaults",
-            "Reference video/audio duration is estimated at five seconds per URL as documented; completion settles on positive safe-integer usage.total_tokens",
-            "Draft task continuation, callback and unlisted fields are not implemented; unknown parameters are not forwarded",
-            "The proxy documents positive duration and six fixed ratios, unlike Ark adaptive and automatic-duration workflows; edit and extend are not claimed as verified",
+            "All five supplier models require explicit resolution, positive documented duration and six fixed ratios; native Ark automatic duration, adaptive ratio, edit and extend controls are not claimed",
+            "Supplier prepayment is fixed at 500000 tokens; host pricing expressions and request-based reservation remain administrator-owned and are not changed by this contract",
             "Reference file dimensions, bytes and duration require supplier media inspection; no paid request has verified model permissions or outputs"
           ]
         },
@@ -4945,11 +4923,11 @@ export const meta = {
           "path": "/api/v3/contents/generations/tasks",
           "status": "documented-interface-not-account-verification",
           "source": {
-            "file": "evidence/official-20261102-official.html.txt",
+            "file": "evidence/official-20261226-contract.json",
             "url": "https://fenglang.cloud/docs/seedance-official.html",
-            "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-            "readAt": "2026-11-02",
-            "status": "public-documentation"
+            "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+            "readAt": "2026-12-26",
+            "status": "authenticated-documentation"
           },
           "parameters": {
             "model": {
@@ -4957,11 +4935,11 @@ export const meta = {
               "required": true,
               "description": "官方协议模型 ID",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -4983,11 +4961,11 @@ export const meta = {
               "required": true,
               "description": "视频提示词",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -5010,11 +4988,11 @@ export const meta = {
               "required": true,
               "description": "输出分辨率",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -5044,11 +5022,11 @@ export const meta = {
               "required": false,
               "description": "输出视频时长",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "integer",
@@ -5075,11 +5053,11 @@ export const meta = {
               "required": false,
               "description": "画面比例",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -5103,524 +5081,26 @@ export const meta = {
                   "3:4"
                 ],
                 "default": "16:9"
-              }
-            },
-            "seed": {
-              "type": "integer",
-              "required": false,
-              "description": "随机种子",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "integer",
-                "description": "随机种子",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "seed"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "generate_audio": {
-              "type": "boolean",
-              "required": false,
-              "description": "生成音频",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "boolean",
-                "description": "生成音频",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "generate_audio"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "watermark": {
-              "type": "boolean",
-              "required": false,
-              "description": "添加水印",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "boolean",
-                "description": "添加水印",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "watermark"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "return_last_frame": {
-              "type": "boolean",
-              "required": false,
-              "description": "返回尾帧",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "boolean",
-                "description": "返回尾帧",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "return_last_frame"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "priority": {
-              "type": "integer",
-              "required": false,
-              "description": "执行优先级",
-              "source": {
-                "file": "evidence/ark-create-20261102.md.txt",
-                "url": "https://ark.volcengine.com/region:cn-beijing/docs/create-video-generation-task-api.md",
-                "sha256": "a779514c668fc18272275f07351034078e5aeec9da98cb1352b11a083751f324",
-                "readAt": "2026-11-02",
-                "status": "official-protocol-reference"
-              },
-              "definition": {
-                "type": "integer",
-                "description": "执行优先级",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "priority"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "minimum": 0,
-                "maximum": 9
-              }
-            },
-            "start_image_url": {
-              "type": "string",
-              "required": false,
-              "description": "首帧图片 URL",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "首帧图片 URL",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].image_url.url"
-                  ],
-                  "capabilities": [
-                    "image_video",
-                    "frames"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "format": "uri"
-              }
-            },
-            "end_image_url": {
-              "type": "string",
-              "required": false,
-              "description": "尾帧图片 URL",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "尾帧图片 URL",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].image_url.url"
-                  ],
-                  "capabilities": [
-                    "frames"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "format": "uri"
-              }
-            },
-            "images": {
-              "type": "array",
-              "required": false,
-              "description": "参考图片 URL 数组",
-              "source": {
-                "file": "evidence/official-20261102-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "86ec685eae3f54cf8e5fe08603178df4e6cec0d796cd3fb22ef8b67e01fe8491",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "array",
-                "description": "参考图片 URL 数组",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].image_url.url"
-                  ],
-                  "capabilities": [
-                    "image_video",
-                    "mixed_ref",
-                    "video_ref",
-                    "audio_ref"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "items": {
-                  "type": "string",
-                  "format": "uri"
-                },
-                "maxItems": 9
-              }
-            },
-            "videos": {
-              "type": "array",
-              "required": false,
-              "description": "参考视频 URL 数组",
-              "source": {
-                "file": "evidence/official-20261102-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "86ec685eae3f54cf8e5fe08603178df4e6cec0d796cd3fb22ef8b67e01fe8491",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "array",
-                "description": "参考视频 URL 数组",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].video_url.url"
-                  ],
-                  "capabilities": [
-                    "video_ref",
-                    "mixed_ref"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "items": {
-                  "type": "string",
-                  "format": "uri"
-                },
-                "maxItems": 3
-              }
-            },
-            "audios": {
-              "type": "array",
-              "required": false,
-              "description": "参考音频 URL 数组",
-              "source": {
-                "file": "evidence/official-20261102-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "86ec685eae3f54cf8e5fe08603178df4e6cec0d796cd3fb22ef8b67e01fe8491",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "array",
-                "description": "参考音频 URL 数组",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].audio_url.url"
-                  ],
-                  "capabilities": [
-                    "audio_ref",
-                    "mixed_ref"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "items": {
-                  "type": "string",
-                  "format": "uri"
-                },
-                "maxItems": 3
-              }
-            }
-          },
-          "mapping": {
-            "model": "model",
-            "prompt": "prompt",
-            "resolution": "resolution",
-            "seconds": "seconds",
-            "aspect_ratio": "aspect_ratio",
-            "seed": "seed",
-            "generate_audio": "generate_audio",
-            "watermark": "watermark",
-            "return_last_frame": "return_last_frame",
-            "draft": "draft",
-            "output_format": "output_format",
-            "priority": "priority",
-            "start_image_url": "start_image_url",
-            "end_image_url": "end_image_url",
-            "images": "images",
-            "videos": "videos",
-            "audios": "audios"
-          },
-          "modes": {
-            "text_video": {
-              "required": []
-            },
-            "image_video": {
-              "required": []
-            },
-            "frames": {
-              "required": []
-            },
-            "video_ref": {
-              "required": []
-            },
-            "audio_ref": {
-              "required": []
-            },
-            "mixed_ref": {
-              "required": []
-            }
-          },
-          "capabilities": {
-            "firstFrame": true,
-            "lastFrame": true,
-            "multipleReferences": true
-          },
-          "pending": [
-            "Official protocol models are excluded from /open/v1/pricing; discovery also reads the live supplier video catalog without confirming account access or prices; interface confirmation remains required",
-            "Supplier documentation and public UI disagree on discount labels; no cost or selling price is imported",
-            "Supplier proxy requires nonempty text and explicit resolution; omitted duration and ratio retain documented supplier defaults without injecting channel defaults",
-            "Reference video/audio duration is estimated at five seconds per URL as documented; completion settles on positive safe-integer usage.total_tokens",
-            "Draft task continuation, callback and unlisted fields are not implemented; unknown parameters are not forwarded",
-            "The proxy documents positive duration and six fixed ratios, unlike Ark adaptive and automatic-duration workflows; edit and extend are not claimed as verified",
-            "Reference file dimensions, bytes and duration require supplier media inspection; no paid request has verified model permissions or outputs"
-          ]
-        },
-        "doubao-seedance-2-0-fast-260128-s": {
-          "id": "interface:50d8a4ba97672fd1",
-          "title": "sd-官key · 官方协议",
-          "kind": "video",
-          "method": "POST",
-          "path": "/api/v3/contents/generations/tasks",
-          "status": "documented-interface-not-account-verification",
-          "source": {
-            "file": "evidence/official-20261102-official.html.txt",
-            "url": "https://fenglang.cloud/docs/seedance-official.html",
-            "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-            "readAt": "2026-11-02",
-            "status": "public-documentation"
-          },
-          "parameters": {
-            "model": {
-              "type": "string",
-              "required": true,
-              "description": "官方协议模型 ID",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "官方协议模型 ID",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "model"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "prompt": {
-              "type": "string",
-              "required": true,
-              "description": "视频提示词",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "视频提示词",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].text"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "minLength": 1
-              }
-            },
-            "resolution": {
-              "type": "string",
-              "required": true,
-              "description": "输出分辨率",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "输出分辨率",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "resolution"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "enum": [
-                  "720p"
-                ]
               },
               "enum": [
-                "720p"
+                "16:9",
+                "9:16",
+                "1:1",
+                "21:9",
+                "4:3",
+                "3:4"
               ]
-            },
-            "seconds": {
-              "type": "integer",
-              "required": false,
-              "description": "输出视频时长",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "integer",
-                "description": "输出视频时长",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "duration"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "minimum": 4,
-                "maximum": 15,
-                "default": 4
-              },
-              "minimum": 4,
-              "maximum": 15
-            },
-            "aspect_ratio": {
-              "type": "string",
-              "required": false,
-              "description": "画面比例",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "画面比例",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "ratio"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "enum": [
-                  "16:9",
-                  "9:16",
-                  "1:1",
-                  "21:9",
-                  "4:3",
-                  "3:4"
-                ],
-                "default": "16:9"
-              }
             },
             "seed": {
               "type": "integer",
               "required": false,
               "description": "随机种子",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "integer",
@@ -5642,11 +5122,11 @@ export const meta = {
               "required": false,
               "description": "生成音频",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "boolean",
@@ -5668,11 +5148,11 @@ export const meta = {
               "required": false,
               "description": "添加水印",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "boolean",
@@ -5694,11 +5174,11 @@ export const meta = {
               "required": false,
               "description": "返回尾帧",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "boolean",
@@ -5720,11 +5200,11 @@ export const meta = {
               "required": false,
               "description": "执行优先级",
               "source": {
-                "file": "evidence/ark-create-20261102.md.txt",
-                "url": "https://ark.volcengine.com/region:cn-beijing/docs/create-video-generation-task-api.md",
-                "sha256": "a779514c668fc18272275f07351034078e5aeec9da98cb1352b11a083751f324",
-                "readAt": "2026-11-02",
-                "status": "official-protocol-reference"
+                "file": "evidence/official-20261226-contract.json",
+                "url": "https://fenglang.cloud/docs/seedance-official.html",
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "integer",
@@ -5748,11 +5228,11 @@ export const meta = {
               "required": false,
               "description": "首帧图片 URL",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -5776,11 +5256,11 @@ export const meta = {
               "required": false,
               "description": "尾帧图片 URL",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -5803,10 +5283,10 @@ export const meta = {
               "required": false,
               "description": "参考图片 URL 数组",
               "source": {
-                "file": "evidence/official-20261102-models.js.txt",
+                "file": "evidence/official-20261226-models.js.txt",
                 "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "86ec685eae3f54cf8e5fe08603178df4e6cec0d796cd3fb22ef8b67e01fe8491",
-                "readAt": "2026-11-02",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
                 "status": "public-documentation"
               },
               "definition": {
@@ -5837,10 +5317,10 @@ export const meta = {
               "required": false,
               "description": "参考视频 URL 数组",
               "source": {
-                "file": "evidence/official-20261102-models.js.txt",
+                "file": "evidence/official-20261226-models.js.txt",
                 "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "86ec685eae3f54cf8e5fe08603178df4e6cec0d796cd3fb22ef8b67e01fe8491",
-                "readAt": "2026-11-02",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
                 "status": "public-documentation"
               },
               "definition": {
@@ -5869,10 +5349,10 @@ export const meta = {
               "required": false,
               "description": "参考音频 URL 数组",
               "source": {
-                "file": "evidence/official-20261102-models.js.txt",
+                "file": "evidence/official-20261226-models.js.txt",
                 "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "86ec685eae3f54cf8e5fe08603178df4e6cec0d796cd3fb22ef8b67e01fe8491",
-                "readAt": "2026-11-02",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
                 "status": "public-documentation"
               },
               "definition": {
@@ -5943,519 +5423,12 @@ export const meta = {
           },
           "pending": [
             "Official protocol models are excluded from /open/v1/pricing; discovery also reads the live supplier video catalog without confirming account access or prices; interface confirmation remains required",
-            "Supplier documentation and public UI disagree on discount labels; no cost or selling price is imported",
+            "Only five current official IDs are declared; the main documentation explicitly retires -s while the detailed page retains obsolete discount text; no prices are imported",
             "Supplier proxy requires nonempty text and explicit resolution; omitted duration and ratio retain documented supplier defaults without injecting channel defaults",
             "Reference video/audio duration is estimated at five seconds per URL as documented; completion settles on positive safe-integer usage.total_tokens",
             "Draft task continuation, callback and unlisted fields are not implemented; unknown parameters are not forwarded",
-            "The proxy documents positive duration and six fixed ratios, unlike Ark adaptive and automatic-duration workflows; edit and extend are not claimed as verified",
-            "Reference file dimensions, bytes and duration require supplier media inspection; no paid request has verified model permissions or outputs"
-          ]
-        },
-        "doubao-seedance-2-0-fast-260128-corp": {
-          "id": "interface:50d8a4ba97672fd1",
-          "title": "sd-官key · 官方协议",
-          "kind": "video",
-          "method": "POST",
-          "path": "/api/v3/contents/generations/tasks",
-          "status": "documented-interface-not-account-verification",
-          "source": {
-            "file": "evidence/official-20261111-models.js.txt",
-            "url": "https://fenglang.cloud/js/models.js",
-            "sha256": "2ec5282aff96d12038db30a9f0f154e797fd1c9eb2ba547bfc8197c13c88fac9",
-            "readAt": "2026-11-11",
-            "status": "public-documentation"
-          },
-          "parameters": {
-            "model": {
-              "type": "string",
-              "required": true,
-              "description": "官方协议模型 ID",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "官方协议模型 ID",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "model"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "prompt": {
-              "type": "string",
-              "required": true,
-              "description": "视频提示词",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "视频提示词",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].text"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "minLength": 1
-              }
-            },
-            "resolution": {
-              "type": "string",
-              "required": true,
-              "description": "输出分辨率",
-              "source": {
-                "file": "evidence/official-20261111-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "2ec5282aff96d12038db30a9f0f154e797fd1c9eb2ba547bfc8197c13c88fac9",
-                "readAt": "2026-11-11",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "输出分辨率",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "resolution"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "enum": [
-                  "480p",
-                  "720p"
-                ]
-              },
-              "enum": [
-                "480p",
-                "720p"
-              ]
-            },
-            "seconds": {
-              "type": "integer",
-              "required": false,
-              "description": "输出视频时长",
-              "source": {
-                "file": "evidence/official-20261111-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "2ec5282aff96d12038db30a9f0f154e797fd1c9eb2ba547bfc8197c13c88fac9",
-                "readAt": "2026-11-11",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "integer",
-                "description": "输出视频时长",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "duration"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "minimum": 4,
-                "maximum": 15,
-                "default": 4
-              },
-              "minimum": 4,
-              "maximum": 15
-            },
-            "aspect_ratio": {
-              "type": "string",
-              "required": false,
-              "description": "画面比例",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "画面比例",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "ratio"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "enum": [
-                  "16:9",
-                  "9:16",
-                  "1:1",
-                  "21:9",
-                  "4:3",
-                  "3:4"
-                ],
-                "default": "16:9"
-              }
-            },
-            "seed": {
-              "type": "integer",
-              "required": false,
-              "description": "随机种子",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "integer",
-                "description": "随机种子",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "seed"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "generate_audio": {
-              "type": "boolean",
-              "required": false,
-              "description": "生成音频",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "boolean",
-                "description": "生成音频",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "generate_audio"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "watermark": {
-              "type": "boolean",
-              "required": false,
-              "description": "添加水印",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "boolean",
-                "description": "添加水印",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "watermark"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "return_last_frame": {
-              "type": "boolean",
-              "required": false,
-              "description": "返回尾帧",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "boolean",
-                "description": "返回尾帧",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "return_last_frame"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "priority": {
-              "type": "integer",
-              "required": false,
-              "description": "执行优先级",
-              "source": {
-                "file": "evidence/ark-create-20261102.md.txt",
-                "url": "https://ark.volcengine.com/region:cn-beijing/docs/create-video-generation-task-api.md",
-                "sha256": "a779514c668fc18272275f07351034078e5aeec9da98cb1352b11a083751f324",
-                "readAt": "2026-11-02",
-                "status": "official-protocol-reference"
-              },
-              "definition": {
-                "type": "integer",
-                "description": "执行优先级",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "priority"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "minimum": 0,
-                "maximum": 9
-              }
-            },
-            "start_image_url": {
-              "type": "string",
-              "required": false,
-              "description": "首帧图片 URL",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "首帧图片 URL",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].image_url.url"
-                  ],
-                  "capabilities": [
-                    "image_video",
-                    "frames"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "format": "uri"
-              }
-            },
-            "end_image_url": {
-              "type": "string",
-              "required": false,
-              "description": "尾帧图片 URL",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "尾帧图片 URL",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].image_url.url"
-                  ],
-                  "capabilities": [
-                    "frames"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "format": "uri"
-              }
-            },
-            "images": {
-              "type": "array",
-              "required": false,
-              "description": "参考图片 URL 数组",
-              "source": {
-                "file": "evidence/official-20261111-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "2ec5282aff96d12038db30a9f0f154e797fd1c9eb2ba547bfc8197c13c88fac9",
-                "readAt": "2026-11-11",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "array",
-                "description": "参考图片 URL 数组",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].image_url.url"
-                  ],
-                  "capabilities": [
-                    "image_video",
-                    "mixed_ref",
-                    "video_ref",
-                    "audio_ref"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "items": {
-                  "type": "string",
-                  "format": "uri"
-                },
-                "maxItems": 9
-              }
-            },
-            "videos": {
-              "type": "array",
-              "required": false,
-              "description": "参考视频 URL 数组",
-              "source": {
-                "file": "evidence/official-20261111-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "2ec5282aff96d12038db30a9f0f154e797fd1c9eb2ba547bfc8197c13c88fac9",
-                "readAt": "2026-11-11",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "array",
-                "description": "参考视频 URL 数组",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].video_url.url"
-                  ],
-                  "capabilities": [
-                    "video_ref",
-                    "mixed_ref"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "items": {
-                  "type": "string",
-                  "format": "uri"
-                },
-                "maxItems": 3
-              }
-            },
-            "audios": {
-              "type": "array",
-              "required": false,
-              "description": "参考音频 URL 数组",
-              "source": {
-                "file": "evidence/official-20261111-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "2ec5282aff96d12038db30a9f0f154e797fd1c9eb2ba547bfc8197c13c88fac9",
-                "readAt": "2026-11-11",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "array",
-                "description": "参考音频 URL 数组",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].audio_url.url"
-                  ],
-                  "capabilities": [
-                    "audio_ref",
-                    "mixed_ref"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "items": {
-                  "type": "string",
-                  "format": "uri"
-                },
-                "maxItems": 3
-              }
-            }
-          },
-          "mapping": {
-            "model": "model",
-            "prompt": "prompt",
-            "resolution": "resolution",
-            "seconds": "seconds",
-            "aspect_ratio": "aspect_ratio",
-            "seed": "seed",
-            "generate_audio": "generate_audio",
-            "watermark": "watermark",
-            "return_last_frame": "return_last_frame",
-            "draft": "draft",
-            "output_format": "output_format",
-            "priority": "priority",
-            "start_image_url": "start_image_url",
-            "end_image_url": "end_image_url",
-            "images": "images",
-            "videos": "videos",
-            "audios": "audios"
-          },
-          "modes": {
-            "text_video": {
-              "required": []
-            },
-            "image_video": {
-              "required": []
-            },
-            "frames": {
-              "required": []
-            },
-            "video_ref": {
-              "required": []
-            },
-            "audio_ref": {
-              "required": []
-            },
-            "mixed_ref": {
-              "required": []
-            }
-          },
-          "capabilities": {
-            "firstFrame": true,
-            "lastFrame": true,
-            "multipleReferences": true
-          },
-          "pending": [
-            "Official protocol models are excluded from /open/v1/pricing; discovery also reads the live supplier video catalog without confirming account access or prices; interface confirmation remains required",
-            "Supplier documentation and public UI disagree on discount labels; no cost or selling price is imported",
-            "Supplier proxy requires nonempty text and explicit resolution; omitted duration and ratio retain documented supplier defaults without injecting channel defaults",
-            "Reference video/audio duration is estimated at five seconds per URL as documented; completion settles on positive safe-integer usage.total_tokens",
-            "Draft task continuation, callback and unlisted fields are not implemented; unknown parameters are not forwarded",
-            "The proxy documents positive duration and six fixed ratios, unlike Ark adaptive and automatic-duration workflows; edit and extend are not claimed as verified",
+            "All five supplier models require explicit resolution, positive documented duration and six fixed ratios; native Ark automatic duration, adaptive ratio, edit and extend controls are not claimed",
+            "Supplier prepayment is fixed at 500000 tokens; host pricing expressions and request-based reservation remain administrator-owned and are not changed by this contract",
             "Reference file dimensions, bytes and duration require supplier media inspection; no paid request has verified model permissions or outputs"
           ]
         },
@@ -6467,11 +5440,11 @@ export const meta = {
           "path": "/api/v3/contents/generations/tasks",
           "status": "documented-interface-not-account-verification",
           "source": {
-            "file": "evidence/official-20261102-official.html.txt",
+            "file": "evidence/official-20261226-contract.json",
             "url": "https://fenglang.cloud/docs/seedance-official.html",
-            "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-            "readAt": "2026-11-02",
-            "status": "public-documentation"
+            "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+            "readAt": "2026-12-26",
+            "status": "authenticated-documentation"
           },
           "parameters": {
             "model": {
@@ -6479,11 +5452,11 @@ export const meta = {
               "required": true,
               "description": "官方协议模型 ID",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -6505,11 +5478,11 @@ export const meta = {
               "required": true,
               "description": "视频提示词",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -6532,11 +5505,11 @@ export const meta = {
               "required": true,
               "description": "输出分辨率",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -6566,11 +5539,11 @@ export const meta = {
               "required": false,
               "description": "输出视频时长",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "integer",
@@ -6597,11 +5570,11 @@ export const meta = {
               "required": false,
               "description": "画面比例",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -6625,524 +5598,26 @@ export const meta = {
                   "3:4"
                 ],
                 "default": "16:9"
-              }
-            },
-            "seed": {
-              "type": "integer",
-              "required": false,
-              "description": "随机种子",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "integer",
-                "description": "随机种子",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "seed"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "generate_audio": {
-              "type": "boolean",
-              "required": false,
-              "description": "生成音频",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "boolean",
-                "description": "生成音频",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "generate_audio"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "watermark": {
-              "type": "boolean",
-              "required": false,
-              "description": "添加水印",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "boolean",
-                "description": "添加水印",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "watermark"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "return_last_frame": {
-              "type": "boolean",
-              "required": false,
-              "description": "返回尾帧",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "boolean",
-                "description": "返回尾帧",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "return_last_frame"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "priority": {
-              "type": "integer",
-              "required": false,
-              "description": "执行优先级",
-              "source": {
-                "file": "evidence/ark-create-20261102.md.txt",
-                "url": "https://ark.volcengine.com/region:cn-beijing/docs/create-video-generation-task-api.md",
-                "sha256": "a779514c668fc18272275f07351034078e5aeec9da98cb1352b11a083751f324",
-                "readAt": "2026-11-02",
-                "status": "official-protocol-reference"
-              },
-              "definition": {
-                "type": "integer",
-                "description": "执行优先级",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "priority"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "minimum": 0,
-                "maximum": 9
-              }
-            },
-            "start_image_url": {
-              "type": "string",
-              "required": false,
-              "description": "首帧图片 URL",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "首帧图片 URL",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].image_url.url"
-                  ],
-                  "capabilities": [
-                    "image_video",
-                    "frames"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "format": "uri"
-              }
-            },
-            "end_image_url": {
-              "type": "string",
-              "required": false,
-              "description": "尾帧图片 URL",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "尾帧图片 URL",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].image_url.url"
-                  ],
-                  "capabilities": [
-                    "frames"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "format": "uri"
-              }
-            },
-            "images": {
-              "type": "array",
-              "required": false,
-              "description": "参考图片 URL 数组",
-              "source": {
-                "file": "evidence/official-20261102-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "86ec685eae3f54cf8e5fe08603178df4e6cec0d796cd3fb22ef8b67e01fe8491",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "array",
-                "description": "参考图片 URL 数组",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].image_url.url"
-                  ],
-                  "capabilities": [
-                    "image_video",
-                    "mixed_ref",
-                    "video_ref",
-                    "audio_ref"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "items": {
-                  "type": "string",
-                  "format": "uri"
-                },
-                "maxItems": 9
-              }
-            },
-            "videos": {
-              "type": "array",
-              "required": false,
-              "description": "参考视频 URL 数组",
-              "source": {
-                "file": "evidence/official-20261102-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "86ec685eae3f54cf8e5fe08603178df4e6cec0d796cd3fb22ef8b67e01fe8491",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "array",
-                "description": "参考视频 URL 数组",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].video_url.url"
-                  ],
-                  "capabilities": [
-                    "video_ref",
-                    "mixed_ref"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "items": {
-                  "type": "string",
-                  "format": "uri"
-                },
-                "maxItems": 3
-              }
-            },
-            "audios": {
-              "type": "array",
-              "required": false,
-              "description": "参考音频 URL 数组",
-              "source": {
-                "file": "evidence/official-20261102-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "86ec685eae3f54cf8e5fe08603178df4e6cec0d796cd3fb22ef8b67e01fe8491",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "array",
-                "description": "参考音频 URL 数组",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].audio_url.url"
-                  ],
-                  "capabilities": [
-                    "audio_ref",
-                    "mixed_ref"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "items": {
-                  "type": "string",
-                  "format": "uri"
-                },
-                "maxItems": 3
-              }
-            }
-          },
-          "mapping": {
-            "model": "model",
-            "prompt": "prompt",
-            "resolution": "resolution",
-            "seconds": "seconds",
-            "aspect_ratio": "aspect_ratio",
-            "seed": "seed",
-            "generate_audio": "generate_audio",
-            "watermark": "watermark",
-            "return_last_frame": "return_last_frame",
-            "draft": "draft",
-            "output_format": "output_format",
-            "priority": "priority",
-            "start_image_url": "start_image_url",
-            "end_image_url": "end_image_url",
-            "images": "images",
-            "videos": "videos",
-            "audios": "audios"
-          },
-          "modes": {
-            "text_video": {
-              "required": []
-            },
-            "image_video": {
-              "required": []
-            },
-            "frames": {
-              "required": []
-            },
-            "video_ref": {
-              "required": []
-            },
-            "audio_ref": {
-              "required": []
-            },
-            "mixed_ref": {
-              "required": []
-            }
-          },
-          "capabilities": {
-            "firstFrame": true,
-            "lastFrame": true,
-            "multipleReferences": true
-          },
-          "pending": [
-            "Official protocol models are excluded from /open/v1/pricing; discovery also reads the live supplier video catalog without confirming account access or prices; interface confirmation remains required",
-            "Supplier documentation and public UI disagree on discount labels; no cost or selling price is imported",
-            "Supplier proxy requires nonempty text and explicit resolution; omitted duration and ratio retain documented supplier defaults without injecting channel defaults",
-            "Reference video/audio duration is estimated at five seconds per URL as documented; completion settles on positive safe-integer usage.total_tokens",
-            "Draft task continuation, callback and unlisted fields are not implemented; unknown parameters are not forwarded",
-            "The proxy documents positive duration and six fixed ratios, unlike Ark adaptive and automatic-duration workflows; edit and extend are not claimed as verified",
-            "Reference file dimensions, bytes and duration require supplier media inspection; no paid request has verified model permissions or outputs"
-          ]
-        },
-        "doubao-seedance-2-0-mini-260615-s": {
-          "id": "interface:50d8a4ba97672fd1",
-          "title": "sd-官key · 官方协议",
-          "kind": "video",
-          "method": "POST",
-          "path": "/api/v3/contents/generations/tasks",
-          "status": "documented-interface-not-account-verification",
-          "source": {
-            "file": "evidence/official-20261102-official.html.txt",
-            "url": "https://fenglang.cloud/docs/seedance-official.html",
-            "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-            "readAt": "2026-11-02",
-            "status": "public-documentation"
-          },
-          "parameters": {
-            "model": {
-              "type": "string",
-              "required": true,
-              "description": "官方协议模型 ID",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "官方协议模型 ID",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "model"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "prompt": {
-              "type": "string",
-              "required": true,
-              "description": "视频提示词",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "视频提示词",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].text"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "minLength": 1
-              }
-            },
-            "resolution": {
-              "type": "string",
-              "required": true,
-              "description": "输出分辨率",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "输出分辨率",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "resolution"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "enum": [
-                  "720p"
-                ]
               },
               "enum": [
-                "720p"
+                "16:9",
+                "9:16",
+                "1:1",
+                "21:9",
+                "4:3",
+                "3:4"
               ]
-            },
-            "seconds": {
-              "type": "integer",
-              "required": false,
-              "description": "输出视频时长",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "integer",
-                "description": "输出视频时长",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "duration"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "minimum": 4,
-                "maximum": 15,
-                "default": 4
-              },
-              "minimum": 4,
-              "maximum": 15
-            },
-            "aspect_ratio": {
-              "type": "string",
-              "required": false,
-              "description": "画面比例",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "画面比例",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "ratio"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "enum": [
-                  "16:9",
-                  "9:16",
-                  "1:1",
-                  "21:9",
-                  "4:3",
-                  "3:4"
-                ],
-                "default": "16:9"
-              }
             },
             "seed": {
               "type": "integer",
               "required": false,
               "description": "随机种子",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "integer",
@@ -7164,11 +5639,11 @@ export const meta = {
               "required": false,
               "description": "生成音频",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "boolean",
@@ -7190,11 +5665,11 @@ export const meta = {
               "required": false,
               "description": "添加水印",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "boolean",
@@ -7216,11 +5691,11 @@ export const meta = {
               "required": false,
               "description": "返回尾帧",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "boolean",
@@ -7242,11 +5717,11 @@ export const meta = {
               "required": false,
               "description": "执行优先级",
               "source": {
-                "file": "evidence/ark-create-20261102.md.txt",
-                "url": "https://ark.volcengine.com/region:cn-beijing/docs/create-video-generation-task-api.md",
-                "sha256": "a779514c668fc18272275f07351034078e5aeec9da98cb1352b11a083751f324",
-                "readAt": "2026-11-02",
-                "status": "official-protocol-reference"
+                "file": "evidence/official-20261226-contract.json",
+                "url": "https://fenglang.cloud/docs/seedance-official.html",
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "integer",
@@ -7270,11 +5745,11 @@ export const meta = {
               "required": false,
               "description": "首帧图片 URL",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -7298,11 +5773,11 @@ export const meta = {
               "required": false,
               "description": "尾帧图片 URL",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -7325,10 +5800,10 @@ export const meta = {
               "required": false,
               "description": "参考图片 URL 数组",
               "source": {
-                "file": "evidence/official-20261102-models.js.txt",
+                "file": "evidence/official-20261226-models.js.txt",
                 "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "86ec685eae3f54cf8e5fe08603178df4e6cec0d796cd3fb22ef8b67e01fe8491",
-                "readAt": "2026-11-02",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
                 "status": "public-documentation"
               },
               "definition": {
@@ -7359,10 +5834,10 @@ export const meta = {
               "required": false,
               "description": "参考视频 URL 数组",
               "source": {
-                "file": "evidence/official-20261102-models.js.txt",
+                "file": "evidence/official-20261226-models.js.txt",
                 "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "86ec685eae3f54cf8e5fe08603178df4e6cec0d796cd3fb22ef8b67e01fe8491",
-                "readAt": "2026-11-02",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
                 "status": "public-documentation"
               },
               "definition": {
@@ -7391,10 +5866,10 @@ export const meta = {
               "required": false,
               "description": "参考音频 URL 数组",
               "source": {
-                "file": "evidence/official-20261102-models.js.txt",
+                "file": "evidence/official-20261226-models.js.txt",
                 "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "86ec685eae3f54cf8e5fe08603178df4e6cec0d796cd3fb22ef8b67e01fe8491",
-                "readAt": "2026-11-02",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
                 "status": "public-documentation"
               },
               "definition": {
@@ -7465,519 +5940,12 @@ export const meta = {
           },
           "pending": [
             "Official protocol models are excluded from /open/v1/pricing; discovery also reads the live supplier video catalog without confirming account access or prices; interface confirmation remains required",
-            "Supplier documentation and public UI disagree on discount labels; no cost or selling price is imported",
+            "Only five current official IDs are declared; the main documentation explicitly retires -s while the detailed page retains obsolete discount text; no prices are imported",
             "Supplier proxy requires nonempty text and explicit resolution; omitted duration and ratio retain documented supplier defaults without injecting channel defaults",
             "Reference video/audio duration is estimated at five seconds per URL as documented; completion settles on positive safe-integer usage.total_tokens",
             "Draft task continuation, callback and unlisted fields are not implemented; unknown parameters are not forwarded",
-            "The proxy documents positive duration and six fixed ratios, unlike Ark adaptive and automatic-duration workflows; edit and extend are not claimed as verified",
-            "Reference file dimensions, bytes and duration require supplier media inspection; no paid request has verified model permissions or outputs"
-          ]
-        },
-        "doubao-seedance-2-0-mini-260615-corp": {
-          "id": "interface:50d8a4ba97672fd1",
-          "title": "sd-官key · 官方协议",
-          "kind": "video",
-          "method": "POST",
-          "path": "/api/v3/contents/generations/tasks",
-          "status": "documented-interface-not-account-verification",
-          "source": {
-            "file": "evidence/official-20261111-models.js.txt",
-            "url": "https://fenglang.cloud/js/models.js",
-            "sha256": "2ec5282aff96d12038db30a9f0f154e797fd1c9eb2ba547bfc8197c13c88fac9",
-            "readAt": "2026-11-11",
-            "status": "public-documentation"
-          },
-          "parameters": {
-            "model": {
-              "type": "string",
-              "required": true,
-              "description": "官方协议模型 ID",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "官方协议模型 ID",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "model"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "prompt": {
-              "type": "string",
-              "required": true,
-              "description": "视频提示词",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "视频提示词",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].text"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "minLength": 1
-              }
-            },
-            "resolution": {
-              "type": "string",
-              "required": true,
-              "description": "输出分辨率",
-              "source": {
-                "file": "evidence/official-20261111-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "2ec5282aff96d12038db30a9f0f154e797fd1c9eb2ba547bfc8197c13c88fac9",
-                "readAt": "2026-11-11",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "输出分辨率",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "resolution"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "enum": [
-                  "480p",
-                  "720p"
-                ]
-              },
-              "enum": [
-                "480p",
-                "720p"
-              ]
-            },
-            "seconds": {
-              "type": "integer",
-              "required": false,
-              "description": "输出视频时长",
-              "source": {
-                "file": "evidence/official-20261111-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "2ec5282aff96d12038db30a9f0f154e797fd1c9eb2ba547bfc8197c13c88fac9",
-                "readAt": "2026-11-11",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "integer",
-                "description": "输出视频时长",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "duration"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "minimum": 4,
-                "maximum": 15,
-                "default": 4
-              },
-              "minimum": 4,
-              "maximum": 15
-            },
-            "aspect_ratio": {
-              "type": "string",
-              "required": false,
-              "description": "画面比例",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "画面比例",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "ratio"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "enum": [
-                  "16:9",
-                  "9:16",
-                  "1:1",
-                  "21:9",
-                  "4:3",
-                  "3:4"
-                ],
-                "default": "16:9"
-              }
-            },
-            "seed": {
-              "type": "integer",
-              "required": false,
-              "description": "随机种子",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "integer",
-                "description": "随机种子",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "seed"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "generate_audio": {
-              "type": "boolean",
-              "required": false,
-              "description": "生成音频",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "boolean",
-                "description": "生成音频",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "generate_audio"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "watermark": {
-              "type": "boolean",
-              "required": false,
-              "description": "添加水印",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "boolean",
-                "description": "添加水印",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "watermark"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "return_last_frame": {
-              "type": "boolean",
-              "required": false,
-              "description": "返回尾帧",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "boolean",
-                "description": "返回尾帧",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "return_last_frame"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "priority": {
-              "type": "integer",
-              "required": false,
-              "description": "执行优先级",
-              "source": {
-                "file": "evidence/ark-create-20261102.md.txt",
-                "url": "https://ark.volcengine.com/region:cn-beijing/docs/create-video-generation-task-api.md",
-                "sha256": "a779514c668fc18272275f07351034078e5aeec9da98cb1352b11a083751f324",
-                "readAt": "2026-11-02",
-                "status": "official-protocol-reference"
-              },
-              "definition": {
-                "type": "integer",
-                "description": "执行优先级",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "priority"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "minimum": 0,
-                "maximum": 9
-              }
-            },
-            "start_image_url": {
-              "type": "string",
-              "required": false,
-              "description": "首帧图片 URL",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "首帧图片 URL",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].image_url.url"
-                  ],
-                  "capabilities": [
-                    "image_video",
-                    "frames"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "format": "uri"
-              }
-            },
-            "end_image_url": {
-              "type": "string",
-              "required": false,
-              "description": "尾帧图片 URL",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "尾帧图片 URL",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].image_url.url"
-                  ],
-                  "capabilities": [
-                    "frames"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "format": "uri"
-              }
-            },
-            "images": {
-              "type": "array",
-              "required": false,
-              "description": "参考图片 URL 数组",
-              "source": {
-                "file": "evidence/official-20261111-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "2ec5282aff96d12038db30a9f0f154e797fd1c9eb2ba547bfc8197c13c88fac9",
-                "readAt": "2026-11-11",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "array",
-                "description": "参考图片 URL 数组",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].image_url.url"
-                  ],
-                  "capabilities": [
-                    "image_video",
-                    "mixed_ref",
-                    "video_ref",
-                    "audio_ref"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "items": {
-                  "type": "string",
-                  "format": "uri"
-                },
-                "maxItems": 9
-              }
-            },
-            "videos": {
-              "type": "array",
-              "required": false,
-              "description": "参考视频 URL 数组",
-              "source": {
-                "file": "evidence/official-20261111-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "2ec5282aff96d12038db30a9f0f154e797fd1c9eb2ba547bfc8197c13c88fac9",
-                "readAt": "2026-11-11",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "array",
-                "description": "参考视频 URL 数组",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].video_url.url"
-                  ],
-                  "capabilities": [
-                    "video_ref",
-                    "mixed_ref"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "items": {
-                  "type": "string",
-                  "format": "uri"
-                },
-                "maxItems": 3
-              }
-            },
-            "audios": {
-              "type": "array",
-              "required": false,
-              "description": "参考音频 URL 数组",
-              "source": {
-                "file": "evidence/official-20261111-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "2ec5282aff96d12038db30a9f0f154e797fd1c9eb2ba547bfc8197c13c88fac9",
-                "readAt": "2026-11-11",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "array",
-                "description": "参考音频 URL 数组",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].audio_url.url"
-                  ],
-                  "capabilities": [
-                    "audio_ref",
-                    "mixed_ref"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "items": {
-                  "type": "string",
-                  "format": "uri"
-                },
-                "maxItems": 3
-              }
-            }
-          },
-          "mapping": {
-            "model": "model",
-            "prompt": "prompt",
-            "resolution": "resolution",
-            "seconds": "seconds",
-            "aspect_ratio": "aspect_ratio",
-            "seed": "seed",
-            "generate_audio": "generate_audio",
-            "watermark": "watermark",
-            "return_last_frame": "return_last_frame",
-            "draft": "draft",
-            "output_format": "output_format",
-            "priority": "priority",
-            "start_image_url": "start_image_url",
-            "end_image_url": "end_image_url",
-            "images": "images",
-            "videos": "videos",
-            "audios": "audios"
-          },
-          "modes": {
-            "text_video": {
-              "required": []
-            },
-            "image_video": {
-              "required": []
-            },
-            "frames": {
-              "required": []
-            },
-            "video_ref": {
-              "required": []
-            },
-            "audio_ref": {
-              "required": []
-            },
-            "mixed_ref": {
-              "required": []
-            }
-          },
-          "capabilities": {
-            "firstFrame": true,
-            "lastFrame": true,
-            "multipleReferences": true
-          },
-          "pending": [
-            "Official protocol models are excluded from /open/v1/pricing; discovery also reads the live supplier video catalog without confirming account access or prices; interface confirmation remains required",
-            "Supplier documentation and public UI disagree on discount labels; no cost or selling price is imported",
-            "Supplier proxy requires nonempty text and explicit resolution; omitted duration and ratio retain documented supplier defaults without injecting channel defaults",
-            "Reference video/audio duration is estimated at five seconds per URL as documented; completion settles on positive safe-integer usage.total_tokens",
-            "Draft task continuation, callback and unlisted fields are not implemented; unknown parameters are not forwarded",
-            "The proxy documents positive duration and six fixed ratios, unlike Ark adaptive and automatic-duration workflows; edit and extend are not claimed as verified",
+            "All five supplier models require explicit resolution, positive documented duration and six fixed ratios; native Ark automatic duration, adaptive ratio, edit and extend controls are not claimed",
+            "Supplier prepayment is fixed at 500000 tokens; host pricing expressions and request-based reservation remain administrator-owned and are not changed by this contract",
             "Reference file dimensions, bytes and duration require supplier media inspection; no paid request has verified model permissions or outputs"
           ]
         },
@@ -7989,11 +5957,11 @@ export const meta = {
           "path": "/api/v3/contents/generations/tasks",
           "status": "documented-interface-not-account-verification",
           "source": {
-            "file": "evidence/official-20261102-official.html.txt",
+            "file": "evidence/official-20261226-contract.json",
             "url": "https://fenglang.cloud/docs/seedance-official.html",
-            "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-            "readAt": "2026-11-02",
-            "status": "public-documentation"
+            "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+            "readAt": "2026-12-26",
+            "status": "authenticated-documentation"
           },
           "parameters": {
             "model": {
@@ -8001,11 +5969,11 @@ export const meta = {
               "required": true,
               "description": "官方协议模型 ID",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -8027,11 +5995,11 @@ export const meta = {
               "required": true,
               "description": "视频提示词",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -8054,11 +6022,11 @@ export const meta = {
               "required": true,
               "description": "输出分辨率",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -8090,11 +6058,11 @@ export const meta = {
               "required": false,
               "description": "输出视频时长",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "integer",
@@ -8121,11 +6089,11 @@ export const meta = {
               "required": false,
               "description": "画面比例",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -8149,18 +6117,26 @@ export const meta = {
                   "3:4"
                 ],
                 "default": "16:9"
-              }
+              },
+              "enum": [
+                "16:9",
+                "9:16",
+                "1:1",
+                "21:9",
+                "4:3",
+                "3:4"
+              ]
             },
             "seed": {
               "type": "integer",
               "required": false,
               "description": "随机种子",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "integer",
@@ -8182,11 +6158,11 @@ export const meta = {
               "required": false,
               "description": "生成音频",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "boolean",
@@ -8208,11 +6184,11 @@ export const meta = {
               "required": false,
               "description": "添加水印",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "boolean",
@@ -8234,11 +6210,11 @@ export const meta = {
               "required": false,
               "description": "返回尾帧",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "boolean",
@@ -8260,11 +6236,11 @@ export const meta = {
               "required": false,
               "description": "生成样片",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "boolean",
@@ -8286,11 +6262,11 @@ export const meta = {
               "required": false,
               "description": "输出格式",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -8316,11 +6292,11 @@ export const meta = {
               "required": false,
               "description": "执行优先级",
               "source": {
-                "file": "evidence/ark-create-20261102.md.txt",
-                "url": "https://ark.volcengine.com/region:cn-beijing/docs/create-video-generation-task-api.md",
-                "sha256": "a779514c668fc18272275f07351034078e5aeec9da98cb1352b11a083751f324",
-                "readAt": "2026-11-02",
-                "status": "official-protocol-reference"
+                "file": "evidence/official-20261226-contract.json",
+                "url": "https://fenglang.cloud/docs/seedance-official.html",
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "integer",
@@ -8344,11 +6320,11 @@ export const meta = {
               "required": false,
               "description": "首帧图片 URL",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -8372,11 +6348,11 @@ export const meta = {
               "required": false,
               "description": "尾帧图片 URL",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -8399,10 +6375,10 @@ export const meta = {
               "required": false,
               "description": "参考图片 URL 数组",
               "source": {
-                "file": "evidence/official-20261102-models.js.txt",
+                "file": "evidence/official-20261226-models.js.txt",
                 "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "86ec685eae3f54cf8e5fe08603178df4e6cec0d796cd3fb22ef8b67e01fe8491",
-                "readAt": "2026-11-02",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
                 "status": "public-documentation"
               },
               "definition": {
@@ -8433,10 +6409,10 @@ export const meta = {
               "required": false,
               "description": "参考视频 URL 数组",
               "source": {
-                "file": "evidence/official-20261102-models.js.txt",
+                "file": "evidence/official-20261226-models.js.txt",
                 "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "86ec685eae3f54cf8e5fe08603178df4e6cec0d796cd3fb22ef8b67e01fe8491",
-                "readAt": "2026-11-02",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
                 "status": "public-documentation"
               },
               "definition": {
@@ -8465,10 +6441,10 @@ export const meta = {
               "required": false,
               "description": "参考音频 URL 数组",
               "source": {
-                "file": "evidence/official-20261102-models.js.txt",
+                "file": "evidence/official-20261226-models.js.txt",
                 "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "86ec685eae3f54cf8e5fe08603178df4e6cec0d796cd3fb22ef8b67e01fe8491",
-                "readAt": "2026-11-02",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
                 "status": "public-documentation"
               },
               "definition": {
@@ -8539,15 +6515,16 @@ export const meta = {
           },
           "pending": [
             "Official protocol models are excluded from /open/v1/pricing; discovery also reads the live supplier video catalog without confirming account access or prices; interface confirmation remains required",
-            "Supplier documentation and public UI disagree on discount labels; no cost or selling price is imported",
+            "Only five current official IDs are declared; the main documentation explicitly retires -s while the detailed page retains obsolete discount text; no prices are imported",
             "Supplier proxy requires nonempty text and explicit resolution; omitted duration and ratio retain documented supplier defaults without injecting channel defaults",
             "Reference video/audio duration is estimated at five seconds per URL as documented; completion settles on positive safe-integer usage.total_tokens",
             "Draft task continuation, callback and unlisted fields are not implemented; unknown parameters are not forwarded",
-            "The proxy documents positive duration and six fixed ratios, unlike Ark adaptive and automatic-duration workflows; edit and extend are not claimed as verified",
+            "All five supplier models require explicit resolution, positive documented duration and six fixed ratios; native Ark automatic duration, adaptive ratio, edit and extend controls are not claimed",
+            "Supplier prepayment is fixed at 500000 tokens; host pricing expressions and request-based reservation remain administrator-owned and are not changed by this contract",
             "Reference file dimensions, bytes and duration require supplier media inspection; no paid request has verified model permissions or outputs"
           ]
         },
-        "doubao-seedance-2-5-260628-s": {
+        "doubao-seedance-2-6-261215": {
           "id": "interface:50d8a4ba97672fd1",
           "title": "sd-官key · 官方协议",
           "kind": "video",
@@ -8555,11 +6532,11 @@ export const meta = {
           "path": "/api/v3/contents/generations/tasks",
           "status": "documented-interface-not-account-verification",
           "source": {
-            "file": "evidence/official-20261102-official.html.txt",
+            "file": "evidence/official-20261226-contract.json",
             "url": "https://fenglang.cloud/docs/seedance-official.html",
-            "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-            "readAt": "2026-11-02",
-            "status": "public-documentation"
+            "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+            "readAt": "2026-12-26",
+            "status": "authenticated-documentation"
           },
           "parameters": {
             "model": {
@@ -8567,11 +6544,11 @@ export const meta = {
               "required": true,
               "description": "官方协议模型 ID",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -8593,11 +6570,11 @@ export const meta = {
               "required": true,
               "description": "视频提示词",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -8620,11 +6597,11 @@ export const meta = {
               "required": true,
               "description": "输出分辨率",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -8641,12 +6618,14 @@ export const meta = {
                 },
                 "enum": [
                   "720p",
-                  "1080p"
+                  "1080p",
+                  "4k"
                 ]
               },
               "enum": [
                 "720p",
-                "1080p"
+                "1080p",
+                "4k"
               ]
             },
             "seconds": {
@@ -8654,11 +6633,11 @@ export const meta = {
               "required": false,
               "description": "输出视频时长",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "integer",
@@ -8685,11 +6664,11 @@ export const meta = {
               "required": false,
               "description": "画面比例",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -8713,18 +6692,26 @@ export const meta = {
                   "3:4"
                 ],
                 "default": "16:9"
-              }
+              },
+              "enum": [
+                "16:9",
+                "9:16",
+                "1:1",
+                "21:9",
+                "4:3",
+                "3:4"
+              ]
             },
             "seed": {
               "type": "integer",
               "required": false,
               "description": "随机种子",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "integer",
@@ -8746,11 +6733,11 @@ export const meta = {
               "required": false,
               "description": "生成音频",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "boolean",
@@ -8772,11 +6759,11 @@ export const meta = {
               "required": false,
               "description": "添加水印",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "boolean",
@@ -8798,11 +6785,11 @@ export const meta = {
               "required": false,
               "description": "返回尾帧",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "boolean",
@@ -8819,42 +6806,16 @@ export const meta = {
                 }
               }
             },
-            "draft": {
-              "type": "boolean",
-              "required": false,
-              "description": "生成样片",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "boolean",
-                "description": "生成样片",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "draft"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
             "output_format": {
               "type": "string",
               "required": false,
               "description": "输出格式",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -8880,11 +6841,11 @@ export const meta = {
               "required": false,
               "description": "执行优先级",
               "source": {
-                "file": "evidence/ark-create-20261102.md.txt",
-                "url": "https://ark.volcengine.com/region:cn-beijing/docs/create-video-generation-task-api.md",
-                "sha256": "a779514c668fc18272275f07351034078e5aeec9da98cb1352b11a083751f324",
-                "readAt": "2026-11-02",
-                "status": "official-protocol-reference"
+                "file": "evidence/official-20261226-contract.json",
+                "url": "https://fenglang.cloud/docs/seedance-official.html",
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "integer",
@@ -8908,11 +6869,11 @@ export const meta = {
               "required": false,
               "description": "首帧图片 URL",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -8936,11 +6897,11 @@ export const meta = {
               "required": false,
               "description": "尾帧图片 URL",
               "source": {
-                "file": "evidence/official-20261102-official.html.txt",
+                "file": "evidence/official-20261226-contract.json",
                 "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
+                "sha256": "3c0216acb6f01b527eaf0c77a6d13fbfa30191f9da27215b8a97328e966f7bee",
+                "readAt": "2026-12-26",
+                "status": "authenticated-documentation"
               },
               "definition": {
                 "type": "string",
@@ -8963,10 +6924,10 @@ export const meta = {
               "required": false,
               "description": "参考图片 URL 数组",
               "source": {
-                "file": "evidence/official-20261102-models.js.txt",
+                "file": "evidence/official-20261226-models.js.txt",
                 "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "86ec685eae3f54cf8e5fe08603178df4e6cec0d796cd3fb22ef8b67e01fe8491",
-                "readAt": "2026-11-02",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
                 "status": "public-documentation"
               },
               "definition": {
@@ -8997,10 +6958,10 @@ export const meta = {
               "required": false,
               "description": "参考视频 URL 数组",
               "source": {
-                "file": "evidence/official-20261102-models.js.txt",
+                "file": "evidence/official-20261226-models.js.txt",
                 "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "86ec685eae3f54cf8e5fe08603178df4e6cec0d796cd3fb22ef8b67e01fe8491",
-                "readAt": "2026-11-02",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
                 "status": "public-documentation"
               },
               "definition": {
@@ -9029,10 +6990,10 @@ export const meta = {
               "required": false,
               "description": "参考音频 URL 数组",
               "source": {
-                "file": "evidence/official-20261102-models.js.txt",
+                "file": "evidence/official-20261226-models.js.txt",
                 "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "86ec685eae3f54cf8e5fe08603178df4e6cec0d796cd3fb22ef8b67e01fe8491",
-                "readAt": "2026-11-02",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
                 "status": "public-documentation"
               },
               "definition": {
@@ -9103,577 +7064,12 @@ export const meta = {
           },
           "pending": [
             "Official protocol models are excluded from /open/v1/pricing; discovery also reads the live supplier video catalog without confirming account access or prices; interface confirmation remains required",
-            "Supplier documentation and public UI disagree on discount labels; no cost or selling price is imported",
+            "Only five current official IDs are declared; the main documentation explicitly retires -s while the detailed page retains obsolete discount text; no prices are imported",
             "Supplier proxy requires nonempty text and explicit resolution; omitted duration and ratio retain documented supplier defaults without injecting channel defaults",
             "Reference video/audio duration is estimated at five seconds per URL as documented; completion settles on positive safe-integer usage.total_tokens",
             "Draft task continuation, callback and unlisted fields are not implemented; unknown parameters are not forwarded",
-            "The proxy documents positive duration and six fixed ratios, unlike Ark adaptive and automatic-duration workflows; edit and extend are not claimed as verified",
-            "Reference file dimensions, bytes and duration require supplier media inspection; no paid request has verified model permissions or outputs"
-          ]
-        },
-        "doubao-seedance-2-5-260628-corp": {
-          "id": "interface:50d8a4ba97672fd1",
-          "title": "sd-官key · 官方协议",
-          "kind": "video",
-          "method": "POST",
-          "path": "/api/v3/contents/generations/tasks",
-          "status": "documented-interface-not-account-verification",
-          "source": {
-            "file": "evidence/official-20261111-models.js.txt",
-            "url": "https://fenglang.cloud/js/models.js",
-            "sha256": "2ec5282aff96d12038db30a9f0f154e797fd1c9eb2ba547bfc8197c13c88fac9",
-            "readAt": "2026-11-11",
-            "status": "public-documentation"
-          },
-          "parameters": {
-            "model": {
-              "type": "string",
-              "required": true,
-              "description": "官方协议模型 ID",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "官方协议模型 ID",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "model"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "prompt": {
-              "type": "string",
-              "required": true,
-              "description": "视频提示词",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "视频提示词",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].text"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "minLength": 1
-              }
-            },
-            "resolution": {
-              "type": "string",
-              "required": true,
-              "description": "输出分辨率",
-              "source": {
-                "file": "evidence/official-20261111-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "2ec5282aff96d12038db30a9f0f154e797fd1c9eb2ba547bfc8197c13c88fac9",
-                "readAt": "2026-11-11",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "输出分辨率",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "resolution"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "enum": [
-                  "480p",
-                  "720p",
-                  "1080p"
-                ]
-              },
-              "enum": [
-                "480p",
-                "720p",
-                "1080p"
-              ]
-            },
-            "seconds": {
-              "type": "integer",
-              "required": false,
-              "description": "输出视频时长",
-              "source": {
-                "file": "evidence/official-20261111-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "2ec5282aff96d12038db30a9f0f154e797fd1c9eb2ba547bfc8197c13c88fac9",
-                "readAt": "2026-11-11",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "integer",
-                "description": "输出视频时长",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "duration"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "minimum": 4,
-                "maximum": 30,
-                "default": 4
-              },
-              "minimum": 4,
-              "maximum": 30
-            },
-            "aspect_ratio": {
-              "type": "string",
-              "required": false,
-              "description": "画面比例",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "画面比例",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "ratio"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "enum": [
-                  "16:9",
-                  "9:16",
-                  "1:1",
-                  "21:9",
-                  "4:3",
-                  "3:4"
-                ],
-                "default": "16:9"
-              }
-            },
-            "seed": {
-              "type": "integer",
-              "required": false,
-              "description": "随机种子",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "integer",
-                "description": "随机种子",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "seed"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "generate_audio": {
-              "type": "boolean",
-              "required": false,
-              "description": "生成音频",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "boolean",
-                "description": "生成音频",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "generate_audio"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "watermark": {
-              "type": "boolean",
-              "required": false,
-              "description": "添加水印",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "boolean",
-                "description": "添加水印",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "watermark"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "return_last_frame": {
-              "type": "boolean",
-              "required": false,
-              "description": "返回尾帧",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "boolean",
-                "description": "返回尾帧",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "return_last_frame"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "draft": {
-              "type": "boolean",
-              "required": false,
-              "description": "生成样片",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "boolean",
-                "description": "生成样片",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "draft"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                }
-              }
-            },
-            "output_format": {
-              "type": "string",
-              "required": false,
-              "description": "输出格式",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "输出格式",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "output_format"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "enum": [
-                  "mp4",
-                  "mov"
-                ]
-              }
-            },
-            "priority": {
-              "type": "integer",
-              "required": false,
-              "description": "执行优先级",
-              "source": {
-                "file": "evidence/ark-create-20261102.md.txt",
-                "url": "https://ark.volcengine.com/region:cn-beijing/docs/create-video-generation-task-api.md",
-                "sha256": "a779514c668fc18272275f07351034078e5aeec9da98cb1352b11a083751f324",
-                "readAt": "2026-11-02",
-                "status": "official-protocol-reference"
-              },
-              "definition": {
-                "type": "integer",
-                "description": "执行优先级",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "priority"
-                  ],
-                  "capabilities": [
-                    "base"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "minimum": 0,
-                "maximum": 9
-              }
-            },
-            "start_image_url": {
-              "type": "string",
-              "required": false,
-              "description": "首帧图片 URL",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "首帧图片 URL",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].image_url.url"
-                  ],
-                  "capabilities": [
-                    "image_video",
-                    "frames"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "format": "uri"
-              }
-            },
-            "end_image_url": {
-              "type": "string",
-              "required": false,
-              "description": "尾帧图片 URL",
-              "source": {
-                "file": "evidence/official-20261102-official.html.txt",
-                "url": "https://fenglang.cloud/docs/seedance-official.html",
-                "sha256": "bcd0db90e3e4396e8e9c5a362a1e857ef978ba2dce5426fa603543b280e8afda",
-                "readAt": "2026-11-02",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "string",
-                "description": "尾帧图片 URL",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].image_url.url"
-                  ],
-                  "capabilities": [
-                    "frames"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "format": "uri"
-              }
-            },
-            "images": {
-              "type": "array",
-              "required": false,
-              "description": "参考图片 URL 数组",
-              "source": {
-                "file": "evidence/official-20261111-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "2ec5282aff96d12038db30a9f0f154e797fd1c9eb2ba547bfc8197c13c88fac9",
-                "readAt": "2026-11-11",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "array",
-                "description": "参考图片 URL 数组",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].image_url.url"
-                  ],
-                  "capabilities": [
-                    "image_video",
-                    "mixed_ref",
-                    "video_ref",
-                    "audio_ref"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "items": {
-                  "type": "string",
-                  "format": "uri"
-                },
-                "maxItems": 30
-              }
-            },
-            "videos": {
-              "type": "array",
-              "required": false,
-              "description": "参考视频 URL 数组",
-              "source": {
-                "file": "evidence/official-20261111-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "2ec5282aff96d12038db30a9f0f154e797fd1c9eb2ba547bfc8197c13c88fac9",
-                "readAt": "2026-11-11",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "array",
-                "description": "参考视频 URL 数组",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].video_url.url"
-                  ],
-                  "capabilities": [
-                    "video_ref",
-                    "mixed_ref"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "items": {
-                  "type": "string",
-                  "format": "uri"
-                },
-                "maxItems": 10
-              }
-            },
-            "audios": {
-              "type": "array",
-              "required": false,
-              "description": "参考音频 URL 数组",
-              "source": {
-                "file": "evidence/official-20261111-models.js.txt",
-                "url": "https://fenglang.cloud/js/models.js",
-                "sha256": "2ec5282aff96d12038db30a9f0f154e797fd1c9eb2ba547bfc8197c13c88fac9",
-                "readAt": "2026-11-11",
-                "status": "public-documentation"
-              },
-              "definition": {
-                "type": "array",
-                "description": "参考音频 URL 数组",
-                "x-channel-parameter": {
-                  "vendorFields": [
-                    "content[].audio_url.url"
-                  ],
-                  "capabilities": [
-                    "audio_ref",
-                    "mixed_ref"
-                  ],
-                  "requiredIn": [],
-                  "status": "documented"
-                },
-                "items": {
-                  "type": "string",
-                  "format": "uri"
-                },
-                "maxItems": 10
-              }
-            }
-          },
-          "mapping": {
-            "model": "model",
-            "prompt": "prompt",
-            "resolution": "resolution",
-            "seconds": "seconds",
-            "aspect_ratio": "aspect_ratio",
-            "seed": "seed",
-            "generate_audio": "generate_audio",
-            "watermark": "watermark",
-            "return_last_frame": "return_last_frame",
-            "draft": "draft",
-            "output_format": "output_format",
-            "priority": "priority",
-            "start_image_url": "start_image_url",
-            "end_image_url": "end_image_url",
-            "images": "images",
-            "videos": "videos",
-            "audios": "audios"
-          },
-          "modes": {
-            "text_video": {
-              "required": []
-            },
-            "image_video": {
-              "required": []
-            },
-            "frames": {
-              "required": []
-            },
-            "video_ref": {
-              "required": []
-            },
-            "audio_ref": {
-              "required": []
-            },
-            "mixed_ref": {
-              "required": []
-            }
-          },
-          "capabilities": {
-            "firstFrame": true,
-            "lastFrame": true,
-            "multipleReferences": true
-          },
-          "pending": [
-            "Official protocol models are excluded from /open/v1/pricing; discovery also reads the live supplier video catalog without confirming account access or prices; interface confirmation remains required",
-            "Supplier documentation and public UI disagree on discount labels; no cost or selling price is imported",
-            "Supplier proxy requires nonempty text and explicit resolution; omitted duration and ratio retain documented supplier defaults without injecting channel defaults",
-            "Reference video/audio duration is estimated at five seconds per URL as documented; completion settles on positive safe-integer usage.total_tokens",
-            "Draft task continuation, callback and unlisted fields are not implemented; unknown parameters are not forwarded",
-            "The proxy documents positive duration and six fixed ratios, unlike Ark adaptive and automatic-duration workflows; edit and extend are not claimed as verified",
+            "All five supplier models require explicit resolution, positive documented duration and six fixed ratios; native Ark automatic duration, adaptive ratio, edit and extend controls are not claimed",
+            "Supplier prepayment is fixed at 500000 tokens; host pricing expressions and request-based reservation remain administrator-owned and are not changed by this contract",
             "Reference file dimensions, bytes and duration require supplier media inspection; no paid request has verified model permissions or outputs"
           ]
         }
@@ -9724,11 +7120,12 @@ export const meta = {
       },
       "pending": [
         "Official protocol models are excluded from /open/v1/pricing; discovery also reads the live supplier video catalog without confirming account access or prices; interface confirmation remains required",
-        "Supplier documentation and public UI disagree on discount labels; no cost or selling price is imported",
+        "Only five current official IDs are declared; the main documentation explicitly retires -s while the detailed page retains obsolete discount text; no prices are imported",
         "Supplier proxy requires nonempty text and explicit resolution; omitted duration and ratio retain documented supplier defaults without injecting channel defaults",
         "Reference video/audio duration is estimated at five seconds per URL as documented; completion settles on positive safe-integer usage.total_tokens",
         "Draft task continuation, callback and unlisted fields are not implemented; unknown parameters are not forwarded",
-        "The proxy documents positive duration and six fixed ratios, unlike Ark adaptive and automatic-duration workflows; edit and extend are not claimed as verified",
+        "All five supplier models require explicit resolution, positive documented duration and six fixed ratios; native Ark automatic duration, adaptive ratio, edit and extend controls are not claimed",
+        "Supplier prepayment is fixed at 500000 tokens; host pricing expressions and request-based reservation remain administrator-owned and are not changed by this contract",
         "Reference file dimensions, bytes and duration require supplier media inspection; no paid request has verified model permissions or outputs"
       ]
     }
@@ -9752,15 +7149,15 @@ export const meta = {
     },
     "resolution": {
       "enum": [
-        "480p",
         "720p",
         "1080p",
+        "4k",
+        "480p",
         "768p",
         "2k",
         "720P",
         "1080P",
-        "4K",
-        "4k"
+        "4K"
       ],
       "description": {
         "en": "Requested video resolution",
@@ -9772,98 +7169,6 @@ export const meta = {
     {
       "models": [
         "doubao-seedance-2-0-260128"
-      ],
-      "schema": {
-        "tokens": {
-          "type": "number",
-          "unit": "token",
-          "description": {
-            "en": "Video generation token unit price",
-            "zh": "视频生成 Token 单价"
-          }
-        },
-        "resolution": {
-          "enum": [
-            "480p",
-            "720p",
-            "1080p",
-            "4k"
-          ],
-          "description": {
-            "en": "Output video resolution",
-            "zh": "输出视频分辨率"
-          }
-        },
-        "video_input": {
-          "enum": [
-            "none",
-            "video"
-          ],
-          "description": {
-            "en": "Reference video input",
-            "zh": "参考视频输入"
-          }
-        }
-      },
-      "examples": [
-        {
-          "label": "720p · 4s",
-          "facts": {
-            "tokens": 86400,
-            "resolution": "720p",
-            "video_input": "none"
-          }
-        }
-      ]
-    },
-    {
-      "models": [
-        "doubao-seedance-2-0-260128-s"
-      ],
-      "schema": {
-        "tokens": {
-          "type": "number",
-          "unit": "token",
-          "description": {
-            "en": "Video generation token unit price",
-            "zh": "视频生成 Token 单价"
-          }
-        },
-        "resolution": {
-          "enum": [
-            "720p",
-            "1080p"
-          ],
-          "description": {
-            "en": "Output video resolution",
-            "zh": "输出视频分辨率"
-          }
-        },
-        "video_input": {
-          "enum": [
-            "none",
-            "video"
-          ],
-          "description": {
-            "en": "Reference video input",
-            "zh": "参考视频输入"
-          }
-        }
-      },
-      "examples": [
-        {
-          "label": "720p · 4s",
-          "facts": {
-            "tokens": 86400,
-            "resolution": "720p",
-            "video_input": "none"
-          }
-        }
-      ]
-    },
-    {
-      "models": [
-        "doubao-seedance-2-0-260128-corp"
       ],
       "schema": {
         "tokens": {
@@ -9955,185 +7260,7 @@ export const meta = {
     },
     {
       "models": [
-        "doubao-seedance-2-0-fast-260128-s"
-      ],
-      "schema": {
-        "tokens": {
-          "type": "number",
-          "unit": "token",
-          "description": {
-            "en": "Video generation token unit price",
-            "zh": "视频生成 Token 单价"
-          }
-        },
-        "resolution": {
-          "enum": [
-            "720p"
-          ],
-          "description": {
-            "en": "Output video resolution",
-            "zh": "输出视频分辨率"
-          }
-        },
-        "video_input": {
-          "enum": [
-            "none",
-            "video"
-          ],
-          "description": {
-            "en": "Reference video input",
-            "zh": "参考视频输入"
-          }
-        }
-      },
-      "examples": [
-        {
-          "label": "720p · 4s",
-          "facts": {
-            "tokens": 86400,
-            "resolution": "720p",
-            "video_input": "none"
-          }
-        }
-      ]
-    },
-    {
-      "models": [
-        "doubao-seedance-2-0-fast-260128-corp"
-      ],
-      "schema": {
-        "tokens": {
-          "type": "number",
-          "unit": "token",
-          "description": {
-            "en": "Video generation token unit price",
-            "zh": "视频生成 Token 单价"
-          }
-        },
-        "resolution": {
-          "enum": [
-            "480p",
-            "720p"
-          ],
-          "description": {
-            "en": "Output video resolution",
-            "zh": "输出视频分辨率"
-          }
-        },
-        "video_input": {
-          "enum": [
-            "none",
-            "video"
-          ],
-          "description": {
-            "en": "Reference video input",
-            "zh": "参考视频输入"
-          }
-        }
-      },
-      "examples": [
-        {
-          "label": "720p · 4s",
-          "facts": {
-            "tokens": 86400,
-            "resolution": "720p",
-            "video_input": "none"
-          }
-        }
-      ]
-    },
-    {
-      "models": [
         "doubao-seedance-2-0-mini-260615"
-      ],
-      "schema": {
-        "tokens": {
-          "type": "number",
-          "unit": "token",
-          "description": {
-            "en": "Video generation token unit price",
-            "zh": "视频生成 Token 单价"
-          }
-        },
-        "resolution": {
-          "enum": [
-            "480p",
-            "720p"
-          ],
-          "description": {
-            "en": "Output video resolution",
-            "zh": "输出视频分辨率"
-          }
-        },
-        "video_input": {
-          "enum": [
-            "none",
-            "video"
-          ],
-          "description": {
-            "en": "Reference video input",
-            "zh": "参考视频输入"
-          }
-        }
-      },
-      "examples": [
-        {
-          "label": "720p · 4s",
-          "facts": {
-            "tokens": 86400,
-            "resolution": "720p",
-            "video_input": "none"
-          }
-        }
-      ]
-    },
-    {
-      "models": [
-        "doubao-seedance-2-0-mini-260615-s"
-      ],
-      "schema": {
-        "tokens": {
-          "type": "number",
-          "unit": "token",
-          "description": {
-            "en": "Video generation token unit price",
-            "zh": "视频生成 Token 单价"
-          }
-        },
-        "resolution": {
-          "enum": [
-            "720p"
-          ],
-          "description": {
-            "en": "Output video resolution",
-            "zh": "输出视频分辨率"
-          }
-        },
-        "video_input": {
-          "enum": [
-            "none",
-            "video"
-          ],
-          "description": {
-            "en": "Reference video input",
-            "zh": "参考视频输入"
-          }
-        }
-      },
-      "examples": [
-        {
-          "label": "720p · 4s",
-          "facts": {
-            "tokens": 86400,
-            "resolution": "720p",
-            "video_input": "none"
-          }
-        }
-      ]
-    },
-    {
-      "models": [
-        "doubao-seedance-2-0-mini-260615-corp"
       ],
       "schema": {
         "tokens": {
@@ -10224,7 +7351,7 @@ export const meta = {
     },
     {
       "models": [
-        "doubao-seedance-2-5-260628-s"
+        "doubao-seedance-2-6-261215"
       ],
       "schema": {
         "tokens": {
@@ -10238,53 +7365,8 @@ export const meta = {
         "resolution": {
           "enum": [
             "720p",
-            "1080p"
-          ],
-          "description": {
-            "en": "Output video resolution",
-            "zh": "输出视频分辨率"
-          }
-        },
-        "video_input": {
-          "enum": [
-            "none",
-            "video"
-          ],
-          "description": {
-            "en": "Reference video input",
-            "zh": "参考视频输入"
-          }
-        }
-      },
-      "examples": [
-        {
-          "label": "720p · 4s",
-          "facts": {
-            "tokens": 86400,
-            "resolution": "720p",
-            "video_input": "none"
-          }
-        }
-      ]
-    },
-    {
-      "models": [
-        "doubao-seedance-2-5-260628-corp"
-      ],
-      "schema": {
-        "tokens": {
-          "type": "number",
-          "unit": "token",
-          "description": {
-            "en": "Video generation token unit price",
-            "zh": "视频生成 Token 单价"
-          }
-        },
-        "resolution": {
-          "enum": [
-            "480p",
-            "720p",
-            "1080p"
+            "1080p",
+            "4k"
           ],
           "description": {
             "en": "Output video resolution",
@@ -10468,7 +7550,7 @@ export function extractUsage(ctx) {
   // Preserve omission instead of inventing a supplier default or a free tier.
   // Unknown account models retain their existing seconds-only usage contract
   // for unreviewed labels; do not invent a tier or reject a seconds-only price.
-  const resolutions=resolutionAliasModels.has(model)?meta.usageSchema.resolution.enum:Object.values(meta.parameterInterfaces[interfaceID].modelRules).flatMap(rule=>rule.parameters.resolution.enum);
+  const resolutions=resolutionAliasModels.has(model)?meta.usageSchema.resolution.enum:Object.entries(meta.parameterInterfaces[interfaceID].modelRules).filter(([name])=>!resolutionAliasModels.has(name)).flatMap(([,rule])=>rule.parameters.resolution.enum);
   const resolution=resolutions.includes(input.resolution)?input.resolution:undefined;
   return {request_count:1,seconds:input.seconds,...(resolution===undefined?{}:{resolution})};
 }
@@ -10557,6 +7639,7 @@ function officialInput(ctx) {
       if (!own(request.input, alias)) continue;
       let value = request.input[alias];
       if (field === 'seconds' && typeof value === 'string' && /^\d+$/.test(value)) value = Number(value);
+      if (field === 'resolution' && typeof value === 'string') value = value.toLowerCase();
       if (parameter.type === 'integer' && !Number.isSafeInteger(value)) throw new Error(field + ' 必须为安全整数');
       if (parameter.type === 'boolean' && typeof value !== 'boolean') throw new Error(field + ' 必须为布尔值');
       if (parameter.type === 'string' && typeof value !== 'string') throw new Error(field + ' 必须为字符串');
@@ -10564,6 +7647,8 @@ function officialInput(ctx) {
       if (['start_image_url','end_image_url'].includes(field) && !httpsURL(value)) throw new Error(field + ' 必须为 HTTPS URL');
       if (parameter.type === 'array' && (!Array.isArray(value) || value.some(url => !httpsURL(url)))) throw new Error(field + ' 必须为 HTTPS URL 数组');
       const definition = parameter.definition;
+      if (definition.maxLength !== undefined && value.length > definition.maxLength) throw new Error(field + ' 超出长度限制');
+      if (definition.pattern && !new RegExp(definition.pattern).test(value)) throw new Error(field + ' 格式无效');
       if (parameter.type === 'array' && value.length > definition.maxItems) throw new Error(field + ' 超出参考素材数量限制');
       if (!unrestricted.has(field)) {
         if (definition.enum && !definition.enum.includes(value)) throw new Error(field + ' 不在该模型文档范围内');
@@ -10599,7 +7684,8 @@ function officialSubmit(ctx) {
   for (const [field, type, role] of [['images','image_url','reference_image'],['videos','video_url','reference_video'],['audios','audio_url','reference_audio']]) {
     for (const url of input[field] || []) content.push({type, [type]: {url}, role});
   }
-  const body = {model, content, resolution: input.resolution};
+  const body = {model, content};
+  if (own(input,'resolution')) body.resolution = input.resolution;
   for (const [field, vendor] of Object.entries({seconds: 'duration', aspect_ratio: 'ratio', seed: 'seed', generate_audio: 'generate_audio', watermark: 'watermark', return_last_frame: 'return_last_frame', draft: 'draft', output_format: 'output_format', priority: 'priority'})) {
     if (own(input, field)) body[vendor] = input[field];
   }

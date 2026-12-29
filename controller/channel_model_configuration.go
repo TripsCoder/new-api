@@ -66,7 +66,7 @@ func GetChannelModelConfiguration(c *gin.Context) {
 			common.ApiError(c, err)
 			return
 		}
-		if plugin == nil || !modelconfig.ReviewedPluginVersion(plugin.Meta.Version) || len(plugin.Meta.ParameterInterfaces) == 0 {
+		if plugin == nil || !modelconfig.ReviewedProviderPluginVersion(key, plugin.Meta.Version) || len(plugin.Meta.ParameterInterfaces) == 0 {
 			common.ApiErrorMsg(c, "Activate the reviewed version 2 plugin before a real call")
 			return
 		}

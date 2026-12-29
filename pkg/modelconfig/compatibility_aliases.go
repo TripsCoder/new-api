@@ -20,3 +20,9 @@ func CanonicalReviewedModelName(provider, model string) string {
 func ReviewedPluginVersion(version string) bool {
 	return version == "2.0.0" || version == "2.0.1" || version == "2.0.2" || version == "2.1.0" || version == "2.1.1" || version == "2.1.2" || version == "2.1.3" || version == "2.1.4" || version == "2.1.5" || version == "2.1.6" || version == "2.1.7"
 }
+
+// Newer reviews may apply to one provider without authorizing other plugins
+// that happen to use the same version number.
+func ReviewedProviderPluginVersion(provider, version string) bool {
+	return ReviewedPluginVersion(version) || provider == "fenglang_video" && (version == "2.1.8" || version == "2.1.9")
+}

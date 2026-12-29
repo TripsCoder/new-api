@@ -2,12 +2,109 @@ package modelconfig
 
 import (
 	"fmt"
+	"maps"
 	"reflect"
 	"slices"
 	"strings"
 
 	"github.com/QuantumNous/new-api/common"
 )
+
+const fenglangOfficialPath = "/api/v3/contents/generations/tasks"
+
+// NormalizeFenglangResolutions accepts equivalent spelling only within the
+// selected model's documented interface. Per-binding overrides leave shared
+// definitions and the caller's draft untouched.
+func NormalizeFenglangResolutions(document Document) Document {
+	if document.Provider != "fenglang_video" {
+		return document
+	}
+	document.Bindings = maps.Clone(document.Bindings)
+	for model, bindings := range document.Bindings {
+		bindings = maps.Clone(bindings)
+		document.Bindings[model] = bindings
+		for key, binding := range bindings {
+			mode := document.Groups[binding.GroupID].Modes[key]
+			protocol := binding.Protocol
+			if protocol == nil {
+				protocol = mode.Protocol
+			}
+			allowed := fenglangResolutionOptions(document.Provider, model, protocol)
+			if len(allowed) == 0 {
+				continue
+			}
+			parameter, exists := mergeParameters(mode.Parameters, binding.Parameters)["resolution"]
+			if exists {
+				original := parameter
+				parameter.Enum = slices.Clone(parameter.Enum)
+				for i, value := range parameter.Enum {
+					parameter.Enum[i] = canonicalFenglangResolution(value, allowed)
+				}
+				parameter.Definition = maps.Clone(parameter.Definition)
+				if values, ok := parameter.Definition["enum"].([]any); ok {
+					values = slices.Clone(values)
+					for i, value := range values {
+						values[i] = canonicalFenglangResolution(value, allowed)
+					}
+					parameter.Definition["enum"] = values
+				}
+				if value, ok := parameter.Definition["default"]; ok {
+					parameter.Definition["default"] = canonicalFenglangResolution(value, allowed)
+				}
+				var value any
+				if len(parameter.Default) > 0 && common.Unmarshal(parameter.Default, &value) == nil && !reflect.DeepEqual(value, canonicalFenglangResolution(value, allowed)) {
+					if encoded, err := common.Marshal(canonicalFenglangResolution(value, allowed)); err == nil {
+						parameter.Default = encoded
+					}
+				}
+				if !reflect.DeepEqual(original, parameter) {
+					binding.Parameters = maps.Clone(binding.Parameters)
+					if binding.Parameters == nil {
+						binding.Parameters = map[string]Parameter{}
+					}
+					binding.Parameters["resolution"] = parameter
+				}
+			}
+			input, ok := merge(mode.Input, binding.Input)["resolution"]
+			if ok && !reflect.DeepEqual(input, canonicalFenglangResolution(input, allowed)) {
+				binding.Input = maps.Clone(binding.Input)
+				if binding.Input == nil {
+					binding.Input = map[string]any{}
+				}
+				binding.Input["resolution"] = canonicalFenglangResolution(input, allowed)
+			}
+			bindings[key] = binding
+		}
+	}
+	return document
+}
+
+func fenglangResolutionOptions(provider, model string, protocol *ProtocolBinding) []any {
+	if provider != "fenglang_video" || protocol == nil {
+		return nil
+	}
+	contract, err := InterfaceContract(provider, protocol.TemplateModel, model)
+	if err != nil || contract["path"] != fenglangOfficialPath && contract["path"] != "/open/v1/videos" {
+		return nil
+	}
+	parameters, _ := contract["parameters"].(map[string]any)
+	resolution, _ := parameters["resolution"].(map[string]any)
+	allowed, _ := resolution["enum"].([]any)
+	return allowed
+}
+
+func canonicalFenglangResolution(value any, allowed []any) any {
+	text, ok := value.(string)
+	if !ok {
+		return value
+	}
+	for _, option := range allowed {
+		if candidate, ok := option.(string); ok && strings.EqualFold(text, candidate) {
+			return candidate
+		}
+	}
+	return value
+}
 
 // Only the new interface flow canonicalizes its documented aliases before the
 // existing send/reject/ignore policy, so an alias cannot bypass that policy.
@@ -166,6 +263,11 @@ func validateInterfaceParameters(document Document) error {
 			contract, err := document.interfaceContract(protocol.TemplateModel, model)
 			if err != nil {
 				return err
+			}
+			if document.Provider == "fenglang_video" && contract["path"] == fenglangOfficialPath {
+				if _, generic := contract["modelRules"]; generic {
+					return fmt.Errorf("%s/%s: Fenglang official protocol has no documented model ID; select a documented official model", model, key)
+				}
 			}
 			contract, err = SupplementInterface(contract, protocol)
 			if err != nil {

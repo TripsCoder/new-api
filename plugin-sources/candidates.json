@@ -26,9 +26,9 @@
     },
     {
       "key": "fenglang_video",
-      "version": "2.1.6",
+      "version": "2.1.9",
       "file": "fenglang-video/dist/fenglang_video.plugin.js",
-      "sha256": "28238d96b0e98360fc59112f67eeda34b0b6bf421366c9f195963a561870117e"
+      "sha256": "2e16635b93ef0f5a6d9ad322cf68ede6cc825407ef489b74a5e01f568522452b"
     },
     {
       "key": "jianwei_video",

@@ -1228,7 +1228,7 @@ func TestReviewedVideoUIModelConfigurationSave(t *testing.T) {
 	testReviewedVideoUIModelConfigurationSave(t, false)
 }
 
-func TestReviewedFenglangCorpUIModelConfigurationSave(t *testing.T) {
+func TestReviewedFenglangUnlistedCorpUIModelConfigurationSave(t *testing.T) {
 	testReviewedVideoUIModelConfigurationSave(t, true)
 }
 
@@ -1524,6 +1524,19 @@ func testReviewedVideoUIModelConfigurationSave(t *testing.T, corporate bool) {
 			ctx.Request = httptest.NewRequest("PUT", "/api/channel/configuration", bytes.NewReader(serialized))
 			ctx.Request.Header.Set("Content-Type", "application/json")
 			SaveChannelModelConfiguration(ctx)
+			if corporate && provider == "fenglang_video" {
+				// The old serialized draft remains available, but a new save must
+				// not activate an ID absent from the current supplier model list.
+				require.Contains(t, recorder.Body.String(), `"success":false`)
+				require.Contains(t, recorder.Body.String(), "no documented model ID")
+				var savedCount int64
+				require.NoError(t, db.Model(&model.ChannelModelConfiguration{}).Where("channel_id = ?", channel.Id).Count(&savedCount).Error)
+				assert.Zero(t, savedCount)
+				require.NoError(t, db.First(&channel, channel.Id).Error)
+				assert.Empty(t, channel.Models)
+				assert.Equal(t, "fixture-only-private-key", channel.Key)
+				return
+			}
 			require.Contains(t, recorder.Body.String(), `"success":true`)
 			readback, err := model.GetChannelModelConfiguration(context.Background(), channel.Id, 0)
 			require.NoError(t, err)

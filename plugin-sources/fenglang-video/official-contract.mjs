@@ -1,5 +1,5 @@
 // Additive supplier contract. The existing /open/v1 interface stays immutable.
-export function officialContract(source, digest, corporateSource) {
+export function officialContract(source, digest, catalogSource) {
   const id = 'interface:' + digest('fenglang_video:POST:/api/v3/contents/generations/tasks').slice(0, 16);
   const parameter = (type, vendorFields, capabilities, description, definition = {}) => ({
     type, required: false, description, source,
@@ -29,6 +29,7 @@ export function officialContract(source, digest, corporateSource) {
     ['doubao-seedance-2-0-fast-260128', 15, ['480p','720p'], [9,3,3]],
     ['doubao-seedance-2-0-mini-260615', 15, ['480p','720p'], [9,3,3]],
     ['doubao-seedance-2-5-260628', 30, ['480p','720p','1080p'], [30,10,10], true],
+    ['doubao-seedance-2-6-261215', 30, ['720p','1080p','4k'], [30,10,10], true],
   ];
   const contract = {
     id, title: 'sd-官key · 官方协议', kind: 'video', method: 'POST', path: '/api/v3/contents/generations/tasks',
@@ -38,37 +39,30 @@ export function officialContract(source, digest, corporateSource) {
     capabilities: {firstFrame: true, lastFrame: true, multipleReferences: true},
     pending: [
       'Official protocol models are excluded from /open/v1/pricing; discovery also reads the live supplier video catalog without confirming account access or prices; interface confirmation remains required',
-      'Supplier documentation and public UI disagree on discount labels; no cost or selling price is imported',
+      'Only five current official IDs are declared; the main documentation explicitly retires -s while the detailed page retains obsolete discount text; no prices are imported',
       'Supplier proxy requires nonempty text and explicit resolution; omitted duration and ratio retain documented supplier defaults without injecting channel defaults',
       'Reference video/audio duration is estimated at five seconds per URL as documented; completion settles on positive safe-integer usage.total_tokens',
       'Draft task continuation, callback and unlisted fields are not implemented; unknown parameters are not forwarded',
-      'The proxy documents positive duration and six fixed ratios, unlike Ark adaptive and automatic-duration workflows; edit and extend are not claimed as verified',
+      'All five supplier models require explicit resolution, positive documented duration and six fixed ratios; native Ark automatic duration, adaptive ratio, edit and extend controls are not claimed',
+      'Supplier prepayment is fixed at 500000 tokens; host pricing expressions and request-based reservation remain administrator-owned and are not changed by this contract',
       'Reference file dimensions, bytes and duration require supplier media inspection; no paid request has verified model permissions or outputs',
     ],
   };
   for (const [model, maximum, resolutions, counts, advanced] of models) {
-    for (const suffix of ['', '-s']) {
-      const values = structuredClone(parameters);
-      if (!advanced) { delete values.draft; delete values.output_format; }
-      Object.assign(values.seconds, {minimum: 4, maximum});
-      Object.assign(values.seconds.definition, {minimum: 4, maximum});
-      const tiers = suffix ? resolutions.filter(tier => ['720p','1080p'].includes(tier)) : resolutions;
-      values.resolution.enum = tiers;
-      values.resolution.definition.enum = tiers;
-      for (const [index, key] of ['images','videos','audios'].entries()) values[key].definition.maxItems = counts[index];
-      contract.modelRules[model + suffix] = {...contract, parameters: values, modelRules: undefined};
+    const values = structuredClone(parameters);
+    if (!advanced) { delete values.draft; delete values.output_format; }
+    // Ark documents draft only for 2.5; Fenglang does not establish a 2.6 draft workflow.
+    if (model === 'doubao-seedance-2-6-261215') delete values.draft;
+    Object.assign(values.seconds, {minimum: 4, maximum});
+    Object.assign(values.seconds.definition, {minimum: 4, maximum});
+    values.resolution.enum = resolutions;
+    values.resolution.definition.enum = resolutions;
+    values.aspect_ratio.enum = values.aspect_ratio.definition.enum;
+    for (const [index, key] of ['images','videos','audios'].entries()) {
+      values[key].definition.maxItems = counts[index];
+      values[key].source = catalogSource;
     }
-    // The 2026-11-11 supplier catalog explicitly lists these four exact IDs
-    // and states that their resolution, duration and media limits are equal
-    // to the corresponding base model. Do not infer any other suffix.
-    if (corporateSource) {
-      const rule = structuredClone(contract.modelRules[model]);
-      rule.source = corporateSource;
-      for (const field of ['resolution', 'seconds', 'images', 'videos', 'audios']) {
-        rule.parameters[field].source = corporateSource;
-      }
-      contract.modelRules[model + '-corp'] = rule;
-    }
+    contract.modelRules[model] = {...contract, parameters: values, modelRules: undefined};
   }
   return contract;
 }

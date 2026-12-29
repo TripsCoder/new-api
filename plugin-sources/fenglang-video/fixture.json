@@ -2135,12 +2135,12 @@
       }
     },
     {
-      "name": "corporate wire ID preserved doubao-seedance-2-0-260128-corp",
+      "name": "official exact wire ID doubao-seedance-2-0-260128",
       "hook": "buildSubmitRequest",
       "args": [
         {
-          "model": "doubao-seedance-2-0-260128-corp",
-          "upstreamModel": "doubao-seedance-2-0-260128-corp",
+          "model": "doubao-seedance-2-0-260128",
+          "upstreamModel": "doubao-seedance-2-0-260128",
           "baseUrl": "https://supplier.example/open/v1",
           "apiKey": "fixture-only",
           "publicTaskId": "task_public",
@@ -2166,7 +2166,7 @@
           "Content-Type": "application/json"
         },
         "body": {
-          "model": "doubao-seedance-2-0-260128-corp",
+          "model": "doubao-seedance-2-0-260128",
           "content": [
             {
               "type": "text",
@@ -2179,12 +2179,12 @@
       }
     },
     {
-      "name": "corporate duration limited doubao-seedance-2-0-260128-corp",
+      "name": "official duration limit doubao-seedance-2-0-260128",
       "hook": "buildSubmitRequest",
       "args": [
         {
-          "model": "doubao-seedance-2-0-260128-corp",
-          "upstreamModel": "doubao-seedance-2-0-260128-corp",
+          "model": "doubao-seedance-2-0-260128",
+          "upstreamModel": "doubao-seedance-2-0-260128",
           "baseUrl": "https://supplier.example/open/v1",
           "apiKey": "fixture-only",
           "publicTaskId": "task_public",
@@ -2204,7 +2204,31 @@
       "expectedError": "seconds"
     },
     {
-      "name": "corporate resolution limited doubao-seedance-2-0-260128-corp",
+      "name": "retired or unlisted ID rejected doubao-seedance-2-0-260128-s",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "doubao-seedance-2-0-260128-s",
+          "upstreamModel": "doubao-seedance-2-0-260128-s",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "720p"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "适用性"
+    },
+    {
+      "name": "retired or unlisted ID rejected doubao-seedance-2-0-260128-corp",
       "hook": "buildSubmitRequest",
       "args": [
         {
@@ -2219,21 +2243,21 @@
             "protocolTemplate": "interface:50d8a4ba97672fd1",
             "input": {
               "prompt": "Fixture",
-              "resolution": "8k"
+              "resolution": "720p"
             },
             "uploads": []
           }
         }
       ],
-      "expectedError": "resolution"
+      "expectedError": "适用性"
     },
     {
-      "name": "corporate wire ID preserved doubao-seedance-2-0-fast-260128-corp",
+      "name": "official exact wire ID doubao-seedance-2-0-fast-260128",
       "hook": "buildSubmitRequest",
       "args": [
         {
-          "model": "doubao-seedance-2-0-fast-260128-corp",
-          "upstreamModel": "doubao-seedance-2-0-fast-260128-corp",
+          "model": "doubao-seedance-2-0-fast-260128",
+          "upstreamModel": "doubao-seedance-2-0-fast-260128",
           "baseUrl": "https://supplier.example/open/v1",
           "apiKey": "fixture-only",
           "publicTaskId": "task_public",
@@ -2259,7 +2283,7 @@
           "Content-Type": "application/json"
         },
         "body": {
-          "model": "doubao-seedance-2-0-fast-260128-corp",
+          "model": "doubao-seedance-2-0-fast-260128",
           "content": [
             {
               "type": "text",
@@ -2272,12 +2296,12 @@
       }
     },
     {
-      "name": "corporate duration limited doubao-seedance-2-0-fast-260128-corp",
+      "name": "official duration limit doubao-seedance-2-0-fast-260128",
       "hook": "buildSubmitRequest",
       "args": [
         {
-          "model": "doubao-seedance-2-0-fast-260128-corp",
-          "upstreamModel": "doubao-seedance-2-0-fast-260128-corp",
+          "model": "doubao-seedance-2-0-fast-260128",
+          "upstreamModel": "doubao-seedance-2-0-fast-260128",
           "baseUrl": "https://supplier.example/open/v1",
           "apiKey": "fixture-only",
           "publicTaskId": "task_public",
@@ -2297,7 +2321,31 @@
       "expectedError": "seconds"
     },
     {
-      "name": "corporate resolution limited doubao-seedance-2-0-fast-260128-corp",
+      "name": "retired or unlisted ID rejected doubao-seedance-2-0-fast-260128-s",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "doubao-seedance-2-0-fast-260128-s",
+          "upstreamModel": "doubao-seedance-2-0-fast-260128-s",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "720p"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "适用性"
+    },
+    {
+      "name": "retired or unlisted ID rejected doubao-seedance-2-0-fast-260128-corp",
       "hook": "buildSubmitRequest",
       "args": [
         {
@@ -2312,21 +2360,21 @@
             "protocolTemplate": "interface:50d8a4ba97672fd1",
             "input": {
               "prompt": "Fixture",
-              "resolution": "8k"
+              "resolution": "720p"
             },
             "uploads": []
           }
         }
       ],
-      "expectedError": "resolution"
+      "expectedError": "适用性"
     },
     {
-      "name": "corporate wire ID preserved doubao-seedance-2-0-mini-260615-corp",
+      "name": "official exact wire ID doubao-seedance-2-0-mini-260615",
       "hook": "buildSubmitRequest",
       "args": [
         {
-          "model": "doubao-seedance-2-0-mini-260615-corp",
-          "upstreamModel": "doubao-seedance-2-0-mini-260615-corp",
+          "model": "doubao-seedance-2-0-mini-260615",
+          "upstreamModel": "doubao-seedance-2-0-mini-260615",
           "baseUrl": "https://supplier.example/open/v1",
           "apiKey": "fixture-only",
           "publicTaskId": "task_public",
@@ -2352,7 +2400,7 @@
           "Content-Type": "application/json"
         },
         "body": {
-          "model": "doubao-seedance-2-0-mini-260615-corp",
+          "model": "doubao-seedance-2-0-mini-260615",
           "content": [
             {
               "type": "text",
@@ -2365,12 +2413,12 @@
       }
     },
     {
-      "name": "corporate duration limited doubao-seedance-2-0-mini-260615-corp",
+      "name": "official duration limit doubao-seedance-2-0-mini-260615",
       "hook": "buildSubmitRequest",
       "args": [
         {
-          "model": "doubao-seedance-2-0-mini-260615-corp",
-          "upstreamModel": "doubao-seedance-2-0-mini-260615-corp",
+          "model": "doubao-seedance-2-0-mini-260615",
+          "upstreamModel": "doubao-seedance-2-0-mini-260615",
           "baseUrl": "https://supplier.example/open/v1",
           "apiKey": "fixture-only",
           "publicTaskId": "task_public",
@@ -2390,7 +2438,31 @@
       "expectedError": "seconds"
     },
     {
-      "name": "corporate resolution limited doubao-seedance-2-0-mini-260615-corp",
+      "name": "retired or unlisted ID rejected doubao-seedance-2-0-mini-260615-s",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "doubao-seedance-2-0-mini-260615-s",
+          "upstreamModel": "doubao-seedance-2-0-mini-260615-s",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "720p"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "适用性"
+    },
+    {
+      "name": "retired or unlisted ID rejected doubao-seedance-2-0-mini-260615-corp",
       "hook": "buildSubmitRequest",
       "args": [
         {
@@ -2405,21 +2477,21 @@
             "protocolTemplate": "interface:50d8a4ba97672fd1",
             "input": {
               "prompt": "Fixture",
-              "resolution": "8k"
+              "resolution": "720p"
             },
             "uploads": []
           }
         }
       ],
-      "expectedError": "resolution"
+      "expectedError": "适用性"
     },
     {
-      "name": "corporate wire ID preserved doubao-seedance-2-5-260628-corp",
+      "name": "official exact wire ID doubao-seedance-2-5-260628",
       "hook": "buildSubmitRequest",
       "args": [
         {
-          "model": "doubao-seedance-2-5-260628-corp",
-          "upstreamModel": "doubao-seedance-2-5-260628-corp",
+          "model": "doubao-seedance-2-5-260628",
+          "upstreamModel": "doubao-seedance-2-5-260628",
           "baseUrl": "https://supplier.example/open/v1",
           "apiKey": "fixture-only",
           "publicTaskId": "task_public",
@@ -2445,7 +2517,7 @@
           "Content-Type": "application/json"
         },
         "body": {
-          "model": "doubao-seedance-2-5-260628-corp",
+          "model": "doubao-seedance-2-5-260628",
           "content": [
             {
               "type": "text",
@@ -2458,12 +2530,12 @@
       }
     },
     {
-      "name": "corporate duration limited doubao-seedance-2-5-260628-corp",
+      "name": "official duration limit doubao-seedance-2-5-260628",
       "hook": "buildSubmitRequest",
       "args": [
         {
-          "model": "doubao-seedance-2-5-260628-corp",
-          "upstreamModel": "doubao-seedance-2-5-260628-corp",
+          "model": "doubao-seedance-2-5-260628",
+          "upstreamModel": "doubao-seedance-2-5-260628",
           "baseUrl": "https://supplier.example/open/v1",
           "apiKey": "fixture-only",
           "publicTaskId": "task_public",
@@ -2483,7 +2555,31 @@
       "expectedError": "seconds"
     },
     {
-      "name": "corporate resolution limited doubao-seedance-2-5-260628-corp",
+      "name": "retired or unlisted ID rejected doubao-seedance-2-5-260628-s",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "doubao-seedance-2-5-260628-s",
+          "upstreamModel": "doubao-seedance-2-5-260628-s",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "720p"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "适用性"
+    },
+    {
+      "name": "retired or unlisted ID rejected doubao-seedance-2-5-260628-corp",
       "hook": "buildSubmitRequest",
       "args": [
         {
@@ -2498,13 +2594,130 @@
             "protocolTemplate": "interface:50d8a4ba97672fd1",
             "input": {
               "prompt": "Fixture",
-              "resolution": "8k"
+              "resolution": "720p"
             },
             "uploads": []
           }
         }
       ],
-      "expectedError": "resolution"
+      "expectedError": "适用性"
+    },
+    {
+      "name": "official exact wire ID doubao-seedance-2-6-261215",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "doubao-seedance-2-6-261215",
+          "upstreamModel": "doubao-seedance-2-6-261215",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "720p",
+              "seconds": 30
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expected": {
+        "url": "https://supplier.example/api/v3/contents/generations/tasks",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer fixture-only",
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "model": "doubao-seedance-2-6-261215",
+          "content": [
+            {
+              "type": "text",
+              "text": "Fixture"
+            }
+          ],
+          "resolution": "720p",
+          "duration": 30
+        }
+      }
+    },
+    {
+      "name": "official duration limit doubao-seedance-2-6-261215",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "doubao-seedance-2-6-261215",
+          "upstreamModel": "doubao-seedance-2-6-261215",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "720p",
+              "seconds": 31
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "seconds"
+    },
+    {
+      "name": "retired or unlisted ID rejected doubao-seedance-2-6-261215-s",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "doubao-seedance-2-6-261215-s",
+          "upstreamModel": "doubao-seedance-2-6-261215-s",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "720p"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "适用性"
+    },
+    {
+      "name": "retired or unlisted ID rejected doubao-seedance-2-6-261215-corp",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "doubao-seedance-2-6-261215-corp",
+          "upstreamModel": "doubao-seedance-2-6-261215-corp",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "720p"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "适用性"
     },
     {
       "name": "official omission does not inject supplier defaults",
@@ -2606,48 +2819,6 @@
           "draft": false,
           "priority": 0,
           "output_format": "mov"
-        }
-      }
-    },
-    {
-      "name": "official exact -s ID is not rewritten",
-      "hook": "buildSubmitRequest",
-      "args": [
-        {
-          "model": "doubao-seedance-2-5-260628-s",
-          "upstreamModel": "doubao-seedance-2-5-260628-s",
-          "baseUrl": "https://supplier.example/open/v1",
-          "apiKey": "fixture-only",
-          "publicTaskId": "task_public",
-          "files": [],
-          "requestBody": {
-            "operation": "video_generate",
-            "protocolTemplate": "interface:50d8a4ba97672fd1",
-            "input": {
-              "prompt": "Fixture",
-              "resolution": "720p"
-            },
-            "uploads": []
-          }
-        }
-      ],
-      "expected": {
-        "url": "https://supplier.example/api/v3/contents/generations/tasks",
-        "method": "POST",
-        "headers": {
-          "Authorization": "Bearer fixture-only",
-          "Accept": "application/json",
-          "Content-Type": "application/json"
-        },
-        "body": {
-          "model": "doubao-seedance-2-5-260628-s",
-          "content": [
-            {
-              "type": "text",
-              "text": "Fixture"
-            }
-          ],
-          "resolution": "720p"
         }
       }
     },
@@ -2798,54 +2969,6 @@
             "input": {
               "prompt": "Fixture",
               "resolution": "4k"
-            },
-            "uploads": []
-          }
-        }
-      ],
-      "expectedError": "resolution"
-    },
-    {
-      "name": "official validates {\"resolution\":\"480p\"}",
-      "hook": "buildSubmitRequest",
-      "args": [
-        {
-          "model": "doubao-seedance-2-5-260628-s",
-          "upstreamModel": "doubao-seedance-2-5-260628-s",
-          "baseUrl": "https://supplier.example/open/v1",
-          "apiKey": "fixture-only",
-          "publicTaskId": "task_public",
-          "files": [],
-          "requestBody": {
-            "operation": "video_generate",
-            "protocolTemplate": "interface:50d8a4ba97672fd1",
-            "input": {
-              "prompt": "Fixture",
-              "resolution": "480p"
-            },
-            "uploads": []
-          }
-        }
-      ],
-      "expectedError": "resolution"
-    },
-    {
-      "name": "official validates {\"resolution\":\"1080p\"}",
-      "hook": "buildSubmitRequest",
-      "args": [
-        {
-          "model": "doubao-seedance-2-0-fast-260128-s",
-          "upstreamModel": "doubao-seedance-2-0-fast-260128-s",
-          "baseUrl": "https://supplier.example/open/v1",
-          "apiKey": "fixture-only",
-          "publicTaskId": "task_public",
-          "files": [],
-          "requestBody": {
-            "operation": "video_generate",
-            "protocolTemplate": "interface:50d8a4ba97672fd1",
-            "input": {
-              "prompt": "Fixture",
-              "resolution": "1080p"
             },
             "uploads": []
           }
@@ -3977,6 +4100,872 @@
           "type": "image"
         }
       ]
+    },
+    {
+      "name": "official 2.6 resolution 720p",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "doubao-seedance-2-6-261215",
+          "upstreamModel": "doubao-seedance-2-6-261215",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "720p",
+              "seconds": 30
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expected": {
+        "url": "https://supplier.example/api/v3/contents/generations/tasks",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer fixture-only",
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "model": "doubao-seedance-2-6-261215",
+          "content": [
+            {
+              "type": "text",
+              "text": "Fixture"
+            }
+          ],
+          "resolution": "720p",
+          "duration": 30
+        }
+      }
+    },
+    {
+      "name": "official 2.6 reservation 720p",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "doubao-seedance-2-6-261215",
+          "upstreamModel": "doubao-seedance-2-6-261215",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "720p",
+              "seconds": 4
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expected": {
+        "tokens": 86400,
+        "resolution": "720p",
+        "video_input": "none"
+      }
+    },
+    {
+      "name": "official 2.6 resolution 1080p",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "doubao-seedance-2-6-261215",
+          "upstreamModel": "doubao-seedance-2-6-261215",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "1080p",
+              "seconds": 30
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expected": {
+        "url": "https://supplier.example/api/v3/contents/generations/tasks",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer fixture-only",
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "model": "doubao-seedance-2-6-261215",
+          "content": [
+            {
+              "type": "text",
+              "text": "Fixture"
+            }
+          ],
+          "resolution": "1080p",
+          "duration": 30
+        }
+      }
+    },
+    {
+      "name": "official 2.6 reservation 1080p",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "doubao-seedance-2-6-261215",
+          "upstreamModel": "doubao-seedance-2-6-261215",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "1080p",
+              "seconds": 4
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expected": {
+        "tokens": 194400,
+        "resolution": "1080p",
+        "video_input": "none"
+      }
+    },
+    {
+      "name": "official 2.6 resolution 4k",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "doubao-seedance-2-6-261215",
+          "upstreamModel": "doubao-seedance-2-6-261215",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "4k",
+              "seconds": 30
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expected": {
+        "url": "https://supplier.example/api/v3/contents/generations/tasks",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer fixture-only",
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "model": "doubao-seedance-2-6-261215",
+          "content": [
+            {
+              "type": "text",
+              "text": "Fixture"
+            }
+          ],
+          "resolution": "4k",
+          "duration": 30
+        }
+      }
+    },
+    {
+      "name": "official 2.6 reservation 4k",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "doubao-seedance-2-6-261215",
+          "upstreamModel": "doubao-seedance-2-6-261215",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "4k",
+              "seconds": 4
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expected": {
+        "tokens": 777600,
+        "resolution": "4k",
+        "video_input": "none"
+      }
+    },
+    {
+      "name": "official 2.6 requires resolution",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "doubao-seedance-2-6-261215",
+          "upstreamModel": "doubao-seedance-2-6-261215",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "resolution"
+    },
+    {
+      "name": "official 2.6 omitted duration and ratio stay omitted",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "doubao-seedance-2-6-261215",
+          "upstreamModel": "doubao-seedance-2-6-261215",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "720p"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expected": {
+        "url": "https://supplier.example/api/v3/contents/generations/tasks",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer fixture-only",
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "model": "doubao-seedance-2-6-261215",
+          "content": [
+            {
+              "type": "text",
+              "text": "Fixture"
+            }
+          ],
+          "resolution": "720p"
+        }
+      }
+    },
+    {
+      "name": "official 2.6 omitted duration reserves four seconds",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "doubao-seedance-2-6-261215",
+          "upstreamModel": "doubao-seedance-2-6-261215",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "720p"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expected": {
+        "tokens": 86400,
+        "resolution": "720p",
+        "video_input": "none"
+      }
+    },
+    {
+      "name": "official 2.6 controls preserve false and zero",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "doubao-seedance-2-6-261215",
+          "upstreamModel": "doubao-seedance-2-6-261215",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "4K",
+              "seconds": "4",
+              "aspect_ratio": "16:9",
+              "seed": 0,
+              "generate_audio": false,
+              "watermark": false,
+              "return_last_frame": false,
+              "priority": 0,
+              "output_format": "mov"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expected": {
+        "url": "https://supplier.example/api/v3/contents/generations/tasks",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer fixture-only",
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "model": "doubao-seedance-2-6-261215",
+          "content": [
+            {
+              "type": "text",
+              "text": "Fixture"
+            }
+          ],
+          "resolution": "4k",
+          "duration": 4,
+          "ratio": "16:9",
+          "seed": 0,
+          "generate_audio": false,
+          "watermark": false,
+          "return_last_frame": false,
+          "priority": 0,
+          "output_format": "mov"
+        }
+      }
+    },
+    {
+      "name": "official 2.6 frames use documented fixed ratio",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "doubao-seedance-2-6-261215",
+          "upstreamModel": "doubao-seedance-2-6-261215",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "720p",
+              "start_image_url": "https://media.example/a.png?sig=a%2Fb%2B",
+              "aspect_ratio": "16:9"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expected": {
+        "url": "https://supplier.example/api/v3/contents/generations/tasks",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer fixture-only",
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "model": "doubao-seedance-2-6-261215",
+          "content": [
+            {
+              "type": "text",
+              "text": "Fixture"
+            },
+            {
+              "type": "image_url",
+              "image_url": {
+                "url": "https://media.example/a.png?sig=a%2Fb%2B"
+              },
+              "role": "first_frame"
+            }
+          ],
+          "resolution": "720p",
+          "ratio": "16:9"
+        }
+      }
+    },
+    {
+      "name": "official 2.6 reference estimate uses supplier five seconds per URL",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "doubao-seedance-2-6-261215",
+          "upstreamModel": "doubao-seedance-2-6-261215",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "720p",
+              "seconds": 4,
+              "images": [
+                "https://media.example/a.png?sig=a%2Fb%2B"
+              ],
+              "videos": [
+                "https://media.example/v.mp4"
+              ],
+              "audios": [
+                "https://media.example/a.wav"
+              ]
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expected": {
+        "tokens": 199800,
+        "resolution": "720p",
+        "video_input": "video"
+      }
+    },
+    {
+      "name": "official 2.6 unconfirmed native fields omitted",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "doubao-seedance-2-6-261215",
+          "upstreamModel": "doubao-seedance-2-6-261215",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "720p",
+              "omni_reference_task_type": "edit",
+              "execution_expires_after": 3600,
+              "safety_identifier": "user_hash",
+              "callback_url": "https://callback.example/status",
+              "tools": [
+                {
+                  "type": "web_search"
+                }
+              ]
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expected": {
+        "url": "https://supplier.example/api/v3/contents/generations/tasks",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer fixture-only",
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "model": "doubao-seedance-2-6-261215",
+          "content": [
+            {
+              "type": "text",
+              "text": "Fixture"
+            }
+          ],
+          "resolution": "720p"
+        }
+      }
+    },
+    {
+      "name": "official 2.6 validation {\"seconds\":-1}",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "doubao-seedance-2-6-261215",
+          "upstreamModel": "doubao-seedance-2-6-261215",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "720p",
+              "seconds": -1
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "seconds"
+    },
+    {
+      "name": "official 2.6 validation {\"seconds\":0}",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "doubao-seedance-2-6-261215",
+          "upstreamModel": "doubao-seedance-2-6-261215",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "720p",
+              "seconds": 0
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "seconds"
+    },
+    {
+      "name": "official 2.6 validation {\"seconds\":1}",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "doubao-seedance-2-6-261215",
+          "upstreamModel": "doubao-seedance-2-6-261215",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "720p",
+              "seconds": 1
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "seconds"
+    },
+    {
+      "name": "official 2.6 validation {\"seconds\":3}",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "doubao-seedance-2-6-261215",
+          "upstreamModel": "doubao-seedance-2-6-261215",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "720p",
+              "seconds": 3
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "seconds"
+    },
+    {
+      "name": "official 2.6 validation {\"seconds\":31}",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "doubao-seedance-2-6-261215",
+          "upstreamModel": "doubao-seedance-2-6-261215",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "720p",
+              "seconds": 31
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "seconds"
+    },
+    {
+      "name": "official 2.6 validation {\"resolution\":\"480p\"}",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "doubao-seedance-2-6-261215",
+          "upstreamModel": "doubao-seedance-2-6-261215",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "480p"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "resolution"
+    },
+    {
+      "name": "official 2.6 validation {\"aspect_ratio\":\"adaptive\"}",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "doubao-seedance-2-6-261215",
+          "upstreamModel": "doubao-seedance-2-6-261215",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "720p",
+              "aspect_ratio": "adaptive"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "aspect_ratio"
+    },
+    {
+      "name": "official 2.6 validation {\"images\":[\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\"]}",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "doubao-seedance-2-6-261215",
+          "upstreamModel": "doubao-seedance-2-6-261215",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "720p",
+              "images": [
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B"
+              ]
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "数量"
+    },
+    {
+      "name": "official 2.6 validation {\"videos\":[\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\"]}",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "doubao-seedance-2-6-261215",
+          "upstreamModel": "doubao-seedance-2-6-261215",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "720p",
+              "videos": [
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B"
+              ]
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "数量"
+    },
+    {
+      "name": "official 2.6 validation {\"audios\":[\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\",\"https://media.example/a.png?sig=a%2Fb%2B\"]}",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "doubao-seedance-2-6-261215",
+          "upstreamModel": "doubao-seedance-2-6-261215",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "720p",
+              "audios": [
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B"
+              ]
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "数量"
+    },
+    {
+      "name": "legacy official still rejects automatic duration",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "doubao-seedance-2-5-260628",
+          "upstreamModel": "doubao-seedance-2-5-260628",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "720p",
+              "seconds": -1
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "seconds"
+    },
+    {
+      "name": "legacy official still rejects adaptive ratio",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "doubao-seedance-2-5-260628",
+          "upstreamModel": "doubao-seedance-2-5-260628",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:50d8a4ba97672fd1",
+            "input": {
+              "prompt": "Fixture",
+              "resolution": "720p",
+              "aspect_ratio": "adaptive"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "aspect_ratio"
     }
   ]
 }

@@ -74,6 +74,7 @@ func saveChannelModelConfigurationWithRoutes(db *gorm.DB, ctx context.Context, c
 			delete(document.ExtraFields, name)
 		}
 	}
+	document = modelconfig.NormalizeFenglangResolutions(document)
 	if err := modelconfig.Validate(document); err != nil {
 		return document, err
 	}
@@ -126,7 +127,7 @@ func saveChannelModelConfigurationWithRoutes(db *gorm.DB, ctx context.Context, c
 				return errors.New("configuration provider does not match this task channel")
 			}
 			var active TaskPlugin
-			if err := tx.Select("version").Where(&TaskPlugin{Key: document.Provider, Active: true, Enabled: true}).First(&active).Error; err != nil || !modelconfig.ReviewedPluginVersion(active.Version) {
+			if err := tx.Select("version").Where(&TaskPlugin{Key: document.Provider, Active: true, Enabled: true}).First(&active).Error; err != nil || !modelconfig.ReviewedProviderPluginVersion(document.Provider, active.Version) {
 				return errors.New("activate the reviewed version 2 plugin before adding routed models")
 			}
 			rawCatalog, err := modelconfig.ProviderCatalog(document.Provider)

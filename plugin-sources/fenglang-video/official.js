@@ -23,6 +23,7 @@ function officialInput(ctx) {
       if (!own(request.input, alias)) continue;
       let value = request.input[alias];
       if (field === 'seconds' && typeof value === 'string' && /^\d+$/.test(value)) value = Number(value);
+      if (field === 'resolution' && typeof value === 'string') value = value.toLowerCase();
       if (parameter.type === 'integer' && !Number.isSafeInteger(value)) throw new Error(field + ' 必须为安全整数');
       if (parameter.type === 'boolean' && typeof value !== 'boolean') throw new Error(field + ' 必须为布尔值');
       if (parameter.type === 'string' && typeof value !== 'string') throw new Error(field + ' 必须为字符串');
@@ -30,6 +31,8 @@ function officialInput(ctx) {
       if (['start_image_url','end_image_url'].includes(field) && !httpsURL(value)) throw new Error(field + ' 必须为 HTTPS URL');
       if (parameter.type === 'array' && (!Array.isArray(value) || value.some(url => !httpsURL(url)))) throw new Error(field + ' 必须为 HTTPS URL 数组');
       const definition = parameter.definition;
+      if (definition.maxLength !== undefined && value.length > definition.maxLength) throw new Error(field + ' 超出长度限制');
+      if (definition.pattern && !new RegExp(definition.pattern).test(value)) throw new Error(field + ' 格式无效');
       if (parameter.type === 'array' && value.length > definition.maxItems) throw new Error(field + ' 超出参考素材数量限制');
       if (!unrestricted.has(field)) {
         if (definition.enum && !definition.enum.includes(value)) throw new Error(field + ' 不在该模型文档范围内');
@@ -65,7 +68,8 @@ function officialSubmit(ctx) {
   for (const [field, type, role] of [['images','image_url','reference_image'],['videos','video_url','reference_video'],['audios','audio_url','reference_audio']]) {
     for (const url of input[field] || []) content.push({type, [type]: {url}, role});
   }
-  const body = {model, content, resolution: input.resolution};
+  const body = {model, content};
+  if (own(input,'resolution')) body.resolution = input.resolution;
   for (const [field, vendor] of Object.entries({seconds: 'duration', aspect_ratio: 'ratio', seed: 'seed', generate_audio: 'generate_audio', watermark: 'watermark', return_last_frame: 'return_last_frame', draft: 'draft', output_format: 'output_format', priority: 'priority'})) {
     if (own(input, field)) body[vendor] = input[field];
   }

@@ -291,6 +291,8 @@ func TestInstalledInterfaceScopeAndExtraFieldGuards(t *testing.T) {
 	scoped.ExtraFields = map[string]ModelFields{model: {TemplateModel: id, Fields: map[string]string{"return_last_frame": "boolean"}, Confirmed: true}}
 	require.NoError(t, Validate(scoped))
 	original := map[string]any{"operation": "video_generate", "input": map[string]any{"prompt": "fixture", "return_last_frame": false, "new_control": false}}
+	_, err = scoped.PrepareRequest(model, original, false, false, "2.1.9")
+	require.Error(t, err, "Fenglang review must not authorize another provider")
 	prepared, err := scoped.PrepareRequest(model, original, false, false, "2.1.7")
 	require.NoError(t, err)
 	require.Equal(t, false, prepared.Input["new_control"])

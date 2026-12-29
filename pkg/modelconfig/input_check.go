@@ -35,5 +35,6 @@ func InputCheckDocument(document Document, model string) (Document, error) {
 		}
 		scoped.Groups[binding.GroupID] = copy
 	}
+	scoped = NormalizeFenglangResolutions(scoped)
 	return scoped, validateDocument(scoped, false)
 }

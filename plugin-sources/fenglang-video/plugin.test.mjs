@@ -13,6 +13,18 @@ const descriptor=body=>({url:'https://supplier.example/open/v1/videos',method:'P
 const cases=[];
 const add=(name,hook,args,expected,expectedError,path)=>cases.push({name,hook,args,...(path?{path}:{}),...(expectedError?{expectedError}:{expected})});
 const image='https://media.example/a.png?sig=a%2Fb%2B';
+for (const [model, tiers, counts] of [
+  ['seedance-2.6', ['720p','1080p','4k'], [30,10,10]],
+  ['seedance-2.6-flash', ['720p','1080p'], [10,5,5]],
+]) {
+  const rule=plugin.meta.parameterInterfaces[id].modelRules[model];
+  assert.ok(rule, 'missing documented model '+model);
+  assert.deepEqual(Array.from(rule.parameters.resolution.enum), tiers);
+  assert.deepEqual([rule.parameters.images,rule.parameters.videos,rule.parameters.audios].map(p=>p.definition.maxItems), counts);
+  assert.equal(rule.parameters.seconds.minimum, 4);
+  assert.equal(rule.parameters.seconds.maximum, 30);
+  assert.equal(rule.parameters.resolution.source.readAt, '2026-12-21');
+}
 add('no example defaults forwarded','buildSubmitRequest',[ctx()],descriptor({}));
 add('false and zero survive','buildSubmitRequest',[ctx({seconds:'5',generate_audio:false,watermark:false,seed:0,resolution:'720p',aspect_ratio:'16:9',output_format:'mov'})],descriptor({seconds:5,generate_audio:false,watermark:false,seed:0,resolution:'720p',aspect_ratio:'16:9',output_format:'mov'}));
 add('i2v has independent first frame','buildSubmitRequest',[ctx({input_reference:image,seconds:4})],descriptor({mode:'i2v',input_reference:image,seconds:4}));
@@ -67,33 +79,33 @@ const officialID=Object.keys(plugin.meta.parameterInterfaces).find(key=>plugin.m
 const official=(input={},model='doubao-seedance-2-5-260628')=>({...ctx({resolution:'720p',...input},model),requestBody:{...ctx({resolution:'720p',...input},model).requestBody,protocolTemplate:officialID}});
 const officialBody={model:'doubao-seedance-2-5-260628',content:[{type:'text',text:'Fixture'}],resolution:'720p'};
 const officialDescriptor=body=>({...descriptor(),url:'https://supplier.example/api/v3/contents/generations/tasks',body:{...officialBody,...body}});
-for (const [base, tiers, maximum] of [
+for (const [model, tiers, maximum] of [
   ['doubao-seedance-2-0-260128', ['480p','720p','1080p','4k'], 15],
   ['doubao-seedance-2-0-fast-260128', ['480p','720p'], 15],
   ['doubao-seedance-2-0-mini-260615', ['480p','720p'], 15],
   ['doubao-seedance-2-5-260628', ['480p','720p','1080p'], 30],
+  ['doubao-seedance-2-6-261215', ['720p','1080p','4k'], 30],
 ]) {
-  const model = base + '-corp';
   const rule = plugin.meta.parameterInterfaces[officialID].modelRules[model];
-  assert.ok(rule, 'missing documented corporate model '+model);
+  assert.ok(rule, 'missing current official model '+model);
   assert.deepEqual(Array.from(rule.parameters.resolution.enum), tiers);
   assert.equal(rule.parameters.seconds.minimum, 4);
   assert.equal(rule.parameters.seconds.maximum, maximum);
-  assert.equal(rule.parameters.resolution.source.readAt, '2026-11-11');
-  add('corporate wire ID preserved '+model,'buildSubmitRequest',[official({resolution:tiers[0],seconds:maximum},model)],officialDescriptor({model,resolution:tiers[0],duration:maximum}));
-  add('corporate duration limited '+model,'buildSubmitRequest',[official({seconds:maximum+1},model)],null,'seconds');
-  add('corporate resolution limited '+model,'buildSubmitRequest',[official({resolution:'8k'},model)],null,'resolution');
+  assert.equal(rule.parameters.resolution.source.readAt, '2026-12-26');
+  add('official exact wire ID '+model,'buildSubmitRequest',[official({resolution:tiers[0],seconds:maximum},model)],officialDescriptor({model,resolution:tiers[0],duration:maximum}));
+  add('official duration limit '+model,'buildSubmitRequest',[official({seconds:maximum+1},model)],null,'seconds');
+  for (const suffix of ['-s','-corp']) {
+    assert.equal(plugin.meta.parameterInterfaces[officialID].modelRules[model+suffix],undefined);
+    assert.equal(plugin.meta.models.includes(model+suffix),false);
+    add('retired or unlisted ID rejected '+model+suffix,'buildSubmitRequest',[official({},model+suffix)],null,'适用性');
+  }
 }
-assert.equal(plugin.meta.parameterInterfaces[officialID].modelRules['doubao-seedance-2-5-260628-corp-unknown'],undefined);
 add('official omission does not inject supplier defaults','buildSubmitRequest',[official()],officialDescriptor({}));
 add('official scalars preserve explicit false and zero','buildSubmitRequest',[official({duration:6,ratio:'1:1',seed:0,generate_audio:false,watermark:false,return_last_frame:false,draft:false,priority:0,output_format:'mov',unknown:'ignored'})],officialDescriptor({duration:6,ratio:'1:1',seed:0,generate_audio:false,watermark:false,return_last_frame:false,draft:false,priority:0,output_format:'mov'}));
-add('official exact -s ID is not rewritten','buildSubmitRequest',[official({},'doubao-seedance-2-5-260628-s')],officialDescriptor({model:'doubao-seedance-2-5-260628-s'}));
 add('official frame roles','buildSubmitRequest',[official({start_image_url:image,end_image_url:'https://media.example/end.png'})],officialDescriptor({content:[{type:'text',text:'Fixture'},{type:'image_url',image_url:{url:image},role:'first_frame'},{type:'image_url',image_url:{url:'https://media.example/end.png'},role:'last_frame'}]}));
 add('official reference roles and order','buildSubmitRequest',[official({images:[image],videos:['https://media.example/v.mp4'],audios:['https://media.example/a.wav']})],officialDescriptor({content:[{type:'text',text:'Fixture'},{type:'image_url',image_url:{url:image},role:'reference_image'},{type:'video_url',video_url:{url:'https://media.example/v.mp4'},role:'reference_video'},{type:'audio_url',audio_url:{url:'https://media.example/a.wav'},role:'reference_audio'}]}));
 for(const [input,model,error] of [
   [{resolution:'4k'},'doubao-seedance-2-5-260628','resolution'],
-  [{resolution:'480p'},'doubao-seedance-2-5-260628-s','resolution'],
-  [{resolution:'1080p'},'doubao-seedance-2-0-fast-260128-s','resolution'],
   [{seconds:16},'doubao-seedance-2-0-260128','seconds'],
   [{seconds:31},'doubao-seedance-2-5-260628','seconds'],
   [{images:Array(10).fill(image)},'doubao-seedance-2-0-260128','数量'],
@@ -125,6 +137,32 @@ add('official failure cannot settle usage','extractUsageOnComplete',[officialQue
 add('official content is credentialless','buildContentRequest',[{...officialQuery,status:'SUCCESS',artifactKey:'video',data:officialSuccess,clientRequest:{method:'HEAD'}}],{url:'https://cdn.example/v.mp4',method:'HEAD',credentialless:true});
 add('official last frame is credentialless','buildContentRequest',[{...officialQuery,status:'SUCCESS',artifactKey:'last_frame',data:officialSuccess}],{url:image,method:'GET',credentialless:true});
 add('official exposes last frame only when present','listArtifacts',[{status:'SUCCESS',data:officialSuccess}],[{key:'video',type:'video'},{key:'last_frame',type:'image'}]);
+const native26Model='doubao-seedance-2-6-261215';
+const native26=(input={})=>official(input,native26Model);
+const native26Body={model:native26Model,content:[{type:'text',text:'Fixture'}],resolution:'720p'};
+const native26Descriptor=body=>officialDescriptor({...native26Body,...body});
+assert.equal(plugin.meta.parameterInterfaces[officialID].modelRules[native26Model+'-s'],undefined);
+assert.equal(plugin.meta.parameterInterfaces[officialID].modelRules[native26Model+'-corp'],undefined);
+assert.equal(plugin.meta.parameterInterfaces[officialID].modelRules['doubao-seedance-2-6-flash-261215'],undefined);
+for(const [resolution,area] of [['720p',921600],['1080p',2073600],['4k',8294400]]) {
+  add('official 2.6 resolution '+resolution,'buildSubmitRequest',[native26({resolution,seconds:30})],native26Descriptor({resolution,duration:30}));
+  add('official 2.6 reservation '+resolution,'extractUsage',[native26({resolution,seconds:4})],{tokens:area/1024*24*4,resolution,video_input:'none'});
+}
+const omitted26=native26();delete omitted26.requestBody.input.resolution;
+add('official 2.6 requires resolution','buildSubmitRequest',[omitted26],null,'resolution');
+add('official 2.6 omitted duration and ratio stay omitted','buildSubmitRequest',[native26()],native26Descriptor({}));
+add('official 2.6 omitted duration reserves four seconds','extractUsage',[native26()],{tokens:86400,resolution:'720p',video_input:'none'});
+add('official 2.6 controls preserve false and zero','buildSubmitRequest',[native26({seconds:'4',aspect_ratio:'16:9',resolution:'4K',seed:0,generate_audio:false,watermark:false,return_last_frame:false,priority:0,output_format:'mov'})],native26Descriptor({resolution:'4k',duration:4,ratio:'16:9',seed:0,generate_audio:false,watermark:false,return_last_frame:false,priority:0,output_format:'mov'}));
+add('official 2.6 frames use documented fixed ratio','buildSubmitRequest',[native26({start_image_url:image,aspect_ratio:'16:9'})],native26Descriptor({ratio:'16:9',content:[{type:'text',text:'Fixture'},{type:'image_url',image_url:{url:image},role:'first_frame'}]}));
+add('official 2.6 reference estimate uses supplier five seconds per URL','extractUsage',[native26({seconds:4,images:[image],videos:['https://media.example/v.mp4'],audios:['https://media.example/a.wav']})],{tokens:199800,resolution:'720p',video_input:'video'});
+add('official 2.6 unconfirmed native fields omitted','buildSubmitRequest',[native26({omni_reference_task_type:'edit',execution_expires_after:3600,safety_identifier:'user_hash',callback_url:'https://callback.example/status',tools:[{type:'web_search'}]})],native26Descriptor({}));
+for(const [input,error] of [
+  [{seconds:-1},'seconds'],[{seconds:0},'seconds'],[{seconds:1},'seconds'],[{seconds:3},'seconds'],[{seconds:31},'seconds'],
+  [{resolution:'480p'},'resolution'],[{aspect_ratio:'adaptive'},'aspect_ratio'],
+  [{images:Array(31).fill(image)},'数量'],[{videos:Array(11).fill(image)},'数量'],[{audios:Array(11).fill(image)},'数量'],
+]) add('official 2.6 validation '+JSON.stringify(input),'buildSubmitRequest',[native26(input)],null,error);
+add('legacy official still rejects automatic duration','buildSubmitRequest',[official({seconds:-1})],null,'seconds');
+add('legacy official still rejects adaptive ratio','buildSubmitRequest',[official({aspect_ratio:'adaptive'})],null,'aspect_ratio');
 for(const entry of cases) {
   const args=structuredClone(entry.args),before=JSON.stringify(args);
   let fn=plugin[entry.hook];for(const member of entry.path || []) fn=fn[member];
@@ -151,7 +189,7 @@ try {
     fs.mkdirSync(path.join(provider,'evidence'),{recursive:true});
     fs.mkdirSync(path.join(provider,'dist'),{recursive:true});
     fs.mkdirSync(path.join(root,'pkg/modelconfig'),{recursive:true});
-    for(const name of ['build.mjs','plugin.js','official.js','official-contract.mjs','evidence/models-20261221.js.txt','evidence/discovery-20261102-models.js.txt','evidence/openapi.js.txt','evidence/models.js.txt','evidence/official-20261102-official.html.txt','evidence/official-20261102-models.js.txt','evidence/official-20261102-openapi.js.txt','evidence/ark-create-20261102.md.txt','evidence/official-20261111-models.js.txt']) {
+    for(const name of ['build.mjs','plugin.js','official.js','official-contract.mjs','evidence/models-20261221.js.txt','evidence/discovery-20261102-models.js.txt','evidence/openapi.js.txt','evidence/models.js.txt','evidence/official-20261102-official.html.txt','evidence/official-20261102-models.js.txt','evidence/official-20261102-openapi.js.txt','evidence/ark-create-20261102.md.txt','evidence/official-20261111-models.js.txt','evidence/official-20261226-models.js.txt','evidence/ark-create-20261226.md.txt','evidence/official-20261226-contract.json']) {
       const value=fs.readFileSync(new URL(name,import.meta.url),'utf8').replace(/\r\n/g,'\n').replace(/\n/g,newline);
       fs.writeFileSync(path.join(provider,name),value);
     }

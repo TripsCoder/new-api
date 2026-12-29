@@ -9,6 +9,7 @@ import { createSharedGroup } from './configuration'
 import {
   applyDocumentInterface,
   projectDocumentInterfaces,
+  supportsDocumentInterface,
 } from './document-interfaces'
 import type { Catalog, Configuration } from './types'
 import { applyIndependentCapability, effectiveMode } from './workflow'
@@ -26,6 +27,54 @@ const empty = (provider: string): Configuration => ({
 })
 
 describe('document interfaces and actual model IDs', () => {
+  it('keeps official Fenglang resolutions canonical without treating open aliases as official IDs', () => {
+    const catalog = JSON.parse(
+      readFileSync(
+        path.join(root, 'pkg/modelconfig/fenglang_video.catalog.json'),
+        'utf8'
+      )
+    ) as Catalog
+    const official = Object.values(catalog.interfaces ?? {}).find(
+      (entry) => entry.path === '/api/v3/contents/generations/tasks'
+    )
+    const open = Object.values(catalog.interfaces ?? {}).find(
+      (entry) => entry.path === '/open/v1/videos'
+    )
+    if (!official || !open) throw new Error('Missing Fenglang interfaces')
+    const model = 'doubao-seedance-2-6-261215'
+    const alias = 'seedance-2.6-flash'
+    expect(supportsDocumentInterface(catalog, official, [model])).toBe(true)
+    expect(supportsDocumentInterface(catalog, official, [model, alias])).toBe(
+      false
+    )
+    expect(supportsDocumentInterface(catalog, open, [alias])).toBe(true)
+    const projected = projectDocumentInterfaces(
+      catalog,
+      [model],
+      'video'
+    ) as Catalog
+    const initial = createSharedGroup(
+      empty(catalog.key),
+      projected,
+      [model],
+      'g'
+    )
+    const binding = initial.bindings[model].text_video
+    binding.input = { resolution: '1080P' }
+    const switched = applyDocumentInterface(
+      initial,
+      catalog,
+      [model],
+      'g',
+      official.id
+    )
+    expect(effectiveMode(switched, model, 'text_video')?.input.resolution).toBe(
+      '1080p'
+    )
+    expect(
+      applyDocumentInterface(initial, catalog, [alias], 'g', official.id)
+    ).toBe(initial)
+  })
   it('initializes a mixed H3 selection per model and preserves an explicit reference choice when reapplying the interface', () => {
     const raw = JSON.parse(
       readFileSync(
@@ -79,7 +128,7 @@ describe('document interfaces and actual model IDs', () => {
         'utf8'
       )
     ) as Catalog
-    const model = 'doubao-seedance-2-0-fast-260128-s'
+    const model = 'doubao-seedance-2-0-fast-260128'
     const projected = projectDocumentInterfaces(
       catalog,
       [model, 'seedance-2.5'],
@@ -88,7 +137,10 @@ describe('document interfaces and actual model IDs', () => {
     expect(projected.models[model].path).toBe(
       '/api/v3/contents/generations/tasks'
     )
-    expect(projected.models[model].parameters.resolution.enum).toEqual(['720p'])
+    expect(projected.models[model].parameters.resolution.enum).toEqual([
+      '480p',
+      '720p',
+    ])
     expect(projected.models[model].parameters.resolution.required).toBe(true)
     expect(projected.models['seedance-2.5'].path).toBe('/open/v1/videos')
     const document = createSharedGroup(
@@ -104,6 +156,24 @@ describe('document interfaces and actual model IDs', () => {
     ).toHaveProperty('default', 4)
     expect(catalog.models).toEqual({})
     expect(catalog.documents).toHaveLength(2)
+    const old = JSON.parse(
+      readFileSync(
+        path.join(root, 'controller/testdata/fenglang_corp_ui_save.json'),
+        'utf8'
+      )
+    ).configuration as Configuration
+    const before = structuredClone(old)
+    const oldModel = 'doubao-seedance-2-5-260628-corp'
+    const retained = projectDocumentInterfaces(
+      catalog,
+      [oldModel],
+      'video',
+      old
+    ) as Catalog
+    expect(retained.models[oldModel].path).toBe(
+      '/api/v3/contents/generations/tasks'
+    )
+    expect(old).toEqual(before)
   })
   it('matches backend save fixtures to actual UI-generated model and prompt rules', () => {
     const fixtures: Record<string, Configuration> = {}

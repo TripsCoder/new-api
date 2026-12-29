@@ -37,7 +37,7 @@ func ManualProtocolCandidates(ctx context.Context, generation *pluginruntime.Rou
 			continue
 		}
 		plugin, ok := generation.Get(document.Provider)
-		if !ok || !modelconfig.ReviewedPluginVersion(plugin.Meta.Version) || ch.GetSetting().TaskPluginKey != document.Provider {
+		if !ok || !modelconfig.ReviewedProviderPluginVersion(document.Provider, plugin.Meta.Version) || ch.GetSetting().TaskPluginKey != document.Provider {
 			continue
 		}
 		document = document.WithInterfaces(plugin.Meta.ParameterInterfaces)
