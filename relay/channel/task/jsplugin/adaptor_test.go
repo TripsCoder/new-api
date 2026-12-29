@@ -510,7 +510,7 @@ export function parseSubmitResponse(){return {taskId:"one"}} export function bui
 `
 
 func TestMetasoResolutionAliasesPassHostUsageValidation(t *testing.T) {
-	source, err := os.ReadFile("../../../../plugin-sources/minimax-meta/base-url-compat/dist/minimax-meta.plugin.js")
+	source, err := os.ReadFile("../../../../testdata/legacy-plugins/minimax-meta/base-url-compat/dist/minimax-meta.plugin.js")
 	require.NoError(t, err)
 	plugin, err := pluginruntime.CompilePlugin(string(source), pluginruntime.Options{})
 	require.NoError(t, err)

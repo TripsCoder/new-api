@@ -1003,6 +1003,8 @@ func GetTaskPluginOptions(c *gin.Context) {
 			}
 			option := gin.H{
 				"requiresModelDiscovery": len(meta.ParameterInterfaces) > 0,
+				"legacyParameterEditor":  modelconfig.LegacyParameterVersion(meta.Key, meta.Version),
+				"savedModelPricing":      modelconfig.SupportedProvider(meta.Key),
 				"key":                    meta.Key,
 				"name":                   meta.Name,
 				"description":            meta.Description,

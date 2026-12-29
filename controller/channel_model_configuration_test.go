@@ -42,7 +42,7 @@ func TestMonkeyapiImageChannelWorkflow(t *testing.T) {
 	allowPrivateTaskMediaTest(t)
 	require.NoError(t, db.AutoMigrate(&model.TaskPlugin{}, &model.ChannelModelConfiguration{}, &model.Option{}))
 	const provider, modelName, key = "monkeyapi_image", "gpt-image-1", "monkeyapi-fixture-key"
-	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "monkeyapi-image", "dist", provider+".plugin.js"))
+	source, err := os.ReadFile(filepath.Join("..", "testdata/legacy-plugins", "monkeyapi-image", "dist", provider+".plugin.js"))
 	require.NoError(t, err)
 	plugin, err := jsplugin.DefaultRegistry.Register(string(source), jsplugin.Options{Key: provider})
 	require.NoError(t, err)
@@ -299,7 +299,7 @@ func TestMonkeyapiUpscaleConfiguration(t *testing.T) {
 	const sample = "gpt-image-2.6-flare-超分"
 	models := []string{"gpt-image-2-超分", "gpt-image-2.5-超分", "gpt-image-2.5-flare-超分", "gpt-image-2.5-sunburst-超分",
 		"gpt-image-2.6-超分", sample, "gpt-image-2.6-sunburst-超分"}
-	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "monkeyapi-image", "dist", provider+".plugin.js"))
+	source, err := os.ReadFile(filepath.Join("..", "testdata/legacy-plugins", "monkeyapi-image", "dist", provider+".plugin.js"))
 	require.NoError(t, err)
 	plugin, err := jsplugin.DefaultRegistry.Register(string(source), jsplugin.Options{Key: provider})
 	require.NoError(t, err)
@@ -408,7 +408,7 @@ func testXiaoxiaoVideoChannelWorkflow(t *testing.T, modelName, fixture, primaryM
 	const provider, fixtureKey, upstreamID = "xiaoxiao_video", "fixture-key", "task_xiaoxiao_upstream"
 	const firstFrame, lastFrame = "https://media.example/first.png", "https://media.example/last.png"
 	const imageRef, videoRef, audioRef = "https://media.example/ref.png", "https://media.example/ref.mp4", "https://media.example/ref.mp3"
-	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "xiaoxiao-video", "dist", provider+".plugin.js"))
+	source, err := os.ReadFile(filepath.Join("..", "testdata/legacy-plugins", "xiaoxiao-video", "dist", provider+".plugin.js"))
 	require.NoError(t, err)
 	plugin, err := jsplugin.DefaultRegistry.Register(string(source), jsplugin.Options{Key: provider})
 	require.NoError(t, err)
@@ -670,7 +670,7 @@ func TestJianweiVideoChannelWorkflow(t *testing.T) {
 	const provider, name, key = "jianwei_video", "seedance_v2.5", "jianwei-fixture-key"
 	const upstreamID, taskID = "vid_jianwei_fixture", "task_jianwei_fixture"
 	const imageRef, videoRef, audioRef = "https://media.example/i.png?sig=example", "https://media.example/v.mp4", "https://media.example/a.mp3"
-	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "jianwei-video", "dist", provider+".plugin.js"))
+	source, err := os.ReadFile(filepath.Join("..", "testdata/legacy-plugins", "jianwei-video", "dist", provider+".plugin.js"))
 	require.NoError(t, err)
 	plugin, err := jsplugin.DefaultRegistry.Register(string(source), jsplugin.Options{Key: provider})
 	require.NoError(t, err)
@@ -953,7 +953,7 @@ func testSeedanceArkChannelWorkflow(t *testing.T, fixture seedanceArkFixture) {
 	arkModels := []string{modelName, "doubao-seedance-2-5-flash-261115", "doubao-seedance-2-0-260128",
 		"doubao-seedance-2-0-fast-260128", "doubao-seedance-2-0-mini-260615"}
 
-	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", fixture.sourceDirectory, "dist", provider+".plugin.js"))
+	source, err := os.ReadFile(filepath.Join("..", "testdata/legacy-plugins", fixture.sourceDirectory, "dist", provider+".plugin.js"))
 	require.NoError(t, err)
 	plugin, err := jsplugin.DefaultRegistry.Register(string(source), jsplugin.Options{Key: provider})
 	require.NoError(t, err)
@@ -1242,7 +1242,7 @@ func TestReviewedKuaiziUIModelConfigurationSave(t *testing.T) {
 	})
 	require.NoError(t, db.AutoMigrate(&model.Channel{}, &model.ChannelModelConfiguration{}, &model.TaskPlugin{}, &model.Ability{}))
 	const provider = "kuaizi_video"
-	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "kuaizi-video", "dist", provider+".plugin.js"))
+	source, err := os.ReadFile(filepath.Join("..", "testdata/legacy-plugins", "kuaizi-video", "dist", provider+".plugin.js"))
 	require.NoError(t, err)
 	compiled, err := jsplugin.DefaultRegistry.Register(string(source), jsplugin.Options{Key: provider})
 	require.NoError(t, err)
@@ -1504,7 +1504,7 @@ func testReviewedVideoUIModelConfigurationSave(t *testing.T, corporate bool) {
 			}
 			serialized, err = common.Marshal(ui)
 			require.NoError(t, err)
-			source, err := os.ReadFile(filepath.Join("..", "plugin-sources", sourceFolder, "dist", provider+".plugin.js"))
+			source, err := os.ReadFile(filepath.Join("..", "testdata/legacy-plugins", sourceFolder, "dist", provider+".plugin.js"))
 			require.NoError(t, err)
 			compiled, err := jsplugin.DefaultRegistry.Register(string(source), jsplugin.Options{})
 			require.NoError(t, err)
@@ -1615,7 +1615,7 @@ func TestChannelModelConfigurationReviewedPluginVersion(t *testing.T) {
 	setting := `{"task_plugin_key":"artbox_media"}`
 	baseURL := "https://artbox.example.com"
 	require.NoError(t, db.Create(&model.Channel{Id: 1, Type: 61, Name: "version regression", Setting: &setting, BaseURL: &baseURL, Key: "secret-must-not-appear", Status: 1}).Error)
-	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "dist", "artbox_media.plugin.js"))
+	source, err := os.ReadFile(filepath.Join("..", "testdata/legacy-plugins", "media-providers", "dist", "artbox_media.plugin.js"))
 	require.NoError(t, err)
 	compiled, err := jsplugin.CompilePlugin(string(source), jsplugin.Options{Key: "artbox_media"})
 	require.NoError(t, err)
@@ -1730,7 +1730,7 @@ func TestChannelModelConfigurationControllerBoundary(t *testing.T) {
 	require.Equal(t, "existing", row.Models)
 	// Metadata and offline request checking must consume the same installed
 	// interface contract, without publishing its example model list.
-	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "dist", "paisio_media.plugin.js"))
+	source, err := os.ReadFile(filepath.Join("..", "testdata/legacy-plugins", "media-providers", "dist", "paisio_media.plugin.js"))
 	require.NoError(t, err)
 	compiled, err := jsplugin.CompilePlugin(string(source), jsplugin.Options{Key: "paisio_media"})
 	require.NoError(t, err)
@@ -1904,7 +1904,7 @@ func TestChannelModelConfigurationUnifiedOptionalSavedInput(t *testing.T) {
 	require.NoError(t, db.AutoMigrate(&model.Channel{}, &model.TaskPlugin{}))
 	setting, baseURL := `{"task_plugin_key":"paisio_media"}`, "https://provider.invalid"
 	require.NoError(t, db.Create(&model.Channel{Id: 13, Type: 61, Name: "isolated optional fixture", Setting: &setting, BaseURL: &baseURL, Key: "never-use-real-credentials", Status: 1}).Error)
-	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "dist", "paisio_media.plugin.js"))
+	source, err := os.ReadFile(filepath.Join("..", "testdata/legacy-plugins", "media-providers", "dist", "paisio_media.plugin.js"))
 	require.NoError(t, err)
 	require.NoError(t, db.Create(&model.TaskPlugin{Key: "paisio_media", APIVersion: 1, Version: "2.1.5", Source: model.LongText(source), Active: true, Enabled: true}).Error)
 	name := "seedance2-4-2-fast-720p"

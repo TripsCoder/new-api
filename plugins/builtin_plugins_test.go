@@ -226,7 +226,7 @@ func TestBuiltInTaskPluginResponsesAndUsageContracts(t *testing.T) {
 }
 
 func TestPreservedInstalledPluginsMatchManifestAndCoexist(t *testing.T) {
-	data, err := os.ReadFile("../plugin-sources/manifest.json")
+	data, err := os.ReadFile("../testdata/legacy-plugins/manifest.json")
 	require.NoError(t, err)
 	var manifest struct {
 		Plugins []struct {
@@ -238,7 +238,7 @@ func TestPreservedInstalledPluginsMatchManifestAndCoexist(t *testing.T) {
 		} `json:"plugins"`
 	}
 	require.NoError(t, common.Unmarshal(data, &manifest))
-	require.Len(t, manifest.Plugins, 8)
+	require.Len(t, manifest.Plugins, 5)
 	registry := jsplugin.NewRegistry()
 	for _, key := range expectedKeys {
 		source, err := Source(key)
@@ -247,7 +247,7 @@ func TestPreservedInstalledPluginsMatchManifestAndCoexist(t *testing.T) {
 		require.NoError(t, err)
 	}
 	for _, entry := range manifest.Plugins {
-		source, err := os.ReadFile(filepath.Join("../plugin-sources", entry.Path))
+		source, err := os.ReadFile(filepath.Join("../testdata/legacy-plugins", entry.Path))
 		require.NoError(t, err, entry.Key)
 		require.Equal(t, entry.DatabaseSourceSHA256, entry.SHA256, entry.Key)
 		require.Equal(t, entry.SHA256, fmt.Sprintf("%x", sha256.Sum256(source)), entry.Key)
@@ -263,8 +263,8 @@ func TestPreservedInstalledPluginsMatchManifestAndCoexist(t *testing.T) {
 	}
 }
 
-func TestReviewedMediaCandidatesCompileAndCoexist(t *testing.T) {
-	root := "../plugin-sources"
+func TestFrozenLegacyMediaPluginsCompileAndCoexist(t *testing.T) {
+	root := "../testdata/legacy-plugins"
 	raw, err := os.ReadFile(filepath.Join(root, "candidates.json"))
 	require.NoError(t, err)
 	var manifest struct {

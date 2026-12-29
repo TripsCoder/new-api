@@ -26,7 +26,7 @@ import (
 func TestDoubaoAudioHookFixturesAndFrozenMinutePrice(t *testing.T) {
 	source, err := plugins.Source("doubao-audio")
 	require.NoError(t, err)
-	fixture, err := os.ReadFile("../../../../plugin-sources/doubao-audio/fixtures/hooks.json")
+	fixture, err := os.ReadFile("../../../../testdata/legacy-plugins/doubao-audio/fixtures/hooks.json")
 	require.NoError(t, err)
 	report, err := pluginruntime.ReplayFixture(t.Context(), source, fixture)
 	require.NoError(t, err)

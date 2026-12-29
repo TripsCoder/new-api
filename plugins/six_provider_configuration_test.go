@@ -11,7 +11,7 @@ import (
 )
 
 func TestMediaProviderFinalArtifactsRetainLegacySavedConfiguration(t *testing.T) {
-	root := filepath.Join("..", "plugin-sources", "media-providers")
+	root := filepath.Join("..", "testdata/legacy-plugins", "media-providers")
 	raw, err := os.ReadFile(filepath.Join(root, "evidence", "legacy-initial-configurations-2.0.2.json"))
 	require.NoError(t, err)
 	var drafts struct {

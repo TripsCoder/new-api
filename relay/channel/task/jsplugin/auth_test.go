@@ -40,7 +40,7 @@ func TestReviewedMediaBearerHeadersReachLocalReceiver(t *testing.T) {
 		{"xcmapi_media", "dola-seedance-2.0-900"},
 	} {
 		t.Run(tc.key, func(t *testing.T) {
-			source, err := os.ReadFile(filepath.Join("..", "..", "..", "..", "plugin-sources", "media-providers", "dist", tc.key+".plugin.js"))
+			source, err := os.ReadFile(filepath.Join("..", "..", "..", "..", "testdata/legacy-plugins", "media-providers", "dist", tc.key+".plugin.js"))
 			require.NoError(t, err)
 			plugin, err := pluginruntime.NewRegistry().Register(string(source), pluginruntime.Options{Key: tc.key})
 			require.NoError(t, err)

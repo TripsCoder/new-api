@@ -36,7 +36,7 @@ func modelConfigurationChannel(c *gin.Context) (*model.Channel, string, error) {
 	}
 	key := setting.TaskPluginKey
 	if channel.Type != 61 || !modelconfig.SupportedProvider(key) {
-		return nil, "", errors.New("model configuration is available only for the six reviewed providers")
+		return nil, "", errors.New("legacy model configuration is unavailable for this channel")
 	}
 	return channel, key, nil
 }

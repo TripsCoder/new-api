@@ -45,7 +45,7 @@ func run(ctx context.Context, args []string, output io.Writer) error {
 	flags := flag.NewFlagSet("six-channel-initialize", flag.ContinueOnError)
 	flags.SetOutput(io.Discard)
 	action := flags.String("action", "preview", "prepare, discover, preview, apply, or restore")
-	sourceDir := flags.String("source-dir", "plugin-sources/media-providers", "reviewed source artifact directory")
+	sourceDir := flags.String("source-dir", "", "legacy reviewed source artifact directory")
 	draftsFile := flags.String("drafts", "", "reviewed actual-model drafts; defaults to the source artifact's empty draft")
 	channelFile := flags.String("channels", "", "explicit provider-to-channel-ID JSON file")
 	planFile := flags.String("plan", "", "reviewable channel plan JSON file")
@@ -64,8 +64,8 @@ func run(ctx context.Context, args []string, output io.Writer) error {
 		return err
 	}
 	if *action == "prepare" {
-		if *channelFile == "" || *planFile == "" {
-			return errors.New("prepare requires --channels and a new --plan file")
+		if *sourceDir == "" || *channelFile == "" || *planFile == "" {
+			return errors.New("prepare requires --source-dir, --channels and a new --plan file")
 		}
 		if *draftsFile == "" {
 			*draftsFile = filepath.Join(*sourceDir, "initial-configurations.json")

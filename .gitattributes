@@ -43,7 +43,4 @@ electron/** linguist-vendored
 web/src/routeTree.gen.ts linguist-generated
 
 # Reviewed inputs are verified byte-for-byte against the build manifest.
-plugin-sources/media-providers/*.py text eol=lf
-plugin-sources/media-providers/*.mjs text eol=lf
-plugin-sources/minimax-meta/base-url-compat/build.mjs text eol=lf
-plugin-sources/*.mjs text eol=lf
+testdata/legacy-plugins/**/*.mjs text eol=lf

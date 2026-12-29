@@ -20,9 +20,9 @@ import (
 )
 
 func TestFenglangOfficial26ParametersResolveAndBuildNativeRequest(t *testing.T) {
-	source, err := os.ReadFile("../../../../plugin-sources/fenglang-video/dist/fenglang_video.plugin.js")
+	source, err := os.ReadFile("../../../../testdata/legacy-plugins/fenglang-video/dist/fenglang_video.plugin.js")
 	require.NoError(t, err)
-	fixture, err := os.ReadFile("../../../../plugin-sources/fenglang-video/fixture.json")
+	fixture, err := os.ReadFile("../../../../testdata/legacy-plugins/fenglang-video/fixture.json")
 	require.NoError(t, err)
 	report, err := pluginruntime.ReplayFixture(t.Context(), string(source), fixture)
 	require.NoError(t, err)
@@ -119,7 +119,7 @@ func TestFenglangOfficial26ParametersResolveAndBuildNativeRequest(t *testing.T) 
 }
 
 func TestFenglangOfficialTokenReservationAndPollingSettlement(t *testing.T) {
-	source, err := os.ReadFile("../../../../plugin-sources/fenglang-video/dist/fenglang_video.plugin.js")
+	source, err := os.ReadFile("../../../../testdata/legacy-plugins/fenglang-video/dist/fenglang_video.plugin.js")
 	require.NoError(t, err)
 	plugin, err := pluginruntime.CompilePlugin(string(source), pluginruntime.Options{})
 	require.NoError(t, err)
@@ -164,7 +164,7 @@ func TestFenglangOfficialTokenReservationAndPollingSettlement(t *testing.T) {
 }
 
 func TestFenglangResolutionUsageRunsSavedTieredExpression(t *testing.T) {
-	source, err := os.ReadFile("../../../../plugin-sources/fenglang-video/dist/fenglang_video.plugin.js")
+	source, err := os.ReadFile("../../../../testdata/legacy-plugins/fenglang-video/dist/fenglang_video.plugin.js")
 	require.NoError(t, err)
 	plugin, err := pluginruntime.CompilePlugin(string(source), pluginruntime.Options{})
 	require.NoError(t, err)

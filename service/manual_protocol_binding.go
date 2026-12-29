@@ -32,12 +32,12 @@ func ManualProtocolCandidates(ctx context.Context, generation *pluginruntime.Rou
 		if !slices.Contains(strings.Split(ch.Models, ","), name) {
 			continue
 		}
-		document, err := model.GetChannelModelConfiguration(ctx, ch.Id, 0)
-		if err != nil {
+		plugin, ok := generation.Get(ch.GetSetting().TaskPluginKey)
+		if !ok || !modelconfig.ReviewedProviderPluginVersion(plugin.Meta.Key, plugin.Meta.Version) {
 			continue
 		}
-		plugin, ok := generation.Get(document.Provider)
-		if !ok || !modelconfig.ReviewedProviderPluginVersion(document.Provider, plugin.Meta.Version) || ch.GetSetting().TaskPluginKey != document.Provider {
+		document, err := model.GetChannelModelConfiguration(ctx, ch.Id, 0)
+		if err != nil || document.Provider != plugin.Meta.Key {
 			continue
 		}
 		document = document.WithInterfaces(plugin.Meta.ParameterInterfaces)

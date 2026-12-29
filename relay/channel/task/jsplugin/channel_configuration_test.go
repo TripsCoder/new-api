@@ -15,7 +15,7 @@ import (
 )
 
 func TestChannelConfigurationUpstreamDefaultsReachRealPlugin(t *testing.T) {
-	source, err := os.ReadFile("../../../../plugin-sources/fenglang-video/dist/fenglang_video.plugin.js")
+	source, err := os.ReadFile("../../../../testdata/legacy-plugins/fenglang-video/dist/fenglang_video.plugin.js")
 	require.NoError(t, err)
 	plugin, err := pluginruntime.CompilePlugin(string(source), pluginruntime.Options{})
 	require.NoError(t, err)
@@ -151,7 +151,7 @@ func TestChannelConfigurationDoesNotOverwriteAnotherPluginDecoder(t *testing.T) 
 }
 
 func TestChannelConfigurationRunsBeforeRealProviderValidation(t *testing.T) {
-	raw, err := os.ReadFile("../../../../plugin-sources/media-providers/profiles.json")
+	raw, err := os.ReadFile("../../../../testdata/legacy-plugins/media-providers/profiles.json")
 	require.NoError(t, err)
 	var profiles map[string]map[string]any
 	require.NoError(t, common.Unmarshal(raw, &profiles))
@@ -168,7 +168,7 @@ func TestChannelConfigurationRunsBeforeRealProviderValidation(t *testing.T) {
 	provider["models"] = map[string]any{selected: models[selected]}
 	providerJSON, err := common.Marshal(provider)
 	require.NoError(t, err)
-	runtime, err := os.ReadFile("../../../../plugin-sources/media-providers/runtime.js")
+	runtime, err := os.ReadFile("../../../../testdata/legacy-plugins/media-providers/runtime.js")
 	require.NoError(t, err)
 	metaJSON, err := common.Marshal(map[string]any{"apiVersion": 1, "key": "paisio_media", "name": "Real source fixture", "version": "2.0.0", "author": map[string]any{"name": "test"}, "models": []string{selected}, "fetchMode": "per_task", "protocols": []any{map[string]any{"name": "openai_image", "models": []string{selected}}}})
 	require.NoError(t, err)
@@ -281,4 +281,54 @@ func TestChannelConfigurationUnrestrictedFieldsAreOnlyFromSavedState(t *testing.
 	require.NoError(t, a.applyChannelModelConfiguration(c, info))
 	require.Equal(t, []string{"n"}, c.MustGet("task_request").(map[string]any)["unrestrictedValueFields"])
 	require.Equal(t, []string{"prompt"}, original["unrestrictedValueFields"])
+}
+
+func TestStandalonePluginPreservesFlatInputAndHistoricalPricing(t *testing.T) {
+	source := strings.NewReplacer("mock-task", "paisio_media", "1.0.0", "2.2.0").Replace(mockPlugin)
+	plugin, err := pluginruntime.NewRegistry().Register(source, pluginruntime.Options{})
+	require.NoError(t, err)
+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest("POST", "/v1/images/generations", nil)
+	input := map[string]any{"prompt": "example", "seed": 0, "camera_fixed": false, "n": 1}
+	normalized := map[string]any{"operation": "image_generate", "input": input}
+	c.Set("task_request", normalized)
+	doc := configurationFixture(4, 6)
+	doc.RejectUnknownFields = true
+	doc.Bindings["mock-v1"]["text_image"] = modelconfig.Binding{GroupID: "g", Billing: &modelconfig.Billing{Expression: "2", Currency: "USD", Confirmed: true}}
+	c.Set(channelConfigurationPinKey, &requestConfigurationPin{Documents: map[int]*modelconfig.Document{11: doc}})
+	info := &relaycommon.RelayInfo{ChannelMeta: &relaycommon.ChannelMeta{ChannelId: 11}, OriginModelName: "mock-v1"}
+	require.NoError(t, New(plugin).applyChannelModelConfiguration(c, info))
+	require.Equal(t, normalized, c.MustGet("task_request"))
+	price := c.MustGet(modelconfig.ContextKeyResolvedMode).(modelconfig.ResolvedMode)
+	require.Equal(t, "2", price.Definition.Billing.Expression)
+	require.Empty(t, price.Definition.Input)
+	require.NoError(t, restoreChannelConfigurationInput(c))
+	require.Nil(t, c.MustGet(modelconfig.ContextKeyResolvedMode))
+}
+
+func TestStandalonePluginDoesNotSubstituteAnotherPriceForDisabledMode(t *testing.T) {
+	doc := configurationFixture(4, 1)
+	doc.Groups["g"].Modes["edit_image"] = modelconfig.Mode{Enabled: true}
+	doc.Bindings["mock-v1"]["edit_image"] = modelconfig.Binding{GroupID: "g"}
+	doc.Bindings["mock-v1"]["text_image"] = modelconfig.Binding{GroupID: "g", Enabled: new(false)}
+	_, _, err := modelconfig.SavedPricing(*doc, "mock-v1", "image_generate", nil, nil)
+	require.ErrorContains(t, err, "disabled")
+}
+
+func TestStandaloneXCMRetainsVendorSpellingForSavedPrice(t *testing.T) {
+	source := strings.NewReplacer("mock-task", "xcmapi_media", "1.0.0", "2.2.0", "mock-v1", "MiniMax-H3").Replace(mockPlugin)
+	plugin, err := pluginruntime.NewRegistry().Register(source, pluginruntime.Options{})
+	require.NoError(t, err)
+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest("POST", "/v1/videos", nil)
+	c.Set("task_request", map[string]any{"operation": "video_generate", "input": map[string]any{"seconds": 5}})
+	doc := modelconfig.Empty("xcmapi_media")
+	doc.Groups["g"] = modelconfig.Group{Modes: map[string]modelconfig.Mode{"text_video": {Enabled: true, Billing: &modelconfig.Billing{Confirmed: true, Expression: "3"}}}}
+	doc.Bindings["minimax-h3"] = map[string]modelconfig.Binding{"text_video": {GroupID: "g"}}
+	c.Set(channelConfigurationPinKey, &requestConfigurationPin{Documents: map[int]*modelconfig.Document{11: &doc}})
+	info := &relaycommon.RelayInfo{ChannelMeta: &relaycommon.ChannelMeta{ChannelId: 11, UpstreamModelName: "MiniMax-H3"}, OriginModelName: "MiniMax-H3"}
+	require.NoError(t, New(plugin).applyChannelModelConfiguration(c, info))
+	resolved := c.MustGet(modelconfig.ContextKeyResolvedMode).(modelconfig.ResolvedMode)
+	require.Equal(t, "minimax-h3", resolved.Model)
+	require.Equal(t, "3", resolved.Definition.Billing.Expression)
 }

@@ -402,7 +402,7 @@ describe('document to parameter configuration workflow', () => {
       readFileSync(
         path.join(
           root,
-          'plugin-sources/media-providers/initial-configurations.json'
+          'testdata/legacy-plugins/media-providers/initial-configurations.json'
         ),
         'utf8'
       )

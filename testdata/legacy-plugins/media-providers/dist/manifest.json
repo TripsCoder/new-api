@@ -1,0 +1,36 @@
+{
+  "format": "six-provider-plugin-build/v2",
+  "version": "2.1.5",
+  "status": "candidate-not-installed",
+  "preserveKeys": true,
+  "inputs": {
+    "profiles.json": "85cc3fb5f565b0691c4c4abe868a1348c85d70f51e9c045cd4cd700927de228d",
+    "runtime.js": "0022d68d6a932405951af492d05fb159c603f4d1277320ed6a02409ddf727a9b"
+  },
+  "plugins": [
+    {
+      "key": "paisio_media",
+      "version": "2.1.7",
+      "file": "paisio_media.plugin.js",
+      "models": 55,
+      "pendingModels": 0,
+      "sha256": "b71a1969701445f93f22ce31d616a14a40efd8d1d38605fc22002509e6d64f71"
+    },
+    {
+      "key": "xcmapi_media",
+      "version": "2.1.7",
+      "file": "xcmapi_media.plugin.js",
+      "models": 14,
+      "pendingModels": 17,
+      "sha256": "ec812b1357d4bbd0561106f3bf58db9742640224bbd242f113010b570b78caf7"
+    },
+    {
+      "key": "artbox_media",
+      "version": "2.1.5",
+      "file": "artbox_media.plugin.js",
+      "models": 8,
+      "pendingModels": 9,
+      "sha256": "77e495f20cbf872292730790844146f40c52dfe72958c350260c2631a092cb90"
+    }
+  ]
+}

@@ -50,6 +50,7 @@ test.each([
   ['apipath_video', false],
   ['kuaizi_video', true],
   ['unknown_unreviewed_plugin', false],
+  ['fenglang_video', false],
 ])(
   'channel plugin %s exposes configuration only when reviewed',
   async (key, reviewed) => {
@@ -68,6 +69,9 @@ test.each([
     const client = new QueryClient({
       defaultOptions: { queries: { retry: false } },
     })
+    client.setQueryData(['task-plugin-options'], [
+      {key, legacyParameterEditor: reviewed, savedModelPricing: key === 'fenglang_video'},
+    ])
     clients.push(client)
     render(
       <I18nextProvider i18n={i18n}>

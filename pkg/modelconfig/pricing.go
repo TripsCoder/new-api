@@ -5,6 +5,7 @@ import (
 	"github.com/QuantumNous/new-api/common"
 	"github.com/QuantumNous/new-api/pkg/billingexpr"
 	"math"
+	"reflect"
 	"strings"
 )
 
@@ -160,4 +161,56 @@ func SettleUpstreamCost(snapshot *CostSnapshot, actual map[string]any, success b
 	snapshot.Actual = &amount
 	snapshot.Status = "settled"
 	return nil
+}
+
+// SavedPricing retains only commercial terms after a channel switches to
+// a standalone driver. Old defaults, mappings and templates are never applied.
+// Multiple legacy modes can share a price, or use distinct per-mode prices.
+func SavedPricing(d Document, model, operation string, input map[string]any, uploads any) (Mode, string, error) {
+	var selected string
+	var price Mode
+	conflict := false
+	requested := InferMode(operation, input, uploads)
+	var exact *Mode
+	relevant := false
+	for name, binding := range d.Bindings[model] {
+		if strings.HasSuffix(name, "image") != (operation == "image_generate" || operation == "image_edit") {
+			continue
+		}
+		relevant = true
+		def, ok := d.Groups[binding.GroupID].Modes[name]
+		if !ok || !def.Enabled || binding.Enabled != nil && !*binding.Enabled {
+			if name == requested {
+				return Mode{}, "", errors.New("requested pricing mode is disabled or missing")
+			}
+			continue
+		}
+		value := Mode{Enabled: true, Billing: def.Billing, Cost: def.Cost}
+		if binding.Billing != nil {
+			value.Billing = binding.Billing
+		}
+		if binding.Cost != nil {
+			value.Cost = *binding.Cost
+		}
+		if name == requested {
+			exact = &value
+		}
+		if selected != "" && !reflect.DeepEqual(price, value) {
+			conflict = true
+		}
+		if selected == "" || name < selected {
+			selected = name
+			price = value
+		}
+	}
+	if exact != nil {
+		return *exact, requested, nil
+	}
+	if relevant && selected == "" {
+		return Mode{}, "", errors.New("model has no enabled pricing mode")
+	}
+	if conflict {
+		return Mode{}, "", errors.New("model has conflicting saved prices for this request")
+	}
+	return price, selected, nil
 }

@@ -13,7 +13,7 @@ import (
 )
 
 func TestDynamicResolutionPriceEstimateAndSettlement(t *testing.T) {
-	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "dist", "xcmapi_media.plugin.js"))
+	source, err := os.ReadFile(filepath.Join("..", "testdata/legacy-plugins", "media-providers", "dist", "xcmapi_media.plugin.js"))
 	require.NoError(t, err)
 	plugin, err := jsplugin.CompilePlugin(string(source), jsplugin.Options{Key: "xcmapi_media"})
 	require.NoError(t, err)

@@ -138,7 +138,7 @@ func TestFenglangPricingDiscovery(t *testing.T) {
 }
 
 func TestFenglangLiveVideoCatalogDiscovery(t *testing.T) {
-	live, err := os.ReadFile("../plugin-sources/fenglang-video/evidence/discovery-20261102-models.js.txt")
+	live, err := os.ReadFile("../testdata/legacy-plugins/fenglang-video/evidence/discovery-20261102-models.js.txt")
 	require.NoError(t, err)
 	meta := jsplugin.Meta{APIVersion: 1, Key: "fenglang_video", Name: "Fenglang", Version: "2.1.4", Author: jsplugin.AuthorMeta{Name: "Test"}, Models: []string{"never-add-static-model"}, FetchMode: "per_task", ModelDiscovery: &jsplugin.ModelDiscovery{Path: "/pricing", Format: "fenglang_video_catalog", SourceURL: "https://fenglang.cloud/js/models.js", SourceSHA256: strings.Repeat("a", 64)}}
 	for _, tc := range []struct {
@@ -324,7 +324,7 @@ func TestTaskPluginDiscoveryHTTPUsesOneSnapshot(t *testing.T) {
 func TestKuaiziTaskPluginDiscoveryListsBuiltInModels(t *testing.T) {
 	db := setupTaskPluginDiscoveryTestDB(t)
 	const pluginKey = "kuaizi_video"
-	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "kuaizi-video", "dist", pluginKey+".plugin.js"))
+	source, err := os.ReadFile(filepath.Join("..", "testdata/legacy-plugins", "kuaizi-video", "dist", pluginKey+".plugin.js"))
 	require.NoError(t, err)
 	plugin, err := jsplugin.DefaultRegistry.Register(string(source), jsplugin.Options{})
 	require.NoError(t, err)
@@ -1168,4 +1168,18 @@ func TestOpenCodeModelDiscovery(t *testing.T) {
 	assert.Equal(t, http.MethodGet, gotMethod)
 	assert.Equal(t, "/v1/models", gotPath)
 	assert.Equal(t, "Bearer test-opencode-key", gotAuth)
+}
+
+func TestStandalonePluginDiscoveryOnlyOffersDeclaredModelsManually(t *testing.T) {
+	setupTaskPluginDiscoveryTestDB(t)
+	const key = "fenglang_video"
+	_, err := jsplugin.DefaultRegistry.Register(taskPluginControllerTestSource(key, "2.2.0"), jsplugin.Options{})
+	require.NoError(t, err)
+	channel := &model.Channel{Type: constant.ChannelTypeTaskPlugin}
+	channel.SetSetting(dto.ChannelSettings{TaskPluginKey: key})
+	ids, _, err := fetchPluginModels(channel, true)
+	require.NoError(t, err)
+	require.Equal(t, []string{"doc-1"}, ids)
+	_, _, err = fetchPluginModels(channel, false)
+	require.ErrorContains(t, err, "no verified upstream")
 }

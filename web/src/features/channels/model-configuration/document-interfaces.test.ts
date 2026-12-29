@@ -462,7 +462,7 @@ describe('document interfaces and actual model IDs', () => {
       execFileSync('node', [
         path.join(
           root,
-          'plugin-sources/media-providers/build-initial-configurations.mjs'
+          'testdata/legacy-plugins/media-providers/build-initial-configurations.mjs'
         ),
         '--models-file',
         input,

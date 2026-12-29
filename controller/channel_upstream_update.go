@@ -499,6 +499,14 @@ func fetchPluginModels(channel *model.Channel, manual bool) ([]string, any, erro
 		ids, err := fetchProviderPluginUpstreamModelIDs(channel, plugin)
 		return ids, nil, err
 	}
+	// A v1 driver declares routable models. Never guess an upstream URL
+	// from the key of a previous version or list unsupported account models.
+	if meta.HasTaskPart() && meta.ModelDiscovery == nil && len(meta.ParameterInterfaces) == 0 && !modelconfig.LegacyParameterVersion(meta.Key, meta.Version) {
+		if !manual && !meta.HasProviderPart() {
+			return nil, nil, errors.New("This plugin has no verified upstream model-list endpoint; configure models manually")
+		}
+		return normalizeModelNames(meta.Models), nil, nil
+	}
 	if meta.HasProviderPart() && meta.ModelDiscovery == nil && !modelconfig.SupportedProvider(meta.Key) {
 		return normalizeModelNames(meta.Models), nil, nil
 	}

@@ -110,6 +110,9 @@ beforeEach(() => {
   client = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
   })
+  client.setQueryData(['task-plugin-options'], [
+    { key: 'xcmapi_media', savedModelPricing: true, legacyParameterEditor: false },
+  ])
   close.mockClear()
   persisted = {
     format: 'channel-model-configuration/v1',

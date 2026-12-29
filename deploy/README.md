@@ -27,7 +27,7 @@ Linux/amd64 镜像，并在无网络、无数据库的容器中回放豆包音�
 - 原上游 Docker Hub 工作流不用于本 fork 的 release 发布。
 
 本流程是保留功能的定向发布门禁，不替代完整后端回归；之前本地 `controller` 全包测试超时的限制
-仍记录在 `plugin-sources/README.md`，未通过修改业务源码或弱化现有 CI 掩盖。
+仍记录在 `b0397c0d7:plugin-sources/README.md`，未通过修改业务源码或弱化现有 CI 掩盖。
 GHCR 公开匿名访问与默认可见性依据 [GitHub 官方文档](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry)。
 
 ## 两套 Compose

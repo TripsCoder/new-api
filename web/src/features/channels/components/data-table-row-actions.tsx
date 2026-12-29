@@ -62,6 +62,7 @@ import { useAuthStore } from '@/stores/auth-store'
 import {
   useChannelBalanceQueryable,
   useChannelModelFetchable,
+  useTaskPluginOption,
 } from '../hooks/use-task-plugin-option'
 import {
   channelsQueryKeys,
@@ -99,7 +100,8 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
   } catch {
     /* Invalid settings have no configurable provider. */
   }
-  const canConfigure = canEditConfiguration(channel.type, configurationProvider)
+  const plugin = useTaskPluginOption(channel.type === 61 ? configurationProvider : undefined)
+  const canConfigure = plugin?.legacyParameterEditor === true
   const isEnabled = isChannelEnabled(channel)
   const isMultiKey = isMultiKeyChannel(channel)
   const canEditSensitive = hasPermission(
@@ -286,7 +288,7 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
               {t('Model and interface settings')}
             </DropdownMenuItem>
           )}
-          {canConfigure && (
+          {plugin?.savedModelPricing && (
             <DropdownMenuItem
               disabled={!canEditSensitive}
               onClick={() => {
@@ -420,23 +422,5 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
         }}
       />
     </div>
-  )
-}
-
-function canEditConfiguration(type: number, key: string): boolean {
-  return (
-    type === 61 &&
-    [
-      'paisio_media',
-      'xcmapi_media',
-      'artbox_media',
-      'aotian_video',
-      'fenglang_video',
-      'kuaizi_video',
-      'xiaoxiao_video',
-      'monkeyapi_image',
-      'jianwei_video',
-      'newtoken_video',
-    ].includes(key)
   )
 }

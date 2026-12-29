@@ -20,7 +20,7 @@ func TestMaintenanceCommandPreparePreviewApplyRestoreIsIdempotent(t *testing.T) 
 	db, err := gorm.Open(sqlite.Open(dbPath), &gorm.Config{Logger: logger.Default.LogMode(logger.Silent)})
 	require.NoError(t, err)
 	require.NoError(t, db.AutoMigrate(&model.Channel{}, &model.TaskPlugin{}, &model.Task{}, &model.User{}, &model.ChannelModelConfiguration{}, &model.SixConfigurationInitializationRun{}))
-	sourceRoot := filepath.Join("..", "..", "plugin-sources", "media-providers")
+	sourceRoot := filepath.Join("..", "..", "testdata/legacy-plugins", "media-providers")
 	var manifest struct {
 		Plugins []struct {
 			Key    string `json:"key"`

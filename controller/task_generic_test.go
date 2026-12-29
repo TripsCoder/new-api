@@ -101,7 +101,7 @@ func TestGetTaskReturnsKuaiziWanVideoSource(t *testing.T) {
 	t.Cleanup(func() { jsplugin.DefaultRegistry, common.MemoryCacheEnabled = registry, memoryCache })
 	jsplugin.DefaultRegistry = jsplugin.NewRegistry()
 	common.MemoryCacheEnabled = false
-	source, err := os.ReadFile("../plugin-sources/kuaizi-video/dist/kuaizi_video.plugin.js")
+	source, err := os.ReadFile("../testdata/legacy-plugins/kuaizi-video/dist/kuaizi_video.plugin.js")
 	require.NoError(t, err)
 	plugin, err := jsplugin.DefaultRegistry.Register(string(source), jsplugin.Options{})
 	require.NoError(t, err)
@@ -162,7 +162,7 @@ func TestTaskArtifactFetchSourceRequiresOptInAndOriginalAuthorizedToken(t *testi
 	common.CryptoSecret = "artifact-fetch-source-test"
 	system_setting.TaskPublicAddress = "http://new-api:3000"
 	common.MemoryCacheEnabled = false
-	source, err := os.ReadFile("../plugin-sources/installed/minimax-meta/plugin.js")
+	source, err := os.ReadFile("../testdata/legacy-plugins/installed/minimax-meta/plugin.js")
 	require.NoError(t, err)
 	plugin, err := jsplugin.DefaultRegistry.Register(string(source), jsplugin.Options{})
 	require.NoError(t, err)

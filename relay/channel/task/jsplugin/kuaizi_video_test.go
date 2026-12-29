@@ -24,7 +24,7 @@ import (
 
 func TestKuaiziVideoBase64JSONLimit(t *testing.T) {
 	const createPath = "/ai-open-platform-api/api/v1/services/aigc/video-generation/video-synthesis"
-	source, err := os.ReadFile(filepath.Join("..", "..", "..", "..", "plugin-sources", "kuaizi-video", "dist", "kuaizi_video.plugin.js"))
+	source, err := os.ReadFile(filepath.Join("..", "..", "..", "..", "testdata/legacy-plugins", "kuaizi-video", "dist", "kuaizi_video.plugin.js"))
 	require.NoError(t, err)
 	plugin, err := pluginruntime.CompilePlugin(string(source), pluginruntime.Options{})
 	require.NoError(t, err)

@@ -111,6 +111,30 @@ func (a *TaskAdaptor) applyChannelModelConfiguration(c *gin.Context, info *relay
 			}
 		}
 	}
+	// A standalone release owns the entire request. Only a pre-existing
+	// channel price may override the normal plugin billing configuration.
+	if len(a.plugin.Meta.ParameterInterfaces) == 0 && !modelconfig.LegacyParameterVersion(a.plugin.Meta.Key, a.plugin.Meta.Version) {
+		operation, _ := normalized["operation"].(string)
+		input, _ := normalized["input"].(map[string]any)
+		// The official registry requires the same spelling as the built-in
+		// MiniMax driver. Historical XCM prices use the vendor spelling.
+		if _, ok := document.Bindings[selected]; !ok && document.Provider == "xcmapi_media" && selected == "MiniMax-H3" {
+			selected = "minimax-h3"
+		}
+		price, mode, err := modelconfig.SavedPricing(*document, selected, operation, input, normalized["uploads"])
+		if err != nil {
+			return err
+		}
+		if mode == "" || (!price.Cost.Confirmed && (price.Billing == nil || !price.Billing.Confirmed)) {
+			return nil
+		}
+		pin.Original = normalized
+		pin.Applied = true
+		c.Set(modelconfig.ContextKeyPricingTime, a.submissionTime)
+		c.Set(modelconfig.ContextKeyRevision, document.Revision)
+		c.Set(modelconfig.ContextKeyResolvedMode, modelconfig.ResolvedMode{PricingTimestamp: a.submissionTime, Revision: document.Revision, Model: selected, Mode: mode, Definition: price})
+		return nil
+	}
 	// Manual contracts can be staged while a legacy version remains active.
 	// They must not change or disable its existing request/price behavior.
 	if !modelconfig.ReviewedProviderPluginVersion(a.plugin.Meta.Key, a.plugin.Meta.Version) {
