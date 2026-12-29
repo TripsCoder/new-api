@@ -3,6 +3,7 @@ package controller
 import (
 	"errors"
 	"net/http"
+	"sort"
 	"strconv"
 	"strings"
 
@@ -342,7 +343,8 @@ func CheckChannelModelConfiguration(c *gin.Context) {
 			ignored = append(ignored, field)
 		}
 	}
-	common.ApiSuccess(c, gin.H{"kind": "input_check", "actualCall": false, "message": "Input checked; no request was sent", "request": output, "actualMode": actualMode, "resolvedInput": input, "defaultsAdded": defaultsAdded, "ignoredFields": ignored})
+	sort.Strings(ignored)
+	common.ApiSuccess(c, gin.H{"kind": "input_check", "pluginVersion": loaded.Meta.Version, "pluginSourceSHA256": loaded.SourceSHA256, "configurationRevision": request.Configuration.Revision, "filteredFields": definition.FilteredFields, "actualCall": false, "message": "Input checked; no request was sent", "request": output, "actualMode": actualMode, "resolvedInput": input, "defaultsAdded": defaultsAdded, "ignoredFields": ignored})
 }
 
 func GetChannelModelConfigurationAvailability(c *gin.Context) {

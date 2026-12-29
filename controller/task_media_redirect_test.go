@@ -70,7 +70,7 @@ func TestTaskMediaRedirectDropsAllProviderHeadersAndBody(t *testing.T) {
 	require.NoError(t, err)
 	c, _ := gin.CreateTestContext(httptest.NewRecorder())
 	c.Request = httptest.NewRequest(http.MethodGet, "http://127.0.0.1:3000/content", nil)
-	client := taskMediaRedirectClient(&http.Client{Jar: jar}, "", c, map[string]string{"Range": "bytes=0-3"})
+	client := taskMediaRedirectClient(&http.Client{Jar: jar}, "", c, map[string]string{"Range": "bytes=0-3"}, false, nil)
 	require.Nil(t, client.Jar)
 	for _, method := range []string{http.MethodGet, http.MethodHead} {
 		t.Run(method, func(t *testing.T) {
@@ -96,7 +96,7 @@ func TestTaskMediaRedirectRetainsSafetyChecks(t *testing.T) {
 	allowPrivateTaskMediaTest(t)
 	c, _ := gin.CreateTestContext(httptest.NewRecorder())
 	c.Request = httptest.NewRequest(http.MethodGet, "http://127.0.0.1:3000/v1/tasks/original/artifacts/video/content", nil)
-	client := taskMediaRedirectClient(http.DefaultClient, "", c, nil)
+	client := taskMediaRedirectClient(http.DefaultClient, "", c, nil, false, nil)
 	for _, tc := range []struct{ name, from, to, originalMethod string }{
 		{"downgrade", "https://127.0.0.1/a", "http://127.0.0.1/b", http.MethodGet},
 		{"post-to-get", "http://127.0.0.1:4000/a", "http://127.0.0.1:5000/b", http.MethodPost},

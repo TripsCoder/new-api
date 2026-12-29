@@ -14,7 +14,8 @@ import (
 // Ordinary channel/group/model authorization and final per-channel validation
 // still run after endpoint pinning. Discovery results are deliberately absent.
 func ManualProtocolCandidates(ctx context.Context, generation *pluginruntime.RoutingGeneration, method, path, name string, channelID int) []pluginruntime.ProtocolBinding {
-	if model.DB == nil || generation == nil {
+	protocol, _, supported := pluginruntime.LookupHostProtocolOperation(method, path)
+	if !supported || (protocol != "openai_image" && protocol != "openai_video") || name == "" || model.DB == nil || generation == nil {
 		return nil
 	}
 	var channels []model.Channel

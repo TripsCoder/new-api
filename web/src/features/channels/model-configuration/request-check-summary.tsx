@@ -16,6 +16,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import { useTranslation } from 'react-i18next'
+
 import type { CheckResult } from './types'
 
 const names: Record<string, string> = {
@@ -37,6 +39,7 @@ function readable(keys: string[]) {
   return keys.map((key) => `${names[key] ?? key}（${key}）`).join('、') || '无'
 }
 export function RequestCheckSummary({ result }: { result: CheckResult }) {
+  const { t } = useTranslation()
   const body = result.request.body
   let fields: string[] = []
   if (body && typeof body === 'object' && !Array.isArray(body)) {
@@ -64,7 +67,8 @@ export function RequestCheckSummary({ result }: { result: CheckResult }) {
         {readable(result.ignoredFields ?? [])}
       </p>
       <p>
-        <strong>未映射字段：</strong>按配置拒绝传入；发生拒绝时会显示实际原因。
+        <strong>{t('Unknown fields removed before submission')}</strong>{' '}
+        {readable(result.filteredFields ?? [])}
       </p>
     </div>
   )

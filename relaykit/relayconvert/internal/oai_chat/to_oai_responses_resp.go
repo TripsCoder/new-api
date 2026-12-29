@@ -186,8 +186,9 @@ func UsageFromChatUsage(src *dto.Usage) *dto.Usage {
 		src.PromptTokensDetails.AudioTokens != 0 ||
 		src.PromptTokensDetails.CachedCreationTokens != 0 ||
 		src.PromptTokensDetails.CacheWriteTokens != 0 ||
+		src.PromptTokensDetails.CacheCreationInputTokens != 0 ||
 		src.PromptTokensDetails.TextTokens != 0 {
-		details := src.PromptTokensDetails
+		details := src.PromptTokensDetails.Clone()
 		usage.InputTokensDetails = &details
 	}
 	if src.CompletionTokenDetails.ReasoningTokens != 0 ||
@@ -202,19 +203,10 @@ func UsageFromChatUsage(src *dto.Usage) *dto.Usage {
 }
 
 func responseOutputStatus(resp *dto.OpenAIResponsesResponse) string {
-	if resp == nil || responseStatusString(resp) != "incomplete" {
+	if resp == nil || resp.StatusString() != "incomplete" {
 		return "completed"
 	}
 	return "incomplete"
-}
-
-func responseStatusString(resp *dto.OpenAIResponsesResponse) string {
-	if resp == nil || len(resp.Status) == 0 {
-		return ""
-	}
-	var status string
-	_ = kitutil.Unmarshal(resp.Status, &status)
-	return strings.TrimSpace(status)
 }
 
 func chatToolCallToResponsesOutput(toolCall dto.ToolCallRequest, responseID string, index int, status string, tools *convmeta.ResponsesToolState) (dto.ResponsesOutput, error) {
@@ -244,6 +236,24 @@ func chatToolCallToResponsesOutput(toolCall dto.ToolCallRequest, responseID stri
 			Namespace: namespace,
 			Arguments: chatArgumentsRawMessage(toolCall.Function.Arguments),
 		}, nil
+	}
+	if toolCall.Type == dto.CustomType && len(toolCall.Custom) > 0 {
+		var custom struct {
+			Name  string `json:"name"`
+			Input string `json:"input"`
+		}
+		if err := kitutil.Unmarshal(toolCall.Custom, &custom); err == nil {
+			namespace, name := tools.ResponsesToolName(strings.TrimSpace(custom.Name))
+			return dto.ResponsesOutput{
+				Type:      responsesOutputTypeCustomToolCall,
+				ID:        callID,
+				Status:    status,
+				CallId:    callID,
+				Name:      name,
+				Namespace: namespace,
+				Input:     chatArgumentsRawMessage(custom.Input),
+			}, nil
+		}
 	}
 	return dto.ResponsesOutput{
 		Type:      toolCall.Type,

@@ -8,31 +8,35 @@ import (
 
 	"github.com/QuantumNous/new-api/relaykit/dto"
 	"github.com/QuantumNous/new-api/relaykit/relayconvert/convmeta"
+	sharedclaude "github.com/QuantumNous/new-api/relaykit/relayconvert/internal/shared/claude"
 	sharedgemini "github.com/QuantumNous/new-api/relaykit/relayconvert/internal/shared/gemini"
 	kitutil "github.com/QuantumNous/new-api/relaykit/relayconvert/kitutil"
 	"github.com/QuantumNous/new-api/relaykit/types"
 )
 
 func AttachRequest(format types.RelayFormat, request any, set Set, options *convmeta.Options) (any, []types.ConversionDiagnostic, error) {
-	if set.Empty() {
-		return request, nil, nil
-	}
 	var (
-		value       any
+		value       any = request
 		diagnostics []types.ConversionDiagnostic
 		err         error
 	)
-	switch format {
-	case types.RelayFormatOpenAI:
-		value, diagnostics, err = attachOpenAIChatRequest(request, set, options)
-	case types.RelayFormatOpenAIResponses:
-		value, diagnostics, err = attachOpenAIResponsesRequest(request, set, options)
-	case types.RelayFormatClaude:
-		value, diagnostics, err = attachClaudeRequest(request, set, options)
-	case types.RelayFormatGemini:
-		value, diagnostics, err = attachGeminiRequest(request, set, options)
-	default:
-		value = request
+	if !set.Empty() {
+		switch format {
+		case types.RelayFormatOpenAI:
+			value, diagnostics, err = attachOpenAIChatRequest(request, set, options)
+		case types.RelayFormatOpenAIResponses:
+			value, diagnostics, err = attachOpenAIResponsesRequest(request, set, options)
+		case types.RelayFormatClaude:
+			value, diagnostics, err = attachClaudeRequest(request, set, options)
+		case types.RelayFormatGemini:
+			value, diagnostics, err = attachGeminiRequest(request, set, options)
+		}
+	}
+	// Claude shares one breakpoint budget across tools, system and history.
+	// Include any omissions in the same policy decision, even without tools.
+	if out, ok := value.(*dto.ClaudeRequest); err == nil && ok && out != nil &&
+		(set.Source == types.RelayFormatOpenAI || set.Source == types.RelayFormatOpenAIResponses) {
+		diagnostics = append(diagnostics, sharedclaude.FinalizeCacheControl(out)...)
 	}
 	diagnostics = append(set.Diagnostics, diagnostics...)
 	if err != nil {
@@ -64,7 +68,10 @@ func attachOpenAIChatRequest(request any, set Set, options *convmeta.Options) (a
 			if definition.Function == nil {
 				continue
 			}
-			parameters, schemaDiagnostics := jsonSchemaParameters(index, definition.Function)
+			parameters, schemaDiagnostics, err := jsonSchemaParameters(index, definition.Function)
+			if err != nil {
+				return nil, diagnostics, err
+			}
 			diagnostics = append(diagnostics, schemaDiagnostics...)
 			target.Tools = append(target.Tools, dto.ToolCallRequest{
 				Type: "function",
@@ -223,19 +230,27 @@ func toolChoiceWithoutToolsDiagnostics(set Set) []types.ConversionDiagnostic {
 
 // jsonSchemaParameters returns function parameters as JSON Schema for a
 // non-Gemini target, rewriting Gemini's OpenAPI schema subset.
-func jsonSchemaParameters(index int, function *Function) (any, []types.ConversionDiagnostic) {
-	if !function.OpenAPISchema {
-		return function.Parameters, nil
+func jsonSchemaParameters(index int, function *Function) (json.RawMessage, []types.ConversionDiagnostic, error) {
+	if !function.OpenAPISchema || function.Parameters == nil {
+		return function.Parameters, nil, nil
 	}
-	parameters, dropped := sharedgemini.OpenAPISchemaToJSONSchema(function.Parameters)
+	var schema any
+	if err := kitutil.Unmarshal(function.Parameters, &schema); err != nil {
+		return nil, nil, fmt.Errorf("tools[%d].parameters: %w", index, err)
+	}
+	converted, dropped := sharedgemini.OpenAPISchemaToJSONSchema(schema)
+	parameters, err := kitutil.Marshal(converted)
+	if err != nil {
+		return nil, nil, fmt.Errorf("tools[%d].parameters: %w", index, err)
+	}
 	if len(dropped) == 0 {
-		return parameters, nil
+		return parameters, nil, nil
 	}
 	return parameters, []types.ConversionDiagnostic{presentationLoss(
 		fmt.Sprintf("tools[%d]", index),
 		"gemini_schema_keyword_dropped",
 		fmt.Sprintf("JSON Schema has no equivalent for Gemini schema keywords %s; they were dropped", strings.Join(dropped, ", ")),
-	)}
+	)}, nil
 }
 
 // responsesCustomTool is a Responses custom (freeform) tool sent upstream as
@@ -262,12 +277,13 @@ func (tool *responsesCustomTool) inputSchema() map[string]any {
 }
 
 func (tool *responsesCustomTool) chatTool() dto.ToolCallRequest {
+	parameters, _ := kitutil.Marshal(tool.inputSchema())
 	return dto.ToolCallRequest{
 		Type: "function",
 		Function: dto.FunctionRequest{
 			Name:        tool.name,
 			Description: tool.description,
-			Parameters:  tool.inputSchema(),
+			Parameters:  parameters,
 		},
 	}
 }
@@ -420,7 +436,10 @@ func attachOpenAIResponsesRequest(request any, set Set, options *convmeta.Option
 			if definition.Function == nil {
 				continue
 			}
-			parameters, schemaDiagnostics := jsonSchemaParameters(index, definition.Function)
+			parameters, schemaDiagnostics, err := jsonSchemaParameters(index, definition.Function)
+			if err != nil {
+				return nil, diagnostics, err
+			}
 			diagnostics = append(diagnostics, schemaDiagnostics...)
 			tool := map[string]any{
 				"type":        "function",
@@ -478,7 +497,9 @@ func attachOpenAIResponsesRequest(request any, set Set, options *convmeta.Option
 			}
 			tools = append(tools, tool)
 		default:
-			if set.Source == types.RelayFormatOpenAIResponses && len(definition.Raw) > 0 {
+			if (set.Source == types.RelayFormatOpenAIResponses ||
+				(set.Source == types.RelayFormatOpenAI && definition.NativeType == responsesCustomToolType)) &&
+				len(definition.Raw) > 0 {
 				var tool any
 				if err := kitutil.Unmarshal(definition.Raw, &tool); err != nil {
 					return nil, diagnostics, err
@@ -533,17 +554,28 @@ func attachClaudeRequest(request any, set Set, options *convmeta.Options) (any, 
 			if definition.Function == nil {
 				continue
 			}
-			parameters, schemaDiagnostics := jsonSchemaParameters(index, definition.Function)
-			diagnostics = append(diagnostics, schemaDiagnostics...)
-			inputSchema, err := functionParametersMap(parameters)
+			parameters, schemaDiagnostics, err := jsonSchemaParameters(index, definition.Function)
 			if err != nil {
-				return nil, diagnostics, fmt.Errorf("tools[%d].input_schema: %w", index, err)
+				return nil, diagnostics, err
+			}
+			diagnostics = append(diagnostics, schemaDiagnostics...)
+			inputSchema, flattened, ok := sharedclaude.FunctionParametersToInputSchema(parameters)
+			if !ok {
+				return nil, diagnostics, fmt.Errorf("tools[%d].input_schema: function parameters must be a JSON object", index)
+			}
+			if len(flattened) > 0 {
+				diagnostics = append(diagnostics, presentationLoss(
+					fmt.Sprintf("tools[%d].input_schema", index),
+					"claude_top_level_schema_union_flattened",
+					fmt.Sprintf("Claude input_schema does not support %s at the top level; the branches were merged into one object schema", strings.Join(flattened, ", ")),
+				))
 			}
 			tools = append(tools, &dto.Tool{
-				Name:        definition.Function.Name,
-				Description: definition.Function.Description,
-				InputSchema: inputSchema,
-				Strict:      definition.Function.Strict,
+				Name:         definition.Function.Name,
+				Description:  definition.Function.Description,
+				InputSchema:  inputSchema,
+				Strict:       definition.Function.Strict,
+				CacheControl: sharedclaude.NativeCacheControl(definition.Function.CacheControl),
 			})
 		case KindWebSearch:
 			if set.Source == types.RelayFormatGemini {
@@ -610,10 +642,11 @@ func attachClaudeRequest(request any, set Set, options *convmeta.Options) (any, 
 			}
 			if tool, handled := customTools[index]; handled {
 				if tool != nil {
+					inputSchema, _ := kitutil.Marshal(tool.inputSchema())
 					tools = append(tools, &dto.Tool{
 						Name:        tool.name,
 						Description: tool.description,
-						InputSchema: tool.inputSchema(),
+						InputSchema: inputSchema,
 					})
 				}
 				continue
@@ -688,14 +721,18 @@ func attachGeminiRequest(request any, set Set, options *convmeta.Options) (any, 
 			if definition.Function == nil {
 				continue
 			}
-			parametersField, parameters := "parameters", definition.Function.Parameters
-			if parameters != nil {
-				cloned, err := kitutil.Any2Type[any](parameters)
-				if err != nil {
+			parametersField, parameters := "parameters", any(nil)
+			if definition.Function.Parameters != nil {
+				var schema any
+				if err := kitutil.Unmarshal(definition.Function.Parameters, &schema); err != nil {
 					return nil, diagnostics, fmt.Errorf("tools[%d].parameters: %w", index, err)
 				}
 				var misfits []string
-				parametersField, parameters, misfits = sharedgemini.FunctionParameters(cloned, jsonSchema)
+				parametersField, parameters, misfits = sharedgemini.FunctionParameters(schema, jsonSchema)
+				if parametersField == "parametersJsonSchema" {
+					// The schema goes unchanged; send the client's bytes and property order.
+					parameters = definition.Function.Parameters
+				}
 				if len(misfits) > 0 {
 					diagnostics = append(diagnostics, presentationLoss(fmt.Sprintf("tools[%d].parameters", index), "gemini_schema_keyword_dropped",
 						fmt.Sprintf("Gemini function parameters cannot carry %s", strings.Join(misfits, ", "))))
@@ -1568,6 +1605,12 @@ func encodeOpenAIResponsesChoice(choice *Choice, source types.RelayFormat) (json
 			value = map[string]any{"type": "function", "name": choice.Name}
 		case KindWebSearch:
 			value = map[string]any{"type": "web_search"}
+		case KindNative:
+			if choice.NativeType == responsesCustomToolType && choice.Name != "" {
+				value = map[string]any{"type": responsesCustomToolType, "name": choice.Name}
+				break
+			}
+			return nil, []types.ConversionDiagnostic{semanticLoss("tool_choice", "unsupported_tool_choice", "OpenAI Responses has no verified hosted tool-choice mapping")}, nil
 		default:
 			return nil, []types.ConversionDiagnostic{semanticLoss("tool_choice", "unsupported_tool_choice", "OpenAI Responses has no verified hosted tool-choice mapping")}, nil
 		}
@@ -1676,24 +1719,4 @@ func deleteEmptyStrings(value map[string]any) {
 			delete(value, key)
 		}
 	}
-}
-
-func functionParametersMap(parameters any) (map[string]any, error) {
-	if parameters == nil {
-		return map[string]any{
-			"type":       "object",
-			"properties": map[string]any{},
-		}, nil
-	}
-	converted, err := kitutil.Any2Type[map[string]any](parameters)
-	if err != nil {
-		return nil, err
-	}
-	if converted["type"] == nil {
-		converted["type"] = "object"
-	}
-	if converted["properties"] == nil {
-		converted["properties"] = map[string]any{}
-	}
-	return converted, nil
 }

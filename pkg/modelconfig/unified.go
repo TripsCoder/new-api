@@ -102,7 +102,7 @@ func ResolveUnified(document Document, model, operation string, request map[stri
 		return nil, definition, mode, unified, err
 	}
 	// Reuse the existing explicit default, policy, type and schema validator.
-	scoped := Document{Format: Format, Provider: document.Provider, Revision: document.Revision,
+	scoped := Document{Format: Format, RejectUnknownFields: document.RejectUnknownFields, Provider: document.Provider, Revision: document.Revision,
 		Groups:   map[string]Group{"unified": {Modes: map[string]Mode{mode: definition}}},
 		Bindings: map[string]map[string]Binding{model: {mode: {GroupID: "unified"}}}}
 	input, resolved, err := Resolve(scoped, model, mode, request, form)

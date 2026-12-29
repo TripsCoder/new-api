@@ -91,6 +91,16 @@ func TestChatCompletionsResponseToResponsesDropsEmptyNameToolCalls(t *testing.T)
 	assert.Equal(t, usage.BillingUsage, convertedUsage.BillingUsage)
 }
 
+func TestUsageFromChatUsagePreservesCacheCreationInputTokensAlone(t *testing.T) {
+	usage := dto.Usage{PromptTokens: 12, TotalTokens: 12}
+	usage.PromptTokensDetails.CacheCreationInputTokens = 9
+
+	converted := UsageFromChatUsage(&usage)
+
+	require.NotNil(t, converted.InputTokensDetails)
+	assert.Equal(t, 9, converted.InputTokensDetails.CacheCreationInputTokens)
+}
+
 func TestChatCompletionsResponseToResponsesEmitsReasoningSummaryBeforeText(t *testing.T) {
 	message := dto.Message{Role: "assistant", Content: "final answer"}
 	message.ReasoningContent = lo.ToPtr("thinking summary")
@@ -240,6 +250,12 @@ func TestChatCompletionsStreamToResponsesEmitsReasoningSummaryPartLifecycle(t *t
 		responsesEventOutputItemDone,
 		responsesEventCompleted,
 	}, types)
+
+	// The Responses schema requires summary on every reasoning item, including
+	// the one announced before any summary text exists.
+	itemAdded, err := kitutil.Marshal(events[1].Payload)
+	require.NoError(t, err)
+	assert.Contains(t, string(itemAdded), `"summary":[]`)
 
 	partAdded := events[2].Payload
 	assert.Equal(t, "resp_1_reasoning_0", partAdded.ItemID)
@@ -562,4 +578,31 @@ func mustResponsesEventsFromChatChunk(t *testing.T, state *ChatToResponsesStream
 	events, err := ChatCompletionsStreamChunkToResponsesEvents(chunk, state)
 	require.NoError(t, err)
 	return events
+}
+
+func TestChatCompletionsStreamToResponsesDoneEventsFollowOutputIndexOrder(t *testing.T) {
+	state := NewChatToResponsesStreamState("resp_1", "gpt-test")
+	// Chat index 1 arrives first and owns Responses output index 0.
+	for _, call := range []dto.ToolCallResponse{
+		{Index: lo.ToPtr(1), ID: "call_b", Function: dto.FunctionResponse{Name: "lookup", Arguments: `{"q":1}`}},
+		{Index: lo.ToPtr(0), ID: "call_a", Function: dto.FunctionResponse{Name: "lookup", Arguments: `{"q":2}`}},
+	} {
+		mustResponsesEventsFromChatChunk(t, state, &dto.ChatCompletionsStreamResponse{
+			Choices: []dto.ChatCompletionsStreamResponseChoice{{
+				Delta: dto.ChatCompletionsStreamResponseChoiceDelta{ToolCalls: []dto.ToolCallResponse{call}},
+			}},
+		})
+	}
+	events := mustResponsesEventsFromChatChunk(t, state, &dto.ChatCompletionsStreamResponse{
+		Choices: []dto.ChatCompletionsStreamResponseChoice{{FinishReason: lo.ToPtr("tool_calls")}},
+	})
+	var outputIndexes []int
+	for _, event := range events {
+		if event.Type == responsesEventFunctionArgsDone || event.Type == responsesEventOutputItemDone {
+			require.NotNil(t, event.Payload.OutputIndex)
+			outputIndexes = append(outputIndexes, *event.Payload.OutputIndex)
+		}
+	}
+	assert.Equal(t, []int{0, 0, 1, 1}, outputIndexes)
+	assert.Equal(t, `{"q":1}{"q":2}`, state.UsageText())
 }

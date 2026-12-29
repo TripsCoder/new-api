@@ -8,16 +8,16 @@ import (
 
 	"github.com/QuantumNous/new-api/relaykit/dto"
 
+	"github.com/MoeForge/moego/ojson"
 	"github.com/expr-lang/expr"
 	"github.com/expr-lang/expr/vm"
-	"github.com/tidwall/gjson"
 )
 
 // RunExpr compiles (with cache) and executes an expression string.
 // The environment exposes:
 //   - p, c             — prompt / completion tokens (auto-excluding separately-priced sub-categories)
 //   - len              — total input context length for tier conditions (never reduced by sub-category exclusion)
-//   - cr, cc, cc1h     — cache read / creation / creation-1h tokens
+//   - cr, cc, cc1h, cc12h — cache read / creation / creation-1h / creation-12h tokens
 //   - tier(name, value) — trace callback that records which tier matched
 //   - max, min, abs, ceil, floor — standard math helpers
 //
@@ -67,6 +67,11 @@ func runProgram(prog *vm.Program, requestRules []RequestRuleTrace, usedVars map[
 		trace.ImageCount = &imageCount
 	}
 
+	// All calendar and clock predicates in this evaluation see the same instant.
+	now := time.Now()
+	if request.PricingTimestamp > 0 {
+		now = time.Unix(request.PricingTimestamp, 0)
+	}
 	env := map[string]any{
 		"image_count": float64(imageCount),
 		"p":           params.P,
@@ -75,6 +80,7 @@ func runProgram(prog *vm.Program, requestRules []RequestRuleTrace, usedVars map[
 		"cr":          params.CR,
 		"cc":          params.CC,
 		"cc1h":        params.CC1h,
+		"cc12h":       params.CC12h,
 		"img":         params.Img,
 		"img_cr":      params.ImgCR,
 		"img_o":       params.ImgO,
@@ -116,7 +122,7 @@ func runProgram(prog *vm.Program, requestRules []RequestRuleTrace, usedVars map[
 			if path == "" || len(request.Body) == 0 {
 				return nil
 			}
-			result := gjson.GetBytes(request.Body, path)
+			result := ojson.GetBytes(request.Body, path)
 			if !result.Exists() {
 				return nil
 			}
@@ -134,11 +140,12 @@ func runProgram(prog *vm.Program, requestRules []RequestRuleTrace, usedVars map[
 			}
 			return strings.Contains(fmt.Sprint(source), substr)
 		},
-		"hour":    func(tz string) int { return timeInZoneAt(request.PricingTimestamp, tz).Hour() },
-		"minute":  func(tz string) int { return timeInZoneAt(request.PricingTimestamp, tz).Minute() },
-		"weekday": func(tz string) int { return int(timeInZoneAt(request.PricingTimestamp, tz).Weekday()) },
-		"month":   func(tz string) int { return int(timeInZoneAt(request.PricingTimestamp, tz).Month()) },
-		"day":     func(tz string) int { return timeInZoneAt(request.PricingTimestamp, tz).Day() },
+		"hour":    func(tz string) int { return timeInZone(now, tz).Hour() },
+		"minute":  func(tz string) int { return timeInZone(now, tz).Minute() },
+		"weekday": func(tz string) int { return int(timeInZone(now, tz).Weekday()) },
+		"month":   func(tz string) int { return int(timeInZone(now, tz).Month()) },
+		"day":     func(tz string) int { return timeInZone(now, tz).Day() },
+		"holiday": func(region string) bool { return region == "CN" && chinaHoliday(now) },
 		"max":     math.Max,
 		"min":     math.Min,
 		"abs":     math.Abs,
@@ -157,20 +164,19 @@ func runProgram(prog *vm.Program, requestRules []RequestRuleTrace, usedVars map[
 	return f, trace, nil
 }
 
-func timeInZoneAt(timestamp int64, tz string) time.Time {
-	at := time.Now()
-	if timestamp > 0 {
-		at = time.Unix(timestamp, 0)
-	}
+func timeInZone(now time.Time, tz string) time.Time {
 	tz = strings.TrimSpace(tz)
 	if tz == "" {
-		return at.UTC()
+		return now.UTC()
+	}
+	if tz == "Asia/Shanghai" {
+		return now.In(shanghai)
 	}
 	loc, err := time.LoadLocation(tz)
 	if err != nil {
-		return at.UTC()
+		return now.UTC()
 	}
-	return at.In(loc)
+	return now.In(loc)
 }
 
 func normalizeHeaders(headers map[string]string) map[string]string {

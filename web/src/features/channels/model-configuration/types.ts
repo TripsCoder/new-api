@@ -95,6 +95,7 @@ export type ProtocolBinding = {
   supplement?: Record<string, CapabilitySupplement>
 }
 export type Configuration = {
+  rejectUnknownFields?: boolean
   format: 'channel-model-configuration/v1'
   revision: number
   provider: string
@@ -172,6 +173,9 @@ export type CheckResult = {
   resolvedInput?: Record<string, unknown>
   defaultsAdded?: Record<string, unknown>
   ignoredFields?: string[]
+  filteredFields?: string[] | null
+  pluginVersion?: string
+  configurationRevision?: number
   actualMode?: string
   kind: 'input_check'
   actualCall: false

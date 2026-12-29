@@ -242,3 +242,29 @@ func TestUnifiedSavedConfigurationReplay(t *testing.T) {
 	}
 	t.Logf("resolved %d optional-input subsets across %d saved models", len(rows), len(doc.Bindings))
 }
+
+func TestUnifiedFieldPolicyDistinguishesUnknownFromIgnoredAndDefaults(t *testing.T) {
+	doc := unifiedFixture()
+	mode := doc.Groups["g"].Modes["text_video"]
+	mode.Parameters["camera_lock"] = Parameter{Type: "boolean"}
+	mode.Parameters["seed"] = Parameter{Type: "integer"}
+	mode.Mapping = map[string]string{"legacy_draft": "@ignore"}
+	mode.Input = map[string]any{"retired_default": "unused"}
+	doc.Groups["g"].Modes["text_video"] = mode
+	input := map[string]any{"prompt": "test", "legacy_draft": true, "camera_lock": false, "seed": 0, "unknown_flag": true}
+	got, definition, _, unified, err := ResolveUnified(doc, "dynamic-model", "video_generate", input, false)
+	require.NoError(t, err)
+	require.True(t, unified)
+	require.Equal(t, []string{"unknown_flag"}, definition.FilteredFields)
+	require.NotContains(t, got, "unknown_flag")
+	require.NotContains(t, got, "retired_default")
+	require.NotContains(t, got, "legacy_draft")
+	require.Equal(t, false, got["camera_lock"])
+	require.EqualValues(t, 0, got["seed"])
+	doc.RejectUnknownFields = true
+	_, _, _, _, err = ResolveUnified(doc, "dynamic-model", "video_generate", input, false)
+	require.ErrorContains(t, err, "unknown_flag")
+	delete(input, "unknown_flag")
+	_, _, _, _, err = ResolveUnified(doc, "dynamic-model", "video_generate", input, false)
+	require.NoError(t, err)
+}

@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"net/url"
 	"strconv"
 	"strings"
 	"time"
@@ -11,6 +12,7 @@ import (
 	"github.com/QuantumNous/new-api/common"
 	"github.com/QuantumNous/new-api/constant"
 	"github.com/QuantumNous/new-api/pkg/billingexpr"
+	"github.com/QuantumNous/new-api/pkg/requestpatch"
 	relayconstant "github.com/QuantumNous/new-api/relay/constant"
 	"github.com/QuantumNous/new-api/relaykit/dto"
 	"github.com/QuantumNous/new-api/relaykit/relayconvert/convmeta"
@@ -19,9 +21,9 @@ import (
 	"github.com/QuantumNous/new-api/setting/model_setting"
 	hosttypes "github.com/QuantumNous/new-api/types"
 
+	"github.com/MoeForge/moego/ojson"
 	"github.com/gin-gonic/gin"
 	"github.com/gorilla/websocket"
-	"github.com/tidwall/gjson"
 )
 
 type ThinkingContentInfo struct {
@@ -78,6 +80,26 @@ type ChannelMeta struct {
 type TokenCountMeta struct {
 	//promptTokens int
 	estimatePromptTokens int
+}
+
+// GenerationFacts 只保存本次尝试在格式转换前观察到的上游事实。Usage 保存上游
+// 用量快照，不能被下游回包的估算用量覆盖。流式终态由 StreamStatus 记录。
+// 无法识别的协议保持零值，不能仅凭零输出 Token 判定生成失败。
+type GenerationFacts struct {
+	Usage             *dto.Usage
+	OpenAIFields      OpenAIUsageFields
+	HasOutput         bool
+	JSONUnfinished    bool
+	DownstreamStopped bool
+	toolCalls         map[string]struct{}
+}
+
+// OpenAIUsageFields 记录原文中实际出现的字段。DTO 中缺失和显式 0 都会变成 int(0)。
+// 内层 billing_usage 独立计量，只能用同一口径的外层用量补缺。
+type OpenAIUsageFields struct {
+	CacheReadCleared bool
+	BillingInput     bool
+	BillingCacheRead bool
 }
 
 type RelayInfo struct {
@@ -139,6 +161,11 @@ type RelayInfo struct {
 	// Billing 是计费会话，封装了预扣费/结算/退款的统一生命周期。
 	// 初始免费组可为 nil；若 auto 重试切换到付费组，会在发送前创建。
 	Billing BillingSettler
+	// A realtime response may already have been charged despite a lost
+	// commit acknowledgement. Neither cleanup nor the final bill may replay it.
+	RealtimeCommitUnknown bool
+	// Confirmed response charges count towards the final cumulative bill.
+	RealtimeChargedQuota int
 	// BillingSource indicates whether this request is billed from wallet quota or subscription.
 	// "" or "wallet" => wallet; "subscription" => subscription
 	BillingSource string
@@ -163,6 +190,18 @@ type RelayInfo struct {
 	RuntimeHeadersOverride                map[string]any
 	UseRuntimeHeadersOverride             bool
 	ParamOverrideAudit                    []string
+	// RequestPluginSteps is the audit of the request plugin runs, every
+	// stage and attempt in order.
+	RequestPluginSteps []RequestPluginStep
+	// RequestPluginHeaders are the header.patch effects of the current
+	// attempt's outbound stage; ApplyHeaderOverride applies them last.
+	RequestPluginHeaders []requestpatch.Effect
+	// RequestPluginRecord is the public record of the request plugin changes:
+	// the request's ingress, then the current attempt's stages.
+	RequestPluginRecord []RequestPluginRecord
+	// requestPluginIngressRecord counts the ingress entries of
+	// RequestPluginRecord, which every attempt keeps.
+	requestPluginIngressRecord int
 
 	PriceData hosttypes.PriceData
 
@@ -192,6 +231,9 @@ type RelayInfo struct {
 	FinalRequestRelayFormat types.RelayFormat
 
 	StreamStatus *StreamStatus
+	Generation   GenerationFacts
+	// EmptyFailure is the settlement classification recorded in the usage log.
+	EmptyFailure bool
 	// VendorToolUsage reads the upstream's own billed tool counts from a raw
 	// response body (non-stream) or the raw terminal stream frame. The channel
 	// adaptor's Init sets it for upstreams whose usage extension names a billed
@@ -199,17 +241,25 @@ type RelayInfo struct {
 	// value suppresses the protocol items counted under that key, so a vendor
 	// count can supersede web_search_call items billed under a different key.
 	VendorToolUsage func(raw []byte) map[string]int
-	// WebSearchBillingKey overrides the tool-price key the Claude handler uses
-	// for usage.server_tool_use.web_search_requests. Set by a channel adaptor
-	// whose Anthropic-compatible endpoint bills search under its own price
-	// list; empty keeps the protocol default web_search.
+	// WebSearchBillingKey overrides the tool-price key of hosted web search:
+	// usage.server_tool_use.web_search_requests and web_search_tool_result
+	// blocks in the Claude handler, and web_search_call items counted by
+	// CountBillableToolCall. Set by a channel adaptor whose upstream bills
+	// search under its own price list; empty keeps the protocol defaults.
 	WebSearchBillingKey string
+	// WebFetchBillingKey overrides the tool-price key of
+	// usage.server_tool_use.web_fetch_requests in the Claude handler, for an
+	// upstream that bills page fetches under its own price list; empty keeps
+	// the protocol default web_fetch.
+	WebFetchBillingKey string
 	// requestInferredToolKey is the tool-price key RecordRequestInferredToolCall
 	// billed for the current channel attempt.
 	requestInferredToolKey string
 	// PerformanceOutputTokens is captured by settlement and sampled once at
 	// the request boundary, independently of billing success or failure.
-	PerformanceOutputTokens      int64
+	PerformanceOutputTokens int64
+	// PerformanceBusinessRejection records upstream moderation or refusal.
+	// Both settlement and health classification use the same observation.
 	PerformanceBusinessRejection bool
 
 	// convOptions caches the converter settings snapshot (see ConvOptions).
@@ -261,18 +311,39 @@ func (info *RelayInfo) RequestedImageCount() int {
 
 func (info *RelayInfo) InitChannelMeta(c *gin.Context) {
 	info.ResponseModel = nil
+	info.Generation = GenerationFacts{}
+	info.EmptyFailure = false
+	if info.RetryIndex > 0 && info.ResponsesUsageInfo != nil {
+		// Keep declared tool names, but never bill calls from a failed attempt.
+		for _, tool := range info.ResponsesUsageInfo.BuiltInTools {
+			if tool != nil {
+				tool.CallCount = 0
+			}
+		}
+	}
 	info.FinalRequestRelayFormat = ""
 	info.RequestConversionChain = nil
 	info.InitRequestConversionChain()
-	// Per-attempt only. Do not clear StreamStatus, conversion diagnostics,
-	// LastError, or billing accumulators — those are request-scoped.
+	// Per-attempt only. Leave StreamStatus to the transport and preserve
+	// request-wide diagnostics, LastError, pricing and the reservation.
 	info.SendResponseCount = 0
+	info.ClaudeConvertInfo = nil
+	if info.RelayFormat == types.RelayFormatClaude {
+		info.EnsureClaudeConvertInfo()
+	}
 	info.ClaudeToChatStreamState = nil
 	info.ChatToGeminiStreamState = nil
+	info.RequestPluginHeaders = nil
+	info.RequestPluginRecord = info.RequestPluginRecord[:min(info.requestPluginIngressRecord, len(info.RequestPluginRecord))]
 	channelType := common.GetContextKeyInt(c, constant.ContextKeyChannelType)
 	paramOverride := common.GetContextKeyStringMap(c, constant.ContextKeyChannelParamOverride)
 	headerOverride := common.GetContextKeyStringMap(c, constant.ContextKeyChannelHeaderOverride)
 	apiType, _ := common.ChannelType2APIType(channelType)
+	pinnedProvider, _ := common.GetContextKey(c, constant.ContextKeyProviderPlugin)
+	providerPlugin := pinnedProvider != nil && channelType == constant.ChannelTypeTaskPlugin
+	if providerPlugin {
+		apiType = constant.APITypeProviderPlugin
+	}
 	channelMeta := &ChannelMeta{
 		ChannelType:          channelType,
 		ChannelId:            common.GetContextKeyInt(c, constant.ContextKeyChannelId),
@@ -308,16 +379,16 @@ func (info *RelayInfo) InitChannelMeta(c *gin.Context) {
 		channelMeta.ChannelOtherSettings = channelOtherSettings
 	}
 
-	if channelType == constant.ChannelTypeAdvancedCustom &&
+	if (channelType == constant.ChannelTypeAdvancedCustom || providerPlugin) &&
 		!channelMeta.ChannelSetting.PassThroughBodyEnabled &&
 		c.Request != nil && c.Request.URL != nil {
-		route, matched := channelMeta.ChannelOtherSettings.AdvancedCustom.MatchPathForModel(c.Request.URL.Path, info.OriginModelName)
+		route, matched := channelMeta.ChannelOtherSettings.AdvancedCustom.MatchPathForModel(common.NormalizeRelayPath(c.Request.URL.Path), info.OriginModelName)
 		if matched && route.PassThroughBodyEnabled {
 			channelMeta.ChannelSetting.PassThroughBodyEnabled = true
 		}
 	}
 
-	if streamSupportedChannels[channelMeta.ChannelType] {
+	if streamSupportedChannels[channelMeta.ChannelType] || providerPlugin {
 		channelMeta.SupportStreamOptions = true
 	}
 
@@ -329,6 +400,7 @@ func (info *RelayInfo) InitChannelMeta(c *gin.Context) {
 	// The adaptor Init of this attempt sets the vendor billing hooks again.
 	info.VendorToolUsage = nil
 	info.WebSearchBillingKey = ""
+	info.WebFetchBillingKey = ""
 	if info.requestInferredToolKey != "" && info.ResponsesUsageInfo != nil {
 		delete(info.ResponsesUsageInfo.BuiltInTools, info.requestInferredToolKey)
 	}
@@ -451,6 +523,7 @@ var streamSupportedChannels = map[int]bool{
 	constant.ChannelTypeNewAPI:         true,
 	constant.ChannelTypeVLLM:           true,
 	constant.ChannelTypeSGLang:         true,
+	constant.ChannelTypeOpenCode:       true,
 	constant.ChannelTypeTencent:        true,
 }
 
@@ -468,9 +541,7 @@ func GenRelayInfoClaude(c *gin.Context, request dto.Request) *RelayInfo {
 	info := genBaseRelayInfo(c, request)
 	info.RelayFormat = types.RelayFormatClaude
 	info.ShouldIncludeUsage = false
-	info.ClaudeConvertInfo = &ClaudeConvertInfo{
-		LastMessagesType: LastMessageTypeNone,
-	}
+	info.EnsureClaudeConvertInfo()
 	info.IsClaudeBetaQuery = c.Query("beta") == "true"
 	return info
 }
@@ -526,6 +597,17 @@ func GenRelayInfoGemini(c *gin.Context, request dto.Request) *RelayInfo {
 	return info
 }
 
+// IsNativeGeminiEmbedding uses the action already parsed by request validation.
+// Matching "embed" in the URL misses batchEmbedContents and can match a model name.
+func (info *RelayInfo) IsNativeGeminiEmbedding() bool {
+	switch info.Request.(type) {
+	case *dto.GeminiEmbeddingRequest, *dto.GeminiBatchEmbeddingRequest:
+		return true
+	default:
+		return false
+	}
+}
+
 func GenRelayInfoImage(c *gin.Context, request dto.Request) *RelayInfo {
 	info := genBaseRelayInfo(c, request)
 	info.RelayFormat = types.RelayFormatOpenAIImage
@@ -547,8 +629,8 @@ func reasoningEffortFromRequest(request dto.Request) string {
 		}
 		effort = req.ReasoningEffort
 		if strings.TrimSpace(effort) == "" && len(req.Reasoning) > 0 {
-			value := gjson.GetBytes(req.Reasoning, "effort")
-			if value.Type == gjson.String {
+			value := ojson.GetBytes(req.Reasoning, "effort")
+			if value.Type == ojson.String {
 				effort = value.String()
 			}
 		}
@@ -722,6 +804,9 @@ func GenRelayInfo(c *gin.Context, relayFormat types.RelayFormat, request dto.Req
 			return GenRelayInfoAlphaSearch(c, request), nil
 		}
 		return nil, errors.New("request is not a AlphaSearchRequest")
+	case types.RelayFormatDeepSeekTools:
+		info = genBaseRelayInfo(c, request)
+		info.RelayFormat = types.RelayFormatDeepSeekTools
 	case types.RelayFormatTask:
 		info = genBaseRelayInfo(c, nil)
 		info.TaskRelayInfo = &TaskRelayInfo{}
@@ -946,6 +1031,37 @@ func (info *RelayInfo) IncrSendResponseCount() {
 	info.SendResponseCount++
 }
 
+// chatCacheCapabilities is scoped to Chat conversion. A custom base URL
+// must not turn on unrelated OpenRouter or native OpenAI extensions.
+func (info *RelayInfo) chatCacheCapabilities() (blockControl, longTTL bool) {
+	if info.ChannelType != constant.ChannelTypeOpenAI && info.ChannelType != constant.ChannelTypeAdvancedCustom {
+		return false, false
+	}
+	endpoint, err := url.Parse(info.ChannelBaseUrl)
+	if err != nil || endpoint.Hostname() == "" {
+		return false, false
+	}
+	host := strings.ToLower(endpoint.Hostname())
+	if host == "api.openai.com" {
+		return false, false
+	}
+	longTTL = host == "openrouter.ai"
+	if override := info.ChannelOtherSettings.ChatCacheControl; override != nil {
+		return *override, longTTL
+	}
+	if longTTL {
+		return true, true
+	}
+	switch host {
+	case "dashscope.aliyuncs.com", "dashscope-intl.aliyuncs.com", "dashscope-us.aliyuncs.com", "cn-hongkong.dashscope.aliyuncs.com":
+		return strings.HasPrefix(strings.ToLower(info.UpstreamModelName), "qwen"), false
+	}
+	// Claude bridges such as CLIProxyAPI are self-hosted. Only infer the
+	// legacy Chat extension for recognized Claude targets on custom OpenAI
+	// channels, never from the client's alias.
+	return info.ChannelType == constant.ChannelTypeOpenAI && kitreasoning.IsKnownClaudeModel(info.UpstreamModelName), false
+}
+
 // ConvOptions snapshots host settings for the converters. Rebuilt on each
 // call site's first use; cached so one relay session sees one snapshot.
 func (info *RelayInfo) ConvOptions() *convmeta.Options {
@@ -974,17 +1090,28 @@ func (info *RelayInfo) ConvOptions() *convmeta.Options {
 				return channelType == constant.ChannelTypeVertexAi || model_setting.GetGeminiVersionSetting(modelName) != "v1"
 			},
 		},
-		OpenRouterDialect:      info != nil && info.GetChannelType() == constant.ChannelTypeOpenRouter,
+		OpenRouterDialect: channelType == constant.ChannelTypeOpenRouter,
+		NativeOpenAI: channelType == constant.ChannelTypeOpenAI &&
+			strings.TrimRight(info.ChannelBaseUrl, "/") == constant.GetChannelBaseURL(constant.ChannelTypeOpenAI),
 		PreserveThinkingSuffix: model_setting.ShouldPreserveThinkingSuffix,
 		PreserveEffortTail:     model_setting.ShouldPreserveEffortTail,
 	}
 	if info != nil {
 		if info.ChannelMeta != nil {
+			if !options.NativeOpenAI {
+				options.ChatCacheControl, options.ChatCacheTTL12h = info.chatCacheCapabilities()
+			}
+			options.Claude.ResponsesPromptCaching = channelType == constant.ChannelTypeAnthropic &&
+				strings.TrimRight(info.ChannelBaseUrl, "/") == constant.GetChannelBaseURL(constant.ChannelTypeAnthropic)
 			options.ToolLossPolicy = types.ConversionLossPolicy(info.ChannelOtherSettings.ToolLossPolicy)
 		}
 		info.convOptions = options
 	}
 	return options
+}
+
+func (info *RelayInfo) IsFirstResponsePending() bool {
+	return info != nil && info.isFirstResponse
 }
 
 func (info *RelayInfo) SetFirstResponseTime() {
@@ -1128,6 +1255,50 @@ func FailTaskInfo(reason string) *TaskInfo {
 	}
 }
 
+// DeleteJSONMember removes every copy of the member at path. A client body
+// may repeat a key, and most upstream parsers read the last copy, so a
+// surviving copy could reach the upstream after the gateway removed or
+// replaced the first one.
+func DeleteJSONMember(doc *ojson.Doc, path string) error {
+	for doc.Get(path).Exists() {
+		size := doc.Len()
+		if err := doc.Delete(path); err != nil {
+			return err
+		}
+		if doc.Len() == size {
+			return fmt.Errorf("delete %s: member was not removed", path)
+		}
+	}
+	return nil
+}
+
+// SetJSONMember sets member key of the object at parent ("" for the root) to
+// value and leaves one copy. A key that appears once is replaced where it
+// stands, so the object keeps its member order; a repeated key is removed
+// everywhere, for the reason given on DeleteJSONMember, and written once at
+// the end.
+func SetJSONMember(doc *ojson.Doc, parent, key string, value any) error {
+	path := ojson.Escape(key)
+	object := doc.Get("@this")
+	if parent != "" {
+		path = parent + "." + path
+		object = doc.Get(parent)
+	}
+	copies := 0
+	object.ForEach(func(member, _ ojson.Result) bool {
+		if member.Str == key {
+			copies++
+		}
+		return copies < 2
+	})
+	if copies > 1 {
+		if err := DeleteJSONMember(doc, path); err != nil {
+			return err
+		}
+	}
+	return doc.Set(path, value)
+}
+
 // RemoveDisabledFields 从请求 JSON 数据中移除渠道设置中禁用的字段
 // service_tier: 服务层级字段，可能导致额外计费（OpenAI、Claude、Responses API 支持）
 // inference_geo: Claude 数据驻留推理区域字段（仅 Claude 支持，默认过滤）
@@ -1143,73 +1314,61 @@ func RemoveDisabledFields(jsonData []byte, channelOtherSettings dto.ChannelOther
 		return jsonData, nil
 	}
 
-	var data map[string]any
-	if err := common.Unmarshal(jsonData, &data); err != nil {
-		common.SysError(common.LogText("RemoveDisabledFields Unmarshal error :%s", err.Error()))
+	// Only the removed members change: everything else keeps the client's
+	// bytes and key order, which upstreams follow when they fill a schema.
+	if !ojson.ValidBytes(jsonData) {
+		common.SysError(common.LogText("RemoveDisabledFields Unmarshal error :%s", "invalid JSON"))
 		return jsonData, nil
 	}
 
+	var disabled []string
 	// 默认移除 service_tier，除非明确允许（避免额外计费风险）
 	if !channelOtherSettings.AllowServiceTier {
-		if _, exists := data["service_tier"]; exists {
-			delete(data, "service_tier")
-		}
+		disabled = append(disabled, "service_tier")
 	}
 
 	// 默认移除 inference_geo，除非明确允许（避免在未授权情况下透传数据驻留区域）
 	if !channelOtherSettings.AllowInferenceGeo {
-		if _, exists := data["inference_geo"]; exists {
-			delete(data, "inference_geo")
-		}
+		disabled = append(disabled, "inference_geo")
 	}
 
 	// 默认移除 speed，除非明确允许（避免意外切换 Claude 推理速度模式）
 	if !channelOtherSettings.AllowSpeed {
-		if _, exists := data["speed"]; exists {
-			delete(data, "speed")
-		}
+		disabled = append(disabled, "speed")
 	}
 
 	// 默认允许 store 透传，除非明确禁用（禁用可能影响 Codex 使用）
 	if channelOtherSettings.DisableStore {
-		if _, exists := data["store"]; exists {
-			delete(data, "store")
-		}
+		disabled = append(disabled, "store")
 	}
 
 	// 默认移除 safety_identifier，除非明确允许（保护用户隐私，避免向 OpenAI 报告用户信息）
 	if !channelOtherSettings.AllowSafetyIdentifier {
-		if _, exists := data["safety_identifier"]; exists {
-			delete(data, "safety_identifier")
-		}
+		disabled = append(disabled, "safety_identifier")
 	}
 
 	// 默认移除 stream_options.include_obfuscation，除非明确允许（避免关闭响应流混淆保护）
-	if !channelOtherSettings.AllowIncludeObfuscation {
-		if streamOptionsAny, exists := data["stream_options"]; exists {
-			if streamOptions, ok := streamOptionsAny.(map[string]any); ok {
-				if _, includeExists := streamOptions["include_obfuscation"]; includeExists {
-					delete(streamOptions, "include_obfuscation")
-				}
-				if len(streamOptions) == 0 {
-					delete(data, "stream_options")
-				} else {
-					data["stream_options"] = streamOptions
-				}
-			}
-		}
+	removeObfuscation := !channelOtherSettings.AllowIncludeObfuscation && ojson.GetBytesNoCopy(jsonData, "stream_options").IsObject()
+	if removeObfuscation {
+		disabled = append(disabled, "stream_options.include_obfuscation")
 	}
 
-	jsonDataAfter, err := common.Marshal(data)
-	if err != nil {
-		common.SysError(common.LogText("RemoveDisabledFields Marshal error :%s", err.Error()))
-		return jsonData, nil
+	doc := ojson.NewDoc(jsonData)
+	for _, path := range disabled {
+		if err := DeleteJSONMember(doc, path); err != nil {
+			return nil, err
+		}
 	}
-	return jsonDataAfter, nil
+	if removeObfuscation && len(doc.Get("stream_options").Map()) == 0 {
+		if err := DeleteJSONMember(doc, "stream_options"); err != nil {
+			return nil, err
+		}
+	}
+	return doc.Bytes(), nil
 }
 
 func hasRemovableDisabledField(jsonData []byte, channelOtherSettings dto.ChannelOtherSettings) bool {
-	values := gjson.GetManyBytes(
+	values := ojson.GetManyBytes(
 		jsonData,
 		"service_tier",
 		"inference_geo",
@@ -1234,39 +1393,34 @@ func RemoveGeminiDisabledFields(jsonData []byte) ([]byte, error) {
 		return jsonData, nil
 	}
 
-	var data map[string]any
-	if err := common.Unmarshal(jsonData, &data); err != nil {
-		common.SysError(common.LogText("RemoveGeminiDisabledFields Unmarshal error: %s", err.Error()))
+	if !ojson.ValidBytes(jsonData) {
+		common.SysError(common.LogText("RemoveGeminiDisabledFields Unmarshal error: %s", "invalid JSON"))
 		return jsonData, nil
 	}
 
-	// Process contents array
+	// Process contents array; only the removed ids change, so inline data
+	// is never decoded or re-encoded.
 	// Handle both camelCase (functionResponse) and snake_case (function_response)
-	if contents, ok := data["contents"].([]any); ok {
-		for _, content := range contents {
-			if contentMap, ok := content.(map[string]any); ok {
-				if parts, ok := contentMap["parts"].([]any); ok {
-					for _, part := range parts {
-						if partMap, ok := part.(map[string]any); ok {
-							// Check functionResponse (camelCase)
-							if funcResp, ok := partMap["functionResponse"].(map[string]any); ok {
-								delete(funcResp, "id")
-							}
-							// Check function_response (snake_case)
-							if funcResp, ok := partMap["function_response"].(map[string]any); ok {
-								delete(funcResp, "id")
-							}
-						}
-					}
+	contents := ojson.GetBytesNoCopy(jsonData, "contents")
+	if !contents.IsArray() {
+		return jsonData, nil
+	}
+	doc := ojson.NewDoc(jsonData)
+	for i, content := range contents.Array() {
+		parts := content.Get("parts")
+		if !parts.IsArray() {
+			continue
+		}
+		for j, part := range parts.Array() {
+			for _, field := range []string{"functionResponse", "function_response"} {
+				if !part.Get(field + ".id").Exists() {
+					continue
+				}
+				if err := DeleteJSONMember(doc, fmt.Sprintf("contents.%d.parts.%d.%s.id", i, j, field)); err != nil {
+					return nil, err
 				}
 			}
 		}
 	}
-
-	jsonDataAfter, err := common.Marshal(data)
-	if err != nil {
-		common.SysError(common.LogText("RemoveGeminiDisabledFields Marshal error: %s", err.Error()))
-		return jsonData, nil
-	}
-	return jsonDataAfter, nil
+	return doc.Bytes(), nil
 }

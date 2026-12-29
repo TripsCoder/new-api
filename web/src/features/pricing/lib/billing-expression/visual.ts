@@ -35,6 +35,7 @@ export type VisualComparison = Origin & {
 }
 export type VisualCondition =
   | VisualComparison
+  | (Origin & { kind: 'holiday' })
   | (Origin & { kind: 'all'; children: VisualCondition[] })
   | (Origin & { kind: 'any'; children: VisualCondition[] })
   | (Origin & { kind: 'not'; child: VisualCondition })
@@ -57,7 +58,11 @@ export type VisualPricingNode =
       yes: VisualPricingNode
       no: VisualPricingNode
     })
-export type VisualBillingDocument = { source: string; root: VisualPricingNode }
+export type VisualBillingDocument = {
+  source: string
+  root: VisualPricingNode
+  imageCount?: boolean
+}
 export type VisualBillingIssue = { id: string; message: string }
 export type VisualBillingSerialization =
   | { ok: true; source: string }
@@ -89,6 +94,9 @@ export function createEmptyVisualCondition(): VisualComparison {
 
 function readVisualCondition(node: ExpressionNode): VisualCondition | null {
   const identity = { id: `condition-${node.start}-${node.end}`, origin: node }
+  if (node.kind === 'call' && node.name === 'holiday') {
+    return { ...identity, kind: 'holiday' }
+  }
   if (node.kind === 'unary' && node.operator === '!') {
     const child = readVisualCondition(node.operand)
     return child ? { ...identity, kind: 'not', child } : null
@@ -201,14 +209,26 @@ function readVisualPricing(node: ExpressionNode): VisualPricingNode | null {
   }
 }
 
+function imageCountPricingRoot(node: ExpressionNode): ExpressionNode | null {
+  if (node.kind !== 'binary' || node.operator !== '*') return null
+  if (node.right.kind === 'variable' && node.right.name === 'image_count') {
+    return node.left
+  }
+  if (node.left.kind === 'variable' && node.left.name === 'image_count') {
+    return node.right
+  }
+  return null
+}
+
 export function parseVisualBillingDocument(
   source: string
 ): VisualBillingDocument | null {
   const compiled = compileBillingExpression(source)
   if (compiled.status !== 'ready') return null
-  const root = readVisualPricing(compiled.ast)
+  const pricing = imageCountPricingRoot(compiled.ast) ?? compiled.ast
+  const root = readVisualPricing(pricing)
   if (!root) return null
-  const document = { source, root }
+  const document = { source, root, imageCount: pricing !== compiled.ast }
   return serializeVisualBillingDocument(document).ok ? document : null
 }
 
@@ -243,6 +263,11 @@ function writeVisualCondition(
   source: string,
   issues: VisualBillingIssue[]
 ): string {
+  if (node.kind === 'holiday') {
+    return node.origin?.kind === 'call'
+      ? source.slice(node.origin.start, node.origin.end)
+      : 'holiday("CN")'
+  }
   if (node.kind === 'not') {
     const child = writeVisualCondition(node.child, source, issues)
     if (
@@ -465,7 +490,14 @@ export function serializeVisualBillingDocument(
   document: VisualBillingDocument
 ): VisualBillingSerialization {
   const issues: VisualBillingIssue[] = []
-  const body = writeVisualPricing(document.root, document.source, issues)
+  let body = writeVisualPricing(document.root, document.source, issues)
+  if (
+    document.imageCount &&
+    document.root.kind === 'branch' &&
+    document.root.origin?.kind !== 'conditional'
+  ) {
+    body = `(${body})`
+  }
   if (issues.length > 0) return { ok: false, issues }
   const original = compileBillingExpression(document.source)
   if (original.status !== 'ready') {
@@ -480,10 +512,25 @@ export function serializeVisualBillingDocument(
       ],
     }
   }
+  const pricingOrigin = document.imageCount
+    ? imageCountPricingRoot(original.ast)
+    : original.ast
+  if (!pricingOrigin) {
+    return {
+      ok: false,
+      issues: [
+        {
+          id: document.root.id,
+          message:
+            'This expression cannot be edited visually without losing information.',
+        },
+      ],
+    }
+  }
   const source =
-    document.source.slice(0, original.ast.start) +
+    document.source.slice(0, pricingOrigin.start) +
     body +
-    document.source.slice(original.ast.end)
+    document.source.slice(pricingOrigin.end)
   if (compileBillingExpression(source).status !== 'ready') {
     return {
       ok: false,

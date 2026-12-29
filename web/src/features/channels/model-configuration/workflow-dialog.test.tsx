@@ -2235,6 +2235,12 @@ describe('actual channel workflow dialog', () => {
       )
     }
     render(<Harness />)
+    const strict = screen.getByRole('checkbox', {
+      name: /^Reject unknown fields/,
+    })
+    expect(strict).not.toBeChecked()
+    await userEvent.click(strict)
+    expect(strict).toBeChecked()
     const names = [
       'Text to video',
       'First-frame reference',
@@ -2257,6 +2263,7 @@ describe('actual channel workflow dialog', () => {
         expect(checkbox).not.toHaveAttribute('aria-disabled', 'true')
       }
       await userEvent.click(selected)
+      expect(strict).toBeChecked()
       expect(selected).not.toBeChecked()
     }
   })

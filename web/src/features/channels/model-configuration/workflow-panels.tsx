@@ -151,6 +151,20 @@ export function FunctionChoice(props: {
       <h3 className='font-semibold'>
         {t('Choose output type, then supported functions')}
       </h3>
+      <label className='flex items-center gap-2 text-sm'>
+        <Checkbox
+          checked={props.draft.rejectUnknownFields ?? false}
+          onCheckedChange={(checked) =>
+            props.onChange({
+              ...props.draft,
+              rejectUnknownFields: checked === true,
+            })
+          }
+        />
+        {t(
+          'Reject unknown fields for all strictly mapped models on this channel'
+        )}
+      </label>
       <div className='flex gap-2' role='group' aria-label={t('Output type')}>
         {(['image', 'video'] as const).map((kind) => (
           <Button

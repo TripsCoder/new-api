@@ -81,16 +81,18 @@ type InputCapabilities struct {
 	FirstFrameReference *bool `json:"firstFrameReference,omitempty"`
 }
 type Mode struct {
-	StrictMapping bool                 `json:"strictMapping,omitempty"`
-	Capabilities  *InputCapabilities   `json:"capabilities,omitempty"`
-	Protocol      *ProtocolBinding     `json:"protocol,omitempty"`
-	Enabled       bool                 `json:"enabled"`
-	Input         map[string]any       `json:"input"`
-	Parameters    map[string]Parameter `json:"parameters,omitempty"`
-	Mapping       map[string]string    `json:"mapping,omitempty"`
-	Cost          Cost                 `json:"cost"`
-	Billing       *Billing             `json:"billing,omitempty"`
-	Source        *Source              `json:"source,omitempty"`
+	// FilteredFields contains only unrecognized top-level input names, never values or defaults.
+	FilteredFields []string             `json:"-"`
+	StrictMapping  bool                 `json:"strictMapping,omitempty"`
+	Capabilities   *InputCapabilities   `json:"capabilities,omitempty"`
+	Protocol       *ProtocolBinding     `json:"protocol,omitempty"`
+	Enabled        bool                 `json:"enabled"`
+	Input          map[string]any       `json:"input"`
+	Parameters     map[string]Parameter `json:"parameters,omitempty"`
+	Mapping        map[string]string    `json:"mapping,omitempty"`
+	Cost           Cost                 `json:"cost"`
+	Billing        *Billing             `json:"billing,omitempty"`
+	Source         *Source              `json:"source,omitempty"`
 }
 type Group struct {
 	Name  string          `json:"name"`
@@ -113,12 +115,13 @@ type Binding struct {
 	Mapping      map[string]string    `json:"mapping,omitempty"`
 }
 type Document struct {
-	Format   string                        `json:"format"`
-	Revision int64                         `json:"revision"`
-	Provider string                        `json:"provider"`
-	Groups   map[string]Group              `json:"groups"`
-	Bindings map[string]map[string]Binding `json:"bindings"`
-	Sources  []Source                      `json:"sources,omitempty"`
+	RejectUnknownFields bool                          `json:"rejectUnknownFields,omitempty"`
+	Format              string                        `json:"format"`
+	Revision            int64                         `json:"revision"`
+	Provider            string                        `json:"provider"`
+	Groups              map[string]Group              `json:"groups"`
+	Bindings            map[string]map[string]Binding `json:"bindings"`
+	Sources             []Source                      `json:"sources,omitempty"`
 }
 
 func Empty(provider string) Document {
@@ -446,7 +449,7 @@ func Resolve(document Document, model, mode string, request map[string]any, form
 	}
 	if definition.StrictMapping || interfaceProtocol {
 		request = cloneMap(request)
-		for _, layer := range []map[string]any{defaults, request} {
+		for layerIndex, layer := range []map[string]any{defaults, request} {
 			for field := range layer {
 				if _, supported := definition.Parameters[field]; supported {
 					continue
@@ -462,9 +465,18 @@ func Resolve(document Document, model, mode string, request map[string]any, form
 					}
 				}
 				if !supported {
+					if layerIndex == 1 {
+						definition.FilteredFields = append(definition.FilteredFields, field)
+					}
 					delete(layer, field)
 				}
 			}
+		}
+	}
+	if len(definition.FilteredFields) > 0 {
+		sort.Strings(definition.FilteredFields)
+		if document.RejectUnknownFields {
+			return nil, definition, fmt.Errorf("unsupported parameter %.128q for model %s", definition.FilteredFields[0], model)
 		}
 	}
 	// Transform each layer before merging. An explicit request alias must win

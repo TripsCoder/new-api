@@ -2,6 +2,7 @@ package middleware
 
 import (
 	"net/http"
+	"slices"
 
 	"github.com/QuantumNous/new-api/common"
 	"github.com/QuantumNous/new-api/constant"
@@ -60,6 +61,5 @@ func channelOwnsPlugin(channel *model.Channel, generation *jsplugin.RoutingGener
 	if generation == nil {
 		return false
 	}
-	owned, ok := generation.GetByChannelType(channel.Type)
-	return ok && owned == plugin
+	return slices.Contains(generation.PluginsByChannelType(channel.Type), plugin)
 }
