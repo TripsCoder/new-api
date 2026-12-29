@@ -1,0 +1,548 @@
+{
+  "interface:c5acc020dfed5f09": {
+    "id": "interface:c5acc020dfed5f09",
+    "title": "筷子科技万相 3.0 创建视频任务",
+    "kind": "video",
+    "method": "POST",
+    "path": "/api/v1/services/aigc/video-generation/video-synthesis",
+    "status": "documented-interface-not-account-verification",
+    "source": {
+      "url": "https://www.yuque.com/huicundeyouhuo-dtb95/tci6ux/tuf5p28rq63mi6q1?singleDoc",
+      "sha256": "952a005a692e573a1746b156e6dbeac18ddb8b4f30085a537d68ef92a76a1ce0",
+      "readAt": "2026-11-15",
+      "scope": "筷子科技万相 3.0 视频生成兼容接口 v1.2",
+      "status": "public-documentation"
+    },
+    "parameters": {
+      "model": {
+        "type": "string",
+        "required": true,
+        "description": "接口接受的上游型号，由网关带入",
+        "source": {
+          "url": "https://www.yuque.com/huicundeyouhuo-dtb95/tci6ux/tuf5p28rq63mi6q1?singleDoc",
+          "sha256": "952a005a692e573a1746b156e6dbeac18ddb8b4f30085a537d68ef92a76a1ce0",
+          "readAt": "2026-11-15",
+          "scope": "筷子科技万相 3.0 视频生成兼容接口 v1.2",
+          "status": "public-documentation"
+        },
+        "enum": [
+          "wan3.0-video",
+          "wan3.0-video-prime"
+        ],
+        "definition": {
+          "type": "string",
+          "enum": [
+            "wan3.0-video",
+            "wan3.0-video-prime"
+          ],
+          "description": "接口接受的上游型号，由网关带入",
+          "x-channel-parameter": {
+            "vendorFields": [
+              "model"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "requiredIn": [],
+            "status": "documented"
+          }
+        }
+      },
+      "prompt": {
+        "type": "string",
+        "required": false,
+        "description": "提示词与素材至少提供一项",
+        "source": {
+          "url": "https://www.yuque.com/huicundeyouhuo-dtb95/tci6ux/tuf5p28rq63mi6q1?singleDoc",
+          "sha256": "952a005a692e573a1746b156e6dbeac18ddb8b4f30085a537d68ef92a76a1ce0",
+          "readAt": "2026-11-15",
+          "scope": "筷子科技万相 3.0 视频生成兼容接口 v1.2",
+          "status": "public-documentation"
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000,
+          "description": "提示词与素材至少提供一项",
+          "x-channel-parameter": {
+            "vendorFields": [
+              "input.prompt"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "requiredIn": [],
+            "status": "documented"
+          }
+        }
+      },
+      "resolution": {
+        "type": "string",
+        "required": false,
+        "description": "分辨率",
+        "source": {
+          "url": "https://www.yuque.com/huicundeyouhuo-dtb95/tci6ux/tuf5p28rq63mi6q1?singleDoc",
+          "sha256": "952a005a692e573a1746b156e6dbeac18ddb8b4f30085a537d68ef92a76a1ce0",
+          "readAt": "2026-11-15",
+          "scope": "筷子科技万相 3.0 视频生成兼容接口 v1.2",
+          "status": "public-documentation"
+        },
+        "enum": [
+          "480P",
+          "720P",
+          "1080P"
+        ],
+        "definition": {
+          "type": "string",
+          "enum": [
+            "480P",
+            "720P",
+            "1080P"
+          ],
+          "description": "分辨率",
+          "documentedDefault": "1080P",
+          "x-channel-parameter": {
+            "vendorFields": [
+              "parameters.resolution"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "requiredIn": [],
+            "status": "documented"
+          }
+        }
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "required": false,
+        "description": "画面比例",
+        "source": {
+          "url": "https://www.yuque.com/huicundeyouhuo-dtb95/tci6ux/tuf5p28rq63mi6q1?singleDoc",
+          "sha256": "952a005a692e573a1746b156e6dbeac18ddb8b4f30085a537d68ef92a76a1ce0",
+          "readAt": "2026-11-15",
+          "scope": "筷子科技万相 3.0 视频生成兼容接口 v1.2",
+          "status": "public-documentation"
+        },
+        "enum": [
+          "adaptive",
+          "16:9",
+          "4:3",
+          "1:1",
+          "3:4",
+          "9:16"
+        ],
+        "definition": {
+          "type": "string",
+          "enum": [
+            "adaptive",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "description": "画面比例",
+          "documentedDefault": "adaptive",
+          "x-channel-parameter": {
+            "vendorFields": [
+              "parameters.ratio"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "requiredIn": [],
+            "status": "documented"
+          }
+        }
+      },
+      "seconds": {
+        "type": "integer",
+        "required": false,
+        "description": "输出视频时长，-1 为智能时长，有参考视频时输入与输出总时长最多 30 秒",
+        "source": {
+          "url": "https://www.yuque.com/huicundeyouhuo-dtb95/tci6ux/tuf5p28rq63mi6q1?singleDoc",
+          "sha256": "952a005a692e573a1746b156e6dbeac18ddb8b4f30085a537d68ef92a76a1ce0",
+          "readAt": "2026-11-15",
+          "scope": "筷子科技万相 3.0 视频生成兼容接口 v1.2",
+          "status": "public-documentation"
+        },
+        "minimum": -1,
+        "maximum": 30,
+        "definition": {
+          "type": "integer",
+          "minimum": -1,
+          "maximum": 30,
+          "anyOf": [
+            {
+              "const": -1
+            },
+            {
+              "minimum": 2,
+              "maximum": 30
+            }
+          ],
+          "description": "输出视频时长，-1 为智能时长，有参考视频时输入与输出总时长最多 30 秒",
+          "documentedDefault": 5,
+          "x-channel-parameter": {
+            "vendorFields": [
+              "parameters.duration"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "requiredIn": [],
+            "status": "documented"
+          }
+        }
+      },
+      "generate_audio": {
+        "type": "boolean",
+        "required": false,
+        "description": "生成音频",
+        "source": {
+          "url": "https://www.yuque.com/huicundeyouhuo-dtb95/tci6ux/tuf5p28rq63mi6q1?singleDoc",
+          "sha256": "952a005a692e573a1746b156e6dbeac18ddb8b4f30085a537d68ef92a76a1ce0",
+          "readAt": "2026-11-15",
+          "scope": "筷子科技万相 3.0 视频生成兼容接口 v1.2",
+          "status": "public-documentation"
+        },
+        "definition": {
+          "type": "boolean",
+          "description": "生成音频",
+          "documentedDefault": true,
+          "x-channel-parameter": {
+            "vendorFields": [
+              "parameters.audio"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "requiredIn": [],
+            "status": "documented"
+          }
+        }
+      },
+      "seed": {
+        "type": "integer",
+        "required": false,
+        "description": "随机种子",
+        "source": {
+          "url": "https://www.yuque.com/huicundeyouhuo-dtb95/tci6ux/tuf5p28rq63mi6q1?singleDoc",
+          "sha256": "952a005a692e573a1746b156e6dbeac18ddb8b4f30085a537d68ef92a76a1ce0",
+          "readAt": "2026-11-15",
+          "scope": "筷子科技万相 3.0 视频生成兼容接口 v1.2",
+          "status": "public-documentation"
+        },
+        "minimum": 0,
+        "maximum": 2147483647,
+        "definition": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647,
+          "description": "随机种子",
+          "x-channel-parameter": {
+            "vendorFields": [
+              "parameters.seed"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "requiredIn": [],
+            "status": "documented"
+          }
+        }
+      },
+      "watermark": {
+        "type": "boolean",
+        "required": false,
+        "description": "添加水印",
+        "source": {
+          "url": "https://www.yuque.com/huicundeyouhuo-dtb95/tci6ux/tuf5p28rq63mi6q1?singleDoc",
+          "sha256": "952a005a692e573a1746b156e6dbeac18ddb8b4f30085a537d68ef92a76a1ce0",
+          "readAt": "2026-11-15",
+          "scope": "筷子科技万相 3.0 视频生成兼容接口 v1.2",
+          "status": "public-documentation"
+        },
+        "definition": {
+          "type": "boolean",
+          "description": "添加水印",
+          "documentedDefault": false,
+          "x-channel-parameter": {
+            "vendorFields": [
+              "parameters.watermark"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "requiredIn": [],
+            "status": "documented"
+          }
+        }
+      },
+      "start_image_url": {
+        "type": "string",
+        "required": false,
+        "description": "首帧图片",
+        "source": {
+          "url": "https://www.yuque.com/huicundeyouhuo-dtb95/tci6ux/tuf5p28rq63mi6q1?singleDoc",
+          "sha256": "952a005a692e573a1746b156e6dbeac18ddb8b4f30085a537d68ef92a76a1ce0",
+          "readAt": "2026-11-15",
+          "scope": "筷子科技万相 3.0 视频生成兼容接口 v1.2",
+          "status": "public-documentation"
+        },
+        "definition": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^(https?://|data:image/[a-z0-9][a-z0-9.+-]*;base64,)",
+          "description": "首帧图片",
+          "x-channel-parameter": {
+            "vendorFields": [
+              "input.media[].url"
+            ],
+            "capabilities": [
+              "image_video",
+              "frames"
+            ],
+            "requiredIn": [],
+            "status": "documented"
+          }
+        }
+      },
+      "end_image_url": {
+        "type": "string",
+        "required": false,
+        "description": "尾帧图片",
+        "source": {
+          "url": "https://www.yuque.com/huicundeyouhuo-dtb95/tci6ux/tuf5p28rq63mi6q1?singleDoc",
+          "sha256": "952a005a692e573a1746b156e6dbeac18ddb8b4f30085a537d68ef92a76a1ce0",
+          "readAt": "2026-11-15",
+          "scope": "筷子科技万相 3.0 视频生成兼容接口 v1.2",
+          "status": "public-documentation"
+        },
+        "definition": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^(https?://|data:image/[a-z0-9][a-z0-9.+-]*;base64,)",
+          "description": "尾帧图片",
+          "x-channel-parameter": {
+            "vendorFields": [
+              "input.media[].url"
+            ],
+            "capabilities": [
+              "frames"
+            ],
+            "requiredIn": [],
+            "status": "documented"
+          }
+        }
+      },
+      "images": {
+        "type": "array",
+        "required": false,
+        "description": "参考图片",
+        "source": {
+          "url": "https://www.yuque.com/huicundeyouhuo-dtb95/tci6ux/tuf5p28rq63mi6q1?singleDoc",
+          "sha256": "952a005a692e573a1746b156e6dbeac18ddb8b4f30085a537d68ef92a76a1ce0",
+          "readAt": "2026-11-15",
+          "scope": "筷子科技万相 3.0 视频生成兼容接口 v1.2",
+          "status": "public-documentation"
+        },
+        "definition": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^(https?://|data:image/[a-z0-9][a-z0-9.+-]*;base64,)"
+          },
+          "maxItems": 10,
+          "description": "参考图片",
+          "x-channel-parameter": {
+            "vendorFields": [
+              "input.media[].url"
+            ],
+            "capabilities": [
+              "image_video",
+              "video_ref",
+              "audio_ref",
+              "mixed_ref"
+            ],
+            "requiredIn": [],
+            "status": "documented"
+          }
+        }
+      },
+      "videos": {
+        "type": "array",
+        "required": false,
+        "description": "参考视频，总时长最多 15 秒",
+        "source": {
+          "url": "https://www.yuque.com/huicundeyouhuo-dtb95/tci6ux/tuf5p28rq63mi6q1?singleDoc",
+          "sha256": "952a005a692e573a1746b156e6dbeac18ddb8b4f30085a537d68ef92a76a1ce0",
+          "readAt": "2026-11-15",
+          "scope": "筷子科技万相 3.0 视频生成兼容接口 v1.2",
+          "status": "public-documentation"
+        },
+        "definition": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
+          "maxItems": 5,
+          "description": "参考视频，总时长最多 15 秒",
+          "x-channel-parameter": {
+            "vendorFields": [
+              "input.media[].url"
+            ],
+            "capabilities": [
+              "video_ref",
+              "mixed_ref"
+            ],
+            "requiredIn": [],
+            "status": "documented"
+          }
+        }
+      },
+      "audios": {
+        "type": "array",
+        "required": false,
+        "description": "参考音频，总时长最多 15 秒",
+        "source": {
+          "url": "https://www.yuque.com/huicundeyouhuo-dtb95/tci6ux/tuf5p28rq63mi6q1?singleDoc",
+          "sha256": "952a005a692e573a1746b156e6dbeac18ddb8b4f30085a537d68ef92a76a1ce0",
+          "readAt": "2026-11-15",
+          "scope": "筷子科技万相 3.0 视频生成兼容接口 v1.2",
+          "status": "public-documentation"
+        },
+        "definition": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
+          "maxItems": 5,
+          "description": "参考音频，总时长最多 15 秒",
+          "x-channel-parameter": {
+            "vendorFields": [
+              "input.media[].url"
+            ],
+            "capabilities": [
+              "audio_ref",
+              "mixed_ref"
+            ],
+            "requiredIn": [],
+            "status": "documented"
+          }
+        }
+      },
+      "file_url": {
+        "type": "string",
+        "required": false,
+        "description": "参考文件 URL，与网页链接互斥",
+        "source": {
+          "url": "https://www.yuque.com/huicundeyouhuo-dtb95/tci6ux/tuf5p28rq63mi6q1?singleDoc",
+          "sha256": "952a005a692e573a1746b156e6dbeac18ddb8b4f30085a537d68ef92a76a1ce0",
+          "readAt": "2026-11-15",
+          "scope": "筷子科技万相 3.0 视频生成兼容接口 v1.2",
+          "status": "public-documentation"
+        },
+        "definition": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://",
+          "description": "参考文件 URL，与网页链接互斥",
+          "x-channel-parameter": {
+            "vendorFields": [
+              "input.media[].url"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "requiredIn": [],
+            "status": "documented"
+          }
+        }
+      },
+      "link_url": {
+        "type": "string",
+        "required": false,
+        "description": "无需登录的公开网页 URL，与文件互斥",
+        "source": {
+          "url": "https://www.yuque.com/huicundeyouhuo-dtb95/tci6ux/tuf5p28rq63mi6q1?singleDoc",
+          "sha256": "952a005a692e573a1746b156e6dbeac18ddb8b4f30085a537d68ef92a76a1ce0",
+          "readAt": "2026-11-15",
+          "scope": "筷子科技万相 3.0 视频生成兼容接口 v1.2",
+          "status": "public-documentation"
+        },
+        "definition": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://",
+          "description": "无需登录的公开网页 URL，与文件互斥",
+          "x-channel-parameter": {
+            "vendorFields": [
+              "input.media[].url"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "requiredIn": [],
+            "status": "documented"
+          }
+        }
+      }
+    },
+    "mapping": {
+      "model": "model",
+      "prompt": "prompt",
+      "resolution": "resolution",
+      "aspect_ratio": "aspect_ratio",
+      "seconds": "seconds",
+      "generate_audio": "generate_audio",
+      "seed": "seed",
+      "watermark": "watermark",
+      "start_image_url": "start_image_url",
+      "end_image_url": "end_image_url",
+      "images": "images",
+      "videos": "videos",
+      "audios": "audios",
+      "file_url": "file_url",
+      "link_url": "link_url"
+    },
+    "modes": {
+      "text_video": {
+        "required": []
+      },
+      "image_video": {
+        "required": []
+      },
+      "frames": {
+        "required": []
+      },
+      "video_ref": {
+        "required": []
+      },
+      "audio_ref": {
+        "required": []
+      },
+      "mixed_ref": {
+        "required": []
+      }
+    },
+    "capabilities": {
+      "firstFrame": true,
+      "lastFrame": true,
+      "multipleReferences": true
+    },
+    "pending": [
+      "任务查询路由已验证可达。文档仅列出接口允许型号，账号邀测权限与模型列表接口仍待确认",
+      "首帧、尾帧和参考图可使用公开 HTTP(S) URL 或 Base64 图片 Data URL，其他素材使用公开 HTTP(S) URL",
+      "提交上游的完整 JSON 最大 50 MB（50,000,000 字节）。参考视频及音频时长、媒体格式和仅尾帧的适用性由上游验证",
+      "上游按输入与输出视频总秒数及分辨率计费，文档人民币单价仅供采购参考",
+      "成功后筷子可能仍返回临时下载地址，及时保存产物"
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "apiVersion": 1,
+  "key": "newapi_video_generations",
+  "name": "NewAPI Video Generations JSON",
+  "version": "1.1.0",
+  "author": {
+    "name": "juhefuwu"
+  },
+  "description": {
+    "en": "Video task integration",
+    "zh-CN": "视频任务接入"
+  },
+  "website": "https://api.yingce.tv/pricing",
+  "models": [
+    "sd2.0-c1",
+    "sd2.0-c2",
+    "sd2.5-c1"
+  ],
+  "fetchMode": "per_task",
+  "protocols": [
+    {
+      "name": "openai_video",
+      "models": [
+        "sd2.0-c1",
+        "sd2.0-c2",
+        "sd2.5-c1"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/newapi_video_generations/v1/videos",
+      "type": "submit",
+      "decode": "submit",
+      "render": "render",
+      "models": [
+        "sd2.0-c1",
+        "sd2.0-c2",
+        "sd2.5-c1"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/newapi_video_generations/v1/tasks/:task_id",
+      "type": "query",
+      "render": "render"
+    }
+  ],
+  "usageProfiles": [
+    {
+      "models": [
+        "sd2.0-c1"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "sd2.0-c2"
+      ],
+      "schema": {
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "seconds": 5
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "sd2.5-c1"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1
+          }
+        }
+      ]
+    }
+  ],
+  "baseUrl": "https://api.yingce.tv"
+}

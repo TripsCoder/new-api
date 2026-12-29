@@ -1,0 +1,295 @@
+{
+  "apiVersion": 1,
+  "key": "fenglang_video",
+  "name": "风浪云视频",
+  "version": "2.2.0",
+  "author": {
+    "name": "TripsCoder"
+  },
+  "icon": "text:FL",
+  "description": {
+    "en": "Video generation through the Fenglang Cloud API",
+    "zh": "通过风浪云接口生成视频"
+  },
+  "website": "https://fenglang.cloud/",
+  "baseUrl": "https://fenglang.cloud/open/v1",
+  "auth": "api_key",
+  "models": [
+    "seedance-2.5",
+    "doubao-seedance-2-0-260128",
+    "doubao-seedance-2-0-fast-260128",
+    "doubao-seedance-2-0-mini-260615",
+    "doubao-seedance-2-5-260628",
+    "doubao-seedance-2-6-261215"
+  ],
+  "fetchMode": "per_task",
+  "protocols": [
+    "openai_video"
+  ],
+  "usageSchema": {
+    "request_count": {
+      "type": "number",
+      "unit": "count",
+      "description": {
+        "en": "Video generation unit price",
+        "zh": "视频生成单价"
+      }
+    },
+    "seconds": {
+      "type": "number",
+      "unit": "second",
+      "description": {
+        "en": "Video generation unit price",
+        "zh": "视频生成单价"
+      }
+    },
+    "resolution": {
+      "enum": [
+        "720p",
+        "1080p",
+        "4k",
+        "480p",
+        "768p",
+        "2k",
+        "720P",
+        "1080P",
+        "4K"
+      ],
+      "description": {
+        "en": "Requested video resolution",
+        "zh": "请求视频分辨率"
+      }
+    }
+  },
+  "usageProfiles": [
+    {
+      "models": [
+        "doubao-seedance-2-0-260128"
+      ],
+      "schema": {
+        "tokens": {
+          "type": "number",
+          "unit": "token",
+          "description": {
+            "en": "Video generation token unit price",
+            "zh": "视频生成 Token 单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p",
+            "4k"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh": "输出视频分辨率"
+          }
+        },
+        "video_input": {
+          "enum": [
+            "none",
+            "video"
+          ],
+          "description": {
+            "en": "Reference video input",
+            "zh": "参考视频输入"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "720p · 4s",
+          "facts": {
+            "tokens": 86400,
+            "resolution": "720p",
+            "video_input": "none"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "doubao-seedance-2-0-fast-260128"
+      ],
+      "schema": {
+        "tokens": {
+          "type": "number",
+          "unit": "token",
+          "description": {
+            "en": "Video generation token unit price",
+            "zh": "视频生成 Token 单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh": "输出视频分辨率"
+          }
+        },
+        "video_input": {
+          "enum": [
+            "none",
+            "video"
+          ],
+          "description": {
+            "en": "Reference video input",
+            "zh": "参考视频输入"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "720p · 4s",
+          "facts": {
+            "tokens": 86400,
+            "resolution": "720p",
+            "video_input": "none"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "doubao-seedance-2-0-mini-260615"
+      ],
+      "schema": {
+        "tokens": {
+          "type": "number",
+          "unit": "token",
+          "description": {
+            "en": "Video generation token unit price",
+            "zh": "视频生成 Token 单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh": "输出视频分辨率"
+          }
+        },
+        "video_input": {
+          "enum": [
+            "none",
+            "video"
+          ],
+          "description": {
+            "en": "Reference video input",
+            "zh": "参考视频输入"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "720p · 4s",
+          "facts": {
+            "tokens": 86400,
+            "resolution": "720p",
+            "video_input": "none"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "doubao-seedance-2-5-260628"
+      ],
+      "schema": {
+        "tokens": {
+          "type": "number",
+          "unit": "token",
+          "description": {
+            "en": "Video generation token unit price",
+            "zh": "视频生成 Token 单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh": "输出视频分辨率"
+          }
+        },
+        "video_input": {
+          "enum": [
+            "none",
+            "video"
+          ],
+          "description": {
+            "en": "Reference video input",
+            "zh": "参考视频输入"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "720p · 4s",
+          "facts": {
+            "tokens": 86400,
+            "resolution": "720p",
+            "video_input": "none"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "doubao-seedance-2-6-261215"
+      ],
+      "schema": {
+        "tokens": {
+          "type": "number",
+          "unit": "token",
+          "description": {
+            "en": "Video generation token unit price",
+            "zh": "视频生成 Token 单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "720p",
+            "1080p",
+            "4k"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh": "输出视频分辨率"
+          }
+        },
+        "video_input": {
+          "enum": [
+            "none",
+            "video"
+          ],
+          "description": {
+            "en": "Reference video input",
+            "zh": "参考视频输入"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "720p · 4s",
+          "facts": {
+            "tokens": 86400,
+            "resolution": "720p",
+            "video_input": "none"
+          }
+        }
+      ]
+    }
+  ]
+}

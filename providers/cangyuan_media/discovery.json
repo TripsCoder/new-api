@@ -1,0 +1,6 @@
+{
+  "path": "/v1/models",
+  "format": "openai",
+  "sourceUrl": "https://ai.cangyuansuanli.cn/docs-static/capabilities/models.md",
+  "sourceSha256": "744ac4865f8e456540952e6eacdc095e09bf81b533101cbafd792cffbec6c5b7"
+}

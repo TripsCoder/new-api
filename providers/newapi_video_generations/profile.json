@@ -1,0 +1,92 @@
+{
+  "key": "newapi_video_generations",
+  "name": "NewAPI Video Generations JSON",
+  "baseUrl": "https://api.yingce.tv",
+  "website": "https://api.yingce.tv/pricing",
+  "models": {
+    "sd2.0-c1": {
+      "kind": "video",
+      "submit": "/v1/video/generations",
+      "query": "/v1/video/generations/",
+      "secondsField": "seconds",
+      "stringSeconds": true,
+      "minSeconds": 5,
+      "maxSeconds": 15,
+      "defaultSeconds": 5,
+      "ratioField": "aspect_ratio",
+      "ratios": [
+        "16:9",
+        "9:16"
+      ],
+      "resolutionField": "resolution",
+      "resolutions": [
+        "720p"
+      ],
+      "defaultResolution": "720p",
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "audioField": "audio_urls",
+      "maxImages": 9,
+      "maxVideos": 3,
+      "maxAudios": 3,
+      "httpsOnly": true,
+      "billing": "request_count"
+    },
+    "sd2.0-c2": {
+      "kind": "video",
+      "submit": "/v1/video/generations",
+      "query": "/v1/video/generations/",
+      "secondsField": "seconds",
+      "stringSeconds": true,
+      "minSeconds": 5,
+      "maxSeconds": 15,
+      "defaultSeconds": 5,
+      "ratioField": "aspect_ratio",
+      "ratios": [
+        "16:9",
+        "9:16"
+      ],
+      "resolutionField": "resolution",
+      "resolutions": [
+        "720p"
+      ],
+      "defaultResolution": "720p",
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "audioField": "audio_urls",
+      "maxImages": 9,
+      "maxVideos": 0,
+      "maxAudios": 3,
+      "httpsOnly": true,
+      "billing": "seconds"
+    },
+    "sd2.5-c1": {
+      "kind": "video",
+      "submit": "/v1/video/generations",
+      "query": "/v1/video/generations/",
+      "secondsField": "seconds",
+      "stringSeconds": true,
+      "minSeconds": 5,
+      "maxSeconds": 30,
+      "defaultSeconds": 5,
+      "ratioField": "aspect_ratio",
+      "ratios": [
+        "16:9",
+        "9:16"
+      ],
+      "resolutionField": "resolution",
+      "resolutions": [
+        "720p"
+      ],
+      "defaultResolution": "720p",
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "audioField": "audio_urls",
+      "maxImages": 30,
+      "maxVideos": 10,
+      "maxAudios": 10,
+      "httpsOnly": true,
+      "billing": "request_count"
+    }
+  }
+}

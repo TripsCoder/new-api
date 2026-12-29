@@ -1,0 +1,420 @@
+{
+  "apiVersion": 1,
+  "key": "artbox_media",
+  "name": "ArtBox",
+  "version": "2.2.0",
+  "author": {
+    "name": "juhefuwu"
+  },
+  "description": {
+    "en": "Video task integration",
+    "zh-CN": "视频任务接入"
+  },
+  "website": "https://artbox.top/docs",
+  "models": [
+    "Artdance 2 Mini-720p",
+    "Artdance 2.0-720p",
+    "Artdance 2.0-1080p",
+    "Artdance 2.0-4K",
+    "Artdance 2.5-480p",
+    "Artdance 2.5-720p",
+    "Artdance 2.5-1080p",
+    "Artdance Fast-720p"
+  ],
+  "fetchMode": "per_task",
+  "protocols": [
+    {
+      "name": "openai_video",
+      "models": [
+        "Artdance 2 Mini-720p",
+        "Artdance 2.0-720p",
+        "Artdance 2.0-1080p",
+        "Artdance 2.0-4K",
+        "Artdance 2.5-480p",
+        "Artdance 2.5-720p",
+        "Artdance 2.5-1080p",
+        "Artdance Fast-720p"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/artbox_media/v1/videos",
+      "type": "submit",
+      "decode": "submit",
+      "render": "render",
+      "models": [
+        "Artdance 2 Mini-720p",
+        "Artdance 2.0-720p",
+        "Artdance 2.0-1080p",
+        "Artdance 2.0-4K",
+        "Artdance 2.5-480p",
+        "Artdance 2.5-720p",
+        "Artdance 2.5-1080p",
+        "Artdance Fast-720p"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/artbox_media/v1/tasks/:task_id",
+      "type": "query",
+      "render": "render"
+    }
+  ],
+  "usageProfiles": [
+    {
+      "models": [
+        "Artdance 2 Mini-720p"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "seconds": 4,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "Artdance 2.0-720p"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "seconds": 4,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "Artdance 2.0-1080p"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "seconds": 4,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "Artdance 2.0-4K"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "seconds": 4,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "Artdance 2.5-480p"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "seconds": 4,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "Artdance 2.5-720p"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "seconds": 4,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "Artdance 2.5-1080p"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "seconds": 4,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "Artdance Fast-720p"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "seconds": 4,
+            "resolution": "480p"
+          }
+        }
+      ]
+    }
+  ],
+  "baseUrl": "https://artbox.top"
+}

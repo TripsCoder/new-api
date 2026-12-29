@@ -1,0 +1,108 @@
+{
+  "id": "interface:205680072244869b",
+  "models": {
+    "doubao-seedance-2-5-260628": {
+      "maxSeconds": 30,
+      "resolutions": [
+        "480p",
+        "720p",
+        "1080p",
+        "4k"
+      ],
+      "outputFormats": [
+        "mp4",
+        "mov"
+      ],
+      "tailFrame": true
+    },
+    "doubao-seedance-2-5-flash-261115": {
+      "maxSeconds": 30,
+      "resolutions": [
+        "480p",
+        "720p"
+      ],
+      "outputFormats": [
+        "mp4",
+        "mov"
+      ],
+      "tailFrame": true
+    },
+    "doubao-seedance-2-0-260128": {
+      "maxSeconds": 15,
+      "resolutions": [
+        "480p",
+        "720p",
+        "1080p",
+        "4k"
+      ],
+      "tailFrame": true
+    },
+    "doubao-seedance-2-0-fast-260128": {
+      "maxSeconds": 15,
+      "resolutions": [
+        "480p",
+        "720p"
+      ],
+      "tailFrame": false
+    },
+    "doubao-seedance-2-0-mini-260615": {
+      "maxSeconds": 15,
+      "resolutions": [
+        "480p",
+        "720p"
+      ],
+      "tailFrame": true
+    }
+  },
+  "referenceLimits": {
+    "images": 9,
+    "videos": 3,
+    "audios": 3
+  },
+  "useRules": {
+    "singleTextItem": true,
+    "onlyFirstOrFirstAndLast": true,
+    "framesExcludeReferences": true,
+    "series25FrameRatio": "adaptive",
+    "audioRequiresImageOrVideo": true,
+    "watermarkIgnoredBySupplier": true,
+    "fileSchemes": [
+      "https",
+      "asset"
+    ],
+    "assetStatus": "ACTIVE",
+    "referenceBudgetSecondsBySeries": {
+      "2.0": 15,
+      "2.5": 30
+    }
+  },
+  "estimate": {
+    "source": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh&redirect=1",
+    "pixelsSource": "https://docs.volcengine.com/docs/ark/seedance-2-5?lang=zh",
+    "framesPerSecond": 24,
+    "pixels": {
+      "480p": [
+        864,
+        496
+      ],
+      "720p": [
+        1470,
+        630
+      ],
+      "1080p": [
+        2206,
+        946
+      ],
+      "4k": [
+        4398,
+        1886
+      ]
+    },
+    "divisor": 1024
+  },
+  "defaults": {
+    "duration": 5,
+    "resolution": "720p",
+    "ratio": "adaptive"
+  }
+}

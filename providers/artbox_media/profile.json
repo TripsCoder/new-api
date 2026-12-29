@@ -1,0 +1,1104 @@
+{
+  "key": "artbox_media",
+  "name": "ArtBox",
+  "baseUrl": "https://artbox.top",
+  "website": "https://artbox.top/docs",
+  "models": {
+    "Artdance 2 Mini-720p": {
+      "kind": "video",
+      "billing": "unconfirmed",
+      "submit": "/v1/video/generations",
+      "query": "/v1/video/generations/",
+      "maxImages": 9,
+      "maxVideos": 0,
+      "maxAudios": 0,
+      "httpsOnly": true,
+      "secondsField": "seconds",
+      "stringSeconds": true,
+      "minSeconds": 4,
+      "maxSeconds": 15,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "audioField": "audio_urls",
+      "policyLimitNote": "Nine images is a documented recommendation, not a verified model ceiling",
+      "frames": true,
+      "frameFields": [
+        "start_image_url",
+        "end_image_url"
+      ],
+      "source": {
+        "url": "https://artbox.top/docs",
+        "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+        "readAt": "2026-10-15T18:34:40.786Z",
+        "status": "public-documentation"
+      },
+      "accountPriceVerified": false,
+      "parameterContract": {
+        "fields": {
+          "model": {
+            "vendorFields": [
+              "model"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "schema": {
+              "type": "string"
+            },
+            "requiredIn": [],
+            "source": {
+              "url": "https://artbox.top/docs",
+              "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+              "readAt": "2026-10-17",
+              "status": "public-documentation"
+            },
+            "status": "documented",
+            "required": false,
+            "systemGenerated": true
+          },
+          "prompt": {
+            "vendorFields": [
+              "prompt"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "schema": {
+              "type": "string"
+            },
+            "requiredIn": [],
+            "source": {
+              "url": "https://artbox.top/docs",
+              "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+              "readAt": "2026-10-17",
+              "status": "public-documentation"
+            },
+            "status": "documented",
+            "required": true
+          },
+          "seconds": {
+            "vendorFields": [
+              "seconds"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "schema": {
+              "type": "string"
+            },
+            "requiredIn": [],
+            "source": {
+              "url": "https://artbox.top/docs",
+              "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+              "readAt": "2026-10-17",
+              "status": "public-documentation"
+            },
+            "status": "documented",
+            "requiredStatus": "manual-verification-required"
+          }
+        },
+        "source": {
+          "url": "https://artbox.top/docs",
+          "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+          "readAt": "2026-10-17",
+          "status": "public-documentation"
+        },
+        "status": "documented-with-explicit-unknowns"
+      }
+    },
+    "Artdance 2.0-720p": {
+      "kind": "video",
+      "billing": "unconfirmed",
+      "submit": "/v1/video/generations",
+      "query": "/v1/video/generations/",
+      "maxImages": 9,
+      "maxVideos": 0,
+      "maxAudios": 0,
+      "httpsOnly": true,
+      "secondsField": "seconds",
+      "stringSeconds": true,
+      "minSeconds": 4,
+      "maxSeconds": 15,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "audioField": "audio_urls",
+      "policyLimitNote": "Nine images is a documented recommendation, not a verified model ceiling",
+      "source": {
+        "url": "https://artbox.top/docs",
+        "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+        "readAt": "2026-10-15T18:34:40.786Z",
+        "status": "public-documentation"
+      },
+      "accountPriceVerified": false,
+      "parameterContract": {
+        "fields": {
+          "model": {
+            "vendorFields": [
+              "model"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "schema": {
+              "type": "string"
+            },
+            "requiredIn": [],
+            "source": {
+              "url": "https://artbox.top/docs",
+              "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+              "readAt": "2026-10-17",
+              "status": "public-documentation"
+            },
+            "status": "documented",
+            "required": false,
+            "systemGenerated": true
+          },
+          "prompt": {
+            "vendorFields": [
+              "prompt"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "schema": {
+              "type": "string"
+            },
+            "requiredIn": [],
+            "source": {
+              "url": "https://artbox.top/docs",
+              "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+              "readAt": "2026-10-17",
+              "status": "public-documentation"
+            },
+            "status": "documented",
+            "required": true
+          },
+          "seconds": {
+            "vendorFields": [
+              "seconds"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "schema": {
+              "type": "string"
+            },
+            "requiredIn": [],
+            "source": {
+              "url": "https://artbox.top/docs",
+              "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+              "readAt": "2026-10-17",
+              "status": "public-documentation"
+            },
+            "status": "documented",
+            "requiredStatus": "manual-verification-required"
+          }
+        },
+        "source": {
+          "url": "https://artbox.top/docs",
+          "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+          "readAt": "2026-10-17",
+          "status": "public-documentation"
+        },
+        "status": "documented-with-explicit-unknowns"
+      }
+    },
+    "Artdance 2.0-1080p": {
+      "kind": "video",
+      "billing": "unconfirmed",
+      "submit": "/v1/video/generations",
+      "query": "/v1/video/generations/",
+      "maxImages": 9,
+      "maxVideos": 0,
+      "maxAudios": 0,
+      "httpsOnly": true,
+      "secondsField": "seconds",
+      "stringSeconds": true,
+      "minSeconds": 4,
+      "maxSeconds": 15,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "audioField": "audio_urls",
+      "policyLimitNote": "Nine images is a documented recommendation, not a verified model ceiling",
+      "source": {
+        "url": "https://artbox.top/docs",
+        "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+        "readAt": "2026-10-15T18:34:40.786Z",
+        "status": "public-documentation"
+      },
+      "accountPriceVerified": false,
+      "parameterContract": {
+        "fields": {
+          "model": {
+            "vendorFields": [
+              "model"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "schema": {
+              "type": "string"
+            },
+            "requiredIn": [],
+            "source": {
+              "url": "https://artbox.top/docs",
+              "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+              "readAt": "2026-10-17",
+              "status": "public-documentation"
+            },
+            "status": "documented",
+            "required": false,
+            "systemGenerated": true
+          },
+          "prompt": {
+            "vendorFields": [
+              "prompt"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "schema": {
+              "type": "string"
+            },
+            "requiredIn": [],
+            "source": {
+              "url": "https://artbox.top/docs",
+              "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+              "readAt": "2026-10-17",
+              "status": "public-documentation"
+            },
+            "status": "documented",
+            "required": true
+          },
+          "seconds": {
+            "vendorFields": [
+              "seconds"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "schema": {
+              "type": "string"
+            },
+            "requiredIn": [],
+            "source": {
+              "url": "https://artbox.top/docs",
+              "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+              "readAt": "2026-10-17",
+              "status": "public-documentation"
+            },
+            "status": "documented",
+            "requiredStatus": "manual-verification-required"
+          }
+        },
+        "source": {
+          "url": "https://artbox.top/docs",
+          "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+          "readAt": "2026-10-17",
+          "status": "public-documentation"
+        },
+        "status": "documented-with-explicit-unknowns"
+      }
+    },
+    "Artdance 2.0-4K": {
+      "kind": "video",
+      "billing": "unconfirmed",
+      "submit": "/v1/video/generations",
+      "query": "/v1/video/generations/",
+      "maxImages": 9,
+      "maxVideos": 0,
+      "maxAudios": 0,
+      "httpsOnly": true,
+      "secondsField": "seconds",
+      "stringSeconds": true,
+      "minSeconds": 4,
+      "maxSeconds": 15,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "audioField": "audio_urls",
+      "policyLimitNote": "Nine images is a documented recommendation, not a verified model ceiling",
+      "source": {
+        "url": "https://artbox.top/docs",
+        "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+        "readAt": "2026-10-15T18:34:40.786Z",
+        "status": "public-documentation"
+      },
+      "accountPriceVerified": false,
+      "parameterContract": {
+        "fields": {},
+        "source": {
+          "url": "https://artbox.top/docs",
+          "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+          "readAt": "2026-10-17",
+          "status": "public-documentation"
+        },
+        "status": "documented-with-explicit-unknowns"
+      }
+    },
+    "Artdance 2.5-480p": {
+      "kind": "video",
+      "billing": "unconfirmed",
+      "submit": "/v1/video/generations",
+      "query": "/v1/video/generations/",
+      "maxImages": 30,
+      "maxVideos": 10,
+      "maxAudios": 10,
+      "httpsOnly": true,
+      "secondsField": "seconds",
+      "stringSeconds": true,
+      "minSeconds": 4,
+      "maxSeconds": 30,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "audioField": "audio_urls",
+      "policyLimitNote": "Nine images is a documented recommendation, not a verified model ceiling",
+      "source": {
+        "url": "https://artbox.top/docs",
+        "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+        "readAt": "2026-10-15T18:34:40.786Z",
+        "status": "public-documentation"
+      },
+      "accountPriceVerified": false,
+      "parameterContract": {
+        "fields": {
+          "model": {
+            "vendorFields": [
+              "model"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "schema": {
+              "type": "string"
+            },
+            "requiredIn": [],
+            "source": {
+              "url": "https://artbox.top/docs",
+              "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+              "readAt": "2026-10-17",
+              "status": "public-documentation"
+            },
+            "status": "documented",
+            "required": false,
+            "systemGenerated": true
+          },
+          "prompt": {
+            "vendorFields": [
+              "prompt"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "schema": {
+              "type": "string"
+            },
+            "requiredIn": [],
+            "source": {
+              "url": "https://artbox.top/docs",
+              "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+              "readAt": "2026-10-17",
+              "status": "public-documentation"
+            },
+            "status": "documented",
+            "required": true
+          },
+          "seconds": {
+            "vendorFields": [
+              "seconds"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "schema": {
+              "type": "string"
+            },
+            "requiredIn": [],
+            "source": {
+              "url": "https://artbox.top/docs",
+              "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+              "readAt": "2026-10-17",
+              "status": "public-documentation"
+            },
+            "status": "documented",
+            "requiredStatus": "manual-verification-required"
+          }
+        },
+        "source": {
+          "url": "https://artbox.top/docs",
+          "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+          "readAt": "2026-10-17",
+          "status": "public-documentation"
+        },
+        "status": "documented-with-explicit-unknowns"
+      }
+    },
+    "Artdance 2.5-720p": {
+      "kind": "video",
+      "billing": "unconfirmed",
+      "submit": "/v1/video/generations",
+      "query": "/v1/video/generations/",
+      "maxImages": 30,
+      "maxVideos": 10,
+      "maxAudios": 10,
+      "httpsOnly": true,
+      "secondsField": "seconds",
+      "stringSeconds": true,
+      "minSeconds": 4,
+      "maxSeconds": 30,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "audioField": "audio_urls",
+      "policyLimitNote": "Nine images is a documented recommendation, not a verified model ceiling",
+      "source": {
+        "url": "https://artbox.top/docs",
+        "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+        "readAt": "2026-10-15T18:34:40.786Z",
+        "status": "public-documentation"
+      },
+      "accountPriceVerified": false,
+      "parameterContract": {
+        "fields": {
+          "model": {
+            "vendorFields": [
+              "model"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "schema": {
+              "type": "string"
+            },
+            "requiredIn": [],
+            "source": {
+              "url": "https://artbox.top/docs",
+              "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+              "readAt": "2026-10-17",
+              "status": "public-documentation"
+            },
+            "status": "documented",
+            "required": false,
+            "systemGenerated": true
+          },
+          "prompt": {
+            "vendorFields": [
+              "prompt"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "schema": {
+              "type": "string"
+            },
+            "requiredIn": [],
+            "source": {
+              "url": "https://artbox.top/docs",
+              "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+              "readAt": "2026-10-17",
+              "status": "public-documentation"
+            },
+            "status": "documented",
+            "required": true
+          },
+          "seconds": {
+            "vendorFields": [
+              "seconds"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "schema": {
+              "type": "string"
+            },
+            "requiredIn": [],
+            "source": {
+              "url": "https://artbox.top/docs",
+              "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+              "readAt": "2026-10-17",
+              "status": "public-documentation"
+            },
+            "status": "documented",
+            "requiredStatus": "manual-verification-required"
+          }
+        },
+        "source": {
+          "url": "https://artbox.top/docs",
+          "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+          "readAt": "2026-10-17",
+          "status": "public-documentation"
+        },
+        "status": "documented-with-explicit-unknowns"
+      }
+    },
+    "Artdance 2.5-1080p": {
+      "kind": "video",
+      "billing": "unconfirmed",
+      "submit": "/v1/video/generations",
+      "query": "/v1/video/generations/",
+      "maxImages": 9,
+      "maxVideos": 0,
+      "maxAudios": 0,
+      "httpsOnly": true,
+      "secondsField": "seconds",
+      "stringSeconds": true,
+      "minSeconds": 4,
+      "maxSeconds": 15,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "audioField": "audio_urls",
+      "policyLimitNote": "Nine images is a documented recommendation, not a verified model ceiling",
+      "source": {
+        "url": "https://artbox.top/docs",
+        "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+        "readAt": "2026-10-15T18:34:40.786Z",
+        "status": "public-documentation"
+      },
+      "accountPriceVerified": false,
+      "parameterContract": {
+        "fields": {
+          "model": {
+            "vendorFields": [
+              "model"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "schema": {
+              "type": "string"
+            },
+            "requiredIn": [],
+            "source": {
+              "url": "https://artbox.top/docs",
+              "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+              "readAt": "2026-10-17",
+              "status": "public-documentation"
+            },
+            "status": "documented",
+            "required": false,
+            "systemGenerated": true
+          },
+          "prompt": {
+            "vendorFields": [
+              "prompt"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "schema": {
+              "type": "string"
+            },
+            "requiredIn": [],
+            "source": {
+              "url": "https://artbox.top/docs",
+              "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+              "readAt": "2026-10-17",
+              "status": "public-documentation"
+            },
+            "status": "documented",
+            "required": true
+          },
+          "seconds": {
+            "vendorFields": [
+              "seconds"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "schema": {
+              "type": "string"
+            },
+            "requiredIn": [],
+            "source": {
+              "url": "https://artbox.top/docs",
+              "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+              "readAt": "2026-10-17",
+              "status": "public-documentation"
+            },
+            "status": "documented",
+            "requiredStatus": "manual-verification-required"
+          }
+        },
+        "source": {
+          "url": "https://artbox.top/docs",
+          "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+          "readAt": "2026-10-17",
+          "status": "public-documentation"
+        },
+        "status": "documented-with-explicit-unknowns"
+      }
+    },
+    "Artdance Fast-720p": {
+      "kind": "video",
+      "billing": "unconfirmed",
+      "submit": "/v1/video/generations",
+      "query": "/v1/video/generations/",
+      "maxImages": 9,
+      "maxVideos": 0,
+      "maxAudios": 0,
+      "httpsOnly": true,
+      "secondsField": "seconds",
+      "stringSeconds": true,
+      "minSeconds": 4,
+      "maxSeconds": 15,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "audioField": "audio_urls",
+      "policyLimitNote": "Nine images is a documented recommendation, not a verified model ceiling",
+      "frames": true,
+      "frameFields": [
+        "start_image_url",
+        "end_image_url"
+      ],
+      "source": {
+        "url": "https://artbox.top/docs",
+        "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+        "readAt": "2026-10-15T18:34:40.786Z",
+        "status": "public-documentation"
+      },
+      "accountPriceVerified": false,
+      "parameterContract": {
+        "fields": {
+          "model": {
+            "vendorFields": [
+              "model"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "schema": {
+              "type": "string"
+            },
+            "requiredIn": [],
+            "source": {
+              "url": "https://artbox.top/docs",
+              "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+              "readAt": "2026-10-17",
+              "status": "public-documentation"
+            },
+            "status": "documented",
+            "required": false,
+            "systemGenerated": true
+          },
+          "prompt": {
+            "vendorFields": [
+              "prompt"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "schema": {
+              "type": "string"
+            },
+            "requiredIn": [],
+            "source": {
+              "url": "https://artbox.top/docs",
+              "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+              "readAt": "2026-10-17",
+              "status": "public-documentation"
+            },
+            "status": "documented",
+            "required": true
+          },
+          "seconds": {
+            "vendorFields": [
+              "seconds"
+            ],
+            "capabilities": [
+              "base"
+            ],
+            "schema": {
+              "type": "string"
+            },
+            "requiredIn": [],
+            "source": {
+              "url": "https://artbox.top/docs",
+              "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+              "readAt": "2026-10-17",
+              "status": "public-documentation"
+            },
+            "status": "documented",
+            "requiredStatus": "manual-verification-required"
+          }
+        },
+        "source": {
+          "url": "https://artbox.top/docs",
+          "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+          "readAt": "2026-10-17",
+          "status": "public-documentation"
+        },
+        "status": "documented-with-explicit-unknowns"
+      }
+    }
+  },
+  "outputURLPending": true,
+  "interfaces": {
+    "interface:9e9160b62a9c9c9e": {
+      "id": "interface:9e9160b62a9c9c9e",
+      "title": "视频生成接口",
+      "kind": "video",
+      "method": "POST",
+      "path": "/v1/video/generations",
+      "status": "documented-interface-not-account-verification",
+      "parameters": {
+        "model": {
+          "definition": {
+            "x-channel-parameter": {
+              "vendorFields": [
+                "model"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented",
+              "systemGenerated": true
+            },
+            "type": "string",
+            "serverGenerated": true
+          },
+          "required": false,
+          "source": {
+            "url": "https://artbox.top/docs",
+            "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+            "readAt": "2026-10-17",
+            "status": "public-documentation"
+          },
+          "type": "string"
+        },
+        "prompt": {
+          "definition": {
+            "x-channel-parameter": {
+              "vendorFields": [
+                "prompt"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            },
+            "type": "string"
+          },
+          "required": true,
+          "source": {
+            "url": "https://artbox.top/docs",
+            "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+            "readAt": "2026-10-17",
+            "status": "public-documentation"
+          },
+          "type": "string"
+        },
+        "seconds": {
+          "definition": {
+            "x-channel-parameter": {
+              "vendorFields": [
+                "seconds"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            },
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              }
+            ]
+          },
+          "required": true,
+          "source": {
+            "url": "https://artbox.top/docs",
+            "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+            "readAt": "2026-10-17",
+            "status": "public-documentation"
+          }
+        },
+        "images": {
+          "definition": {
+            "x-channel-parameter": {
+              "vendorFields": [
+                "image_urls"
+              ],
+              "capabilities": [
+                "image_video",
+                "mixed_ref"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            },
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "required": false,
+          "source": {
+            "url": "https://artbox.top/docs",
+            "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+            "readAt": "2026-10-17",
+            "status": "public-documentation"
+          },
+          "type": "array"
+        },
+        "videos": {
+          "definition": {
+            "x-channel-parameter": {
+              "vendorFields": [
+                "video_urls"
+              ],
+              "capabilities": [
+                "video_ref",
+                "mixed_ref"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            },
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 3
+          },
+          "required": false,
+          "source": {
+            "url": "https://artbox.top/docs",
+            "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+            "readAt": "2026-10-17",
+            "status": "public-documentation"
+          },
+          "type": "array"
+        },
+        "audios": {
+          "definition": {
+            "x-channel-parameter": {
+              "vendorFields": [
+                "audio_urls"
+              ],
+              "capabilities": [
+                "audio_ref",
+                "mixed_ref"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            },
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 3
+          },
+          "required": false,
+          "source": {
+            "url": "https://artbox.top/docs",
+            "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+            "readAt": "2026-10-17",
+            "status": "public-documentation"
+          },
+          "type": "array"
+        },
+        "start_image_url": {
+          "definition": {
+            "x-channel-parameter": {
+              "vendorFields": [
+                "start_image_url"
+              ],
+              "capabilities": [
+                "first_frame",
+                "frames"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            },
+            "type": "string"
+          },
+          "required": false,
+          "source": {
+            "url": "https://artbox.top/docs",
+            "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+            "readAt": "2026-10-17",
+            "status": "public-documentation"
+          },
+          "type": "string"
+        },
+        "end_image_url": {
+          "definition": {
+            "x-channel-parameter": {
+              "vendorFields": [
+                "end_image_url"
+              ],
+              "capabilities": [
+                "frames"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            },
+            "type": "string"
+          },
+          "required": false,
+          "source": {
+            "url": "https://artbox.top/docs",
+            "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+            "readAt": "2026-10-17",
+            "status": "public-documentation"
+          },
+          "type": "string"
+        },
+        "generate_audio": {
+          "definition": {
+            "x-channel-parameter": {
+              "vendorFields": [
+                "generate_audio"
+              ],
+              "capabilities": [
+                "base"
+              ],
+              "requiredIn": [],
+              "status": "documented"
+            },
+            "type": "boolean",
+            "description": "Only the documented 2.5 family supports native generated audio; verify other models manually"
+          },
+          "required": false,
+          "source": {
+            "url": "https://artbox.top/docs",
+            "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+            "readAt": "2026-10-17",
+            "status": "public-documentation"
+          },
+          "type": "boolean",
+          "description": "Only the documented 2.5 family supports native generated audio; verify other models manually"
+        }
+      },
+      "mapping": {
+        "model": "model",
+        "prompt": "prompt",
+        "seconds": "seconds",
+        "images": "images",
+        "videos": "videos",
+        "audios": "audios",
+        "start_image_url": "start_image_url",
+        "end_image_url": "end_image_url",
+        "generate_audio": "generate_audio"
+      },
+      "modes": {
+        "text_video": {
+          "required": []
+        },
+        "image_video": {
+          "required": []
+        },
+        "frames": {
+          "required": []
+        },
+        "video_ref": {
+          "required": []
+        },
+        "audio_ref": {
+          "required": []
+        },
+        "mixed_ref": {
+          "required": []
+        }
+      },
+      "source": {
+        "url": "https://artbox.top/docs",
+        "sha256": "d9281d77da383f6c9a0318590631dd0d559e21834f26b77dc54eac131d803477",
+        "readAt": "2026-10-17",
+        "status": "public-documentation"
+      },
+      "capabilities": {
+        "firstFrame": true,
+        "lastFrame": true,
+        "multipleReferences": true
+      },
+      "codec": {
+        "submit": "/v1/video/generations",
+        "query": "/v1/video/generations/",
+        "kind": "video",
+        "billing": "unconfirmed",
+        "documentInterface": true,
+        "wire": {
+          "model": {
+            "field": "model",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          "prompt": {
+            "field": "prompt",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          "seconds": {
+            "field": "seconds",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          "image_urls": {
+            "field": "images",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "required": false
+          },
+          "video_urls": {
+            "field": "videos",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 3
+            },
+            "required": false
+          },
+          "audio_urls": {
+            "field": "audios",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 3
+            },
+            "required": false
+          },
+          "start_image_url": {
+            "field": "start_image_url",
+            "schema": {
+              "type": "string"
+            },
+            "required": false
+          },
+          "end_image_url": {
+            "field": "end_image_url",
+            "schema": {
+              "type": "string"
+            },
+            "required": false
+          },
+          "generate_audio": {
+            "field": "generate_audio",
+            "schema": {
+              "type": "boolean",
+              "description": "Only the documented 2.5 family supports native generated audio; verify other models manually"
+            },
+            "required": false
+          }
+        }
+      }
+    }
+  }
+}

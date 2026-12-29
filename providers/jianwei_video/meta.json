@@ -1,0 +1,68 @@
+{
+  "apiVersion": 1,
+  "key": "jianwei_video",
+  "name": "见微灵矩视频",
+  "version": "2.2.0",
+  "author": {
+    "name": "TripsCoder"
+  },
+  "description": {
+    "en": "Video generation through Jianwei",
+    "zh": "通过见微灵矩生成视频"
+  },
+  "icon": "text:JW",
+  "website": "https://transefr.api.g7zy.com/docs/videos",
+  "baseUrl": "https://transefr.api.g7zy.com",
+  "auth": "api_key",
+  "models": [
+    "fh-magi2",
+    "vm-magi2",
+    "seedance_v2.5",
+    "seedance_v2.5_full",
+    "seedance_v2.0_fast"
+  ],
+  "fetchMode": "per_task",
+  "protocols": [
+    "openai_video"
+  ],
+  "usageSchema": {
+    "seconds": {
+      "type": "number",
+      "unit": "second",
+      "description": {
+        "en": "Video generation unit price",
+        "zh": "视频生成单价"
+      }
+    },
+    "request_count": {
+      "type": "number",
+      "unit": "count",
+      "description": {
+        "en": "Video generation unit price",
+        "zh": "视频生成单价"
+      }
+    },
+    "billing_mode": {
+      "enum": [
+        "per_video",
+        "per_second"
+      ],
+      "description": {
+        "en": "Video billing mode",
+        "zh": "视频计费方式"
+      }
+    },
+    "resolution": {
+      "enum": [
+        "720p",
+        "1080p",
+        "2k",
+        "4k"
+      ],
+      "description": {
+        "en": "Output video resolution",
+        "zh": "输出视频分辨率"
+      }
+    }
+  }
+}

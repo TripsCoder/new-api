@@ -1,0 +1,740 @@
+{
+  "apiVersion": 1,
+  "key": "cangyuan_media",
+  "name": "沧源算力图片与视频",
+  "version": "1.2.0",
+  "author": {
+    "name": "juhefuwu"
+  },
+  "description": {
+    "en": "Image and video task integration",
+    "zh-CN": "图片与视频任务接入"
+  },
+  "website": "https://ai.cangyuansuanli.cn/docs/models/kling-3.0",
+  "models": [
+    "kling-3.0",
+    "gpt-image-2",
+    "gpt-image-2.5",
+    "gpt-image-2.5-flare",
+    "gpt-image-2.5-sunburst",
+    "gpt-image-2-1k",
+    "gpt-image-2-2k",
+    "gpt-image-2-4k",
+    "gpt-image-2.5-flare-1k",
+    "gpt-image-2.5-flare-2k",
+    "gpt-image-2.5-flare-4k",
+    "gpt-image-2.5-sunburst-1k",
+    "gpt-image-2.5-sunburst-2k",
+    "gpt-image-2.5-sunburst-4k",
+    "nano-banana-pro-1k",
+    "nano-banana-pro-2k",
+    "nano-banana-pro-4k",
+    "nano-banana2-1k",
+    "nano-banana2-2k",
+    "nano-banana2-4k"
+  ],
+  "fetchMode": "per_task",
+  "protocols": [
+    {
+      "name": "openai_image",
+      "models": [
+        "gpt-image-2",
+        "gpt-image-2.5",
+        "gpt-image-2.5-flare",
+        "gpt-image-2.5-sunburst",
+        "gpt-image-2-1k",
+        "gpt-image-2-2k",
+        "gpt-image-2-4k",
+        "gpt-image-2.5-flare-1k",
+        "gpt-image-2.5-flare-2k",
+        "gpt-image-2.5-flare-4k",
+        "gpt-image-2.5-sunburst-1k",
+        "gpt-image-2.5-sunburst-2k",
+        "gpt-image-2.5-sunburst-4k",
+        "nano-banana-pro-1k",
+        "nano-banana-pro-2k",
+        "nano-banana-pro-4k",
+        "nano-banana2-1k",
+        "nano-banana2-2k",
+        "nano-banana2-4k"
+      ]
+    },
+    {
+      "name": "openai_video",
+      "models": [
+        "kling-3.0"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/cangyuan_media/v1/images/generations",
+      "type": "submit",
+      "decode": "submit",
+      "render": "render",
+      "models": [
+        "gpt-image-2",
+        "gpt-image-2.5",
+        "gpt-image-2.5-flare",
+        "gpt-image-2.5-sunburst",
+        "gpt-image-2-1k",
+        "gpt-image-2-2k",
+        "gpt-image-2-4k",
+        "gpt-image-2.5-flare-1k",
+        "gpt-image-2.5-flare-2k",
+        "gpt-image-2.5-flare-4k",
+        "gpt-image-2.5-sunburst-1k",
+        "gpt-image-2.5-sunburst-2k",
+        "gpt-image-2.5-sunburst-4k",
+        "nano-banana-pro-1k",
+        "nano-banana-pro-2k",
+        "nano-banana-pro-4k",
+        "nano-banana2-1k",
+        "nano-banana2-2k",
+        "nano-banana2-4k"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/cangyuan_media/v1/images/edits",
+      "type": "submit",
+      "decode": "submit",
+      "render": "render",
+      "models": [
+        "gpt-image-2",
+        "gpt-image-2.5",
+        "gpt-image-2.5-flare",
+        "gpt-image-2.5-sunburst",
+        "gpt-image-2-1k",
+        "gpt-image-2-2k",
+        "gpt-image-2-4k",
+        "gpt-image-2.5-flare-1k",
+        "gpt-image-2.5-flare-2k",
+        "gpt-image-2.5-flare-4k",
+        "gpt-image-2.5-sunburst-1k",
+        "gpt-image-2.5-sunburst-2k",
+        "gpt-image-2.5-sunburst-4k",
+        "nano-banana-pro-1k",
+        "nano-banana-pro-2k",
+        "nano-banana-pro-4k",
+        "nano-banana2-1k",
+        "nano-banana2-2k",
+        "nano-banana2-4k"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/cangyuan_media/v1/videos",
+      "type": "submit",
+      "decode": "submit",
+      "render": "render",
+      "models": [
+        "kling-3.0"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/cangyuan_media/v1/tasks/:task_id",
+      "type": "query",
+      "render": "render"
+    }
+  ],
+  "usageProfiles": [
+    {
+      "models": [
+        "kling-3.0"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "generate_audio": {
+          "type": "boolean",
+          "description": {
+            "en": "Whether audio is generated",
+            "zh-CN": "是否生成音频"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "generate_audio": true
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gpt-image-2"
+      ],
+      "schema": {
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gpt-image-2.5"
+      ],
+      "schema": {
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gpt-image-2.5-flare"
+      ],
+      "schema": {
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gpt-image-2.5-sunburst"
+      ],
+      "schema": {
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gpt-image-2-1k"
+      ],
+      "schema": {
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gpt-image-2-2k"
+      ],
+      "schema": {
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gpt-image-2-4k"
+      ],
+      "schema": {
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gpt-image-2.5-flare-1k"
+      ],
+      "schema": {
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        },
+        "quality_tier": {
+          "enum": [
+            "standard",
+            "enhanced"
+          ],
+          "description": {
+            "en": "Image quality",
+            "zh-CN": "图片画质"
+          },
+          "enumLabels": {
+            "standard": {
+              "en": "Standard",
+              "zh-CN": "标准"
+            },
+            "enhanced": {
+              "en": "Enhanced",
+              "zh-CN": "增强"
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "image_count": 1,
+            "quality_tier": "standard"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gpt-image-2.5-flare-2k"
+      ],
+      "schema": {
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        },
+        "quality_tier": {
+          "enum": [
+            "standard",
+            "enhanced"
+          ],
+          "description": {
+            "en": "Image quality",
+            "zh-CN": "图片画质"
+          },
+          "enumLabels": {
+            "standard": {
+              "en": "Standard",
+              "zh-CN": "标准"
+            },
+            "enhanced": {
+              "en": "Enhanced",
+              "zh-CN": "增强"
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "image_count": 1,
+            "quality_tier": "standard"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gpt-image-2.5-flare-4k"
+      ],
+      "schema": {
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        },
+        "quality_tier": {
+          "enum": [
+            "standard",
+            "enhanced"
+          ],
+          "description": {
+            "en": "Image quality",
+            "zh-CN": "图片画质"
+          },
+          "enumLabels": {
+            "standard": {
+              "en": "Standard",
+              "zh-CN": "标准"
+            },
+            "enhanced": {
+              "en": "Enhanced",
+              "zh-CN": "增强"
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "image_count": 1,
+            "quality_tier": "standard"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gpt-image-2.5-sunburst-1k"
+      ],
+      "schema": {
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        },
+        "quality_tier": {
+          "enum": [
+            "standard",
+            "enhanced"
+          ],
+          "description": {
+            "en": "Image quality",
+            "zh-CN": "图片画质"
+          },
+          "enumLabels": {
+            "standard": {
+              "en": "Standard",
+              "zh-CN": "标准"
+            },
+            "enhanced": {
+              "en": "Enhanced",
+              "zh-CN": "增强"
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "image_count": 1,
+            "quality_tier": "standard"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gpt-image-2.5-sunburst-2k"
+      ],
+      "schema": {
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        },
+        "quality_tier": {
+          "enum": [
+            "standard",
+            "enhanced"
+          ],
+          "description": {
+            "en": "Image quality",
+            "zh-CN": "图片画质"
+          },
+          "enumLabels": {
+            "standard": {
+              "en": "Standard",
+              "zh-CN": "标准"
+            },
+            "enhanced": {
+              "en": "Enhanced",
+              "zh-CN": "增强"
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "image_count": 1,
+            "quality_tier": "standard"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gpt-image-2.5-sunburst-4k"
+      ],
+      "schema": {
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        },
+        "quality_tier": {
+          "enum": [
+            "standard",
+            "enhanced"
+          ],
+          "description": {
+            "en": "Image quality",
+            "zh-CN": "图片画质"
+          },
+          "enumLabels": {
+            "standard": {
+              "en": "Standard",
+              "zh-CN": "标准"
+            },
+            "enhanced": {
+              "en": "Enhanced",
+              "zh-CN": "增强"
+            }
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "image_count": 1,
+            "quality_tier": "standard"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "nano-banana-pro-1k"
+      ],
+      "schema": {
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "nano-banana-pro-2k"
+      ],
+      "schema": {
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "nano-banana-pro-4k"
+      ],
+      "schema": {
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "nano-banana2-1k"
+      ],
+      "schema": {
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "nano-banana2-2k"
+      ],
+      "schema": {
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "nano-banana2-4k"
+      ],
+      "schema": {
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "image_count": 1
+          }
+        }
+      ]
+    }
+  ],
+  "baseUrl": "https://direct-api.cangyuansuanli.cn"
+}

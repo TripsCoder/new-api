@@ -1,0 +1,49 @@
+{
+  "apiVersion": 1,
+  "key": "kuaizi_video",
+  "name": "筷子科技万相视频",
+  "version": "2.2.1",
+  "author": {
+    "name": "TripsCoder"
+  },
+  "description": {
+    "en": "Wan 3.0 video generation through Kuaizi",
+    "zh": "通过筷子科技接口生成万相 3.0 视频"
+  },
+  "icon": "text:KZ",
+  "website": "https://www.yuque.com/huicundeyouhuo-dtb95/tci6ux/tuf5p28rq63mi6q1?singleDoc",
+  "baseUrl": "https://aiopenapi.kuaizi.cn/ai-open-platform-api",
+  "auth": "api_key",
+  "models": [
+    "wan3.0-video",
+    "wan3.0-video-prime"
+  ],
+  "fetchMode": "per_task",
+  "requiredCapabilities": [
+    "duration-auto@1"
+  ],
+  "protocols": [
+    "openai_video"
+  ],
+  "usageSchema": {
+    "seconds": {
+      "type": "number",
+      "unit": "second",
+      "description": {
+        "en": "Video generation unit price",
+        "zh": "视频生成单价"
+      }
+    },
+    "resolution": {
+      "enum": [
+        "480P",
+        "720P",
+        "1080P"
+      ],
+      "description": {
+        "en": "Output video resolution",
+        "zh": "输出视频分辨率"
+      }
+    }
+  }
+}

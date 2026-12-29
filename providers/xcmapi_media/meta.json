@@ -1,0 +1,703 @@
+{
+  "apiVersion": 1,
+  "key": "xcmapi_media",
+  "name": "XCM 鸡出没",
+  "version": "2.2.0",
+  "author": {
+    "name": "juhefuwu"
+  },
+  "description": {
+    "en": "Video task integration",
+    "zh-CN": "视频任务接入"
+  },
+  "website": "https://www.xcmapi.org/docs/QuickStart.html",
+  "models": [
+    "dola-seedance-2.0-900",
+    "dola-seedance-2.0-933",
+    "dola-seedance-2.5-301010",
+    "dola-seedance-2.5-900",
+    "grok-1.5",
+    "MiniMax-H3",
+    "seedance-2.0-G1",
+    "seedance-2.0-G2",
+    "seedance-2.0-G6",
+    "seedance-2.0-G6-x",
+    "seedance-2.5-G1",
+    "seedance-2.5-G2",
+    "seedance2.5-满血",
+    "h3"
+  ],
+  "fetchMode": "per_task",
+  "protocols": [
+    {
+      "name": "openai_video",
+      "models": [
+        "dola-seedance-2.0-900",
+        "dola-seedance-2.0-933",
+        "dola-seedance-2.5-301010",
+        "dola-seedance-2.5-900",
+        "grok-1.5",
+        "MiniMax-H3",
+        "seedance-2.0-G1",
+        "seedance-2.0-G2",
+        "seedance-2.0-G6",
+        "seedance-2.0-G6-x",
+        "seedance-2.5-G1",
+        "seedance-2.5-G2",
+        "seedance2.5-满血",
+        "h3"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/xcmapi_media/v1/videos",
+      "type": "submit",
+      "decode": "submit",
+      "render": "render",
+      "models": [
+        "dola-seedance-2.0-900",
+        "dola-seedance-2.0-933",
+        "dola-seedance-2.5-301010",
+        "dola-seedance-2.5-900",
+        "grok-1.5",
+        "MiniMax-H3",
+        "seedance-2.0-G1",
+        "seedance-2.0-G2",
+        "seedance-2.0-G6",
+        "seedance-2.0-G6-x",
+        "seedance-2.5-G1",
+        "seedance-2.5-G2",
+        "seedance2.5-满血",
+        "h3"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/xcmapi_media/v1/tasks/:task_id",
+      "type": "query",
+      "render": "render"
+    }
+  ],
+  "usageProfiles": [
+    {
+      "models": [
+        "dola-seedance-2.0-900"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "720p",
+            "480p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "seconds": 5,
+            "resolution": "720p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "dola-seedance-2.0-933"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "720p",
+            "480p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "seconds": 5,
+            "resolution": "720p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "dola-seedance-2.5-301010"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "720p",
+            "480p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "seconds": 5,
+            "resolution": "720p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "dola-seedance-2.5-900"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "720p",
+            "480p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "seconds": 5,
+            "resolution": "720p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "grok-1.5"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "720p",
+            "480p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "seconds": 5,
+            "resolution": "720p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "MiniMax-H3"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "2k",
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "seconds": 15,
+            "resolution": "2k"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "seedance-2.0-G1"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "seconds": 15,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "seedance-2.0-G2"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "720p",
+            "480p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "seconds": 5,
+            "resolution": "720p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "seedance-2.0-G6"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "720p",
+            "480p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "seconds": 5,
+            "resolution": "720p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "seedance-2.0-G6-x"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "720p",
+            "480p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "seconds": 5,
+            "resolution": "720p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "seedance-2.5-G1"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "seconds": 15,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "seedance-2.5-G2"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "seconds": 5,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "seedance2.5-满血"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "seconds": 5,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "h3"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "seconds": 8,
+            "resolution": "480p"
+          }
+        }
+      ]
+    }
+  ],
+  "baseUrl": "https://www.xcmapi.org"
+}

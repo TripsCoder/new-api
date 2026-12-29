@@ -1,0 +1,2145 @@
+{
+  "apiVersion": 1,
+  "key": "paisio_media",
+  "name": "Paisio",
+  "version": "2.2.0",
+  "author": {
+    "name": "juhefuwu"
+  },
+  "description": {
+    "en": "Image and video task integration",
+    "zh-CN": "图片与视频任务接入"
+  },
+  "website": "https://y5dprsil1i.apifox.cn/",
+  "models": [
+    "gpt-image2-low",
+    "gpt-image2-medium",
+    "gpt-image2-high",
+    "gpt-image2-1-low",
+    "gpt-image2-1-medium",
+    "gpt-image2-1-high",
+    "gpt-image2-2-low",
+    "gpt-image2-2-medium",
+    "gpt-image2-2-high",
+    "gpt-image-2-1k",
+    "gpt-image-2-2k",
+    "gpt-image-2-4k",
+    "image-2-1K",
+    "image-2-2K",
+    "gemini-3.1-flash-image-preview",
+    "gemini-3.1-flash-image-preview1",
+    "gemini-3.1-flash-image-preview2",
+    "gemini-3.1-flash-image-preview3",
+    "gemini-3-pro-image-preview",
+    "gemini-3-pro-image-preview1",
+    "gemini-3-pro-image-preview2",
+    "gemini-3-pro-image-preview3",
+    "gemini-3-pro-image-preview4",
+    "nano-banana-2-1k",
+    "nano-banana-2-2k",
+    "nano-banana-2-4k",
+    "nano-banana-pro-1k",
+    "nano-banana-pro-2k",
+    "nano-banana-pro-4k",
+    "gpt-image2.5-flare",
+    "gpt-image2.5-sunburst",
+    "sd2-720p",
+    "sd2-fast-720p",
+    "video-fast-480p",
+    "video-fast-720p",
+    "video-pro-480p",
+    "video-pro-720p",
+    "video-pro-1080p",
+    "video1-pro-480p",
+    "video1-pro-720p",
+    "video1-pro-1080p",
+    "video-pro-4K",
+    "video1-fast-720",
+    "sd2-fast-pro",
+    "sd2-pro",
+    "seedance-2-fast",
+    "seedance-2",
+    "seedance-2-pro-1080p",
+    "grok-imagine-video-1.5",
+    "grok-imagine-video-1.5-fast",
+    "doubao-seedance-2-5-260628",
+    "doubao-seedance-2-5-flash-261115",
+    "doubao-seedance-2-0-260128",
+    "doubao-seedance-2-0-fast-260128",
+    "doubao-seedance-2-0-mini-260615"
+  ],
+  "fetchMode": "per_task",
+  "protocols": [
+    {
+      "name": "openai_image",
+      "models": [
+        "gpt-image2-low",
+        "gpt-image2-medium",
+        "gpt-image2-high",
+        "gpt-image2-1-low",
+        "gpt-image2-1-medium",
+        "gpt-image2-1-high",
+        "gpt-image2-2-low",
+        "gpt-image2-2-medium",
+        "gpt-image2-2-high",
+        "gpt-image-2-1k",
+        "gpt-image-2-2k",
+        "gpt-image-2-4k",
+        "image-2-1K",
+        "image-2-2K",
+        "gemini-3.1-flash-image-preview",
+        "gemini-3.1-flash-image-preview1",
+        "gemini-3.1-flash-image-preview2",
+        "gemini-3.1-flash-image-preview3",
+        "gemini-3-pro-image-preview",
+        "gemini-3-pro-image-preview1",
+        "gemini-3-pro-image-preview2",
+        "gemini-3-pro-image-preview3",
+        "gemini-3-pro-image-preview4",
+        "nano-banana-2-1k",
+        "nano-banana-2-2k",
+        "nano-banana-2-4k",
+        "nano-banana-pro-1k",
+        "nano-banana-pro-2k",
+        "nano-banana-pro-4k",
+        "gpt-image2.5-flare",
+        "gpt-image2.5-sunburst"
+      ]
+    },
+    {
+      "name": "openai_video",
+      "models": [
+        "sd2-720p",
+        "sd2-fast-720p",
+        "video-fast-480p",
+        "video-fast-720p",
+        "video-pro-480p",
+        "video-pro-720p",
+        "video-pro-1080p",
+        "video1-pro-480p",
+        "video1-pro-720p",
+        "video1-pro-1080p",
+        "video-pro-4K",
+        "video1-fast-720",
+        "sd2-fast-pro",
+        "sd2-pro",
+        "seedance-2-fast",
+        "seedance-2",
+        "seedance-2-pro-1080p",
+        "grok-imagine-video-1.5",
+        "grok-imagine-video-1.5-fast",
+        "doubao-seedance-2-5-260628",
+        "doubao-seedance-2-5-flash-261115",
+        "doubao-seedance-2-0-260128",
+        "doubao-seedance-2-0-fast-260128",
+        "doubao-seedance-2-0-mini-260615"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/paisio_media/v1/images/generations",
+      "type": "submit",
+      "decode": "submit",
+      "render": "render",
+      "models": [
+        "gpt-image2-low",
+        "gpt-image2-medium",
+        "gpt-image2-high",
+        "gpt-image2-1-low",
+        "gpt-image2-1-medium",
+        "gpt-image2-1-high",
+        "gpt-image2-2-low",
+        "gpt-image2-2-medium",
+        "gpt-image2-2-high",
+        "gpt-image-2-1k",
+        "gpt-image-2-2k",
+        "gpt-image-2-4k",
+        "image-2-1K",
+        "image-2-2K",
+        "gemini-3.1-flash-image-preview",
+        "gemini-3.1-flash-image-preview1",
+        "gemini-3.1-flash-image-preview2",
+        "gemini-3.1-flash-image-preview3",
+        "gemini-3-pro-image-preview",
+        "gemini-3-pro-image-preview1",
+        "gemini-3-pro-image-preview2",
+        "gemini-3-pro-image-preview3",
+        "gemini-3-pro-image-preview4",
+        "nano-banana-2-1k",
+        "nano-banana-2-2k",
+        "nano-banana-2-4k",
+        "nano-banana-pro-1k",
+        "nano-banana-pro-2k",
+        "nano-banana-pro-4k",
+        "gpt-image2.5-flare",
+        "gpt-image2.5-sunburst"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/paisio_media/v1/images/edits",
+      "type": "submit",
+      "decode": "submit",
+      "render": "render",
+      "models": [
+        "gpt-image2-low",
+        "gpt-image2-medium",
+        "gpt-image2-high",
+        "gpt-image2-1-low",
+        "gpt-image2-1-medium",
+        "gpt-image2-1-high",
+        "gpt-image2-2-low",
+        "gpt-image2-2-medium",
+        "gpt-image2-2-high",
+        "gpt-image-2-1k",
+        "gpt-image-2-2k",
+        "gpt-image-2-4k",
+        "image-2-1K",
+        "image-2-2K",
+        "gemini-3.1-flash-image-preview",
+        "gemini-3.1-flash-image-preview1",
+        "gemini-3.1-flash-image-preview2",
+        "gemini-3.1-flash-image-preview3",
+        "gemini-3-pro-image-preview",
+        "gemini-3-pro-image-preview1",
+        "gemini-3-pro-image-preview2",
+        "gemini-3-pro-image-preview3",
+        "gemini-3-pro-image-preview4",
+        "nano-banana-2-1k",
+        "nano-banana-2-2k",
+        "nano-banana-2-4k",
+        "nano-banana-pro-1k",
+        "nano-banana-pro-2k",
+        "nano-banana-pro-4k"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/paisio_media/v1/videos",
+      "type": "submit",
+      "decode": "submit",
+      "render": "render",
+      "models": [
+        "sd2-720p",
+        "sd2-fast-720p",
+        "video-fast-480p",
+        "video-fast-720p",
+        "video-pro-480p",
+        "video-pro-720p",
+        "video-pro-1080p",
+        "video1-pro-480p",
+        "video1-pro-720p",
+        "video1-pro-1080p",
+        "video-pro-4K",
+        "video1-fast-720",
+        "sd2-fast-pro",
+        "sd2-pro",
+        "seedance-2-fast",
+        "seedance-2",
+        "seedance-2-pro-1080p",
+        "grok-imagine-video-1.5",
+        "grok-imagine-video-1.5-fast"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/paisio_media/v1/tasks/:task_id",
+      "type": "query",
+      "render": "render"
+    }
+  ],
+  "usageProfiles": [
+    {
+      "models": [
+        "gpt-image2-low"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gpt-image2-medium"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gpt-image2-high"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gpt-image2-1-low"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gpt-image2-1-medium"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gpt-image2-1-high"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gpt-image2-2-low"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gpt-image2-2-medium"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gpt-image2-2-high"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gpt-image-2-1k"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gpt-image-2-2k"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gpt-image-2-4k"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "image-2-1K"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "image-2-2K"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gemini-3.1-flash-image-preview"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gemini-3.1-flash-image-preview1"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gemini-3.1-flash-image-preview2"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gemini-3.1-flash-image-preview3"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gemini-3-pro-image-preview"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gemini-3-pro-image-preview1"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gemini-3-pro-image-preview2"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gemini-3-pro-image-preview3"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gemini-3-pro-image-preview4"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "nano-banana-2-1k"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "nano-banana-2-2k"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "nano-banana-2-4k"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "nano-banana-pro-1k"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "nano-banana-pro-2k"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "nano-banana-pro-4k"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gpt-image2.5-flare"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "gpt-image2.5-sunburst"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image request unit price",
+            "zh-CN": "图片请求单价"
+          }
+        },
+        "image_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Image generation unit price",
+            "zh-CN": "图片生成单价"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "image_count": 1
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "sd2-720p"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "seconds": 6,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "sd2-fast-720p"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "seconds": 6,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "video-fast-480p"
+      ],
+      "schema": {
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "seconds": 6,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "video-fast-720p"
+      ],
+      "schema": {
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "seconds": 6,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "video-pro-480p"
+      ],
+      "schema": {
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "seconds": 6,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "video-pro-720p"
+      ],
+      "schema": {
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "seconds": 6,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "video-pro-1080p"
+      ],
+      "schema": {
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "seconds": 6,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "video1-pro-480p"
+      ],
+      "schema": {
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "seconds": 6,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "video1-pro-720p"
+      ],
+      "schema": {
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "seconds": 6,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "video1-pro-1080p"
+      ],
+      "schema": {
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "seconds": 6,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "video-pro-4K"
+      ],
+      "schema": {
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "seconds": 6,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "video1-fast-720"
+      ],
+      "schema": {
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "seconds": 6,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "sd2-fast-pro"
+      ],
+      "schema": {
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "seconds": 10,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "sd2-pro"
+      ],
+      "schema": {
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Video generation unit price",
+            "zh-CN": "视频生成单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "seconds": 10,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "seedance-2-fast"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "seedance-2"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "seedance-2-pro-1080p"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "grok-imagine-video-1.5"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "grok-imagine-video-1.5-fast"
+      ],
+      "schema": {
+        "request_count": {
+          "type": "number",
+          "unit": "count",
+          "description": {
+            "en": "Video request unit price",
+            "zh-CN": "视频请求单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "Standard request",
+          "facts": {
+            "request_count": 1,
+            "resolution": "480p"
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "doubao-seedance-2-5-260628"
+      ],
+      "schema": {
+        "tokens": {
+          "type": "number",
+          "unit": "token",
+          "description": {
+            "en": "Video generation token unit price",
+            "zh-CN": "视频生成 Token 单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p",
+            "4k"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        },
+        "has_reference_video": {
+          "type": "boolean",
+          "description": {
+            "en": "Reference video present",
+            "zh-CN": "存在参考视频"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "720p · 5s",
+          "facts": {
+            "tokens": 108528,
+            "resolution": "720p",
+            "has_reference_video": false
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "doubao-seedance-2-5-flash-261115"
+      ],
+      "schema": {
+        "tokens": {
+          "type": "number",
+          "unit": "token",
+          "description": {
+            "en": "Video generation token unit price",
+            "zh-CN": "视频生成 Token 单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        },
+        "has_reference_video": {
+          "type": "boolean",
+          "description": {
+            "en": "Reference video present",
+            "zh-CN": "存在参考视频"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "720p · 5s",
+          "facts": {
+            "tokens": 108528,
+            "resolution": "720p",
+            "has_reference_video": false
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "doubao-seedance-2-0-260128"
+      ],
+      "schema": {
+        "tokens": {
+          "type": "number",
+          "unit": "token",
+          "description": {
+            "en": "Video generation token unit price",
+            "zh-CN": "视频生成 Token 单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p",
+            "1080p",
+            "4k"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        },
+        "has_reference_video": {
+          "type": "boolean",
+          "description": {
+            "en": "Reference video present",
+            "zh-CN": "存在参考视频"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "720p · 5s",
+          "facts": {
+            "tokens": 108528,
+            "resolution": "720p",
+            "has_reference_video": false
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "doubao-seedance-2-0-fast-260128"
+      ],
+      "schema": {
+        "tokens": {
+          "type": "number",
+          "unit": "token",
+          "description": {
+            "en": "Video generation token unit price",
+            "zh-CN": "视频生成 Token 单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        },
+        "has_reference_video": {
+          "type": "boolean",
+          "description": {
+            "en": "Reference video present",
+            "zh-CN": "存在参考视频"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "720p · 5s",
+          "facts": {
+            "tokens": 108528,
+            "resolution": "720p",
+            "has_reference_video": false
+          }
+        }
+      ]
+    },
+    {
+      "models": [
+        "doubao-seedance-2-0-mini-260615"
+      ],
+      "schema": {
+        "tokens": {
+          "type": "number",
+          "unit": "token",
+          "description": {
+            "en": "Video generation token unit price",
+            "zh-CN": "视频生成 Token 单价"
+          }
+        },
+        "resolution": {
+          "enum": [
+            "480p",
+            "720p"
+          ],
+          "description": {
+            "en": "Output video resolution",
+            "zh-CN": "输出视频分辨率"
+          }
+        },
+        "has_reference_video": {
+          "type": "boolean",
+          "description": {
+            "en": "Reference video present",
+            "zh-CN": "存在参考视频"
+          }
+        }
+      },
+      "examples": [
+        {
+          "label": "720p · 5s",
+          "facts": {
+            "tokens": 108528,
+            "resolution": "720p",
+            "has_reference_video": false
+          }
+        }
+      ]
+    }
+  ],
+  "baseUrl": "https://api.paisio.online"
+}

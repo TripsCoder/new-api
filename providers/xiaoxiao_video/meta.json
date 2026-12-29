@@ -1,0 +1,60 @@
+{
+  "apiVersion": 1,
+  "key": "xiaoxiao_video",
+  "name": "笑笑中转视频",
+  "version": "2.2.0",
+  "author": {
+    "name": "TripsCoder"
+  },
+  "description": {
+    "en": "Video generation through Xiaoxiao",
+    "zh": "通过笑笑中转生成视频"
+  },
+  "icon": "text:XX",
+  "baseUrl": "https://xiaoxiaowangluo.store",
+  "auth": "api_key",
+  "models": [
+    "h3-video",
+    "h3-video-flex",
+    "h3-video-prism",
+    "h3-video-frames",
+    "H3满血版",
+    "magi-2"
+  ],
+  "fetchMode": "per_task",
+  "protocols": [
+    "openai_video"
+  ],
+  "usageSchema": {
+    "billable_seconds": {
+      "type": "number",
+      "unit": "second",
+      "description": {
+        "en": "Video generation unit price",
+        "zh": "视频生成单价"
+      }
+    },
+    "seconds": {
+      "type": "number",
+      "unit": "second",
+      "description": {
+        "en": "Video generation unit price",
+        "zh": "视频生成单价"
+      }
+    },
+    "resolution": {
+      "enum": [
+        "480p",
+        "720p",
+        "768p",
+        "960p",
+        "1080p",
+        "608p"
+      ],
+      "description": {
+        "en": "Billing resolution",
+        "zh": "计费分辨率"
+      }
+    }
+  }
+}

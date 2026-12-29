@@ -1,0 +1,40 @@
+{
+  "createPath": "/v1/videos",
+  "interfaceId": "interface:0aa08309f06dab25",
+  "resolutions": [
+    "480p",
+    "720p",
+    "768p",
+    "960p",
+    "1080p"
+  ],
+  "billingResolutions": [
+    "480p",
+    "720p",
+    "768p",
+    "960p",
+    "1080p",
+    "608p"
+  ],
+  "modelOptions": {
+    "h3-video": {
+      "maxSeconds": 30
+    },
+    "h3-video-flex": {
+      "maxSeconds": 30
+    },
+    "h3-video-prism": {
+      "maxSeconds": 30
+    },
+    "h3-video-frames": {
+      "maxSeconds": 15,
+      "requiresFrame": true
+    },
+    "H3满血版": {
+      "unified": true
+    },
+    "magi-2": {
+      "unified": true
+    }
+  }
+}

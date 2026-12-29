@@ -1,0 +1,45 @@
+{
+  "apiVersion": 1,
+  "key": "monkeyapi_image",
+  "name": "Monkeyapi 图片",
+  "version": "2.2.0",
+  "author": {
+    "name": "Local integration"
+  },
+  "description": {
+    "en": "Generate and edit images through Monkeyapi",
+    "zh": "通过 Monkeyapi 生成和编辑图片"
+  },
+  "icon": "text:MK",
+  "baseUrl": "https://stable.monkeyapi.net",
+  "auth": "api_key",
+  "models": [
+    "gpt-image-2",
+    "gpt-image-1.5",
+    "gpt-image-1",
+    "gpt-image-1-mini",
+    "dall-e-3",
+    "dall-e-2",
+    "gpt-image-2-超分",
+    "gpt-image-2.5-超分",
+    "gpt-image-2.5-flare-超分",
+    "gpt-image-2.5-sunburst-超分",
+    "gpt-image-2.6-超分",
+    "gpt-image-2.6-flare-超分",
+    "gpt-image-2.6-sunburst-超分"
+  ],
+  "fetchMode": "per_task",
+  "protocols": [
+    "openai_image"
+  ],
+  "usageSchema": {
+    "image_count": {
+      "type": "number",
+      "unit": "count",
+      "description": {
+        "en": "Image generation unit price",
+        "zh": "图片生成单价"
+      }
+    }
+  }
+}

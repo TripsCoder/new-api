@@ -1,0 +1,6 @@
+{
+  "path": "/v1/models",
+  "format": "openai",
+  "sourceUrl": "https://transefr.api.g7zy.com/docs/videos",
+  "sourceSha256": "5fa04818a8fd1aa5f0caf7b2db209755d34e7b1e34a4519e3d01d2264e9ba7b4"
+}

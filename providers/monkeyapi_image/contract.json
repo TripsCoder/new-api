@@ -1,0 +1,111 @@
+{
+  "interfaceId": "interface:5b55c5991bc01ed2",
+  "paths": {
+    "generate": "/v1/images/generations",
+    "edit": "/v1/images/edits"
+  },
+  "modelOptions": {
+    "gpt-image-2": {
+      "edit": true,
+      "maxCount": 10,
+      "maxReferences": 16,
+      "quality": [
+        "auto",
+        "low",
+        "medium",
+        "high"
+      ],
+      "outputFormat": "png"
+    },
+    "gpt-image-1.5": {
+      "edit": true,
+      "maxCount": 10,
+      "maxReferences": 16,
+      "quality": [
+        "auto",
+        "low",
+        "medium",
+        "high"
+      ],
+      "outputFormat": "png"
+    },
+    "gpt-image-1": {
+      "edit": true,
+      "maxCount": 10,
+      "maxReferences": 16,
+      "quality": [
+        "auto",
+        "low",
+        "medium",
+        "high"
+      ],
+      "outputFormat": "png"
+    },
+    "gpt-image-1-mini": {
+      "edit": true,
+      "maxCount": 10,
+      "maxReferences": 16,
+      "quality": [
+        "auto",
+        "low",
+        "medium",
+        "high"
+      ],
+      "outputFormat": "png"
+    },
+    "dall-e-3": {
+      "edit": false,
+      "maxCount": 1,
+      "quality": [
+        "auto",
+        "standard",
+        "hd",
+        "high"
+      ],
+      "responseFormat": "b64_json"
+    },
+    "dall-e-2": {
+      "edit": true,
+      "maxCount": 10,
+      "maxReferences": 1,
+      "pngOnly": true,
+      "maxFileBytes": 4194303,
+      "responseFormat": "b64_json"
+    },
+    "gpt-image-2-超分": {
+      "edit": false,
+      "maxCount": 1,
+      "basicGeneration": true
+    },
+    "gpt-image-2.5-超分": {
+      "edit": false,
+      "maxCount": 1,
+      "basicGeneration": true
+    },
+    "gpt-image-2.5-flare-超分": {
+      "edit": false,
+      "maxCount": 1,
+      "basicGeneration": true
+    },
+    "gpt-image-2.5-sunburst-超分": {
+      "edit": false,
+      "maxCount": 1,
+      "basicGeneration": true
+    },
+    "gpt-image-2.6-超分": {
+      "edit": false,
+      "maxCount": 1,
+      "basicGeneration": true
+    },
+    "gpt-image-2.6-flare-超分": {
+      "edit": false,
+      "maxCount": 1,
+      "basicGeneration": true
+    },
+    "gpt-image-2.6-sunburst-超分": {
+      "edit": false,
+      "maxCount": 1,
+      "basicGeneration": true
+    }
+  }
+}

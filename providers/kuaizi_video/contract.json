@@ -1,0 +1,59 @@
+{
+  "createPath": "/api/v1/services/aigc/video-generation/video-synthesis",
+  "queryPath": "/api/v1/tasks/",
+  "interfaceId": "interface:c5acc020dfed5f09",
+  "maxRequestBytes": 50000000,
+  "imageDataPrefix": "^data:image/[a-z0-9][a-z0-9.+-]*;base64,",
+  "settings": {
+    "resolution": "resolution",
+    "aspect_ratio": "ratio",
+    "seconds": "duration",
+    "generate_audio": "audio",
+    "seed": "seed",
+    "watermark": "watermark"
+  },
+  "mediaFields": {
+    "start_image_url": {
+      "type": "first_frame",
+      "max": 1,
+      "array": false,
+      "acceptsImageData": true
+    },
+    "end_image_url": {
+      "type": "last_frame",
+      "max": 1,
+      "array": false,
+      "acceptsImageData": true
+    },
+    "images": {
+      "type": "reference_image",
+      "max": 10,
+      "array": true,
+      "acceptsImageData": true
+    },
+    "videos": {
+      "type": "reference_video",
+      "max": 5,
+      "array": true,
+      "acceptsImageData": false
+    },
+    "audios": {
+      "type": "reference_audio",
+      "max": 5,
+      "array": true,
+      "acceptsImageData": false
+    },
+    "file_url": {
+      "type": "file",
+      "max": 1,
+      "array": false,
+      "acceptsImageData": false
+    },
+    "link_url": {
+      "type": "link",
+      "max": 1,
+      "array": false,
+      "acceptsImageData": false
+    }
+  }
+}

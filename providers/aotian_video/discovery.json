@@ -1,0 +1,6 @@
+{
+  "path": "/v1/models",
+  "format": "openai",
+  "sourceUrl": "https://aotianzz.xyz/docs#endpoints",
+  "sourceSha256": "4b2a4c41c0cb348467d3aa60494cd694b0a4ef7708c04bd602a93496edba187a"
+}

@@ -1,0 +1,7 @@
+{
+  "path": "/v1/models",
+  "format": "openai",
+  "sourceUrl": "https://xcmapi.org/docs/ai-reference.md",
+  "sourceSha256": "633df950bc83bdd01fbdb2df80b6735318c57068045e312c0e5cf9f8b70f5072",
+  "sourceStatus": "historical_declaration"
+}

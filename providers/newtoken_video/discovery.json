@@ -1,0 +1,6 @@
+{
+  "path": "/v1/models",
+  "format": "openai",
+  "sourceUrl": "https://doc.newtoken.club/api-docs/seedance-official.html",
+  "sourceSha256": "9bcb53657b5737490b9320e6bb807deca8ba974fe91c450956cbdf95f3261235"
+}

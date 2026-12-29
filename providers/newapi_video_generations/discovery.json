@@ -1,0 +1,6 @@
+{
+  "path": "/v1/models",
+  "format": "openai",
+  "sourceUrl": "https://api.yingce.tv/api/pricing",
+  "sourceSha256": "2d05205db76a8ae252db4d05107a26e80fc6226af112538a3d864608fe19b7ea"
+}
