@@ -1,6 +1,6 @@
 # NewAPI Video Generations JSON
 
-This task plugin reuses `../media-providers/runtime.js` unchanged. It translates the shared OpenAI video request into the JSON wire format of Yingce's `newapi-channel-2` manifest. Model-specific policies are data in `profiles.json`; do not create a new execution or billing runtime for another supplier or model using this same wire format.
+This task plugin reuses `../media-providers/runtime.js`. It translates the shared OpenAI video request into the JSON wire format of Yingce's `newapi-channel-2` manifest. Model-specific policies are data in `profiles.json`; do not create a new execution or billing runtime for another supplier or model using this same wire format.
 
 ```powershell
 node plugin-sources/media-providers/build.mjs --profiles plugin-sources/newapi-video-generations/profiles.json --source-lock plugin-sources/newapi-video-generations/sources.lock.json --out plugin-sources/newapi-video-generations/dist

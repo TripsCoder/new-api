@@ -28,7 +28,7 @@ func TestUnifiedOptionalFieldsUseSavedConfigurationAndPlugin(t *testing.T) {
 	before, err := common.Marshal(doc)
 	require.NoError(t, err)
 	name := "seedance2-4-2-fast-720p"
-	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "six-v2", "dist", "paisio_media.plugin.js"))
+	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "dist", "paisio_media.plugin.js"))
 	require.NoError(t, err)
 	plugin, err := jsplugin.CompilePlugin(string(source), jsplugin.Options{Key: "paisio_media"})
 	require.NoError(t, err)
@@ -143,7 +143,7 @@ func TestManualMissingReferenceCapabilitySurvivesConfigurationAndWireConversion(
 	input, definition, _, unified, err := modelconfig.ResolveUnified(reopened, "dola-seedance-2.0-933", "video_generate", map[string]any{"prompt": "fixture", "videos": []any{map[string]any{"url": "https://media.example/ref.mp4"}}}, false)
 	require.NoError(t, err)
 	require.True(t, unified)
-	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "six-v2", "dist", "xcmapi_media.plugin.js"))
+	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "dist", "xcmapi_media.plugin.js"))
 	require.NoError(t, err)
 	plugin, err := jsplugin.CompilePlugin(string(source), jsplugin.Options{Key: "xcmapi_media"})
 	require.NoError(t, err)
@@ -168,7 +168,7 @@ func TestManualMissingReferenceCapabilitySurvivesConfigurationAndWireConversion(
 // Exercise the real Go JS engine, not a page label or JavaScript-only replay.
 func TestDocumentInterfacesConvertActualIDsWithoutExampleModelTemplates(t *testing.T) {
 	for _, key := range []string{"paisio_media", "yuxibox_media", "xcmapi_media", "artbox_media", "lxmone_media", "zhangyuge_media"} {
-		source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "six-v2", "dist", key+".plugin.js"))
+		source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "dist", key+".plugin.js"))
 		require.NoError(t, err)
 		plugin, err := jsplugin.CompilePlugin(string(source), jsplugin.Options{Key: key})
 		require.NoError(t, err)

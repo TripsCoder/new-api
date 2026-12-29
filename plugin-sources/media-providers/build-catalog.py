@@ -2,7 +2,7 @@
 from pathlib import Path
 import copy, json, sys
 out=Path(__file__).resolve().parent
-root=out.parents[2]
+root=out.parents[1]
 original=json.loads((out/'evidence/public-catalog.json').read_text(encoding='utf-8'))
 profiles=json.loads((out/'profiles.json').read_text(encoding='utf-8'))
 selected = next((arg.split('=',1)[1] for arg in sys.argv if arg.startswith('--provider=')), None)

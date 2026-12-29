@@ -40,8 +40,8 @@
     ]
   },
   "reusedRuntime": [
-    "../media-providers/six-v2/runtime.js",
-    "../media-providers/six-v2/interface-runtime.js"
+    "../media-providers/runtime.js",
+    "../media-providers/interface-runtime.js"
   ],
   "pending": [
     "Published model codes are documentation evidence, not authenticated /v1/models results or enabled channel routes",

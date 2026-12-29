@@ -2,7 +2,7 @@
   "newapi_video_generations": {
     "key": "newapi_video_generations",
     "name": "NewAPI Video Generations JSON",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "baseUrl": "https://api.yingce.tv",
     "website": "https://api.yingce.tv/pricing",
     "modelDiscovery": {

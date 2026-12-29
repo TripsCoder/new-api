@@ -80,7 +80,7 @@ const meta={apiVersion:1,key:'apipath_video',name:'APIPath 视频',version:'2.1.
 const provider={key:meta.key,name:meta.name,baseUrl:meta.baseUrl,models:{},interfaces:{[id]:contract}};
 const catalog={key:meta.key,name:meta.name,baseURL:meta.baseUrl,docsURL:meta.website,models:{},interfaces:meta.parameterInterfaces,
   documents:[{id,title:contract.title,method:contract.method,path:contract.path,description:'Canonical request parameters from published APIPath video records',source,schema:{type:'object',properties:Object.fromEntries(Object.entries(contract.parameters).map(([key,p])=>[key,p.definition])),required:Object.entries(contract.parameters).filter(([,p])=>p.required).map(([key])=>key)}}],warnings:contract.pending};
-const reusedRuntime=['../media-providers/six-v2/runtime.js','../media-providers/six-v2/interface-runtime.js'];
+const reusedRuntime=['../media-providers/runtime.js','../media-providers/interface-runtime.js'];
 const inputs=['build.mjs','apipath-runtime.js','evidence/video-docs.json',...reusedRuntime,outputEvidenceFile];
 const compiled='// Generated from reviewed APIPath documents; shared video runtime remains unchanged.\nconst PROVIDER = '+JSON.stringify(provider,null,2)+';\nexport const meta = '+JSON.stringify(meta,null,2)+';\n'+reusedRuntime.map(read).join('\n')+'\n'+read('apipath-runtime.js');
 const manifest={format:'apipath-video-build/v1',key:meta.key,version:meta.version,inputs:Object.fromEntries(inputs.map(file=>[file,sha(read(file))])),file:'apipath_video.plugin.js',sha256:sha(compiled)};

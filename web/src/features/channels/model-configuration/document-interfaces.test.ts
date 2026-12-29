@@ -444,7 +444,7 @@ describe('document interfaces and actual model IDs', () => {
       execFileSync('node', [
         path.join(
           root,
-          'plugin-sources/media-providers/six-v2/build-initial-configurations.mjs'
+          'plugin-sources/media-providers/build-initial-configurations.mjs'
         ),
         '--models-file',
         input,

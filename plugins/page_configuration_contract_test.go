@@ -60,7 +60,7 @@ func TestPageConfigurationLegitimateSubsetsReachActualPluginContractWithoutNetwo
 		document.Groups["page"].Modes[mode] = modelconfig.Mode{Enabled: true, Input: map[string]any{"seconds": float64(5)}, Parameters: parameters, Mapping: mapping, Cost: modelconfig.Cost{}}
 		document.Bindings[modelName][mode] = modelconfig.Binding{GroupID: "page"}
 	}
-	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "six-v2", "dist", key+".plugin.js"))
+	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "dist", key+".plugin.js"))
 	require.NoError(t, err)
 	plugin, err := jsplugin.CompilePlugin(string(source), jsplugin.Options{Key: key})
 	require.NoError(t, err)

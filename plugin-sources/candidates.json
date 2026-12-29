@@ -1,0 +1,106 @@
+{
+  "plugins": [
+    {
+      "key": "aotian_video",
+      "version": "2.1.2",
+      "file": "aotian-video/dist/aotian_video.plugin.js",
+      "sha256": "6cce81b6eeb86790c76dcc15e2a0d07b24e3d4821b0a4deac53fb1c8b5e168ca"
+    },
+    {
+      "key": "apipath_video",
+      "version": "2.1.2",
+      "file": "apipath-video/dist/apipath_video.plugin.js",
+      "sha256": "02478458415596866acd270b8d2b0aaad337767a166ee5d715cc47cddb982192"
+    },
+    {
+      "key": "artbox_media",
+      "version": "2.1.5",
+      "file": "media-providers/dist/artbox_media.plugin.js",
+      "sha256": "77e495f20cbf872292730790844146f40c52dfe72958c350260c2631a092cb90"
+    },
+    {
+      "key": "cangyuan_media",
+      "version": "1.1.1",
+      "file": "cangyuan-media/dist/cangyuan_media.plugin.js",
+      "sha256": "05e648dc2152824c90be1bf7768533ac0490be85fa2233a1c5c18b2d321bfa8a"
+    },
+    {
+      "key": "fenglang_video",
+      "version": "2.1.6",
+      "file": "fenglang-video/dist/fenglang_video.plugin.js",
+      "sha256": "28238d96b0e98360fc59112f67eeda34b0b6bf421366c9f195963a561870117e"
+    },
+    {
+      "key": "jianwei_video",
+      "version": "2.1.1",
+      "file": "jianwei-video/dist/jianwei_video.plugin.js",
+      "sha256": "92f7f090d3d8a59a1fbee0f92a5c8b434e27af0d78b019c2f3dc346800e4bcf9"
+    },
+    {
+      "key": "kuaizi_video",
+      "version": "2.1.2",
+      "file": "kuaizi-video/dist/kuaizi_video.plugin.js",
+      "sha256": "3aac43d8c45ec8774e431c6b952055eaf0cc071dd04b9bd4ce5256cc58820b45"
+    },
+    {
+      "key": "lxmone_media",
+      "version": "2.1.5",
+      "file": "media-providers/dist/lxmone_media.plugin.js",
+      "sha256": "7960737784a090e51f6dce36d4bac4a6ead9f7d7c672223fc79ce23ed5a00a98"
+    },
+    {
+      "key": "minimax-meta",
+      "version": "1.2.3",
+      "file": "minimax-meta/base-url-compat/dist/minimax-meta.plugin.js",
+      "sha256": "03737dedd039602eb47d1a4fa30be277d6fa95d85ded21540096930c7199864c"
+    },
+    {
+      "key": "monkeyapi_image",
+      "version": "2.0.1",
+      "file": "monkeyapi-image/dist/monkeyapi_image.plugin.js",
+      "sha256": "169b453c7e25cc17169b0827d855fc7b33c2659b355fb88e77a4ce737dc02490"
+    },
+    {
+      "key": "newapi_video_generations",
+      "version": "1.0.1",
+      "file": "newapi-video-generations/dist/newapi_video_generations.plugin.js",
+      "sha256": "b637e30a90bb925057008d013041a7b1fb9c9a03ed79fd4427f282a1abd399c7"
+    },
+    {
+      "key": "newtoken_video",
+      "version": "2.1.2",
+      "file": "newtoken-video/dist/newtoken_video.plugin.js",
+      "sha256": "33bd337d7c86ed0b4d88cbf34f7727de5d4fdfc33f8275c3897df20728ebce20"
+    },
+    {
+      "key": "paisio_media",
+      "version": "2.1.7",
+      "file": "media-providers/dist/paisio_media.plugin.js",
+      "sha256": "b71a1969701445f93f22ce31d616a14a40efd8d1d38605fc22002509e6d64f71"
+    },
+    {
+      "key": "xcmapi_media",
+      "version": "2.1.7",
+      "file": "media-providers/dist/xcmapi_media.plugin.js",
+      "sha256": "ec812b1357d4bbd0561106f3bf58db9742640224bbd242f113010b570b78caf7"
+    },
+    {
+      "key": "xiaoxiao_video",
+      "version": "2.1.4",
+      "file": "xiaoxiao-video/dist/xiaoxiao_video.plugin.js",
+      "sha256": "06e8f51fde11b6656e3a3e2c49a95b9ac30fc950315fafd84b7e1e838801a7a0"
+    },
+    {
+      "key": "yuxibox_media",
+      "version": "2.1.5",
+      "file": "media-providers/dist/yuxibox_media.plugin.js",
+      "sha256": "800ccbdef6ae0313fe0b4f29ca50c6dc41151b40266985cf252de04bc0b7f84c"
+    },
+    {
+      "key": "zhangyuge_media",
+      "version": "2.1.5",
+      "file": "media-providers/dist/zhangyuge_media.plugin.js",
+      "sha256": "c9a98501e7b27bd9f4a51e8ac7b8ef8113f4a376cd291b8acd5af4f2b53ffeac"
+    }
+  ]
+}

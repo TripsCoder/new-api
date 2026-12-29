@@ -1,69 +1,71 @@
 {
-  "hostBaseCommit": "184bfcb52ba7246051238f78144d7415c1ec600d",
-  "reviewedOn": "2026-10-15",
+  "format": "six-provider-plugin-build/v2",
+  "version": "2.1.5",
   "status": "candidate-not-installed",
+  "preserveKeys": true,
   "inputs": {
-    "build.mjs": "2ea9158d1fb4e07ea63e99132195da08ba652b55139e8c04e6dda0c65e1c6054",
-    "profiles.json": "680a0faef7911c0d86a9ae9413f5609fa72bf3660a26c7c93b52e3887d45e111",
-    "runtime.js": "a872d0d9f4f27da7d46680eca93c77664b01254287fa5e4ade5f48ed80f56b19",
-    "sources.lock.json": "7b5d29aad25458b3e5948155c37ac1e747c379d00fef0f7cc5cc938d4c5ada87"
+    "published.json": "b520400364c0633a141d19219b6d2b92e646eee1f2a8547782f7d06aeab8b3df",
+    "profiles.json": "b0fef018781ba56e5e6540c4d08fe4ec62bd0506e67f3d5b8e475a793e5bb77e",
+    "yuxibox-runtime.js": "a593ae33c1658f730ecee6854fc5ea175599648ceb28ed0897ae8a53d722073d",
+    "runtime.js": "0022d68d6a932405951af492d05fb159c603f4d1277320ed6a02409ddf727a9b",
+    "interface-runtime.js": "e65656e13684c8959ec8aeb65dc2f082644cd1dd593dd2943dcd00b3ead76ddb",
+    "interface_contracts.py": "00263ef1ae87464a6ce44edbf926e4fa424dce1991caaa010a5fac014ab5a354",
+    "xcm_contracts.py": "49ceab485613c11101f8444f6c4313beaa9ef167f41e5508152961112a1fb538",
+    "xcm-runtime.js": "f653c211b9061ffe6ea034b16d93add36514b10dd867fb9cc9529db25bccb4c9",
+    "sources.lock.json": "9a93f4c76ee3eb601ab5aba88ac3dbf3e02211fbc58b7a6e198bdd22e7c2b7e3",
+    "build.mjs": "e5bf0aff3949b3dda34e2fe4a7c74e3e6bd4af7baf09db0f25c75106d89e1f29",
+    "paisio-ark-contract.mjs": "a7c2e493440645e3a3058f978ea05679abcf5b82d63b1ed81a0918ad2f9a9f2d",
+    "paisio-ark.js": "1ed92e07d1792753c44284c1f69fddd544baa74d22a8b8d563b103ca47cc4eb1",
+    "evidence/paisio-ark-20261206.json": "229d03628709e61e1eb2878dd24bf90b8245e467077c4adf37f39f1412f89b8b"
   },
   "plugins": [
     {
-      "key": "cangyuan_media",
-      "version": "1.1.0",
-      "file": "cangyuan_media.plugin.js",
-      "models": 20,
-      "sha256": "b82939a1e72b9c2d3abc4aa734c0903ab58fcc411b407d34efc2d7eb3323930f",
-      "modelDiscovery": true
-    },
-    {
-      "key": "lxmone_media",
-      "version": "1.1.1",
-      "file": "lxmone_media.plugin.js",
-      "models": 49,
-      "sha256": "1dce7730f7daf848aaa07656cb9e092730026aa1e0a0af72ee16fc4cf6e1aebb",
-      "modelDiscovery": true
-    },
-    {
-      "key": "xcmapi_media",
-      "version": "1.1.0",
-      "file": "xcmapi_media.plugin.js",
-      "models": 14,
-      "sha256": "e28c88c739a5379debedbbb855df488af17df23e78459aa9e34ea69a2a34c423",
-      "modelDiscovery": true
-    },
-    {
-      "key": "zhangyuge_media",
-      "version": "1.1.1",
-      "file": "zhangyuge_media.plugin.js",
-      "models": 43,
-      "sha256": "5f61dd5cd606d394a8dd00ff2685b2697a216820f3586b1eb092c54f04bbf14c",
-      "modelDiscovery": true
-    },
-    {
       "key": "paisio_media",
-      "version": "1.1.0",
+      "version": "2.1.7",
       "file": "paisio_media.plugin.js",
-      "models": 50,
-      "sha256": "5ecd405722e7a40026f7c929c68fcd95f1e5a58e0858588a113a4d89d4a0f8a6",
-      "modelDiscovery": true
+      "models": 55,
+      "pendingModels": 0,
+      "sha256": "b71a1969701445f93f22ce31d616a14a40efd8d1d38605fc22002509e6d64f71"
     },
     {
       "key": "yuxibox_media",
-      "version": "1.1.0",
+      "version": "2.1.5",
       "file": "yuxibox_media.plugin.js",
-      "models": 9,
-      "sha256": "2778d9c91aeaba965ad48e112d817596057939edcddeb20cfc9faf03c050690e",
-      "modelDiscovery": true
+      "models": 16,
+      "pendingModels": 0,
+      "sha256": "800ccbdef6ae0313fe0b4f29ca50c6dc41151b40266985cf252de04bc0b7f84c"
+    },
+    {
+      "key": "xcmapi_media",
+      "version": "2.1.7",
+      "file": "xcmapi_media.plugin.js",
+      "models": 14,
+      "pendingModels": 17,
+      "sha256": "ec812b1357d4bbd0561106f3bf58db9742640224bbd242f113010b570b78caf7"
     },
     {
       "key": "artbox_media",
-      "version": "1.1.0",
+      "version": "2.1.5",
       "file": "artbox_media.plugin.js",
       "models": 8,
-      "sha256": "f152414cca2dc0c6645164e40aad54607518caad7766999b7d3f13bfd1bcf9e5",
-      "modelDiscovery": false
+      "pendingModels": 9,
+      "sha256": "77e495f20cbf872292730790844146f40c52dfe72958c350260c2631a092cb90"
+    },
+    {
+      "key": "lxmone_media",
+      "version": "2.1.5",
+      "file": "lxmone_media.plugin.js",
+      "models": 84,
+      "pendingModels": 4,
+      "sha256": "7960737784a090e51f6dce36d4bac4a6ead9f7d7c672223fc79ce23ed5a00a98"
+    },
+    {
+      "key": "zhangyuge_media",
+      "version": "2.1.5",
+      "file": "zhangyuge_media.plugin.js",
+      "models": 45,
+      "pendingModels": 10,
+      "sha256": "c9a98501e7b27bd9f4a51e8ac7b8ef8113f4a376cd291b8acd5af4f2b53ffeac"
     }
   ]
 }

@@ -7,7 +7,7 @@ import (
 )
 
 func TestSixProviderInitializationDrafts(t *testing.T) {
-	raw, err := os.ReadFile("../../plugin-sources/media-providers/six-v2/initial-configurations.json")
+	raw, err := os.ReadFile("../../plugin-sources/media-providers/initial-configurations.json")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -45,7 +45,7 @@ func TestSixProviderInitializationDrafts(t *testing.T) {
 }
 
 func TestNativeH3GeneratedSchemaRetainsObjectRequiredAndOptionalPrompt(t *testing.T) {
-	raw, err := os.ReadFile("../../plugin-sources/media-providers/six-v2/evidence/legacy-initial-configurations-2.0.2.json")
+	raw, err := os.ReadFile("../../plugin-sources/media-providers/evidence/legacy-initial-configurations-2.0.2.json")
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -68,7 +68,7 @@ func TestManualProtocolBindingFullRequestAndDiscoveryAbsence(t *testing.T) {
 				common.SetDatabaseTypes(oldMain, oldLog)
 			})
 			require.NoError(t, db.AutoMigrate(&model.Channel{}, &model.ChannelModelConfiguration{}, &model.Ability{}, &model.TaskPlugin{}))
-			source, err := os.ReadFile("../plugin-sources/media-providers/six-v2/dist/paisio_media.plugin.js")
+			source, err := os.ReadFile("../plugin-sources/media-providers/dist/paisio_media.plugin.js")
 			require.NoError(t, err)
 			plugin, err := pluginruntime.DefaultRegistry.Register(string(source), pluginruntime.Options{})
 			require.NoError(t, err)

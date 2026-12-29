@@ -3,18 +3,18 @@
   "reviewedOn": "2026-10-15",
   "status": "candidate-not-installed",
   "inputs": {
-    "build.mjs": "2ea9158d1fb4e07ea63e99132195da08ba652b55139e8c04e6dda0c65e1c6054",
-    "profiles.json": "f2a18ed1c8d2ae26920ec7734ab77a3dad01f42a033650eef61676fd3accbc8c",
-    "runtime.js": "a872d0d9f4f27da7d46680eca93c77664b01254287fa5e4ade5f48ed80f56b19",
+    "build.mjs": "e5bf0aff3949b3dda34e2fe4a7c74e3e6bd4af7baf09db0f25c75106d89e1f29",
+    "profiles.json": "f6e889e102a1d09c37fb32255888608fe6e16f5245eadb8fe31a1cd4065c7307",
+    "runtime.js": "0022d68d6a932405951af492d05fb159c603f4d1277320ed6a02409ddf727a9b",
     "sources.lock.json": "aec809219f45a0a0c49f428312152913e3beeba63b0ef5a3e0b470d76b8e897f"
   },
   "plugins": [
     {
       "key": "newapi_video_generations",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "file": "newapi_video_generations.plugin.js",
       "models": 3,
-      "sha256": "85f1c4ccc46ff746a355c1589e23fb6c8195c3a06f6f1d2478ac4dbb27f75b25",
+      "sha256": "b637e30a90bb925057008d013041a7b1fb9c9a03ed79fd4427f282a1abd399c7",
       "modelDiscovery": true
     }
   ]

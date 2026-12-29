@@ -913,7 +913,7 @@ func TestJianweiVideoChannelWorkflow(t *testing.T) {
 
 func TestPaisioArkChannelWorkflow(t *testing.T) {
 	testSeedanceArkChannelWorkflow(t, seedanceArkFixture{
-		provider: "paisio_media", sourceDirectory: filepath.Join("media-providers", "six-v2"),
+		provider: "paisio_media", sourceDirectory: "media-providers",
 		saveFixture: "paisio_ark_ui_save.json", legacyModel: "video-pro-720p", processingStatus: "running",
 		videoReference: "asset://asset-00000000-0000-4000-8000-000000000001",
 		completionData: `"billing":{"status":"pending_usage"}`,
@@ -1613,7 +1613,7 @@ func TestChannelModelConfigurationReviewedPluginVersion(t *testing.T) {
 	setting := `{"task_plugin_key":"yuxibox_media"}`
 	baseURL := "https://yuxibox.cn"
 	require.NoError(t, db.Create(&model.Channel{Id: 1, Type: 61, Name: "version regression", Setting: &setting, BaseURL: &baseURL, Key: "secret-must-not-appear", Status: 1}).Error)
-	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "six-v2", "dist", "yuxibox_media.plugin.js"))
+	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "dist", "yuxibox_media.plugin.js"))
 	require.NoError(t, err)
 	compiled, err := jsplugin.CompilePlugin(string(source), jsplugin.Options{Key: "yuxibox_media"})
 	require.NoError(t, err)
@@ -1728,7 +1728,7 @@ func TestChannelModelConfigurationControllerBoundary(t *testing.T) {
 	require.Equal(t, "existing", row.Models)
 	// Metadata and offline request checking must consume the same installed
 	// interface contract, without publishing its example model list.
-	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "six-v2", "dist", "paisio_media.plugin.js"))
+	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "dist", "paisio_media.plugin.js"))
 	require.NoError(t, err)
 	compiled, err := jsplugin.CompilePlugin(string(source), jsplugin.Options{Key: "paisio_media"})
 	require.NoError(t, err)
@@ -1902,7 +1902,7 @@ func TestChannelModelConfigurationUnifiedOptionalSavedInput(t *testing.T) {
 	require.NoError(t, db.AutoMigrate(&model.Channel{}, &model.TaskPlugin{}))
 	setting, baseURL := `{"task_plugin_key":"paisio_media"}`, "https://provider.invalid"
 	require.NoError(t, db.Create(&model.Channel{Id: 13, Type: 61, Name: "isolated optional fixture", Setting: &setting, BaseURL: &baseURL, Key: "never-use-real-credentials", Status: 1}).Error)
-	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "six-v2", "dist", "paisio_media.plugin.js"))
+	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "dist", "paisio_media.plugin.js"))
 	require.NoError(t, err)
 	require.NoError(t, db.Create(&model.TaskPlugin{Key: "paisio_media", APIVersion: 1, Version: "2.1.5", Source: model.LongText(source), Active: true, Enabled: true}).Error)
 	name := "seedance2-4-2-fast-720p"

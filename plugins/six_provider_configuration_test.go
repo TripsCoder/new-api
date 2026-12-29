@@ -11,7 +11,7 @@ import (
 )
 
 func TestSixProviderFinalArtifactsRetainLegacySavedConfiguration(t *testing.T) {
-	root := filepath.Join("..", "plugin-sources", "media-providers", "six-v2")
+	root := filepath.Join("..", "plugin-sources", "media-providers")
 	raw, err := os.ReadFile(filepath.Join(root, "evidence", "legacy-initial-configurations-2.0.2.json"))
 	require.NoError(t, err)
 	var drafts struct {
@@ -99,7 +99,7 @@ func TestSixProviderFinalArtifactsRetainLegacySavedConfiguration(t *testing.T) {
 }
 
 func TestZexCompatibilityNamesUseExistingCanonicalRoutingWithoutMetadataCollisions(t *testing.T) {
-	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "six-v2", "dist", "zhangyuge_media.plugin.js"))
+	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "dist", "zhangyuge_media.plugin.js"))
 	require.NoError(t, err)
 	registry := jsplugin.NewRegistry()
 	plugin, err := registry.Register(string(source), jsplugin.Options{Key: "zhangyuge_media"})

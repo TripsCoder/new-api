@@ -43,7 +43,7 @@ func TestReviewedMediaBearerHeadersReachLocalReceiver(t *testing.T) {
 		{"zhangyuge_media", "veo_3_1"},
 	} {
 		t.Run(tc.key, func(t *testing.T) {
-			source, err := os.ReadFile(filepath.Join("..", "..", "..", "..", "plugin-sources", "media-providers", "six-v2", "dist", tc.key+".plugin.js"))
+			source, err := os.ReadFile(filepath.Join("..", "..", "..", "..", "plugin-sources", "media-providers", "dist", tc.key+".plugin.js"))
 			require.NoError(t, err)
 			plugin, err := pluginruntime.NewRegistry().Register(string(source), pluginruntime.Options{Key: tc.key})
 			require.NoError(t, err)

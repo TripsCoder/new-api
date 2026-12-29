@@ -26,7 +26,7 @@ import (
 func TestReviewedPluginRoutingUsesInstalledSourcesAndSavedInterfaces(t *testing.T) {
 	directory := os.Getenv("REVIEWED_PLUGIN_ROUTING_FIXTURE_DIR")
 	if directory == "" {
-		directory = "../plugin-sources/media-providers/six-v2/dist"
+		directory = "../plugin-sources/media-providers/dist"
 	}
 	for _, tc := range []struct {
 		provider, model, version string

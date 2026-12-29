@@ -9,7 +9,7 @@ import (
 )
 
 func TestYuxiboxNewDocumentContractsRunInHostEngine(t *testing.T) {
-	source, err := os.ReadFile("../../plugin-sources/media-providers/six-v2/dist/yuxibox_media.plugin.js")
+	source, err := os.ReadFile("../../plugin-sources/media-providers/dist/yuxibox_media.plugin.js")
 	require.NoError(t, err)
 	engine, err := Compile(string(source), Options{Key: "yuxibox_media", Version: "2.1.4"})
 	require.NoError(t, err)

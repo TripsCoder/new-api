@@ -264,49 +264,60 @@ func TestPreservedInstalledPluginsMatchManifestAndCoexist(t *testing.T) {
 }
 
 func TestReviewedMediaCandidatesCompileAndCoexist(t *testing.T) {
-	root := "../plugin-sources/media-providers/dist"
-	raw, err := os.ReadFile(filepath.Join(root, "manifest.json"))
+	root := "../plugin-sources"
+	raw, err := os.ReadFile(filepath.Join(root, "candidates.json"))
 	require.NoError(t, err)
 	var manifest struct {
-		Plugins []struct {
-			Key, Version, File, SHA256 string
-			Models                     int
-			ModelDiscovery             bool
-		}
+		Plugins []struct{ Key, Version, File, SHA256 string }
 	}
 	require.NoError(t, common.Unmarshal(raw, &manifest))
-	require.Len(t, manifest.Plugins, 7)
 	registry := jsplugin.NewRegistry()
-	for _, key := range expectedKeys {
-		source, err := Source(key)
+	entries, err := taskPlugins.ReadDir("tasks")
+	require.NoError(t, err)
+	for _, entry := range entries {
+		if !entry.IsDir() {
+			continue
+		}
+		source, err := Source(entry.Name())
 		require.NoError(t, err)
-		_, err = registry.RegisterFactory(source, jsplugin.Options{Key: key})
+		_, err = registry.RegisterFactory(source, jsplugin.Options{Key: entry.Name()})
 		require.NoError(t, err)
 	}
-	models, discoveries := 0, 0
+	versions := make(map[string]string)
 	for _, entry := range manifest.Plugins {
+		require.NotContains(t, versions, entry.Key)
+		require.True(t, filepath.IsLocal(entry.File))
 		source, err := os.ReadFile(filepath.Join(root, entry.File))
 		require.NoError(t, err)
 		require.Equal(t, entry.SHA256, fmt.Sprintf("%x", sha256.Sum256(source)))
-		plugin, err := registry.Register(string(source), jsplugin.Options{})
+		plugin, err := registry.Register(string(source), jsplugin.Options{Key: entry.Key})
 		require.NoError(t, err, entry.Key)
 		require.Equal(t, entry.Key, plugin.Meta.Key)
-		expectedVersion := "1.1.0"
-		if entry.Key == "lxmone_media" || entry.Key == "zhangyuge_media" {
-			expectedVersion = "1.1.1"
-		}
-		require.Equal(t, expectedVersion, entry.Version, entry.Key)
-		require.Equal(t, entry.Version, plugin.Meta.Version, entry.Key)
-		require.Len(t, plugin.Meta.Models, entry.Models)
-		require.Equal(t, entry.ModelDiscovery, plugin.Meta.ModelDiscovery != nil)
-		require.Contains(t, string(source), "// Documentation: https://")
-		models += entry.Models
-		if entry.ModelDiscovery {
-			discoveries++
+		require.Equal(t, entry.Version, plugin.Meta.Version)
+		versions[entry.Key] = entry.Version
+		switch entry.Key {
+		case "cangyuan_media", "newapi_video_generations":
+			require.NotNil(t, plugin.Meta.ModelDiscovery)
+			require.Contains(t, string(source), "// Documentation: https://")
+			if entry.Key == "cangyuan_media" {
+				require.Len(t, plugin.Meta.Models, 20)
+			} else {
+				require.Len(t, plugin.Meta.Models, 3)
+			}
 		}
 	}
-	require.Equal(t, 193, models)
-	require.Equal(t, 6, discoveries)
+	require.Empty(t, registry.RoutingErrors())
+	require.ElementsMatch(t, []string{
+		"aotian_video", "apipath_video", "artbox_media", "cangyuan_media", "fenglang_video",
+		"jianwei_video", "kuaizi_video", "lxmone_media", "minimax-meta", "monkeyapi_image",
+		"newapi_video_generations", "newtoken_video", "paisio_media", "xcmapi_media",
+		"xiaoxiao_video", "yuxibox_media", "zhangyuge_media",
+	}, slices.Collect(maps.Keys(versions)))
+	for key, version := range versions {
+		plugin, ok := registry.Get(key)
+		require.True(t, ok, key)
+		require.Equal(t, version, plugin.Meta.Version, key)
+	}
 }
 
 func TestBuiltInRequestPluginsExportTheirStageHooks(t *testing.T) {

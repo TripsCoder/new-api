@@ -44,9 +44,34 @@ function array(value, name) {
 }
 function profile(ctx) {
   const name = ctx.upstreamModel || ctx.model;
+  const template = (ctx.requestBody || {}).protocolTemplate || (ctx.state || {}).protocolTemplate;
+  if (template) {
+    if (own(PROVIDER.interfaces || {}, template)) {
+      const entry=PROVIDER.interfaces[template];
+      const result={...entry.codec, ...(entry.modelRules?.[name]?.codec || {}), parameterDefinitions:entry.modelRules?.[name]?.parameters || entry.parameters, upstreamModel:name};
+      const additions=(ctx.requestBody || {}).manualInterfaceFields;
+      if(additions && Object.keys(additions).length){
+        result.wire=copy(result.wire);result.parameterDefinitions=copy(result.parameterDefinitions);
+        for(const [vendor,rule] of Object.entries(additions)){
+          if(!/^[A-Za-z0-9_-]{1,128}$/.test(vendor)||/^(authorization|api_?key|token|password|secret|cookie|__proto__|prototype|constructor)$/i.test(vendor)||own(result.wire,vendor)||own(result.parameterDefinitions,rule.field)||!['images','videos','audios','start_image_url','end_image_url'].includes(rule.field))fail('invalid manual reference field');
+          const frame=['start_image_url','end_image_url'].includes(rule.field);
+          if(!['url','urls','objects'].includes(rule.shape)||frame&&rule.shape!=='url'||!Number.isInteger(rule.maxItems)||rule.maxItems<0||rule.maxItems>100)fail('invalid manual reference format');
+          const item=rule.shape==='objects'?{type:'object',properties:{url:{type:'string'}},required:['url']}:{type:'string'};
+          const schema=frame?{type:'string'}:{type:'array',items:item,...(rule.maxItems?{maxItems:rule.maxItems}:{})};
+          result.parameterDefinitions[rule.field]={type:schema.type,required:false,definition:schema};
+          result.wire[vendor]={field:rule.field,required:false,schema:rule.shape==='url'?{type:'string'}:schema};
+        }
+        result.referenceMetadata=true;
+      }
+      return result;
+    }
+    if (!own(PROVIDER.models, template) || PROVIDER.models[template].compatibilityAlias) fail('unknown protocol template');
+    // Preserve the actual selected upstream ID. Never turn this into a model alias.
+    return {...PROVIDER.models[template], upstreamModel:name};
+  }
   if (own(PROVIDER.models, name)) return PROVIDER.models[name];
   const mapped = Object.values(PROVIDER.models).find(p => p.upstreamModel === name);
-  if (!mapped) fail('model is not in the reviewed catalog: ' + name);
+  if (!mapped) fail('model needs interface settings before it can run: ' + name);
   return mapped;
 }
 function apiRoot(ctx) {
@@ -62,7 +87,15 @@ function auth(ctx) {
 }
 function request(ctx, path, body) {
   const result = { url: apiRoot(ctx) + path, method: body === undefined ? 'GET' : 'POST', headers: auth(ctx) };
-  if (body !== undefined) { result.headers['Content-Type'] = 'application/json'; result.body = body; }
+  if (body !== undefined) {
+    if (PROVIDER.key === 'xcmapi_media' && ctx.requestBody?.operation === 'video_generate') {
+      // XCM transport identity belongs to the plugin, outside model field policy.
+      // Reuse the host task ID for both documented interfaces and legacy profiles.
+      if (typeof ctx.publicTaskId !== 'string' || !/^[A-Za-z0-9_.:-]{16,128}$/.test(ctx.publicTaskId)) fail('a valid stable gateway task id is required');
+      body = {...body, client_request_id: ctx.publicTaskId};
+    }
+    result.headers['Content-Type'] = 'application/json'; result.body = body;
+  }
   return result;
 }
 function taskID(value) {
@@ -84,6 +117,8 @@ function unpack(ctx, operation) {
   if (!object(input)) fail('body must be an object');
   const model = ctx.model || text(input.model);
   const body = { operation, input, uploads: copy(decoded.files || []) };
+  const contract = PROVIDER.models[ctx.upstreamModel || model];
+  if (contract && contract.firstLastOnly) body.contractMode = 'frames';
   const driver = { model, upstreamModel: ctx.upstreamModel || model, requestBody: body, files: decoded.files || [] };
   // Aliases may be resolved only on the second decode. The driver always revalidates.
   // The six channel editors apply aliases/defaults after final protocol decode.
@@ -96,14 +131,23 @@ function unpack(ctx, operation) {
 function media(value, type, p) {
   if (type === 'audio' && p.voicePresets) {
     if (!object(value) || Object.keys(value).length !== 1 || !/^[A-Za-z0-9_-]{1,100}$/.test(value.voice_id || '')) fail('this model accepts preset reference_audios with voice_id');
+    if (p.voiceChoices) oneOf(value.voice_id,p.voiceChoices,'preset voice');
     return {voice_id:value.voice_id};
   }
+  if (object(value) && p.referenceMetadata) {
+    if (Object.keys(value).some(key=>!['url','role','type','name','duration_seconds'].includes(key))) fail('unsupported reference object field');
+    const reference = copy(value); reference.url = media(value.url,type,{...p,referenceMetadata:false});
+    if (own(value,'duration_seconds') && (typeof value.duration_seconds!=='number'||!Number.isFinite(value.duration_seconds)||value.duration_seconds<=0||value.duration_seconds>120)) fail('reference duration must be positive and at most 120 seconds');
+    return reference;
+  }
   if (object(value)) {
+    if (p.nativeH3 && Object.keys(value).some(key=>key!=='url')) fail('native h3 image objects accept only url');
     if (Object.keys(value).some(key => !['url', 'role'].includes(key))) fail('unsupported reference object');
     value = value.url;
   }
   if (typeof value !== 'string' || !value.trim()) fail(type + ' reference must be a URL or documented data URL');
   value = value.trim();
+  if (p.publicReferences && !publicReferenceURL(value)) fail('this interface requires a public HTTPS reference URL');
   if (/^https:\/\/[^\s]+$/.test(value) || (!p.httpsOnly && /^http:\/\/[^\s]+$/.test(value))) return value;
   const permitsData = type === 'image' ? p.dataImages : type === 'video' ? p.dataVideos : p.dataAudios;
   const match = /^data:([^;,]+);base64,([A-Za-z0-9+/]+={0,2})$/.exec(value);
@@ -126,17 +170,32 @@ function uploadedMedia(file, ctx, p) {
 const IMAGE_REFS = ['images', 'image', 'image[]', 'reference_images', 'image_urls', 'reference_image_urls', 'input_reference'];
 const VIDEO_REFS = ['videos', 'video_urls', 'reference_videos', 'reference_video_urls', 'extra_videos'];
 const AUDIO_REFS = ['audios', 'audio_urls', 'reference_audios', 'reference_audio_urls', 'extra_audios'];
-const VIDEO_KEYS = ['model', 'prompt', 'seconds', 'duration', 'duration_seconds', 'aspect_ratio', 'ratio', 'resolution', 'size', 'generate_audio', 'first_last_frame', 'image_url', 'extra_images', 'start_image_url', 'end_image_url', 'last_frame', 'image', ...IMAGE_REFS, ...VIDEO_REFS, ...AUDIO_REFS];
-const IMAGE_KEYS = ['model', 'prompt', 'n', 'size', 'quality', 'imageSize', 'image_size', 'resolution', 'aspectRatio', 'aspect_ratio', 'response_format', 'background', 'output_format', 'mask', 'image_url', ...IMAGE_REFS];
+const VIDEO_KEYS = ['materials','first_frame','model', 'prompt', 'seconds', 'duration', 'duration_seconds', 'aspect_ratio', 'ratio', 'resolution', 'size', 'generate_audio', 'first_last_frame', 'image_url', 'extra_images', 'start_image_url', 'end_image_url', 'last_frame', 'image', ...IMAGE_REFS, ...VIDEO_REFS, ...AUDIO_REFS];
+const IMAGE_KEYS = ['async', 'model', 'prompt', 'n', 'size', 'quality', 'imageSize', 'image_size', 'resolution', 'aspectRatio', 'aspect_ratio', 'response_format', 'background', 'output_format', 'mask', 'image_url', ...IMAGE_REFS];
 function normalize(ctx) {
-  const p = profile(ctx), body = ctx.requestBody || {}, input = body.input;
+  const p = profile(ctx), body = ctx.requestBody || {}; let input = body.input;
   if (!object(input)) fail('normalized request is missing');
+  if (p.documentInterface) return normalizeDocumentInterface(ctx, p, body);
+  if (PROVIDER.key === 'xcmapi_media' && p.kind === 'video' && own(input, 'client_request_id')) {
+    input = copy(input); delete input.client_request_id;
+  }
+  if (input.materials !== undefined) {
+    if (!p.materials || !Array.isArray(input.materials)) fail('materials is not supported by this model');
+    if (['images','videos','audios'].some(key=>array(input[key],key).length)) fail('materials cannot be combined with media arrays');
+    input = {...input};
+    for (const item of input.materials) {
+      if (!object(item)||!['image','video','audio'].includes(item.type)) fail('invalid material type');
+      const {type,...reference}=item; const field=type+'s'; (input[field]??=[]).push(reference);
+    }
+    delete input.materials;
+  }
   const operation = body.operation;
   if (p.kind === 'video' ? operation !== 'video_generate' : !['image_generate', 'image_edit'].includes(operation)) fail('model and operation do not match');
-  const keys = p.kind === 'video' ? (p.audioDurations ? VIDEO_KEYS.concat('audio_durations') : VIDEO_KEYS) : IMAGE_KEYS;
+  let keys = p.kind === 'video' ? (p.audioDurations ? VIDEO_KEYS.concat('audio_durations') : VIDEO_KEYS) : IMAGE_KEYS;
+  if (p.kind === 'video' && p.parameterContract?.fields?.seed?.status === 'documented') keys = keys.concat('seed');
   for (const key of Object.keys(input)) if (!keys.includes(key)) fail('unsupported field: ' + key);
   const prompt = text(input.prompt);
-  if (!prompt || prompt.length > (p.maxPrompt || 100000)) fail('prompt is empty or too long');
+  if ((!prompt && !p.promptOptional) || prompt.length > (p.maxPrompt || 100000)) fail('prompt is empty or too long');
   const result = { p, operation, prompt, model: p.upstreamModel || ctx.upstreamModel || ctx.model, images: [], videos: [], audios: [], files: [], videoFiles: [], input };
   let imageAliases = IMAGE_REFS;
   if (p.frameObjects) imageAliases = IMAGE_REFS.filter(key => key !== 'image');
@@ -168,7 +227,7 @@ function normalize(ctx) {
     }
   }
   if (result.files.some(f => !f.mimeType.startsWith('image/'))) fail('image edits accept only image files');
-  const first = pick(input, p.frameObjects ? ['start_image_url', 'image'] : ['start_image_url']);
+  const first = pick(input, p.frameObjects ? ['start_image_url', 'first_frame','image'] : ['start_image_url','first_frame']);
   const last = pick(input, ['end_image_url', 'last_frame']);
   if (first !== undefined || last !== undefined) {
     if (!p.frames) fail('first/last frame fields are unsupported');
@@ -177,6 +236,8 @@ function normalize(ctx) {
     if (last !== undefined) result.last = media(last, 'image', p);
     if (result.images.length && !p.allowFramesWithImages) fail('first/last frames cannot be combined with reference_images');
   }
+  if (p.nativeH3 && (result.first||result.last) && result.audios.length) fail('native frame and preset-audio combination is not documented; use reference_images for mixed references');
+  if (p.requireVideoDuration && result.videos.some(value=>!object(value)||typeof value.duration_seconds!=='number')) fail('each reference video requires duration_seconds');
   const imageCount = result.images.length + result.files.length + result.videoFiles.filter(f => f.mimeType.startsWith('image/')).length + (result.first ? 1 : 0) + (result.last ? 1 : 0);
   const videoCount = result.videos.length + result.videoFiles.filter(f => f.mimeType.startsWith('video/')).length;
   const audioCount = result.audios.length + result.videoFiles.filter(f => f.mimeType.startsWith('audio/')).length;
@@ -210,12 +271,14 @@ function normalize(ctx) {
     if (p.multiImageMaxSeconds && imageCount > 1) bounded(seconds, p.minSeconds, p.multiImageMaxSeconds, 'seconds with multiple images');
     result.seconds = seconds;
   }
-  const resolution = input.resolution === undefined ? p.defaultResolution || (p.resolutions || [])[0] : text(input.resolution).toLowerCase();
-  if (own(input, 'resolution') && !(p.resolutions || []).length && !p.resolutionOptional) fail('resolution is fixed by the model');
+  let resolution = input.resolution === undefined ? p.defaultResolution || (p.resolutions || [])[0] : text(input.resolution).toLowerCase();
+  if (p.resolutionAliases && own(p.resolutionAliases,resolution)) resolution=p.resolutionAliases[resolution];
+  if (own(input, 'resolution') && !(p.resolutions || []).length && !p.resolutionOptional && !p.freeResolution) fail('resolution is fixed by the model');
   if (resolution !== undefined) {
     if (p.resolutions && p.resolutions.length) oneOf(resolution.toLowerCase(), p.resolutions.map(v => v.toLowerCase()), 'resolution');
-    else oneOf(resolution, ['480p', '720p', '1080p'], 'resolution');
+    else if (!p.freeResolution) oneOf(resolution, ['480p', '720p', '1080p'], 'resolution');
     result.resolution = resolution.toLowerCase();
+    if (p.referenceResolutionCeiling && imageCount+audioCount+videoCount>0 && result.resolution==='1080p') fail('reference resolution above '+p.referenceResolutionCeiling+' is not verified by the native contract');
     if (p.maxByResolution && p.maxByResolution[result.resolution]) bounded(seconds, p.minSeconds, p.maxByResolution[result.resolution], 'seconds at ' + result.resolution);
   }
   result.ratio = pick(input, ['aspect_ratio', 'ratio'], text);
@@ -226,12 +289,18 @@ function normalize(ctx) {
   if (own(input, 'size')) {
     if (!(p.videoSizes || []).length && !p.sizeDefault) fail('size is not supported; use the model resolution/aspect ratio fields');
     result.size = oneOf(text(input.size), p.videoSizes || ['1280x720', '720x1280', '720x720', '854x480', '480x854'], 'size');
-    if (result.ratio !== undefined) fail('size and ratio are mutually exclusive');
+    if (result.ratio !== undefined) {
+      if (!p.sizeRatioMustMatch) fail('size and ratio are mutually exclusive');
+      const expected = {'1280x720':'16:9','720x1280':'9:16','720x720':'1:1'}[result.size];
+      if (expected !== result.ratio) fail('size and ratio must agree');
+    }
   } else if (p.sizeDefault && result.ratio === undefined) result.size = p.sizeDefault;
   if (own(input, 'generate_audio')) {
     if (!p.audio) fail('generate_audio is not supported');
     result.audio = boolean(input.generate_audio, 'generate_audio');
   } else if (p.audio && p.audioDefault !== undefined) result.audio = p.audioDefault;
+  if (p.allowAsync && own(input,'async')) result['async']=boolean(input['async'],'async');
+  if (!p.allowAsync && own(input,'async')) fail('async is not documented for this model');
   if (own(input, 'first_last_frame')) {
     if (!p.firstLast) fail('first_last_frame is not supported');
     result.firstLast = boolean(input.first_last_frame, 'first_last_frame');
@@ -250,6 +319,8 @@ const ZHANG_SIZES = {
 };
 function normalizeImage(r) {
   const p = r.p, input = r.input;
+  if (p.allowAsync && own(input,'async')) r['async']=boolean(input['async'],'async');
+  if (!p.allowAsync && own(input,'async')) fail('async is not documented for this model');
   r.n = own(input, 'n') ? bounded(integer(input.n, 'n'), 1, p.nMax, 'n') : 1;
   if (r.operation === 'image_edit') {
     if (!p.edit) fail('image editing is not documented for this model');
@@ -265,7 +336,7 @@ function normalizeImage(r) {
   if (p.imageSizes) r.imageSize = oneOf(r.imageSize === undefined ? p.imageSizes[0] : r.imageSize, p.imageSizes, 'image size');
   r.ratio = pick(input, ['aspectRatio', 'aspect_ratio'], text);
   if (r.ratio !== undefined) {
-    if (!['paisio', 'zhangyuge'].includes(p.imageMode)) fail('aspect_ratio is unsupported; use size');
+    if (!['paisio', 'zhangyuge','gemini'].includes(p.imageMode)) fail('aspect_ratio is unsupported; use size');
     oneOf(r.ratio, p.imageRatios || (p.imageMode === 'paisio' ? ['1:1','16:9','9:16','3:2','2:3','4:3','3:4','21:9','9:21'] : ['1:1','16:9','9:16','3:2','2:3','4:3','3:4','5:4','4:5','21:9']), 'aspect ratio');
   }
   r.size = own(input, 'size') ? text(input.size) : p.sizeDefault;
@@ -339,6 +410,8 @@ function validateProfilePixels(value, limits) {
 }
 function videoBody(r) {
   const p = r.p, body = { model: r.model, prompt: r.prompt };
+  if (own(r.input, 'seed') && p.parameterContract?.fields?.seed?.status === 'documented') body.seed = integer(r.input.seed, 'seed');
+  if (p.promptOptional && !r.prompt) delete body.prompt;
   if (p.secondsField) body[p.secondsField] = p.stringSeconds ? String(r.seconds) : r.seconds;
   if (r.resolution && p.resolutionField) {
     let resolution = r.resolution;
@@ -355,9 +428,12 @@ function videoBody(r) {
     let refs = r[type + 's'];
     if (!refs.length) continue;
     if (p.mainImage && type === 'image') { body.image_url = refs[0]; if (refs.length > 1) body.extra_images = refs.slice(1); continue; }
-    if (p.referenceObjects && !(type === 'audio' && p.voicePresets)) refs = refs.map(url => p.referenceRole ? { url, role: p.referenceRole } : { url });
-    body[p[type + 'Field']] = refs;
+    if (p.referenceObjects && !(type === 'audio' && p.voicePresets)) refs = refs.map(url => object(url)?url:p.referenceRole ? { url, role: p.referenceRole } : { url });
+    if (p.assets) {body.assets??=[];for(const url of refs) body.assets.push({category:type,url});}
+    else body[p[type + 'Field']] = refs;
   }
+  if (p.framesAsReferenceArray && (r.first||r.last)) { body[p.imageField]=[r.first,r.last]; return body; }
+  if (p.framesAsImages && (r.first||r.last)) {body.images=[];if(r.first)body.images.push({url:r.first,type:'first_frame'});if(r.last)body.images.push({url:r.last,type:'end_frame'});return body;}
   if (r.first) body[p.frameFields[0]] = p.frameObjects ? {url:r.first} : r.first;
   if (r.last) body[p.frameFields[1]] = p.frameObjects ? {url:r.last} : r.last;
   return body;
@@ -374,7 +450,8 @@ function imageRequest(ctx, r) {
         parts.push({inlineData:{mimeType:match[1],data:match[2]}});
       }
     }
-    return request(ctx, p.submit.replace('{model}', encodeURIComponent(r.model)), {contents:[{role:'user',parts}],generationConfig:{responseModalities:['TEXT','IMAGE']}});
+    const generationConfig={responseModalities:['TEXT','IMAGE']};if(r.imageSize||r.ratio){generationConfig.imageConfig={};if(r.imageSize)generationConfig.imageConfig.imageSize=r.imageSize;if(r.ratio)generationConfig.imageConfig.aspectRatio=r.ratio;}
+    return request(ctx, p.submit.replace('{model}', encodeURIComponent(r.model)), {contents:[{role:'user',parts}],generationConfig});
   }
   const body = {model:r.model,prompt:r.prompt};
   if (p.imageMode !== 'zhangyuge') body.n = r.n;
@@ -383,7 +460,8 @@ function imageRequest(ctx, r) {
   if (r.background !== undefined) body.background = r.background;
   if (r.outputFormat) body.output_format = r.outputFormat;
   if (r.mask) body.mask = r.mask;
-  if (p.imageMode === 'cangyuan' || p.imageMode === 'paisio') body['async'] = true;
+  if (r['async']!==undefined) body['async']=r['async'];
+  if (p.omitCount) delete body.n;
   if (p.imageMode === 'paisio') {
     // Do not combine pixel size with imageSize: upstream documents precedence, not equality.
     if (r.size === undefined) body.imageSize = r.imageSize;
@@ -395,7 +473,7 @@ function imageRequest(ctx, r) {
     if (r.images.length) body.images = r.images;
   } else {
     body.response_format = 'url';
-    if (r.images.length) body.images = r.images;
+    if (r.images.length) body[p.imageInputField||'images'] = r.images;
   }
   const path = r.operation === 'image_edit' ? p.edit : p.submit;
   const descriptor = request(ctx, path, body);
@@ -414,14 +492,9 @@ function imageRequest(ctx, r) {
 export function buildSubmitRequest(ctx) {
   if (ctx.upstream && ctx.upstream.kind !== 'vendor') fail('this plugin connects directly to the vendor');
   const r = normalize(ctx);
+  if (r.p.documentInterface) return documentInterfaceRequest(ctx, r);
   if (r.p.kind === 'image') return imageRequest(ctx, r);
   const body = videoBody(r);
-  if (r.p.clientRequestId === 'publicTaskId') {
-    // Only reviewed supplier profiles opt in. Reuse the gateway task identity
-    // across retries; generating a fresh value could create a second paid task.
-    if (typeof ctx.publicTaskId !== 'string' || !/^[A-Za-z0-9_.:-]{16,128}$/.test(ctx.publicTaskId)) fail('a valid stable gateway task id is required');
-    body.client_request_id = ctx.publicTaskId;
-  }
   const descriptor = request(ctx, r.p.submit, body);
   if (r.videoFiles.length) {
     delete descriptor.body;
@@ -452,7 +525,7 @@ function imageEntries(raw) {
   if (object(data)) data = [data];
   if (!Array.isArray(data)) {
     let url;
-    if (PROVIDER.key === 'zhangyuge_media') url = body.image_url || body.url || (body.metadata || {}).image_url;
+    if (PROVIDER.key === 'zhangyuge_media') url = body.image_url || body.url || body.video_url || (body.metadata || {}).image_url;
     if (PROVIDER.key === 'lxmone_media') url = body.image_url;
     data = url ? [{url}] : [];
   }
@@ -473,6 +546,7 @@ function imageCount(body) {
 }
 function safeMediaURL(url) { return typeof url === 'string' && /^https?:\/\/[^\s/@?#]+(?:[/?#][^\s]*)?$/.test(url); }
 function videoURL(raw) {
+  if (PROVIDER.outputURLPending) return '';
   const body = unwrap(raw);
   let candidates = [];
   if (PROVIDER.key === 'cangyuan_media') candidates = [body.video_url, Array.isArray(body.data) && (body.data[0] || {}).url];
@@ -484,7 +558,7 @@ function videoURL(raw) {
   return candidates.find(safeMediaURL) || '';
 }
 function failureReason(body) {
-  return text((body.error || {}).message) || text(body.error) || text(body.message) || text(body.fail_reason) || 'upstream task failed';
+  return text((body.error || {}).message) || text(body.error) || text(body.message) || text(body.msg) || text(body.detail) || text(body.fail_reason) || 'upstream task failed';
 }
 function taskResult(ctx, raw) {
   const p = profile(ctx), body = unwrap(raw), status = text(body.status).toLowerCase();
@@ -508,13 +582,14 @@ export function parseSubmitResponse(ctx, response) {
   const r = normalize(ctx), body = response.body, data = unwrap(body);
   if (response.statusCode < 200 || response.statusCode >= 300) throw new Error('upstream_submit_http_' + response.statusCode);
   if (!object(body)) throw new Error('upstream_submit_failed');
-  const state = {operation:r.operation,query:r.operation === 'image_edit' ? r.p.editQuery || r.p.query : r.p.query};
+  const state = {protocolTemplate:(ctx.requestBody || {}).protocolTemplate,pluginVersion:meta.version,configurationRevision:ctx.configurationRevision||0,operation:r.operation,query:r.operation === 'image_edit' ? r.p.editQuery || r.p.query : r.p.query};
   const id = data.task_id || data.id || data.request_id;
   const result = taskResult(ctx, body);
   // A terminal task can carry error details or stale outputs. Respect its status
   // before inspecting content, and never turn an accepted failure into a retry.
   if (result.status === 'FAILURE') return {taskId:id || ctx.publicTaskId || utils.uuid(),taskData:body,state,immediate:result};
-  if (data.error || data.success === false) throw new Error('upstream_submit_failed');
+  const rejected = [body,data,body.data].find(value=>object(value)&&(value.error || value.success === false));
+  if (rejected) return {taskId:id || ctx.publicTaskId || utils.uuid(),taskData:body,state,immediate:{status:'FAILURE',progress:'100%',reason:failureReason(rejected)}};
   if (r.p.kind === 'image' && imageCount(body) && ['', 'completed','succeeded','success','done'].includes(text(data.status).toLowerCase())) {
     return {taskId:id || ctx.publicTaskId || utils.uuid(),taskData:body,state,immediate:{status:'SUCCESS',progress:'100%'}};
   }
@@ -525,7 +600,9 @@ export function parseSubmitResponse(ctx, response) {
 }
 export function buildQueryRequest(ctx) {
   const p = profile(ctx);
-  const path = (ctx.state || {}).operation === 'image_edit' ? p.editQuery || p.query : p.query;
+  const expected = (ctx.state || {}).operation === 'image_edit' ? p.editQuery || p.query : p.query;
+  const path=(ctx.state||{}).query||expected;
+  if(path!==expected)throw new Error('pinned query contract does not match this plugin version');
   if (!path) throw new Error('task cannot be polled');
   return request(ctx, path + encodeURIComponent(taskID(ctx.taskId)));
 }
@@ -538,7 +615,7 @@ export function extractUsage(ctx) {
     if (p.kind === 'image') facts.image_count = r.n;
     else if (r.seconds !== undefined) facts.seconds = r.seconds;
   } else facts[p.billing] = p.billing === 'request_count' ? 1 : p.billing === 'image_count' ? r.n : r.seconds;
-  if (p.kind === 'video' && (p.resolutions || []).length > 1) facts.resolution = r.resolution;
+  if (p.kind === 'video' && r.resolution !== undefined && (p.documentInterface || (p.usageResolutions || p.resolutions || []).length > 1)) facts.resolution = r.resolution;
   if (p.billImageSize) facts.image_size = r.imageSize;
   if (p.qualityTier) facts.quality_tier = r.qualityTier;
   if (p.audio) facts.generate_audio = r.audio === undefined ? false : r.audio;
@@ -566,6 +643,12 @@ export function listArtifacts(task) {
 }
 export function buildContentRequest(ctx) {
   const method = ctx.clientRequest && ctx.clientRequest.method === 'HEAD' ? 'HEAD' : 'GET';
+  // Prefer Paisio's public result URL without forwarding channel credentials.
+  // Its authenticated content endpoint redirects to a different CDN origin.
+  if (PROVIDER.key === 'paisio_media' && ctx.artifactKey === 'video') {
+    const url = videoURL(ctx.data);
+    if (safeMediaURL(url)) return {url,method,credentialless:true};
+  }
   if (ctx.artifactKey === 'video' && PROVIDER.content) {
     const descriptor = request(ctx, PROVIDER.content + encodeURIComponent(taskID(ctx.upstreamTaskId)) + '/content');
     descriptor.method = method;
@@ -599,3 +682,13 @@ export const native = {
     return {id:task.task_id,status:task.status,progress:task.progress || '0%',error:task.fail_reason || undefined,data:task.data};
   }
 };
+
+function publicReferenceURL(value) {
+ if(typeof value!=='string'||value.length>8192||value.includes('#'))return false;
+ const match=/^https:\/\/([^/?#]+)(?:[/?][^#]*)?$/.exec(value);if(!match)return false;
+ let host=match[1].toLowerCase();if(host.includes('@')||host.includes('['))return false;
+ if(host.includes(':')){if(!host.endsWith(':443'))return false;host=host.slice(0,-4)}
+ if(host==='localhost'||host.endsWith('.localhost')||host.endsWith('.local')||!host.includes('.'))return false;
+ if(/^\d+\.\d+\.\d+\.\d+$/.test(host)){const n=host.split('.').map(Number);if(n.some(v=>v>255)||[0,10,127].includes(n[0])||n[0]>=224||n[0]===169&&n[1]===254||n[0]===172&&n[1]>=16&&n[1]<=31||n[0]===192&&n[1]===168)return false;}
+ return true;
+}

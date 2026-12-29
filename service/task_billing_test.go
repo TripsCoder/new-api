@@ -31,7 +31,7 @@ import (
 )
 
 func TestVideoResolutionPriceSubmissionAndSettlement(t *testing.T) {
-	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "six-v2", "dist", "lxmone_media.plugin.js"))
+	source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "dist", "lxmone_media.plugin.js"))
 	require.NoError(t, err)
 	plugin, err := jsplugin.CompilePlugin(string(source), jsplugin.Options{Key: "lxmone_media"})
 	require.NoError(t, err)

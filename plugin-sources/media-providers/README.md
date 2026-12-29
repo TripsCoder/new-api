@@ -1,6 +1,6 @@
 ## 2026-10-17 当前接口参数入口（2.1.0）
 
-当前生成链路为interface_contracts.py读取带摘要的请求文档→profiles.interfaces→插件meta.parameterInterfaces/编译codec→宿主参数投影及初始化。真实型号只来自获取/明确选择的ID，文档型号示例不生成新绑定、接口预设或目录。文档明确的型号限制保存为modelRules；未有对应文档限制的真实ID使用接口基线并保留待确认项。接口选择显示文档标题和路径，批量/单独配置消费同一份字段来源。单一权威流程见[既有渠道规则](../../../../juhefuwu/docs/operations/upstream-channel-troubleshooting.md#imported-parameter-policy)。
+当前生成链路为interface_contracts.py读取带摘要的请求文档→profiles.interfaces→插件meta.parameterInterfaces/编译codec→宿主参数投影及初始化。真实型号只来自获取/明确选择的ID，文档型号示例不生成新绑定、接口预设或目录。文档明确的型号限制保存为modelRules；未有对应文档限制的真实ID使用接口基线并保留待确认项。接口选择显示文档标题和路径，批量/单独配置消费同一份字段来源。单一权威流程见[既有渠道规则](../../../juhefuwu/docs/operations/upstream-channel-troubleshooting.md#imported-parameter-policy)。
 
 legacy-profiles.json为已部署2.0.2执行兼容快照，build-profiles.py核对固定摘要，保留旧任务、usageProfiles/routes/discovery；其中models和旧模板仅维持历史执行，不参与新参数预设/初始化。新配置继续复用protocol.templateModel字段保存稳定interface: ID；旧主机不认识此可选元数据，必须与新主机成对发布/回退。默认initial-configurations.json只有六份空草稿，不能应用；`--models-file`须提供实际获取的ID、明确类别/接口及确认状态，`--output`可生成独立可审阅草稿，维护命令prepare通过`--drafts <file>`读取该草稿而不改原始构建产物。初始化不会自动更改真实渠道、价格或启用新型号。
 
@@ -10,7 +10,7 @@ legacy-profiles.json为已部署2.0.2执行兼容快照，build-profiles.py核�
 
 ## Authoritative workflow and implementation status (2026-10-17 final decision)
 
-Follow the existing host [supplier parameter source rules and complete workflow](../../../../juhefuwu/docs/operations/upstream-channel-troubleshooting.md#imported-parameter-policy) for all future imports and changes. This is the single normative definition; the historical six-provider build and editor descriptions below are implementation evidence, not a separate playbook. The final decision supersedes any earlier requirement to derive parameter presets from model examples/enumerations or to select an old model template before a new real model can display interface parameters.
+Follow the existing host [supplier parameter source rules and complete workflow](../../../juhefuwu/docs/operations/upstream-channel-troubleshooting.md#imported-parameter-policy) for all future imports and changes. This is the single normative definition; the historical six-provider build and editor descriptions below are implementation evidence, not a separate playbook. The final decision supersedes any earlier requirement to derive parameter presets from model examples/enumerations or to select an old model template before a new real model can display interface parameters.
 
 The earlier r7 generator/editor used model-named templates. That initialization path is replaced by the 2.1.0 endpoint contracts described above; retained legacy profiles serve execution compatibility only. Actual installation, activation and verification facts remain in the host task/release records.
 
@@ -21,11 +21,11 @@ Scope: Paisio, YuxiBox, XCM, ArtBox, LXMone and Zexapi only. This directory reco
 From the repository root:
 
 ```powershell
-python plugin-sources/media-providers/six-v2/build-profiles.py
-python plugin-sources/media-providers/six-v2/build-catalog.py
-node plugin-sources/media-providers/six-v2/build.mjs --check
-node plugin-sources/media-providers/six-v2/build-initial-configurations.mjs --check
-node --test plugin-sources/media-providers/six-v2/runtime.test.mjs
+python plugin-sources/media-providers/build-profiles.py
+python plugin-sources/media-providers/build-catalog.py
+node plugin-sources/media-providers/build.mjs --check
+node plugin-sources/media-providers/build-initial-configurations.mjs --check
+node --test plugin-sources/media-providers/runtime.test.mjs
 ```
 
 The source builders use retained public snapshots, not downloaded JavaScript execution. Rebuilding source profiles/catalog does not install or activate plugins. The generated initialization documents contain documented modes enabled for review; they are not active channel configuration. XCM configuration enablement is independent of its public opening status: every new v2 submission checks a fresh public catalog, including explicit accepting status. Preparing, unavailable, stale or contradictory availability blocks the new submission before charging or generation; existing tasks retain their original polling contract.
@@ -117,11 +117,11 @@ This minor version contains reviewed parameter corrections only. Pricing schemas
 使用限定供应商的可复跑入口，避免重生成其他供应商：
 
 ```powershell
-python plugin-sources/media-providers/six-v2/build-profiles.py --provider=yuxibox_media
-python plugin-sources/media-providers/six-v2/build-catalog.py --provider=yuxibox_media
-node plugin-sources/media-providers/six-v2/build.mjs --provider=yuxibox_media
-python plugin-sources/media-providers/six-v2/yuxibox_contracts_test.py
-node --test plugin-sources/media-providers/six-v2/runtime.test.mjs
+python plugin-sources/media-providers/build-profiles.py --provider=yuxibox_media
+python plugin-sources/media-providers/build-catalog.py --provider=yuxibox_media
+node plugin-sources/media-providers/build.mjs --provider=yuxibox_media
+python plugin-sources/media-providers/yuxibox_contracts_test.py
+node --test plugin-sources/media-providers/runtime.test.mjs
 ```
 
 `yuxibox_contracts.py` 对锁定的公开文档快照只做静态解析，不执行下载的 JavaScript。字符串模板、条件表达式必须完整解析；未知表达式、参数表歧义、文档/公开目录型号覆盖变化均中止并要求复核，禁止静默漏字段。JSON 参数与 multipart 上传替代项分别保留；模型约束进入现有 modelRules，不创建模型/路由/计费设置。文档默认值仅为 documentedDefault，沿用既有显式设置流程。
@@ -139,37 +139,37 @@ node --test plugin-sources/media-providers/six-v2/runtime.test.mjs
 
 ## 2026-10-23 Paisio artifact download candidate 2.1.6
 
-Paisio prefers its saved public video URL without credentials; absent URLs retain the authenticated content endpoint. Only Paisio is regenerated; selective manifests verify retained file hashes without changing other plugin bytes. The separately authorized generic proxy fix strips credentials/body on GET/HEAD cross-origin redirects and retains SSRF, loop and HTTPS-downgrade checks. Existing tasks keep their original plugin identity. Scope, evidence, validation, deployment state and rollback remain in the [original host task](../../../../juhefuwu/docs/delivery/video-poll-fix-20261012/README.md#assistant-video-download-redirect-20261023). Candidate only; no activation or paid generation.
+Paisio prefers its saved public video URL without credentials; absent URLs retain the authenticated content endpoint. Only Paisio is regenerated; selective manifests verify retained file hashes without changing other plugin bytes. The separately authorized generic proxy fix strips credentials/body on GET/HEAD cross-origin redirects and retains SSRF, loop and HTTPS-downgrade checks. Existing tasks keep their original plugin identity. Scope, evidence, validation, deployment state and rollback remain in the [original host task](../../../juhefuwu/docs/delivery/video-poll-fix-20261012/README.md#assistant-video-download-redirect-20261023). Candidate only; no activation or paid generation.
 
 ## XCM video transport identity (2026-10-24, candidate 2.1.6)
 
-XCM video JSON submissions use the existing host-generated `ctx.publicTaskId` as `client_request_id` inside the plugin, for both documented interfaces and legacy profiles. The plugin ignores caller-supplied values and does not generate a new UUID on retries. This supplier-specific transport field is outside optional model parameter policy; other provider artifacts are unchanged. The per-HTTP logging request ID is not the task identity. See the [authoritative host rule and original verification/install status](../../../../juhefuwu/docs/operations/upstream-channel-troubleshooting.md#xcm-generated-request-id-20261024). Build only this candidate with `node plugin-sources/media-providers/six-v2/build.mjs --provider=xcmapi_media`; installation is separate and has not occurred in this task.
+XCM video JSON submissions use the existing host-generated `ctx.publicTaskId` as `client_request_id` inside the plugin, for both documented interfaces and legacy profiles. The plugin ignores caller-supplied values and does not generate a new UUID on retries. This supplier-specific transport field is outside optional model parameter policy; other provider artifacts are unchanged. The per-HTTP logging request ID is not the task identity. See the [authoritative host rule and original verification/install status](../../../juhefuwu/docs/operations/upstream-channel-troubleshooting.md#xcm-generated-request-id-20261024). Build only this candidate with `node plugin-sources/media-providers/build.mjs --provider=xcmapi_media`; installation is separate and has not occurred in this task.
 
 ## XCM parameter document refresh (2026-10-24, candidate 2.1.6)
 
 `xcm_contracts.py` reads the hash-locked QuickStart, video contract and OpenAPI snapshots in `evidence/xcm-video-20261024/`. Eighteen executable model parameter records become per-model rules on both existing interface IDs; two upstream-reference records do not create rules or bindings. Actual native `h3` retains its independent fields. `xcm-runtime.js` covers documented material combinations after unsupported optional fields are removed. The publisher's conflicting `minimax-h3` resolution table (768p) and prose (2k) is retained as a visible `sourceConflicts` item, with the previous reviewed 2k value unchanged pending clarification.
 
-Refresh only this provider with `python -B plugin-sources/media-providers/six-v2/build-profiles.py --provider=xcmapi_media`, `python -B plugin-sources/media-providers/six-v2/build-catalog.py --provider=xcmapi_media`, then `node plugin-sources/media-providers/six-v2/build.mjs --provider=xcmapi_media`. Other suppliers, legacy models, saved configuration and prices are preserved. The default full legacy import has a pre-existing fixed-hash mismatch and was not repaired by this task; do not bypass that guard. Source/isolated validation is complete; installation, UI checks and paid supplier verification are separate and have not occurred. See the [original host task](../../../../juhefuwu/docs/migration/new-api-channel-sync-20261011.md#xcm-video-parameters-20261024).
+Refresh only this provider with `python -B plugin-sources/media-providers/build-profiles.py --provider=xcmapi_media`, `python -B plugin-sources/media-providers/build-catalog.py --provider=xcmapi_media`, then `node plugin-sources/media-providers/build.mjs --provider=xcmapi_media`. Other suppliers, legacy models, saved configuration and prices are preserved. The default full legacy import has a pre-existing fixed-hash mismatch and was not repaired by this task; do not bypass that guard. Source/isolated validation is complete; installation, UI checks and paid supplier verification are separate and have not occurred. See the [original host task](../../../juhefuwu/docs/migration/new-api-channel-sync-20261011.md#xcm-video-parameters-20261024).
 
 ## Local installation status (2026-10-25)
 
-XCM 2.1.6 and Paisio 2.1.6 are now installed and active in the local r39 new-api instance. XCM output is canonical LF so its immutable installed-source hash matches the manifest; other supplier artifacts are unchanged. This is a dynamic-plugin deployment, with no binary replacement or channel/price reset. Four actual-engine sandbox checks and source/configuration hashes passed; supplier generation was not called. The minimax-h3 resolution conflict remains pending. Exact versions, hashes, backup and rollback are in the [original local deployment record](../../../../juhefuwu/docs/migration/new-api-channel-sync-20261011.md#media-plugins-local-install-20261025).
+XCM 2.1.6 and Paisio 2.1.6 are now installed and active in the local r39 new-api instance. XCM output is canonical LF so its immutable installed-source hash matches the manifest; other supplier artifacts are unchanged. This is a dynamic-plugin deployment, with no binary replacement or channel/price reset. Four actual-engine sandbox checks and source/configuration hashes passed; supplier generation was not called. The minimax-h3 resolution conflict remains pending. Exact versions, hashes, backup and rollback are in the [original local deployment record](../../../juhefuwu/docs/migration/new-api-channel-sync-20261011.md#media-plugins-local-install-20261025).
 
 
 ## minimax-h3 resolution decision (2026-10-25; candidate only)
 
 The user selected the structured table's exact `768p` value for XCM `minimax-h3`. Both saved document-interface IDs now use it for their model rule and wire enum. The previous 2k override was removed; `sourceResolutions` records the user decision and `sourceConflicts` no longer lists it as pending. Locked publisher snapshots remain unchanged. This supersedes the earlier pending local resolution described above, without claiming that the publisher has corrected its conflicting prose.
 
-XCM 2.1.7 is a new candidate, preserving immutable installed 2.1.6. All 32 offline tests and the selective generator check pass. H3 is not newly bound, enabled, initialized or installed by this change. Other supplier artifacts, legacy execution records, native `h3`, discovery and billing definitions remain unchanged. The active local plugin remains 2.1.6. Decision, scoped diff proof and rollback are in the [original task](../../../../juhefuwu/docs/migration/new-api-channel-sync-20261011.md#xcm-h3-resolution-decision-20261025).
+XCM 2.1.7 is a new candidate, preserving immutable installed 2.1.6. All 32 offline tests and the selective generator check pass. H3 is not newly bound, enabled, initialized or installed by this change. Other supplier artifacts, legacy execution records, native `h3`, discovery and billing definitions remain unchanged. The active local plugin remains 2.1.6. Decision, scoped diff proof and rollback are in the [original task](../../../juhefuwu/docs/migration/new-api-channel-sync-20261011.md#xcm-h3-resolution-decision-20261025).
 
 
 ### Local activation of 2.1.7 (2026-10-25)
 
-Following explicit user authorization, XCM 2.1.7 is now installed and active (row 77) in local new-api r39; its source matches the manifest SHA256 `ec812b1357d4bbd0561106f3bf58db9742640224bbd242f113010b570b78caf7`. The management page reports registered. This supersedes the candidate-only status above; candidate manifests themselves remain build metadata. Old 2.1.6 is retained for activation rollback. Channels, model configuration, prices, options, abilities, other plugins and all 16 containers are unchanged. No H3 binding, initialization or enablement was added; no supplier generation or production operation occurred. The [original installation receipt](../../../../juhefuwu/docs/migration/new-api-channel-sync-20261011.md#xcm-h3-resolution-local-install-20261025) contains backup, exact verification and rollback evidence.
+Following explicit user authorization, XCM 2.1.7 is now installed and active (row 77) in local new-api r39; its source matches the manifest SHA256 `ec812b1357d4bbd0561106f3bf58db9742640224bbd242f113010b570b78caf7`. The management page reports registered. This supersedes the candidate-only status above; candidate manifests themselves remain build metadata. Old 2.1.6 is retained for activation rollback. Channels, model configuration, prices, options, abilities, other plugins and all 16 containers are unchanged. No H3 binding, initialization or enablement was added; no supplier generation or production operation occurred. The [original installation receipt](../../../juhefuwu/docs/migration/new-api-channel-sync-20261011.md#xcm-h3-resolution-local-install-20261025) contains backup, exact verification and rollback evidence.
 
 
 ### Host routing verification and local r40 (2026-10-25)
 
 The previous plugin load check did not cover the saved-interface routing gate: the running r39 host only reviewed plugin versions through 2.1.5. A real G3-D1 request therefore returned protocol_unsupported before reaching the installed XCM 2.1.7. The user explicitly authorized the minimal host exception; local r40 now registers reviewed 2.1.6 and 2.1.7, while future/prerelease versions stay blocked. Plugin bytes, channel bindings and prices remain unchanged.
 
-Both affected Go packages pass their full regressions. In a restored, internal-network candidate, the same channel/model POST reached XCM 2.1.7 buildSubmitRequest and deliberately failed required-prompt validation without provider transport. The exact tested image is deployed locally; old runtime and data are retained for rollback. Subsequent plugin updates must check the running host's saved-interface routing eligibility as well as plugin registration. Exact source, image, preservation and verification limits are in the [original host task](../../../../juhefuwu/docs/migration/new-api-channel-sync-20261011.md#reviewed-plugin-routing-20261025).
+Both affected Go packages pass their full regressions. In a restored, internal-network candidate, the same channel/model POST reached XCM 2.1.7 buildSubmitRequest and deliberately failed required-prompt validation without provider transport. The exact tested image is deployed locally; old runtime and data are retained for rollback. Subsequent plugin updates must check the running host's saved-interface routing eligibility as well as plugin registration. Exact source, image, preservation and verification limits are in the [original host task](../../../juhefuwu/docs/migration/new-api-channel-sync-20261011.md#reviewed-plugin-routing-20261025).

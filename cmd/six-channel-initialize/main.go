@@ -44,7 +44,7 @@ func run(ctx context.Context, args []string, output io.Writer) error {
 	flags := flag.NewFlagSet("six-channel-initialize", flag.ContinueOnError)
 	flags.SetOutput(io.Discard)
 	action := flags.String("action", "preview", "prepare, discover, preview, apply, or restore")
-	sourceDir := flags.String("source-dir", "plugin-sources/media-providers/six-v2", "reviewed source artifact directory")
+	sourceDir := flags.String("source-dir", "plugin-sources/media-providers", "reviewed source artifact directory")
 	draftsFile := flags.String("drafts", "", "reviewed actual-model drafts; defaults to the source artifact's empty draft")
 	channelFile := flags.String("channels", "", "explicit provider-to-channel-ID JSON file")
 	planFile := flags.String("plan", "", "reviewable six-channel plan JSON file")

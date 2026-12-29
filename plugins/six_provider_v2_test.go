@@ -24,7 +24,7 @@ func TestSixProviderV2FinalSourcesCompileAndBuild(t *testing.T) {
 	}
 	for _, test := range cases {
 		t.Run(test.key, func(t *testing.T) {
-			source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "six-v2", "dist", test.key+".plugin.js"))
+			source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "dist", test.key+".plugin.js"))
 			require.NoError(t, err)
 			plugin, err := jsplugin.CompilePlugin(string(source), jsplugin.Options{Key: test.key})
 			require.NoError(t, err)
@@ -67,7 +67,7 @@ func TestSixProviderUpdatesCoexistWithFactoryAndLegacyProviders(t *testing.T) {
 	}
 	oldKeys := []string{"paisio_media", "yuxibox_media", "xcmapi_media", "artbox_media", "lxmone_media", "zhangyuge_media", "cangyuan_media"}
 	for _, key := range oldKeys {
-		source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "dist", key+".plugin.js"))
+		source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "installed", key, "plugin.js"))
 		require.NoError(t, err)
 		_, err = registry.Register(string(source), jsplugin.Options{Key: key})
 		require.NoError(t, err)
@@ -76,7 +76,7 @@ func TestSixProviderUpdatesCoexistWithFactoryAndLegacyProviders(t *testing.T) {
 	require.True(t, ok)
 	untouchedHash := untouched.SourceSHA256
 	for _, key := range []string{"paisio_media", "yuxibox_media", "lxmone_media", "zhangyuge_media", "xcmapi_media", "artbox_media"} {
-		source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "six-v2", "dist", key+".plugin.js"))
+		source, err := os.ReadFile(filepath.Join("..", "plugin-sources", "media-providers", "dist", key+".plugin.js"))
 		require.NoError(t, err)
 		_, err = registry.Register(string(source), jsplugin.Options{Key: key})
 		require.NoError(t, err)

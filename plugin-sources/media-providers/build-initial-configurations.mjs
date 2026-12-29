@@ -5,7 +5,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import crypto from 'node:crypto';
 const root=path.dirname(fileURLToPath(import.meta.url));
-const catalogPath=path.resolve(root,'../../../pkg/modelconfig/catalog.json');
+const catalogPath=path.resolve(root,'../../pkg/modelconfig/catalog.json');
 const text=fs.readFileSync(catalogPath,'utf8');
 const catalog=JSON.parse(text);
 const expected=['paisio_media','yuxibox_media','xcmapi_media','artbox_media','lxmone_media','zhangyuge_media'];
