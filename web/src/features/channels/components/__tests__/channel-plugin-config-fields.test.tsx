@@ -62,7 +62,10 @@ const models = ['gpt-5', 'claude-opus-4-7', 'custom-model']
 
 let form: ReturnType<typeof useForm<ChannelFormValues>>
 
-function Harness(props: { config?: Record<string, unknown> }) {
+function Harness(props: {
+  config?: Record<string, unknown>
+  configSchema?: RequestPluginConfigSchema
+}) {
   form = useForm<ChannelFormValues>({
     defaultValues: {
       ...CHANNEL_FORM_DEFAULT_VALUES,
@@ -73,7 +76,7 @@ function Harness(props: { config?: Record<string, unknown> }) {
     <FormProvider {...form}>
       <ChannelPluginConfigFields
         pluginKey='vendor-x'
-        schema={schema}
+        schema={props.configSchema ?? schema}
         models={models}
       />
     </FormProvider>
@@ -204,4 +207,43 @@ test('a choice left empty shows the default that applies to it', async () => {
   await user.click(region)
   await user.click(await screen.findByRole('option', { name: 'US East' }))
   expect(savedConfig()).toEqual({ region: 'us-east' })
+})
+
+test('an additional model can switch protocol without changing its name', async () => {
+  const user = userEvent.setup()
+  const configSchema: RequestPluginConfigSchema = {
+    type: 'object',
+    properties: {
+      taskProtocolModel: {
+        type: 'object',
+        title: 'Model protocol',
+        additionalProperties: {
+          type: 'string',
+          title: 'Protocol',
+          enum: ['seconds-example', 'token-example'],
+          enumTitles: ['Open API', 'Ark'],
+        },
+      },
+    },
+  }
+  const { unmount } = render(
+    <Harness
+      configSchema={configSchema}
+      config={{ taskProtocolModel: { 'custom-model': 'seconds-example' } }}
+    />
+  )
+  await user.click(screen.getByText('Open API'))
+  await user.click(screen.getByRole('option', { name: 'Ark' }))
+  const draft = form.getValues('plugin_config_draft')
+  if (!draft) throw new Error('Expected a protocol selection')
+  const { config } = fromRequestPluginConfigDraft(configSchema, draft)
+  expect(config).toEqual({
+    taskProtocolModel: { 'custom-model': 'token-example' },
+  })
+  unmount()
+  render(<Harness configSchema={configSchema} config={config} />)
+  expect(screen.getByText('Ark')).toBeInTheDocument()
+  expect(screen.getByRole('combobox', { name: 'Model' })).toHaveValue(
+    'custom-model'
+  )
 })

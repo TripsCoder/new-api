@@ -50,14 +50,15 @@ const maxTaskPluginPersistedJSONBytes = 1 << 20
 const maxTaskPluginLargeSubmitJSONBytes = 64 << 20
 
 type TaskAdaptor struct {
-	extraFields    map[string]any
-	submissionTime int64
-	plugin         *pluginruntime.LoadedPlugin
-	info           *relaycommon.RelayInfo
-	submit         *requestDescriptor
-	routeRequest   *pluginruntime.RouteRequestContext
-	requestHeaders map[string]string
-	files          []map[string]any
+	extraFields         map[string]any
+	submissionTime      int64
+	pinnedChannelConfig pluginruntime.RawJSON
+	plugin              *pluginruntime.LoadedPlugin
+	info                *relaycommon.RelayInfo
+	submit              *requestDescriptor
+	routeRequest        *pluginruntime.RouteRequestContext
+	requestHeaders      map[string]string
+	files               []map[string]any
 	// hookRequestBody is hookRequestSource as hooks receive it.
 	hookRequestSource map[string]any
 	hookRequestBody   any
@@ -84,6 +85,7 @@ type TaskAdaptor struct {
 func New(plugin *pluginruntime.LoadedPlugin) *TaskAdaptor { return &TaskAdaptor{plugin: plugin} }
 func (a *TaskAdaptor) Init(info *relaycommon.RelayInfo) {
 	a.info = info
+	a.pinnedChannelConfig = nil
 	a.submissionTime = time.Now().Unix()
 }
 
@@ -104,6 +106,12 @@ func (a *TaskAdaptor) ValidateRequestAndSetAction(c *gin.Context, info *relaycom
 	c.Set(pluginruntime.ContextKeyEffectiveImageRequest, nil)
 	if pinnedValue, exists := c.Get(pluginruntime.ContextKeyPinnedEndpoint); exists {
 		if pinned, ok := pinnedValue.(pluginruntime.PinnedEndpoint); ok && pinned.Plugin == a.plugin {
+			if ref := pinned.Generation.ChannelProtocolModel(a.plugin.Meta.Key, info.UpstreamModelName); ref != "" {
+				if info.ChannelType != constant.ChannelTypeTaskPlugin || !model.MatchesTaskProtocol(a.plugin, info.ChannelOtherSettings.PluginConfig, info.UpstreamModelName, ref) {
+					return service.TaskErrorWrapperLocal(fmt.Errorf("channel protocol changed or is unavailable for this model"), "plugin_request_invalid", http.StatusBadRequest)
+				}
+				a.pinnedChannelConfig = pluginruntime.RawJSON(a.plugin.ChannelConfigFor(info.ChannelOtherSettings.PluginConfig))
+			}
 			if protocolValue, present := c.Get(pluginruntime.ContextKeyProtocolRequest); present {
 				if protocolContext, valid := protocolValue.(pluginruntime.ProtocolRequestContext); valid {
 					if pinned.Protocol == pluginruntime.ProtocolOpenAIImage {
@@ -1500,6 +1508,10 @@ func (a *TaskAdaptor) applyUpstreamCredentials(ctx map[string]any, channelType i
 // serves (meta.channelTypes) the channel's raw other setting as channelOther.
 func (a *TaskAdaptor) applyChannelContext(ctx map[string]any, channelType int) {
 	ctx["config"] = map[string]any{}
+	if a.pinnedChannelConfig != nil && channelType == constant.ChannelTypeTaskPlugin {
+		ctx["config"] = a.pinnedChannelConfig
+		return
+	}
 	if a.info == nil || !a.info.HasChannelMeta() || a.info.ChannelId == 0 || channelType == 0 || channelType == constant.ChannelTypeNewAPI {
 		return
 	}

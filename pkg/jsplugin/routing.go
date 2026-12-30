@@ -115,6 +115,7 @@ type RoutingGeneration struct {
 
 	byKey                map[string]*LoadedPlugin
 	byModel              map[string]*LoadedPlugin
+	channelProtocols     map[string]map[string]string
 	modelPlugins         map[string][]*LoadedPlugin
 	canonicalModelByFold map[string]string
 	ambiguousModelFolds  map[string]bool
@@ -708,4 +709,71 @@ func sharesMediaEndpoint(left, right Meta) bool {
 		}
 	}
 	return false
+}
+
+// WithChannelProtocolModels indexes additional channel models without changing
+// the registered driver, its JavaScript metadata or the original generation.
+func (base *RoutingGeneration) WithChannelProtocolModels(byPlugin map[string]map[string]string) (*RoutingGeneration, error) {
+	plugins := base.Plugins()
+	for i, p := range plugins {
+		refs := byPlugin[p.Meta.Key]
+		if len(refs) == 0 {
+			continue
+		}
+		if len(p.Meta.Protocols) != 1 {
+			return nil, fmt.Errorf("plugin %s has no unambiguous media protocol", p.Meta.Key)
+		}
+		copyPlugin := *p
+		meta := &copyPlugin.Meta
+		meta.Models = slices.Clone(meta.Models)
+		meta.Protocols = slices.Clone(meta.Protocols)
+		claim := &meta.Protocols[0]
+		claim.Models = slices.Clone(claim.Models)
+		meta.UsageProfiles = slices.Clone(meta.UsageProfiles)
+		for j := range meta.UsageProfiles {
+			meta.UsageProfiles[j].Models = slices.Clone(meta.UsageProfiles[j].Models)
+		}
+		names := make([]string, 0, len(refs))
+		for name, ref := range refs {
+			if ref != "" {
+				if !slices.Contains(p.Meta.Models, ref) || slices.Contains(p.Meta.Models, name) || len(claim.Models) > 0 && !slices.Contains(claim.Models, ref) {
+					return nil, fmt.Errorf("invalid protocol reference for %s model %q", p.Meta.Key, name)
+				}
+				names = append(names, name)
+			}
+		}
+		slices.Sort(names)
+		for _, name := range names {
+			meta.Models = append(meta.Models, name)
+			if len(claim.Models) > 0 {
+				claim.Models = append(claim.Models, name)
+			}
+			for j, profile := range meta.UsageProfiles {
+				if slices.Contains(profile.Models, refs[name]) {
+					meta.UsageProfiles[j].Models = append(profile.Models, name)
+					break
+				}
+			}
+		}
+		plugins[i] = &copyPlugin
+	}
+
+	effective, err := base.RebuildWithPlugins(plugins)
+	if err != nil {
+		return nil, err
+	}
+	effective.channelProtocols = make(map[string]map[string]string, len(byPlugin))
+	for key, refs := range byPlugin {
+		effective.channelProtocols[key] = maps.Clone(refs)
+	}
+	return effective, nil
+}
+
+// ChannelProtocolModel is the operator-selected contract for an additional
+// model. It is not the model name used in the vendor request.
+func (g *RoutingGeneration) ChannelProtocolModel(key, name string) string {
+	if g == nil {
+		return ""
+	}
+	return g.channelProtocols[key][name]
 }

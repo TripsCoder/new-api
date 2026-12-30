@@ -260,7 +260,7 @@ func updatePricing() {
 	}
 
 	modelGroupsMap := make(map[string]*types.Set[string])
-	pluginGeneration := jsplugin.DefaultRegistry.Generation()
+	pluginGeneration := TaskRoutingGeneration()
 	// Shared model -> provider -> groups with an enabled channel.
 	sharedGroups := make(map[string]map[string][]string)
 	ordinaryGroups := make(map[string][]string)

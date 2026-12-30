@@ -587,7 +587,7 @@ func selectTaskPluginQuery(userID int, queries []taskPluginQuery, shared, collec
 func RouteTaskPluginEndpoint() gin.HandlerFunc {
 	pinEndpoint := PinTaskPluginEndpoint()
 	return func(c *gin.Context) {
-		generation := pluginruntime.DefaultRegistry.Generation()
+		generation := model.TaskRoutingGeneration()
 		request, err := getModelFromRequest(c)
 		if err != nil || generation == nil {
 			pinEndpoint(c)
@@ -676,7 +676,7 @@ func lookupTaskPluginEndpoint(generation *pluginruntime.RoutingGeneration, metho
 // through so the existing endpoint remains responsible for its validation.
 func PinTaskPluginEndpoint() gin.HandlerFunc {
 	return func(c *gin.Context) {
-		generation := pluginruntime.DefaultRegistry.Generation()
+		generation := model.TaskRoutingGeneration()
 		var selection *taskPluginEndpointSelection
 		if value, exists := c.Get(contextKeyTaskPluginEndpointSelection); exists {
 			if selected, ok := value.(taskPluginEndpointSelection); ok {

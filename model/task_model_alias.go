@@ -15,7 +15,7 @@ import (
 // mapping. Cross-channel alias aggregation must not choose a different supplier.
 func ResolveTaskModelForChannel(g *jsplugin.RoutingGeneration, channel *Channel, name string) (string, error) {
 	if g == nil {
-		g = jsplugin.DefaultRegistry.Generation()
+		g = TaskRoutingGeneration()
 	}
 	modelMap := map[string]string{}
 	if mapping := channel.GetModelMapping(); mapping != "" {
@@ -125,7 +125,7 @@ func taskAliasViewFresh(view *taskAliasView, generation uint64) bool {
 func rebuildTaskAliasView() {
 	taskAliasRebuildMu.Lock()
 	defer taskAliasRebuildMu.Unlock()
-	taskAliasViewPtr.Store(buildTaskAliasView(jsplugin.DefaultRegistry.Generation()))
+	taskAliasViewPtr.Store(buildTaskAliasView(TaskRoutingGeneration()))
 }
 
 type taskAliasDraft struct {

@@ -492,6 +492,9 @@ func normalizePluginConfig(channel *model.Channel, plugin *jsplugin.LoadedPlugin
 	if err != nil {
 		return common.NewMessage("Invalid plugin config: {{error}}", map[string]any{"error": err.Error()})
 	}
+	if err := model.ValidateTaskProtocolModels(channel, plugin, config); err != nil {
+		return common.NewMessage("Invalid plugin config: {{error}}", map[string]any{"error": err.Error()})
+	}
 	if plugin.Meta.ChannelConfig == nil || string(config) == "{}" {
 		config = nil
 	}
