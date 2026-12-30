@@ -67,6 +67,13 @@ for(const [model,resolutions] of [['seedance-2.6',['720P','1080P','4K']],['seeda
   add(model+' saved resolution wire '+resolution,'buildSubmitRequest',[ctx({seconds:4,resolution},model)],descriptor({model,seconds:4,resolution:canonical}));
   add(model+' saved resolution usage '+resolution,'extractUsage',[ctx({seconds:4,resolution},model)],{request_count:1,seconds:4,resolution:canonical});
 }
+for (const [model, resolution] of [['kling-4.5-preview','480P'],['pixverse-v7','2K'],['account-video','4K'],['account-video','1080p']]) {
+  const configured={...ctx({seconds:4,resolution},model),configurationRevision:43};
+  const canonical=resolution.toLowerCase();
+  add(model+' configured wire '+resolution,'buildSubmitRequest',[configured],descriptor({model,seconds:4,resolution:canonical}));
+  add(model+' configured usage '+resolution,'extractUsage',[configured],{request_count:1,seconds:4,resolution:canonical});
+}
+add('configured usage does not invent a default','extractUsage',[{...ctx({seconds:4},'account-video'),configurationRevision:43}],{request_count:1,seconds:4});
 add('missing requested seconds cannot bill as zero','extractUsage',[ctx()],null,'预扣');
 add('no invented actual duration or refund','extractUsageOnComplete',[{}, {}, {success:true,task:{seconds:99,refunded:true,cost:5}}],{});
 const content={...ctx(),artifactKey:'video',status:'SUCCESS',upstreamTaskId:'private_A/B',data:{success:true,task:{downloadUrl:'https://evil.example/key',contentUrl:'https://other.example/content'}},clientRequest:{method:'HEAD',headers:{Range:'bytes=0-15'}}};

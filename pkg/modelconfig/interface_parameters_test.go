@@ -123,6 +123,9 @@ func TestFenglangSiteResolutionAliasesPreserveDraftAndLimits(t *testing.T) {
 	}{
 		{"seedance-2.6", []any{"720P", "1080P", "4K"}, []any{"720p", "1080p", "4k"}},
 		{"seedance-2.6-flash", []any{"720P", "1080P"}, []any{"720p", "1080p"}},
+		{"pixverse-v7", []any{"480P", "720P", "1080P", "2K"}, []any{"480p", "720p", "1080p", "2k"}},
+		{"account-video", []any{"720P", "1080p", "4K"}, []any{"720p", "1080p", "4k"}},
+		{"kling-4.5-preview", []any{"480P", "1080P"}, []any{"480p", "1080p"}},
 	} {
 		t.Run(sample.model, func(t *testing.T) {
 			contract, err := InterfaceContract("fenglang_video", template, sample.model)
@@ -134,13 +137,14 @@ func TestFenglangSiteResolutionAliasesPreserveDraftAndLimits(t *testing.T) {
 			resolution := parameters["resolution"]
 			resolution.Enum = sample.values
 			resolution.Definition["enum"] = sample.values
-			resolution.Definition["default"] = "720P"
-			resolution.Default = []byte(`"720P"`)
+			resolution.Definition["default"] = sample.values[0]
+			resolution.Default, err = common.Marshal(sample.values[0])
+			require.NoError(t, err)
 			parameters["resolution"] = resolution
 			draft := Empty("fenglang_video")
 			draft.Groups["shared"] = Group{Modes: map[string]Mode{"audio_ref": {
 				Enabled: true, Parameters: parameters,
-				Input:    map[string]any{"resolution": "720P", "watermark": false, "seed": float64(0)},
+				Input:    map[string]any{"resolution": sample.values[0], "watermark": false, "seed": float64(0)},
 				Protocol: &ProtocolBinding{TemplateModel: template, Confirmed: true},
 			}}}
 			draft.Bindings[sample.model] = map[string]Binding{"audio_ref": {GroupID: "shared"}}
@@ -151,15 +155,20 @@ func TestFenglangSiteResolutionAliasesPreserveDraftAndLimits(t *testing.T) {
 			p := normalized.Bindings[sample.model]["audio_ref"].Parameters["resolution"]
 			assert.Equal(t, sample.expected, p.Enum)
 			assert.Equal(t, sample.expected, p.Definition["enum"])
-			assert.Equal(t, "720p", p.Definition["default"])
-			assert.JSONEq(t, `"720p"`, string(p.Default))
-			assert.Equal(t, "720p", normalized.Bindings[sample.model]["audio_ref"].Input["resolution"])
-			assert.Equal(t, "720P", normalized.Groups["shared"].Modes["audio_ref"].Input["resolution"])
+			assert.Equal(t, sample.expected[0], p.Definition["default"])
+			expectedDefault, err := common.Marshal(sample.expected[0])
+			require.NoError(t, err)
+			assert.JSONEq(t, string(expectedDefault), string(p.Default))
+			assert.Equal(t, sample.expected[0], normalized.Bindings[sample.model]["audio_ref"].Input["resolution"])
+			assert.Equal(t, sample.values[0], normalized.Groups["shared"].Modes["audio_ref"].Input["resolution"])
 			checked, err := InputCheckDocument(draft, sample.model)
 			require.NoError(t, err)
 			require.NoError(t, Validate(checked))
 			request := map[string]any{"prompt": "fixture", "resolution": "1080P"}
 			for _, document := range []Document{draft, normalized} {
+				defaulted, _, _, _, err := ResolveUnified(document, sample.model, "video_generate", map[string]any{"prompt": "fixture"}, false)
+				require.NoError(t, err)
+				assert.Equal(t, sample.expected[0], defaulted["resolution"])
 				input, _, _, unified, err := ResolveUnified(document, sample.model, "video_generate", request, false)
 				require.NoError(t, err)
 				require.True(t, unified)
@@ -175,9 +184,15 @@ func TestFenglangSiteResolutionAliasesPreserveDraftAndLimits(t *testing.T) {
 				_, _, _, _, err := ResolveUnified(normalized, sample.model, "video_generate", map[string]any{"prompt": "fixture", "resolution": invalid}, false)
 				require.Error(t, err)
 			}
-			if sample.model == "seedance-2.6-flash" {
+			if sample.model == "seedance-2.6-flash" || sample.model == "pixverse-v7" {
 				_, _, _, _, err := ResolveUnified(normalized, sample.model, "video_generate", map[string]any{"prompt": "fixture", "resolution": "4K"}, false)
 				require.Error(t, err)
+			}
+			if sample.model == "kling-4.5-preview" {
+				for _, invalid := range []string{"720p", "720P"} {
+					_, _, _, _, err := ResolveUnified(draft, sample.model, "video_generate", map[string]any{"prompt": "fixture", "resolution": invalid}, false)
+					require.Error(t, err)
+				}
 			}
 		})
 	}

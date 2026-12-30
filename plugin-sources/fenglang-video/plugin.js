@@ -2,7 +2,8 @@
 const own = (value,key) => Object.prototype.hasOwnProperty.call(value,key);
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const interfaceID = Object.keys(meta.parameterInterfaces)[0];
-const resolutionAliasModels = new Set(['seedance-2.6', 'seedance-2.6-flash']);
+const siteRules = meta.parameterInterfaces[interfaceID].modelRules;
+const siteResolutions = new Set(Object.values(siteRules).flatMap(rule=>rule.parameters.resolution.enum));
 
 function httpsURL(value) {
   return typeof value==='string' && /^https:\/\/[^\s/@?#\\]+(?:[/?][^\s#\\]*)?$/.test(value);
@@ -39,9 +40,11 @@ function normalized(ctx) {
   if (request.uploads?.length || ctx.files?.length) throw new Error('风浪云仅支持公网 HTTPS 素材 URL');
   const input=inputs(request.input);
   const model=ctx.upstreamModel || ctx.model;
-  // Saved channel/UI spellings use uppercase P/K; the reviewed vendor wire
-  // values are lowercase. Normalize only these two documented model IDs.
-  if (resolutionAliasModels.has(model) && typeof input.resolution==='string' && ['720p','1080p','4k'].includes(input.resolution.toLowerCase())) input.resolution=input.resolution.toLowerCase();
+  // Use the same spelling for wire data and usage, including account models.
+  // The host and the exact model rule still enforce their own allowed tiers.
+  if (typeof input.resolution==='string' && siteResolutions.has(input.resolution.toLowerCase())) {
+    input.resolution=input.resolution.toLowerCase();
+  }
   if (typeof model!=='string' || !model.trim() || typeof input.prompt!=='string' || !input.prompt.trim()) throw new Error('model 和 prompt 必填且不能为空');
   const references=['images','videos','audios'].some(field=>input[field]?.length);
   const frames=!!(input.start_image_url || input.end_image_url);
@@ -50,7 +53,7 @@ function normalized(ctx) {
   const mode=input.mode ?? (references?'reference':input.end_image_url?'firstlast':input.start_image_url?'i2v':'t2v');
   if (!['t2v','i2v','firstlast','reference'].includes(mode)) throw new Error('mode 无效');
   if ((mode==='t2v' && (frames || references)) || (mode==='i2v' && (!input.start_image_url || input.end_image_url || references)) || (mode==='firstlast' && (!input.start_image_url || !input.end_image_url || references)) || (mode==='reference' && (!references || frames))) throw new Error('mode 与参考素材不匹配');
-  const rule=meta.parameterInterfaces[interfaceID].modelRules[model];
+  const rule=siteRules[model];
   const unrestricted=new Set(request.unrestrictedValueFields || []);
   if (rule) {
     const parameters=rule.parameters;
@@ -149,10 +152,10 @@ export function extractUsage(ctx) {
   if (input.seconds===undefined) throw new Error('按秒预扣需要显式 seconds 或已保存的渠道时长默认值');
   // A requested resolution selects a pricing tier; it is not a numeric ratio.
   // Preserve omission instead of inventing a supplier default or a free tier.
-  // Unknown account models retain their existing seconds-only usage contract
-  // for unreviewed labels; do not invent a tier or reject a seconds-only price.
-  const resolutions=resolutionAliasModels.has(model)?meta.usageSchema.resolution.enum:Object.entries(meta.parameterInterfaces[interfaceID].modelRules).filter(([name])=>!resolutionAliasModels.has(name)).flatMap(([,rule])=>rule.parameters.resolution.enum);
-  const resolution=resolutions.includes(input.resolution)?input.resolution:undefined;
+  // Legacy unconfigured account models never reported a 4k dimension. A
+  // pinned configuration provides the reviewed binding for this request.
+  const legacy4k=input.resolution==='4k' && !siteRules[model] && !(ctx.configurationRevision>0);
+  const resolution=!legacy4k && siteResolutions.has(input.resolution)?input.resolution:undefined;
   return {request_count:1,seconds:input.seconds,...(resolution===undefined?{}:{resolution})};
 }
 

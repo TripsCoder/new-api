@@ -1924,6 +1924,318 @@
       }
     },
     {
+      "name": "kling-4.5-preview configured wire 480P",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "kling-4.5-preview",
+          "upstreamModel": "kling-4.5-preview",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "seconds": 4,
+              "resolution": "480P"
+            },
+            "uploads": []
+          },
+          "configurationRevision": 43
+        }
+      ],
+      "expected": {
+        "url": "https://supplier.example/open/v1/videos",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer fixture-only",
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "model": "kling-4.5-preview",
+          "prompt": "Fixture",
+          "mode": "t2v",
+          "seconds": 4,
+          "resolution": "480p"
+        }
+      }
+    },
+    {
+      "name": "kling-4.5-preview configured usage 480P",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "kling-4.5-preview",
+          "upstreamModel": "kling-4.5-preview",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "seconds": 4,
+              "resolution": "480P"
+            },
+            "uploads": []
+          },
+          "configurationRevision": 43
+        }
+      ],
+      "expected": {
+        "request_count": 1,
+        "seconds": 4,
+        "resolution": "480p"
+      }
+    },
+    {
+      "name": "pixverse-v7 configured wire 2K",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "pixverse-v7",
+          "upstreamModel": "pixverse-v7",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "seconds": 4,
+              "resolution": "2K"
+            },
+            "uploads": []
+          },
+          "configurationRevision": 43
+        }
+      ],
+      "expected": {
+        "url": "https://supplier.example/open/v1/videos",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer fixture-only",
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "model": "pixverse-v7",
+          "prompt": "Fixture",
+          "mode": "t2v",
+          "seconds": 4,
+          "resolution": "2k"
+        }
+      }
+    },
+    {
+      "name": "pixverse-v7 configured usage 2K",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "pixverse-v7",
+          "upstreamModel": "pixverse-v7",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "seconds": 4,
+              "resolution": "2K"
+            },
+            "uploads": []
+          },
+          "configurationRevision": 43
+        }
+      ],
+      "expected": {
+        "request_count": 1,
+        "seconds": 4,
+        "resolution": "2k"
+      }
+    },
+    {
+      "name": "account-video configured wire 4K",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "account-video",
+          "upstreamModel": "account-video",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "seconds": 4,
+              "resolution": "4K"
+            },
+            "uploads": []
+          },
+          "configurationRevision": 43
+        }
+      ],
+      "expected": {
+        "url": "https://supplier.example/open/v1/videos",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer fixture-only",
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "model": "account-video",
+          "prompt": "Fixture",
+          "mode": "t2v",
+          "seconds": 4,
+          "resolution": "4k"
+        }
+      }
+    },
+    {
+      "name": "account-video configured usage 4K",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "account-video",
+          "upstreamModel": "account-video",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "seconds": 4,
+              "resolution": "4K"
+            },
+            "uploads": []
+          },
+          "configurationRevision": 43
+        }
+      ],
+      "expected": {
+        "request_count": 1,
+        "seconds": 4,
+        "resolution": "4k"
+      }
+    },
+    {
+      "name": "account-video configured wire 1080p",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "account-video",
+          "upstreamModel": "account-video",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "seconds": 4,
+              "resolution": "1080p"
+            },
+            "uploads": []
+          },
+          "configurationRevision": 43
+        }
+      ],
+      "expected": {
+        "url": "https://supplier.example/open/v1/videos",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer fixture-only",
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "model": "account-video",
+          "prompt": "Fixture",
+          "mode": "t2v",
+          "seconds": 4,
+          "resolution": "1080p"
+        }
+      }
+    },
+    {
+      "name": "account-video configured usage 1080p",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "account-video",
+          "upstreamModel": "account-video",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "seconds": 4,
+              "resolution": "1080p"
+            },
+            "uploads": []
+          },
+          "configurationRevision": 43
+        }
+      ],
+      "expected": {
+        "request_count": 1,
+        "seconds": 4,
+        "resolution": "1080p"
+      }
+    },
+    {
+      "name": "configured usage does not invent a default",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "account-video",
+          "upstreamModel": "account-video",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "seconds": 4
+            },
+            "uploads": []
+          },
+          "configurationRevision": 43
+        }
+      ],
+      "expected": {
+        "request_count": 1,
+        "seconds": 4
+      }
+    },
+    {
       "name": "missing requested seconds cannot bill as zero",
       "hook": "extractUsage",
       "args": [

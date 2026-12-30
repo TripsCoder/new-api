@@ -87,10 +87,26 @@ func fenglangResolutionOptions(provider, model string, protocol *ProtocolBinding
 	if err != nil || contract["path"] != fenglangOfficialPath && contract["path"] != "/open/v1/videos" {
 		return nil
 	}
+	if options := resolutionEnum(contract); len(options) > 0 || contract["path"] != "/open/v1/videos" {
+		return options
+	}
+	// Account models without their own rule use the common video interface.
+	// Its reviewed wire spellings are aliases only. Never copy other models'
+	// options into the saved enum or skip the selected binding's validation.
+	rules, _ := contract["modelRules"].(map[string]any)
+	var spellings []any
+	for _, raw := range rules {
+		rule, _ := raw.(map[string]any)
+		spellings = append(spellings, resolutionEnum(rule)...)
+	}
+	return spellings
+}
+
+func resolutionEnum(contract map[string]any) []any {
 	parameters, _ := contract["parameters"].(map[string]any)
 	resolution, _ := parameters["resolution"].(map[string]any)
-	allowed, _ := resolution["enum"].([]any)
-	return allowed
+	values, _ := resolution["enum"].([]any)
+	return values
 }
 
 func canonicalFenglangResolution(value any, allowed []any) any {
