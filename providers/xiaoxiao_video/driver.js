@@ -32,8 +32,9 @@ function submission(ctx) {
     throw new Error('请选择笑笑中转 /v1/videos 视频接口')
   }
   const model = ctx.upstreamModel || ctx.model
-  if (!own(contract.modelOptions, model)) throw new Error('笑笑中转视频型号尚未适配')
-  const options = contract.modelOptions[model]
+  const reference = protocolReference(ctx)
+  if (!own(contract.modelOptions, reference)) throw new Error('笑笑中转视频型号尚未适配')
+  const options = contract.modelOptions[reference]
   if (options.unified && request.protocolTemplate !== contract.interfaceId) {
     throw new Error('笑笑视频接口不匹配')
   }

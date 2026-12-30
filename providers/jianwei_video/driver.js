@@ -49,8 +49,9 @@ function effectiveSubmission(ctx) {
     throw new Error('见微灵矩接口不匹配')
   }
   const model = ctx.upstreamModel || ctx.model
-  if (!own(contract.submit.models, model)) throw new Error('此型号的见微灵矩视频接口适用性未确认')
-  const limits = contract.submit.models[model]
+  const reference = protocolReference(ctx)
+  if (!own(contract.submit.models, reference)) throw new Error('此型号的见微灵矩视频接口适用性未确认')
+  const limits = contract.submit.models[reference]
   const input = wrapper.input
   if (typeof input.prompt !== 'string' || !input.prompt.trim() || Array.from(input.prompt).length > contract.submit.promptMaxCodePoints) {
     throw new Error('prompt 必填，最多 45000 个 Unicode 码点')

@@ -50,6 +50,7 @@ function normalized(ctx) {
   if (typeof input.prompt!=='string' || !input.prompt.trim()) throw new Error('prompt 必填且不能为空');
   const model=ctx.upstreamModel || ctx.model;
   if (typeof model!=='string' || !model.trim()) throw new Error('model 必填');
+  if (!meta.models.includes(model)) throw new Error('Unsupported Aotian model');
   const unrestricted=new Set(body.unrestrictedValueFields || []);
   const ratios=interfaces[interfaceID].parameters.aspect_ratio.definition.enum;
   if (input.aspect_ratio!==undefined && !unrestricted.has('aspect_ratio') && !ratios.includes(input.aspect_ratio)) throw new Error('size 不在文档画面比例范围内');

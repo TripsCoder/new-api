@@ -30,7 +30,7 @@ export const meta = {
     en: "Metaso MiniMax H3 video generation through the OpenAI video protocol",
     zh: "通过 OpenAI 视频协议调用 Metaso MiniMax H3，支持图片、视频和音频参考素材",
   },
-  version: "1.3.0",
+  version: "1.4.0",
   author: { name: "Metaso" },
   models: [H3_MODEL],
   fetchMode: "per_task",
@@ -73,7 +73,7 @@ export const meta = {
     { label: "1080p 15s", facts: { seconds: 15, resolution: "1080p", duration_band: "4-15s", input_images: 0, input_video_seconds: 0 } },
     { label: "2K 8s with input video", facts: { seconds: 8, resolution: "2K", duration_band: "4-15s", input_images: 2, input_video_seconds: 12 } },
   ],
-  protocols: [{ name: "openai_responses", supports: ["stream", "sync", "background"] }, "openai_video"],
+  protocols: [{ name: "openai_responses", supports: ["stream", "sync", "background"], models: [H3_MODEL] }, { name: "openai_video", models: [H3_MODEL] }],
 };
 
 function trimmed(value) {

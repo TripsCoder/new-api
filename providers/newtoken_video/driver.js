@@ -40,7 +40,7 @@ function normalizeResolution(value) {
   return "480p";
 }
 function videoProfile(ctx) {
-  for (const model of [ctx && ctx.upstreamModel, ctx && ctx.model].map(trimmed)) {
+  for (const model of [ctx && ctx.protocolReference, ctx && ctx.upstreamModel, ctx && ctx.model].map(trimmed)) {
     if (Object.prototype.hasOwnProperty.call(VIDEO_MODELS, model)) return VIDEO_MODELS[model];
   }
   return DEFAULT_VIDEO_PROFILE;
@@ -202,8 +202,9 @@ function submission(ctx) {
   }
   if (wrapper.uploads?.length || ctx.files?.length) throw new Error('NewToken Seedance 首版仅支持 URL 素材引用')
   const model = ctx.upstreamModel || ctx.model
-  if (!own(contract.models, model)) throw new Error('此型号的 NewToken Seedance 接口适用性未确认')
-  const limits = contract.models[model]
+  const reference = protocolReference(ctx)
+  if (!own(contract.models, reference)) throw new Error('此型号的 NewToken Seedance 接口适用性未确认')
+  const limits = contract.models[reference]
   const input = wrapper.input
   if (typeof input.prompt !== 'string' || !input.prompt.trim()) throw new Error('prompt 必填')
   if (!limits.resolutions.includes(input.resolution)) {
@@ -272,7 +273,7 @@ export function buildSubmitRequest(ctx) {
   ctx = prepareSubmission(ctx);
   const { body: { model, content, duration, ...metadata } } = submission(ctx)
   const { url, method, headers, body } = arkVideo.buildSubmitRequest({
-    ...arkContext(ctx), model, upstreamModel: model,
+    ...arkContext(ctx), model, upstreamModel: model, protocolReference: protocolReference(ctx),
     requestBody: { model, seconds: duration, prompt: content[0].text, metadata: { ...metadata, content } },
   })
   // Preserve NewToken's reviewed content order and task action contract.

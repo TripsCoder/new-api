@@ -2,7 +2,7 @@
   "apiVersion": 1,
   "key": "newtoken_video",
   "name": "NewToken Seedance 视频",
-  "version": "2.2.0",
+  "version": "2.4.0",
   "author": {
     "name": "TripsCoder"
   },
@@ -279,5 +279,41 @@
         }
       ]
     }
-  ]
+  ],
+  "relay": [
+    {
+      "incoming_path": "/v1/models",
+      "upstream_path": "/v1/models"
+    }
+  ],
+  "channelConfig": {
+    "type": "object",
+    "properties": {
+      "taskProtocolModel": {
+        "type": "object",
+        "title": {
+          "en": "Compatible profile for additional models",
+          "zh": "新增型号的兼容协议"
+        },
+        "description": {
+          "en": "Choose a supported reference with matching request limits and usage. The new model ID is sent unchanged",
+          "zh": "选择请求限制与用量规则一致的参考型号，上游仍接收新增型号原名"
+        },
+        "additionalProperties": {
+          "type": "string",
+          "title": {
+            "en": "Compatible with",
+            "zh": "兼容的参考型号"
+          },
+          "enum": [
+            "doubao-seedance-2-0-260128",
+            "doubao-seedance-2-0-fast-260128",
+            "doubao-seedance-2-0-mini-260615",
+            "doubao-seedance-2-5-260628",
+            "doubao-seedance-2-5-flash-261115"
+          ]
+        }
+      }
+    }
+  }
 }

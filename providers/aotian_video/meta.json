@@ -2,7 +2,7 @@
   "apiVersion": 1,
   "key": "aotian_video",
   "name": "AoTian Video",
-  "version": "2.2.0",
+  "version": "2.4.0",
   "author": {
     "name": "TripsCoder"
   },
@@ -19,7 +19,12 @@
   ],
   "fetchMode": "per_task",
   "protocols": [
-    "openai_video"
+    {
+      "name": "openai_video",
+      "models": [
+        "sh-seedance-2.5-720p"
+      ]
+    }
   ],
   "usageSchema": {
     "request_count": {
@@ -52,5 +57,11 @@
         "zh": "视频分辨率"
       }
     }
-  }
+  },
+  "relay": [
+    {
+      "incoming_path": "/v1/models",
+      "upstream_path": "/v1/models"
+    }
+  ]
 }

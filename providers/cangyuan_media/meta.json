@@ -2,7 +2,7 @@
   "apiVersion": 1,
   "key": "cangyuan_media",
   "name": "沧源算力图片与视频",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "author": {
     "name": "juhefuwu"
   },
@@ -736,5 +736,11 @@
       ]
     }
   ],
-  "baseUrl": "https://direct-api.cangyuansuanli.cn"
+  "baseUrl": "https://direct-api.cangyuansuanli.cn",
+  "relay": [
+    {
+      "incoming_path": "/v1/models",
+      "upstream_path": "/v1/models"
+    }
+  ]
 }

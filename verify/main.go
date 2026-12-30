@@ -131,7 +131,7 @@ func exercise(gen *kit.RoutingGeneration, item entry) error {
 	// Exercise channel-selected codecs directly. Only the integration host
 	// additionally indexes these models on its standard endpoints.
 	switch item.Key {
-	case "kuaizi_video", "fenglang_video", "monkeyapi_image":
+	case "kuaizi_video", "fenglang_video", "monkeyapi_image", "jianwei_video", "newtoken_video", "xiaoxiao_video":
 		const additional = "opaque-873"
 		config := object{}
 		if item.Key != "kuaizi_video" {

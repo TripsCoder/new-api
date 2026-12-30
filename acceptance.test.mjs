@@ -79,7 +79,15 @@ for (const [key,driver] of drivers){
         if (model==='h3-video-frames') input.start_image_url='https://media.example.com/start.png'
         if (key==='newtoken_video'||key==='xiaoxiao_video'||p?.paisioArk||key==='fenglang_video') input.resolution='720p'
       }
-      submit(key,model,input,kind)
+      const current=submit(key,model,input,kind)
+      const refs=metadata.channelConfig?.properties?.taskProtocolModel?.additionalProperties?.enum
+      if (refs?.includes(model) && ['jianwei_video','newtoken_video','xiaoxiao_video'].includes(key)) {
+        const additional='opaque-version'
+        const next=submit(key,additional,input,kind,{taskProtocolModel:{[additional]:model}})
+        assert.equal(next.request.body.model,additional)
+        assert.equal(next.request.url,current.request.url)
+        assert.deepEqual(next.usage,current.usage)
+      }
     })
   }
 }
@@ -149,4 +157,18 @@ test('Image protocol selection changes constraints but not the upstream model',(
   const img=choose('gpt-image-2',2)
   assert.equal(img.request.body.model,'opaque-882')
   assert.equal(img.usage.image_count,2)
+})
+
+for (const key of ['jianwei_video','newtoken_video','xiaoxiao_video']) {
+  test(key+' requires a declared profile for new IDs and keeps the real wire model',()=>{
+    const model='opaque-new'
+    const params={seconds:5,...(key==='newtoken_video'?{resolution:'720p'}:{})}
+    const ref=drivers.get(key).meta.models[0]
+    assert.throws(()=>submit(key,model,{...params,taskProtocolModel:{[model]:ref}}),/protocol/)
+    const {request}=submit(key,model,params,'video',{taskProtocolModel:{[model]:ref}})
+    assert.equal(request.body.model,model)
+  })
+}
+test('Fixed Aotian catalog rejects an undeclared version',()=>{
+  assert.throws(()=>submit('aotian_video','sh-seedance-2.6-720p',{seconds:5}),/Unsupported Aotian model/)
 })
