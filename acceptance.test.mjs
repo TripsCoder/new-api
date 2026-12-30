@@ -15,9 +15,9 @@ for (const entry of entries) {
   assert.equal(drivers.has(entry.key),false)
   drivers.set(entry.key,driver)
 }
-function submit(key, model, params, kind='video') {
+function submit(key, model, params, kind='video',config={}) {
   const driver=drivers.get(key)
-  const ctx = {model,upstreamModel:model,operation:kind==='image'?'generate':'create',
+  const ctx = {model,config,upstreamModel:model,operation:kind==='image'?'generate':'create',
     apiKey:'fixture',publicTaskId:'task_fixture_123456789',
     baseUrl:key==='kuaizi_video'?'https://supplier.example/ai-open-platform-api':'https://supplier.example',
     files:[],body:{kind:'json',value:{model,prompt:'Fixture',...params}}}
@@ -112,4 +112,41 @@ test('Kuaizi mixed media keeps caller order and auto duration uses the documente
   assert.equal(request.body.parameters.duration,-1)
   assert.equal(request.body.parameters.audio,false)
   assert.equal(usage.seconds,30)
+})
+
+test('Single protocol accepts an additional model with an opaque ID',()=>{
+  const {request,usage}=submit('kuaizi_video','opaque-701',{duration:5,resolution:'720P',seed:0})
+  assert.equal(request.body.model,'opaque-701')
+  assert.equal(request.body.parameters.seed,0)
+  assert.equal(usage.seconds,5)
+})
+test('Only the operator selects a wire protocol, irrespective of spelling',()=>{
+  const key='fenglang_video',model='seedance-future'
+  const input={duration:5,resolution:'720p',seed:0,generate_audio:false,
+    taskProtocolModel:'seedance-2.5',config:{taskProtocolModel:{[model]:'seedance-2.5'}}}
+  assert.throws(()=>submit(key,model,input),/protocol/)
+  const choose=ref=>submit(key,model,input,'video',{taskProtocolModel:{[model]:ref}})
+  assert.throws(()=>choose('unknown'),/protocol/)
+  const open=choose('seedance-2.5')
+  assert.equal(open.request.url,'https://supplier.example/videos')
+  assert.equal(open.request.body.model,model)
+  assert.equal(open.usage.seconds,5)
+  const ark=choose('doubao-seedance-2-6-261215')
+  assert.equal(ark.request.url,'https://supplier.example/api/v3/contents/generations/tasks')
+  assert.equal(ark.request.body.model,model)
+  assert.equal(ark.request.body.generate_audio,false)
+  assert.equal(ark.request.body.seed,0)
+  assert.ok(ark.usage.tokens>0)
+  const pending=ark.driver.parseSubmitResponse(ark.ctx,{statusCode:200,body:{id:'fixture_456'}})
+  const poll=ark.driver.buildQueryRequest({...open.ctx,requestBody:undefined,state:pending.state,taskId:pending.taskId})
+  assert.equal(poll.url,ark.request.url+'/fixture_456')
+})
+test('Image protocol selection changes constraints but not the upstream model',()=>{
+  const choose=(ref,n)=>submit('monkeyapi_image','opaque-882',{n,quality:'high'},'image',
+    {taskProtocolModel:{'opaque-882':ref}})
+  assert.throws(()=>choose('dall-e-3',2),/n /)
+  assert.equal(choose('dall-e-3',1).request.body.quality,'hd')
+  const img=choose('gpt-image-2',2)
+  assert.equal(img.request.body.model,'opaque-882')
+  assert.equal(img.usage.image_count,2)
 })

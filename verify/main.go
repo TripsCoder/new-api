@@ -125,6 +125,31 @@ func exercise(gen *kit.RoutingGeneration, item entry) error {
 	if p == nil {
 		return fmt.Errorf("no route for %s %s", model, path)
 	}
+	if err := exerciseSubmit(p, model, protocol, base, input, nil); err != nil {
+		return err
+	}
+	// Exercise channel-selected codecs directly. Only the integration host
+	// additionally indexes these models on its standard endpoints.
+	switch item.Key {
+	case "kuaizi_video", "fenglang_video", "monkeyapi_image":
+		const additional = "opaque-873"
+		config := object{}
+		if item.Key != "kuaizi_video" {
+			config["taskProtocolModel"] = object{additional: model}
+		}
+		raw, err := common.Marshal(config)
+		if err != nil {
+			return err
+		}
+		if _, err := p.ValidateChannelConfig(raw); err != nil {
+			return err
+		}
+		return exerciseSubmit(p, additional, protocol, base, input, config)
+	}
+	return nil
+}
+
+func exerciseSubmit(p *kit.LoadedPlugin, model, protocol, base string, input, config object) error {
 	input["model"] = model
 	op := "generate"
 	if protocol == "openai_video" {
@@ -136,6 +161,7 @@ func exercise(gen *kit.RoutingGeneration, item entry) error {
 	if err := p.Engine.CallPathInto(ctx, &decoded, "protocols", []string{protocol, "decodeRequest"}, values); err != nil {
 		return err
 	}
+	values["config"] = config
 	values["requestBody"] = decoded["requestBody"]
 	var request, usage object
 	if err := p.Engine.CallInto(ctx, &request, "buildSubmitRequest", values); err != nil {
@@ -143,6 +169,12 @@ func exercise(gen *kit.RoutingGeneration, item entry) error {
 	}
 	if err := p.Engine.CallInto(ctx, &usage, "extractUsage", values); err != nil {
 		return err
+	}
+	if config != nil {
+		body, ok := request["body"].(map[string]any)
+		if !ok || body["model"] != model {
+			return fmt.Errorf("protocol reference replaced the upstream model")
+		}
 	}
 	data, err := common.Marshal(request)
 	if err != nil {

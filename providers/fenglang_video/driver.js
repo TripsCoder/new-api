@@ -50,7 +50,7 @@ function normalized(ctx) {
   const mode=input.mode ?? (references?'reference':input.end_image_url?'firstlast':input.start_image_url?'i2v':'t2v');
   if (!['t2v','i2v','firstlast','reference'].includes(mode)) throw new Error('mode 无效');
   if ((mode==='t2v' && (frames || references)) || (mode==='i2v' && (!input.start_image_url || input.end_image_url || references)) || (mode==='firstlast' && (!input.start_image_url || !input.end_image_url || references)) || (mode==='reference' && (!references || frames))) throw new Error('mode 与参考素材不匹配');
-  const rule=interfaces[interfaceID].modelRules[model];
+  const rule=interfaces[interfaceID].modelRules[protocolReference(ctx)];
   const unrestricted=new Set(request.unrestrictedValueFields || []);
   if (rule) {
     const parameters=rule.parameters;
@@ -74,10 +74,10 @@ function apiRequest(ctx,path) {
 }
 
 export function buildSubmitRequest(ctx) {
-  ctx = prepareSubmission(ctx);
+  ctx = prepareFenglangSubmission(ctx);
   if (officialTask(ctx)) return officialSubmit(ctx);
   const {input,model,mode}=normalized(ctx);
-  if (interfaces[officialID].modelRules[model]) throw new Error('sd-官key 模型必须选择官方协议接口');
+  if (interfaces[officialID].modelRules[protocolReference(ctx)]) throw new Error('sd-官key 模型必须选择官方协议接口');
   const body={model,prompt:input.prompt,mode};
   const mapping={seconds:'seconds',resolution:'resolution',aspect_ratio:'aspect_ratio',generate_audio:'generate_audio',watermark:'watermark',seed:'seed',output_format:'output_format',start_image_url:'input_reference',end_image_url:'last_frame',images:'reference_image_urls',videos:'reference_video_urls',audios:'reference_audio_urls'};
   for (const [field,vendor] of Object.entries(mapping)) if (own(input,field)) body[vendor]=input[field];
@@ -118,7 +118,7 @@ export function parseTaskResult(ctx,body) {
 }
 
 export function parseSubmitResponse(ctx,response) {
-  ctx = prepareSubmission(ctx);
+  ctx = prepareFenglangSubmission(ctx);
   const body=response.body;
   if (officialTask(ctx)) {
     if (!object(body)) throw new Error('创建响应不是 JSON 对象，请核对任务记录，勿重复创建');
@@ -143,7 +143,7 @@ export function buildQueryRequest(ctx) {
 }
 
 export function extractUsage(ctx) {
-  ctx = prepareSubmission(ctx);
+  ctx = prepareFenglangSubmission(ctx);
   if (officialTask(ctx)) return officialUsage(ctx);
   const {input,model}=normalized(ctx);
   if (ctx.usagePurpose==='billing_ratios') throw new Error('请先配置该模型的插件计费表达式');
@@ -231,7 +231,7 @@ function officialInput(ctx) {
   if (request.operation !== 'video_generate' || request.protocolTemplate !== officialID) throw new Error('风浪官方接口不匹配');
   if (request.uploads?.length || ctx.files?.length) throw new Error('官方协议仅支持公网 HTTPS 素材 URL');
   const model = ctx.upstreamModel || ctx.model;
-  const rule = interfaces[officialID].modelRules[model];
+  const rule = interfaces[officialID].modelRules[protocolReference(ctx)];
   if (!rule) throw new Error('该模型的 sd-官key 接口适用性尚未验证');
   if (!object(request.input)) throw new Error('请求参数必须为 JSON 对象');
   const input = {};
@@ -325,7 +325,7 @@ function officialUsage(ctx) {
   const tokens = Math.round(frameTokens * (24 * ((input.seconds ?? 4) + 5 * (input.videos?.length || 0)) + images + 5 * (input.audios?.length || 0)));
   if (!Number.isSafeInteger(tokens) || tokens <= 0) throw new Error('Token 用量估算超出安全范围');
   // Even unrestricted values must map to a declared billing tier.
-  if (!meta.usageProfiles.find(profile => profile.models.includes(ctx.upstreamModel || ctx.model)).schema.resolution.enum.includes(input.resolution)) throw new Error('该分辨率没有已验证的 Token 计费档位');
+  if (!meta.usageProfiles.find(profile => profile.models.includes(protocolReference(ctx))).schema.resolution.enum.includes(input.resolution)) throw new Error('该分辨率没有已验证的 Token 计费档位');
   return {tokens, resolution: input.resolution, video_input: input.videos?.length ? 'video' : 'none'};
 }
 
@@ -334,4 +334,11 @@ function selectInterface(model) {
     Object.prototype.hasOwnProperty.call(entry.modelRules || {}, model))
   if (matches.length !== 1) throw new Error('No unique Fenglang protocol for ' + model)
   return matches[0].id
+}
+
+function prepareFenglangSubmission(ctx) {
+  const reference = protocolReference(ctx)
+  // Select the codec only. No substitution in vendor bodies or task identities.
+  const {requestBody} = prepareSubmission({...ctx, upstreamModel: reference})
+  return {...ctx, requestBody}
 }

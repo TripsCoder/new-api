@@ -91,7 +91,7 @@ function submitBody(ctx) {
     throw new Error('请选择筷子科技万相视频接口')
   }
   const model = ctx.upstreamModel || ctx.model
-  if (!meta.models.includes(model)) throw new Error('筷子接口不接受此上游型号')
+  protocolReference(ctx)
   const input = request.input
   const content = {}
   if (input.prompt !== undefined) {

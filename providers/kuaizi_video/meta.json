@@ -2,7 +2,7 @@
   "apiVersion": 1,
   "key": "kuaizi_video",
   "name": "筷子科技万相视频",
-  "version": "2.2.1",
+  "version": "2.3.0",
   "author": {
     "name": "TripsCoder"
   },
@@ -43,6 +43,38 @@
       "description": {
         "en": "Output video resolution",
         "zh": "输出视频分辨率"
+      }
+    }
+  },
+  "channelConfig": {
+    "type": "object",
+    "properties": {
+      "taskProtocolModel": {
+        "type": "object",
+        "title": {
+          "en": "Protocol for additional models",
+          "zh": "新增型号的调用协议"
+        },
+        "description": {
+          "en": "New models use the Wan video protocol automatically",
+          "zh": "新增型号自动复用万相视频协议，无需逐个添加"
+        },
+        "additionalProperties": {
+          "type": "string",
+          "title": {
+            "en": "Protocol",
+            "zh": "调用协议"
+          },
+          "enum": [
+            "wan3.0-video"
+          ],
+          "enumTitles": [
+            {
+              "en": "Wan video",
+              "zh": "万相视频"
+            }
+          ]
+        }
       }
     }
   }

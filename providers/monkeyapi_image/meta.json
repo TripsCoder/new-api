@@ -2,7 +2,7 @@
   "apiVersion": 1,
   "key": "monkeyapi_image",
   "name": "Monkeyapi 图片",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "author": {
     "name": "Local integration"
   },
@@ -39,6 +39,43 @@
       "description": {
         "en": "Image generation unit price",
         "zh": "图片生成单价"
+      }
+    }
+  },
+  "channelConfig": {
+    "type": "object",
+    "properties": {
+      "taskProtocolModel": {
+        "type": "object",
+        "title": {
+          "en": "Protocol for additional models",
+          "zh": "新增型号的调用协议"
+        },
+        "description": {
+          "en": "Choose a protocol for each additional model. The original upstream ID is preserved",
+          "zh": "仅为新增型号选择兼容协议，上游仍接收新型号原名"
+        },
+        "additionalProperties": {
+          "type": "string",
+          "title": {
+            "en": "Protocol",
+            "zh": "调用协议"
+          },
+          "enum": [
+            "gpt-image-2",
+            "dall-e-3"
+          ],
+          "enumTitles": [
+            {
+              "en": "GPT Image · generation and edit",
+              "zh": "GPT Image · 生图和改图"
+            },
+            {
+              "en": "DALL-E 3 · generation only",
+              "zh": "DALL-E 3 · 仅生图"
+            }
+          ]
+        }
       }
     }
   }

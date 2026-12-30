@@ -35,6 +35,9 @@ for (const key of selected ? [selected] : keys) {
       if (has(file+'.json')) parts.push('const ' + name + ' = ' + read(dir+file+'.json').trim() + ';')
     }
     parts.push(read('shared/parameters.js'))
+    if (JSON.parse(read(dir+'meta.json')).channelConfig?.properties?.taskProtocolModel) {
+      parts.push(read('shared/channel-protocol.js'))
+    }
     if (has('profile.json')) parts.push(read('shared/media.js'))
   }
   if (has('driver.js')) parts.push(read(dir+'driver.js'))

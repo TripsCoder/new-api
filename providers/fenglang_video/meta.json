@@ -2,7 +2,7 @@
   "apiVersion": 1,
   "key": "fenglang_video",
   "name": "风浪云视频",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "author": {
     "name": "TripsCoder"
   },
@@ -291,5 +291,42 @@
         }
       ]
     }
-  ]
+  ],
+  "channelConfig": {
+    "type": "object",
+    "properties": {
+      "taskProtocolModel": {
+        "type": "object",
+        "title": {
+          "en": "Protocol for additional models",
+          "zh": "新增型号的调用协议"
+        },
+        "description": {
+          "en": "Choose a protocol for each additional model. The original upstream ID is preserved",
+          "zh": "仅为新增型号选择兼容协议，上游仍接收新型号原名"
+        },
+        "additionalProperties": {
+          "type": "string",
+          "title": {
+            "en": "Protocol",
+            "zh": "调用协议"
+          },
+          "enum": [
+            "seedance-2.5",
+            "doubao-seedance-2-6-261215"
+          ],
+          "enumTitles": [
+            {
+              "en": "Open API · seconds",
+              "zh": "风浪 Open API · 按秒"
+            },
+            {
+              "en": "Ark · tokens",
+              "zh": "方舟官方协议 · 按 Token"
+            }
+          ]
+        }
+      }
+    }
+  }
 }

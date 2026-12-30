@@ -15,7 +15,8 @@ function decodeRequest(ctx) {
   const { body, operation } = ctx
   if (operation !== 'generate' && operation !== 'edit') throw new Error('不支持此图片操作')
   const edit = operation === 'edit'
-  modelOptions(ctx.upstreamModel || ctx.model, edit)
+  // Decode precedes channel selection. Validate the chosen protocol in submissionFields.
+  if (meta.models.includes(ctx.upstreamModel || ctx.model)) modelOptions(ctx.upstreamModel || ctx.model, edit)
   const input = {}
   const uploads = []
   if (edit) {
@@ -68,7 +69,8 @@ function submissionFields(ctx) {
   }
   const edit = body.operation === 'image_edit'
   const model = ctx.upstreamModel || ctx.model
-  const options = modelOptions(model, edit)
+  const reference = protocolReference(ctx)
+  const options = modelOptions(reference, edit)
   const input = body.input
   if (typeof input.prompt !== 'string' || !input.prompt.trim() || input.prompt.length > 65536) {
     throw new Error('prompt 必须为非空字符串且最多占 64 KiB')
@@ -91,7 +93,7 @@ function submissionFields(ctx) {
   if (options.quality && own(input, 'quality')) {
     if (!options.quality.includes(input.quality)) throw new Error('此型号不支持所选 quality')
     fields.quality = input.quality
-    if (model === 'dall-e-3') fields.quality = ['hd', 'high'].includes(input.quality) ? 'hd' : 'standard'
+    if (reference === 'dall-e-3') fields.quality = ['hd', 'high'].includes(input.quality) ? 'hd' : 'standard'
   }
   if (options.outputFormat) fields.output_format = options.outputFormat
   if (options.responseFormat) fields.response_format = options.responseFormat
@@ -197,7 +199,7 @@ export function extractUsage(ctx) {
 }
 
 function completionUsage(ctx, data) {
-  const limit = modelOptions(ctx.upstreamModel || ctx.model, false).maxCount
+  const limit = modelOptions(protocolReference(ctx), false).maxCount
   return Number.isInteger(data?.imageCount) && data.imageCount > 0 && data.imageCount <= limit
     ? { image_count: data.imageCount }
     : {}
