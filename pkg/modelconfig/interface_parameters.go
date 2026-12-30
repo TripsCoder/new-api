@@ -12,9 +12,9 @@ import (
 
 const fenglangOfficialPath = "/api/v3/contents/generations/tasks"
 
-// NormalizeFenglangResolutions accepts equivalent spelling only within the
-// selected model's documented interface. Per-binding overrides leave shared
-// definitions and the caller's draft untouched.
+// NormalizeFenglangResolutions preserves the existing entry for saved Fenglang
+// drafts. Muse also needs binding-local constraints for old generic templates.
+// Never write these changes into shared groups or the caller's draft.
 func NormalizeFenglangResolutions(document Document) Document {
 	if document.Provider != "fenglang_video" {
 		return document
@@ -28,6 +28,10 @@ func NormalizeFenglangResolutions(document Document) Document {
 			protocol := binding.Protocol
 			if protocol == nil {
 				protocol = mode.Protocol
+			}
+			if model == "muse" && protocol != nil {
+				binding = normalizeFenglangMuse(binding, mode, key, protocol)
+				bindings[key] = binding
 			}
 			allowed := fenglangResolutionOptions(document.Provider, model, protocol)
 			if len(allowed) == 0 {
@@ -77,6 +81,57 @@ func NormalizeFenglangResolutions(document Document) Document {
 		}
 	}
 	return document
+}
+
+// Legacy Muse bindings used the generic site template. Restrict the binding,
+// never its shared group, and keep prices and historical revisions intact.
+func normalizeFenglangMuse(binding Binding, mode Mode, key string, protocol *ProtocolBinding) Binding {
+	contract, err := InterfaceContract("fenglang_video", protocol.TemplateModel, "muse")
+	if err != nil || contract["path"] != "/open/v1/videos" {
+		return binding
+	}
+	if key == "frames" {
+		disabled := false
+		binding.Enabled = &disabled
+		return binding
+	}
+	caps := binding.Capabilities
+	if caps == nil {
+		caps = mode.Capabilities
+	}
+	if caps != nil && caps.LastFrame {
+		copy := *caps
+		copy.LastFrame = false
+		binding.Capabilities = &copy
+	}
+	mapping := maps.Clone(binding.Mapping)
+	if mapping == nil {
+		mapping = map[string]string{}
+	}
+	for _, field := range []string{"last_frame", "end_image_url", "first_last_frame"} {
+		mapping[field] = "@reject"
+	}
+	binding.Mapping = mapping
+	rules, _ := contract["parameters"].(map[string]any)
+	fields := mergeParameters(mode.Parameters, binding.Parameters)
+	binding.Parameters = maps.Clone(binding.Parameters)
+	if binding.Parameters == nil {
+		binding.Parameters = map[string]Parameter{}
+	}
+	for _, name := range []string{"mode", "aspect_ratio"} {
+		if field, ok := fields[name]; ok && len(field.Enum) == 0 && !UnrestrictedValueLimits(field) {
+			rule, _ := rules[name].(map[string]any)
+			choices, _ := rule["enum"].([]any)
+			field.Enum = slices.Clone(choices)
+			binding.Parameters[name] = field
+		}
+	}
+	if _, exists := fields["video_durations"]; !exists && (key == "mixed_ref" || key == "video_ref") {
+		rule, _ := rules["video_durations"].(map[string]any)
+		definition, _ := rule["definition"].(map[string]any)
+		binding.Parameters["video_durations"] = Parameter{Type: "array", Definition: maps.Clone(definition)}
+	}
+	return binding
 }
 
 func fenglangResolutionOptions(provider, model string, protocol *ProtocolBinding) []any {
@@ -250,6 +305,9 @@ func validateInterfaceParameters(document Document) error {
 			protocol := mode.Protocol
 			if binding.Protocol != nil {
 				protocol = binding.Protocol
+			}
+			if document.Provider == "fenglang_video" && model == "muse" && protocol != nil {
+				binding = normalizeFenglangMuse(binding, mode, key, protocol)
 			}
 			for _, parameter := range mergeParameters(mode.Parameters, binding.Parameters) {
 				if UnrestrictedValueLimits(parameter) && (protocol == nil || !strings.HasPrefix(protocol.TemplateModel, "interface:")) {

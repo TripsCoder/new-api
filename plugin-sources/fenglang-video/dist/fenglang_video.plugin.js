@@ -3,7 +3,7 @@ export const meta = {
   "apiVersion": 1,
   "key": "fenglang_video",
   "name": "风浪云视频",
-  "version": "2.1.10",
+  "version": "2.1.11",
   "author": {
     "name": "TripsCoder"
   },
@@ -3845,6 +3845,524 @@ export const meta = {
           "capabilities": {
             "multipleReferences": true
           }
+        },
+        "muse": {
+          "parameters": {
+            "model": {
+              "type": "string",
+              "required": true,
+              "description": "账号实际可用模型",
+              "source": {
+                "file": "evidence/official-20261226-models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
+                "status": "public-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "description": "账号实际可用模型",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "model"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "prompt": {
+              "type": "string",
+              "required": true,
+              "description": "视频提示词",
+              "source": {
+                "file": "evidence/official-20261226-models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
+                "status": "public-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "description": "视频提示词",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "prompt"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "minLength": 1
+              }
+            },
+            "mode": {
+              "type": "string",
+              "required": false,
+              "description": "上游生成模式",
+              "source": {
+                "file": "evidence/official-20261226-models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
+                "status": "public-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "description": "上游生成模式",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "mode"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "enum": [
+                  "t2v",
+                  "i2v",
+                  "reference"
+                ]
+              },
+              "enum": [
+                "t2v",
+                "i2v",
+                "reference"
+              ]
+            },
+            "seconds": {
+              "type": "integer",
+              "required": false,
+              "description": "视频时长",
+              "source": {
+                "file": "evidence/official-20261226-models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
+                "status": "public-documentation"
+              },
+              "definition": {
+                "type": "integer",
+                "description": "视频时长",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "seconds",
+                    "duration"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "minimum": 4,
+                "maximum": 30
+              },
+              "minimum": 4,
+              "maximum": 30
+            },
+            "resolution": {
+              "type": "string",
+              "required": false,
+              "description": "分辨率，按模型文档确认",
+              "source": {
+                "file": "evidence/official-20261226-models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
+                "status": "public-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "description": "分辨率，按模型文档确认",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "resolution"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "enum": [
+                  "720p"
+                ]
+              },
+              "enum": [
+                "720p"
+              ]
+            },
+            "aspect_ratio": {
+              "type": "string",
+              "required": false,
+              "description": "画面比例",
+              "source": {
+                "file": "evidence/official-20261226-models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
+                "status": "public-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "description": "画面比例",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "aspect_ratio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "enum": [
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  "21:9",
+                  "4:3",
+                  "3:4"
+                ]
+              },
+              "enum": [
+                "16:9",
+                "9:16",
+                "1:1",
+                "21:9",
+                "4:3",
+                "3:4"
+              ]
+            },
+            "generate_audio": {
+              "type": "boolean",
+              "required": false,
+              "description": "生成音频",
+              "source": {
+                "file": "evidence/official-20261226-models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
+                "status": "public-documentation"
+              },
+              "definition": {
+                "type": "boolean",
+                "description": "生成音频",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "generate_audio"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "watermark": {
+              "type": "boolean",
+              "required": false,
+              "description": "添加水印",
+              "source": {
+                "file": "evidence/official-20261226-models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
+                "status": "public-documentation"
+              },
+              "definition": {
+                "type": "boolean",
+                "description": "添加水印",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "watermark"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                }
+              }
+            },
+            "seed": {
+              "type": "integer",
+              "required": false,
+              "description": "随机种子",
+              "source": {
+                "file": "evidence/official-20261226-models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
+                "status": "public-documentation"
+              },
+              "definition": {
+                "type": "integer",
+                "description": "随机种子",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "seed"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "minimum": -1,
+                "maximum": 9007199254740991
+              }
+            },
+            "output_format": {
+              "type": "string",
+              "required": false,
+              "description": "输出格式",
+              "source": {
+                "file": "evidence/official-20261226-models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
+                "status": "public-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "description": "输出格式",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "output_format"
+                  ],
+                  "capabilities": [
+                    "base"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "enum": [
+                  "mp4",
+                  "mov"
+                ]
+              }
+            },
+            "start_image_url": {
+              "type": "string",
+              "required": false,
+              "description": "首帧 HTTPS URL",
+              "source": {
+                "file": "evidence/official-20261226-models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
+                "status": "public-documentation"
+              },
+              "definition": {
+                "type": "string",
+                "description": "首帧 HTTPS URL",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "input_reference"
+                  ],
+                  "capabilities": [
+                    "image_video",
+                    "frames"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "format": "uri"
+              }
+            },
+            "images": {
+              "type": "array",
+              "required": false,
+              "description": "公网 HTTPS 素材 URL 数组",
+              "source": {
+                "file": "evidence/official-20261226-models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
+                "status": "public-documentation"
+              },
+              "definition": {
+                "type": "array",
+                "description": "公网 HTTPS 素材 URL 数组",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "reference_image_urls"
+                  ],
+                  "capabilities": [
+                    "image_video",
+                    "mixed_ref",
+                    "video_ref",
+                    "audio_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "maxItems": 10
+              }
+            },
+            "videos": {
+              "type": "array",
+              "required": false,
+              "description": "公网 HTTPS 素材 URL 数组",
+              "source": {
+                "file": "evidence/official-20261226-models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
+                "status": "public-documentation"
+              },
+              "definition": {
+                "type": "array",
+                "description": "公网 HTTPS 素材 URL 数组",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "reference_video_urls"
+                  ],
+                  "capabilities": [
+                    "video_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "maxItems": 10,
+                "maxDurationSeconds": 120
+              }
+            },
+            "audios": {
+              "type": "array",
+              "required": false,
+              "description": "公网 HTTPS 素材 URL 数组",
+              "source": {
+                "file": "evidence/official-20261226-models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
+                "status": "public-documentation"
+              },
+              "definition": {
+                "type": "array",
+                "description": "公网 HTTPS 素材 URL 数组",
+                "x-channel-parameter": {
+                  "vendorFields": [
+                    "reference_audio_urls"
+                  ],
+                  "capabilities": [
+                    "audio_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "documented"
+                },
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "maxItems": 10
+              }
+            },
+            "video_durations": {
+              "type": "array",
+              "required": false,
+              "description": "参考视频实测秒数，按视频顺序，仅校验合计时长",
+              "source": {
+                "file": "evidence/official-20261226-models.js.txt",
+                "url": "https://fenglang.cloud/js/models.js",
+                "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+                "readAt": "2026-12-26",
+                "status": "public-documentation"
+              },
+              "definition": {
+                "type": "array",
+                "description": "参考视频实测秒数，按视频顺序，仅校验合计时长",
+                "x-channel-parameter": {
+                  "vendorFields": [],
+                  "capabilities": [
+                    "video_ref",
+                    "mixed_ref"
+                  ],
+                  "requiredIn": [],
+                  "status": "derived",
+                  "workflowManaged": true
+                },
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 10
+              }
+            }
+          },
+          "unsupportedFields": [
+            "end_image_url"
+          ],
+          "source": {
+            "file": "evidence/official-20261226-models.js.txt",
+            "url": "https://fenglang.cloud/js/models.js",
+            "sha256": "8ea1b594e86e7d33c6fb65448637ce5bb3deea6cbddab07fd4b1931fdee433ea",
+            "readAt": "2026-12-26",
+            "status": "public-documentation"
+          },
+          "id": "interface:86f3f84ab8539ca5",
+          "title": "风浪云创建视频任务",
+          "kind": "video",
+          "path": "/open/v1/videos",
+          "method": "POST",
+          "status": "documented-interface-not-account-verification",
+          "mapping": {
+            "model": "model",
+            "prompt": "prompt",
+            "mode": "mode",
+            "seconds": "seconds",
+            "resolution": "resolution",
+            "aspect_ratio": "aspect_ratio",
+            "generate_audio": "generate_audio",
+            "watermark": "watermark",
+            "seed": "seed",
+            "output_format": "output_format",
+            "start_image_url": "start_image_url",
+            "images": "images",
+            "videos": "videos",
+            "audios": "audios",
+            "video_durations": "video_durations"
+          },
+          "modes": {
+            "text_video": {
+              "required": []
+            },
+            "image_video": {
+              "required": []
+            },
+            "video_ref": {
+              "required": []
+            },
+            "audio_ref": {
+              "required": []
+            },
+            "mixed_ref": {
+              "required": []
+            }
+          },
+          "capabilities": {
+            "multipleReferences": true
+          }
         }
       },
       "mapping": {
@@ -7433,6 +7951,22 @@ function inputs(body) {
   return result;
 }
 
+function validateMuse(input,mode,durations,rule) {
+  // Only Muse has this combined budget. The site protocol has no way to
+  // derive playback time from a URL. Require one measurement per video.
+  if (!rule.parameters.mode.enum.includes(mode)) throw new Error('不支持首尾帧模式');
+  if (input.aspect_ratio!==undefined && !rule.parameters.aspect_ratio.enum.includes(input.aspect_ratio)) throw new Error('不支持该画面比例');
+  const videos=input.videos?.length || 0;
+  if ((input.images?.length || 0)+videos+(input.audios?.length || 0)>10) throw new Error('参考图片、视频和音频合计最多 10 个');
+  if (videos || durations!==undefined) {
+    if (!Array.isArray(durations) || durations.length!==videos || durations.some(n=>!Number.isFinite(n) || n<=0)) throw new Error('请提供与参考视频一一对应的有效时长');
+    if (durations.reduce((sum,n)=>sum+n,0)>rule.parameters.videos.definition.maxDurationSeconds+1e-9) throw new Error('参考视频总时长不能超过 120 秒');
+  }
+  input.seconds ??= rule.parameters.seconds.minimum;
+  input.resolution ??= rule.parameters.resolution.enum[0];
+  input.aspect_ratio ??= rule.parameters.aspect_ratio.enum[0];
+}
+
 function normalized(ctx) {
   const request=ctx.requestBody || {};
   if (request.protocolTemplate!==interfaceID || request.operation!=='video_generate') throw new Error('请先确认风浪云视频接口参数配置');
@@ -7453,6 +7987,7 @@ function normalized(ctx) {
   if (!['t2v','i2v','firstlast','reference'].includes(mode)) throw new Error('mode 无效');
   if ((mode==='t2v' && (frames || references)) || (mode==='i2v' && (!input.start_image_url || input.end_image_url || references)) || (mode==='firstlast' && (!input.start_image_url || !input.end_image_url || references)) || (mode==='reference' && (!references || frames))) throw new Error('mode 与参考素材不匹配');
   const rule=siteRules[model];
+  if (model==='muse') validateMuse(input,mode,request.input.video_durations,rule);
   const unrestricted=new Set(request.unrestrictedValueFields || []);
   if (rule) {
     const parameters=rule.parameters;
@@ -7462,8 +7997,7 @@ function normalized(ctx) {
     for (const field of rule.unsupportedFields || []) if (input[field]!==undefined) throw new Error(field+' 未被该模型支持，请在渠道配置中关闭');
   }
   if (input.output_format!==undefined && !['mp4','mov'].includes(input.output_format)) throw new Error('output_format 必须为 mp4 或 mov');
-  // Unknown model capabilities and media durations require supplier validation.
-  // URL strings cannot establish individual/aggregate reference clip durations.
+  // Other account models retain their existing supplier-side duration checks.
   return {input,model,mode};
 }
 

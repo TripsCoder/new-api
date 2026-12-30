@@ -1,6 +1,661 @@
 {
   "cases": [
     {
+      "name": "Muse omitted seconds and ratio",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "muse",
+          "upstreamModel": "muse",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expected": {
+        "url": "https://supplier.example/open/v1/videos",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer fixture-only",
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "model": "muse",
+          "prompt": "Fixture",
+          "mode": "t2v",
+          "seconds": 4,
+          "resolution": "720p",
+          "aspect_ratio": "16:9"
+        }
+      }
+    },
+    {
+      "name": "Muse omitted seconds usage",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "muse",
+          "upstreamModel": "muse",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expected": {
+        "request_count": 1,
+        "seconds": 4,
+        "resolution": "720p"
+      }
+    },
+    {
+      "name": "Muse 10 mixed references at 120 seconds",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "muse",
+          "upstreamModel": "muse",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "images": [
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B"
+              ],
+              "videos": [
+                "https://media.example/a.mp4",
+                "https://media.example/b.mp4"
+              ],
+              "audios": [
+                "https://media.example/a.mp3"
+              ],
+              "video_durations": [
+                80,
+                40
+              ],
+              "seconds": 30,
+              "resolution": "720P"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expected": {
+        "url": "https://supplier.example/open/v1/videos",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer fixture-only",
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "model": "muse",
+          "prompt": "Fixture",
+          "mode": "reference",
+          "seconds": 30,
+          "resolution": "720p",
+          "aspect_ratio": "16:9",
+          "reference_image_urls": [
+            "https://media.example/a.png?sig=a%2Fb%2B",
+            "https://media.example/a.png?sig=a%2Fb%2B",
+            "https://media.example/a.png?sig=a%2Fb%2B",
+            "https://media.example/a.png?sig=a%2Fb%2B",
+            "https://media.example/a.png?sig=a%2Fb%2B",
+            "https://media.example/a.png?sig=a%2Fb%2B",
+            "https://media.example/a.png?sig=a%2Fb%2B"
+          ],
+          "reference_video_urls": [
+            "https://media.example/a.mp4",
+            "https://media.example/b.mp4"
+          ],
+          "reference_audio_urls": [
+            "https://media.example/a.mp3"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Muse only output seconds charged",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "muse",
+          "upstreamModel": "muse",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "images": [
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B"
+              ],
+              "videos": [
+                "https://media.example/a.mp4",
+                "https://media.example/b.mp4"
+              ],
+              "audios": [
+                "https://media.example/a.mp3"
+              ],
+              "video_durations": [
+                80,
+                40
+              ]
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expected": {
+        "request_count": 1,
+        "seconds": 4,
+        "resolution": "720p"
+      }
+    },
+    {
+      "name": "Muse single frame",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "muse",
+          "upstreamModel": "muse",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "start_image_url": "https://media.example/a.png?sig=a%2Fb%2B"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expected": {
+        "url": "https://supplier.example/open/v1/videos",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer fixture-only",
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "model": "muse",
+          "prompt": "Fixture",
+          "mode": "i2v",
+          "seconds": 4,
+          "resolution": "720p",
+          "aspect_ratio": "16:9",
+          "input_reference": "https://media.example/a.png?sig=a%2Fb%2B"
+        }
+      }
+    },
+    {
+      "name": "Muse buildSubmitRequest last frame",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "muse",
+          "upstreamModel": "muse",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "start_image_url": "https://media.example/a.png?sig=a%2Fb%2B",
+              "end_image_url": "https://media.example/a.png?sig=a%2Fb%2B"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "首尾帧"
+    },
+    {
+      "name": "Muse extractUsage last frame",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "muse",
+          "upstreamModel": "muse",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "start_image_url": "https://media.example/a.png?sig=a%2Fb%2B",
+              "end_image_url": "https://media.example/a.png?sig=a%2Fb%2B"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "首尾帧"
+    },
+    {
+      "name": "Muse buildSubmitRequest adaptive",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "muse",
+          "upstreamModel": "muse",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "aspect_ratio": "adaptive"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "画面比例"
+    },
+    {
+      "name": "Muse extractUsage adaptive",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "muse",
+          "upstreamModel": "muse",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "aspect_ratio": "adaptive"
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "画面比例"
+    },
+    {
+      "name": "Muse buildSubmitRequest mixed overflow",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "muse",
+          "upstreamModel": "muse",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "images": [
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B"
+              ],
+              "videos": [
+                "https://media.example/a.mp4",
+                "https://media.example/b.mp4"
+              ],
+              "audios": [
+                "https://media.example/a.mp3"
+              ],
+              "video_durations": [
+                80,
+                40
+              ]
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "合计最多"
+    },
+    {
+      "name": "Muse extractUsage mixed overflow",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "muse",
+          "upstreamModel": "muse",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "images": [
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B",
+                "https://media.example/a.png?sig=a%2Fb%2B"
+              ],
+              "videos": [
+                "https://media.example/a.mp4",
+                "https://media.example/b.mp4"
+              ],
+              "audios": [
+                "https://media.example/a.mp3"
+              ],
+              "video_durations": [
+                80,
+                40
+              ]
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "合计最多"
+    },
+    {
+      "name": "Muse buildSubmitRequest duration overflow",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "muse",
+          "upstreamModel": "muse",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "videos": [
+                "https://media.example/a.mp4",
+                "https://media.example/b.mp4"
+              ],
+              "video_durations": [
+                60,
+                60.001
+              ]
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "总时长"
+    },
+    {
+      "name": "Muse extractUsage duration overflow",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "muse",
+          "upstreamModel": "muse",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "videos": [
+                "https://media.example/a.mp4",
+                "https://media.example/b.mp4"
+              ],
+              "video_durations": [
+                60,
+                60.001
+              ]
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "总时长"
+    },
+    {
+      "name": "Muse buildSubmitRequest missing duration",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "muse",
+          "upstreamModel": "muse",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "videos": [
+                "https://media.example/a.mp4",
+                "https://media.example/b.mp4"
+              ]
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "有效时长"
+    },
+    {
+      "name": "Muse extractUsage missing duration",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "muse",
+          "upstreamModel": "muse",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "videos": [
+                "https://media.example/a.mp4",
+                "https://media.example/b.mp4"
+              ]
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "有效时长"
+    },
+    {
+      "name": "Muse buildSubmitRequest length mismatch",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "muse",
+          "upstreamModel": "muse",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "videos": [
+                "https://media.example/a.mp4",
+                "https://media.example/b.mp4"
+              ],
+              "video_durations": [
+                30
+              ]
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "有效时长"
+    },
+    {
+      "name": "Muse extractUsage length mismatch",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "muse",
+          "upstreamModel": "muse",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "videos": [
+                "https://media.example/a.mp4",
+                "https://media.example/b.mp4"
+              ],
+              "video_durations": [
+                30
+              ]
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "有效时长"
+    },
+    {
+      "name": "Muse buildSubmitRequest negative duration",
+      "hook": "buildSubmitRequest",
+      "args": [
+        {
+          "model": "muse",
+          "upstreamModel": "muse",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "videos": [
+                "https://media.example/a.mp4",
+                "https://media.example/b.mp4"
+              ],
+              "video_durations": [
+                -1,
+                120
+              ]
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "有效时长"
+    },
+    {
+      "name": "Muse extractUsage negative duration",
+      "hook": "extractUsage",
+      "args": [
+        {
+          "model": "muse",
+          "upstreamModel": "muse",
+          "baseUrl": "https://supplier.example/open/v1",
+          "apiKey": "fixture-only",
+          "publicTaskId": "task_public",
+          "files": [],
+          "requestBody": {
+            "operation": "video_generate",
+            "protocolTemplate": "interface:86f3f84ab8539ca5",
+            "input": {
+              "prompt": "Fixture",
+              "videos": [
+                "https://media.example/a.mp4",
+                "https://media.example/b.mp4"
+              ],
+              "video_durations": [
+                -1,
+                120
+              ]
+            },
+            "uploads": []
+          }
+        }
+      ],
+      "expectedError": "有效时长"
+    },
+    {
       "name": "no example defaults forwarded",
       "hook": "buildSubmitRequest",
       "args": [

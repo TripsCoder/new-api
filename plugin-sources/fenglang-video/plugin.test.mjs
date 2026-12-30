@@ -13,6 +13,23 @@ const descriptor=body=>({url:'https://supplier.example/open/v1/videos',method:'P
 const cases=[];
 const add=(name,hook,args,expected,expectedError,path)=>cases.push({name,hook,args,...(path?{path}:{}),...(expectedError?{expectedError}:{expected})});
 const image='https://media.example/a.png?sig=a%2Fb%2B';
+const museDefault={model:'muse',seconds:4,resolution:'720p',aspect_ratio:'16:9'};
+const clips=['https://media.example/a.mp4','https://media.example/b.mp4'];
+const mix={images:Array(7).fill(image),videos:clips,audios:['https://media.example/a.mp3'],video_durations:[80,40]};
+add('Muse omitted seconds and ratio','buildSubmitRequest',[ctx({},'muse')],descriptor(museDefault));
+add('Muse omitted seconds usage','extractUsage',[ctx({},'muse')],{request_count:1,seconds:4,resolution:'720p'});
+add('Muse 10 mixed references at 120 seconds','buildSubmitRequest',[ctx({...mix,seconds:30,resolution:'720P'},'muse')],descriptor({...museDefault,seconds:30,mode:'reference',reference_image_urls:mix.images,reference_video_urls:clips,reference_audio_urls:mix.audios}));
+add('Muse only output seconds charged','extractUsage',[ctx(mix,'muse')],{request_count:1,seconds:4,resolution:'720p'});
+add('Muse single frame','buildSubmitRequest',[ctx({start_image_url:image},'muse')],descriptor({...museDefault,mode:'i2v',input_reference:image}));
+for (const [name,input,reason] of [
+  ['last frame',{start_image_url:image,end_image_url:image},'首尾帧'],
+  ['adaptive',{aspect_ratio:'adaptive'},'画面比例'],
+  ['mixed overflow',{...mix,images:Array(8).fill(image)},'合计最多'],
+  ['duration overflow',{videos:clips,video_durations:[60,60.001]},'总时长'],
+  ['missing duration',{videos:clips},'有效时长'],
+  ['length mismatch',{videos:clips,video_durations:[30]},'有效时长'],
+  ['negative duration',{videos:clips,video_durations:[-1,120]},'有效时长'],
+]) for (const hook of ['buildSubmitRequest','extractUsage']) add('Muse '+hook+' '+name,hook,[ctx(input,'muse')],null,reason);
 for (const [model, tiers, counts] of [
   ['seedance-2.6', ['720p','1080p','4k'], [30,10,10]],
   ['seedance-2.6-flash', ['720p','1080p'], [10,5,5]],

@@ -70,6 +70,51 @@ func TestFenglangOfficial26FramesRequireDocumentedResolution(t *testing.T) {
 	require.ErrorContains(t, validateInterfaceParameters(document), "/frames/prompt: required document rules must be retained")
 }
 
+func TestFenglangMuseSharedTemplateCompatibility(t *testing.T) {
+	const template = "interface:86f3f84ab8539ca5"
+	d := Empty("fenglang_video")
+	p := &ProtocolBinding{Confirmed: true, TemplateModel: template}
+	required := true
+	caps := &InputCapabilities{FirstFrame: true, LastFrame: true, Images: true, Videos: true}
+	mode := Mode{Enabled: true, Protocol: p, Capabilities: caps, Parameters: map[string]Parameter{
+		"prompt": {Type: "string", Required: &required}, "aspect_ratio": {Type: "string"},
+		"videos": {Type: "array"}, "mode": {Type: "string"},
+	}}
+	d.Groups["shared"] = Group{Modes: map[string]Mode{"mixed_ref": mode, "frames": {
+		Enabled: true, Protocol: p, Capabilities: caps, Parameters: map[string]Parameter{
+			"prompt": {Type: "string", Required: &required}, "start_image_url": {Type: "string"}, "end_image_url": {Type: "string"},
+		},
+	}}}
+	bindings := map[string]Binding{"mixed_ref": {GroupID: "shared"}, "frames": {GroupID: "shared"}}
+	d.Bindings["muse"], d.Bindings["other"] = bindings, bindings
+	require.NoError(t, Validate(d))
+	checked, err := InputCheckDocument(d, "muse")
+	require.NoError(t, err)
+	for _, field := range []string{"last_frame", "end_image_url", "aspect_ratio", "mode"} {
+		v := map[string]any{"prompt": "test", field: "https://media.example/b.png"}
+		if field == "aspect_ratio" {
+			v[field] = "adaptive"
+		} else if field == "mode" {
+			v[field] = "firstlast"
+		}
+		_, _, _, _, err = ResolveUnified(checked, "muse", "video_generate", v, false)
+		assert.Error(t, err, field)
+	}
+	input, _, _, _, err := ResolveUnified(d, "muse", "video_generate", map[string]any{
+		"prompt": "test", "videos": []any{"https://media.example/a.mp4"}, "video_durations": []any{12.5},
+	}, false)
+	require.NoError(t, err)
+	assert.Equal(t, []any{12.5}, input["video_durations"])
+	input, _, _, _, err = ResolveUnified(d, "other", "video_generate", map[string]any{
+		"prompt": "test", "start_image_url": "https://media.example/a.png", "end_image_url": "https://media.example/b.png", "aspect_ratio": "adaptive",
+	}, false)
+	require.NoError(t, err)
+	assert.Equal(t, "adaptive", input["aspect_ratio"])
+	assert.Equal(t, "https://media.example/b.png", input["end_image_url"])
+	assert.Nil(t, d.Bindings["muse"]["frames"].Enabled)
+	assert.True(t, caps.LastFrame)
+}
+
 func TestFenglangOfficialResolutionAndModelID(t *testing.T) {
 	raw, err := ProviderCatalog("fenglang_video")
 	require.NoError(t, err)

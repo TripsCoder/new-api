@@ -34,6 +34,22 @@ function inputs(body) {
   return result;
 }
 
+function validateMuse(input,mode,durations,rule) {
+  // Only Muse has this combined budget. The site protocol has no way to
+  // derive playback time from a URL. Require one measurement per video.
+  if (!rule.parameters.mode.enum.includes(mode)) throw new Error('不支持首尾帧模式');
+  if (input.aspect_ratio!==undefined && !rule.parameters.aspect_ratio.enum.includes(input.aspect_ratio)) throw new Error('不支持该画面比例');
+  const videos=input.videos?.length || 0;
+  if ((input.images?.length || 0)+videos+(input.audios?.length || 0)>10) throw new Error('参考图片、视频和音频合计最多 10 个');
+  if (videos || durations!==undefined) {
+    if (!Array.isArray(durations) || durations.length!==videos || durations.some(n=>!Number.isFinite(n) || n<=0)) throw new Error('请提供与参考视频一一对应的有效时长');
+    if (durations.reduce((sum,n)=>sum+n,0)>rule.parameters.videos.definition.maxDurationSeconds+1e-9) throw new Error('参考视频总时长不能超过 120 秒');
+  }
+  input.seconds ??= rule.parameters.seconds.minimum;
+  input.resolution ??= rule.parameters.resolution.enum[0];
+  input.aspect_ratio ??= rule.parameters.aspect_ratio.enum[0];
+}
+
 function normalized(ctx) {
   const request=ctx.requestBody || {};
   if (request.protocolTemplate!==interfaceID || request.operation!=='video_generate') throw new Error('请先确认风浪云视频接口参数配置');
@@ -54,6 +70,7 @@ function normalized(ctx) {
   if (!['t2v','i2v','firstlast','reference'].includes(mode)) throw new Error('mode 无效');
   if ((mode==='t2v' && (frames || references)) || (mode==='i2v' && (!input.start_image_url || input.end_image_url || references)) || (mode==='firstlast' && (!input.start_image_url || !input.end_image_url || references)) || (mode==='reference' && (!references || frames))) throw new Error('mode 与参考素材不匹配');
   const rule=siteRules[model];
+  if (model==='muse') validateMuse(input,mode,request.input.video_durations,rule);
   const unrestricted=new Set(request.unrestrictedValueFields || []);
   if (rule) {
     const parameters=rule.parameters;
@@ -63,8 +80,7 @@ function normalized(ctx) {
     for (const field of rule.unsupportedFields || []) if (input[field]!==undefined) throw new Error(field+' 未被该模型支持，请在渠道配置中关闭');
   }
   if (input.output_format!==undefined && !['mp4','mov'].includes(input.output_format)) throw new Error('output_format 必须为 mp4 或 mov');
-  // Unknown model capabilities and media durations require supplier validation.
-  // URL strings cannot establish individual/aggregate reference clip durations.
+  // Other account models retain their existing supplier-side duration checks.
   return {input,model,mode};
 }
 

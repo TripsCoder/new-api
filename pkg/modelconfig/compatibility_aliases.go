@@ -24,5 +24,5 @@ func ReviewedPluginVersion(version string) bool {
 // Newer reviews may apply to one provider without authorizing other plugins
 // that happen to use the same version number.
 func ReviewedProviderPluginVersion(provider, version string) bool {
-	return ReviewedPluginVersion(version) || provider == "fenglang_video" && (version == "2.1.8" || version == "2.1.9" || version == "2.1.10")
+	return ReviewedPluginVersion(version) || provider == "fenglang_video" && (version == "2.1.8" || version == "2.1.9" || version == "2.1.10" || version == "2.1.11")
 }

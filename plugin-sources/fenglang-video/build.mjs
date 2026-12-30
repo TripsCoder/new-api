@@ -49,10 +49,11 @@ const documented=[
   ['seedance-2.0-fast',4,15,['480p','720p'],[9,3,3]],
   ['seedance-2.0-mini',4,15,['480p','720p'],[9,3,3]],
   ['minimax-video-h3',5,15,['768p','2k'],[9,0,0]],
+  ['muse',4,30,['720p'],[10,10,10]],
 ];
 const modelRules={};
 for (const [model,min,max,resolutions,counts] of documented) {
-  const modelSource = model === 'seedance-2.6' || model === 'seedance-2.6-flash' ? resolutionSource : sources[1];
+  const modelSource = model === 'muse' ? officialCatalogSource : model === 'seedance-2.6' || model === 'seedance-2.6-flash' ? resolutionSource : sources[1];
   if (!read(modelSource.file).toString().includes("['"+model+"',")) throw new Error('Missing reviewed exact ID '+model);
   const values=structuredClone(parameters);
   for (const value of Object.values(values)) value.source = modelSource;
@@ -61,6 +62,18 @@ for (const [model,min,max,resolutions,counts] of documented) {
   values.resolution.enum=resolutions;values.resolution.definition.enum=resolutions;
   for (const [index,key] of ['images','videos','audios'].entries()) values[key].definition.maxItems=counts[index];
   const unsupportedFields=model==='minimax-video-h3'?['generate_audio','watermark','seed','output_format']:[];
+  if (model==='muse') {
+    unsupportedFields.push('end_image_url');
+    const ratios=['16:9','9:16','1:1','21:9','4:3','3:4'];
+    const modes=['t2v','i2v','reference'];
+    values.aspect_ratio.enum=values.aspect_ratio.definition.enum=ratios;
+    values.mode.enum=values.mode.definition.enum=modes;
+    values.videos.definition.maxDurationSeconds=120;
+    // Internal measurements use the existing gateway duration vector. Never
+    // forward these to the supplier or include them in generated seconds.
+    values.video_durations=parameter('array',[],['video_ref','mixed_ref'],'参考视频实测秒数，按视频顺序，仅校验合计时长',{items:{type:'number'},maxItems:10,'x-channel-parameter':{vendorFields:[],capabilities:['video_ref','mixed_ref'],requiredIn:[],status:'derived',workflowManaged:true}});
+    values.video_durations.source=modelSource;
+  }
   // Keep excluded request members visible in the documented rule for driver
   // rejection, but do not offer unsupported controls in the UI projection.
   for (const field of unsupportedFields) delete values[field];
@@ -84,13 +97,13 @@ const contract={id,title:'风浪云创建视频任务',kind:'video',method:'POST
 for (const [model,rule] of Object.entries(modelRules)) {
   Object.assign(rule,{id,title:contract.title,kind:contract.kind,path:contract.path,method:contract.method,status:contract.status,
     mapping:Object.fromEntries(Object.keys(rule.parameters).map(field=>[field,field])),
-    modes:Object.fromEntries(Object.entries(contract.modes).filter(([mode])=>model!=='minimax-video-h3' || !['video_ref','audio_ref','mixed_ref'].includes(mode))),
+    modes:Object.fromEntries(Object.entries(contract.modes).filter(([mode])=>model==='muse' ? mode!=='frames' : model!=='minimax-video-h3' || !['video_ref','audio_ref','mixed_ref'].includes(mode))),
     capabilities:contract.capabilities});
 }
 // Usage labels describe pricing dimensions, not per-model request candidates.
 // Each request still passes the exact modelRules above before usage extraction.
 const usageSchema={request_count:{type:'number',unit:'count',description:{en:'Video generation unit price',zh:'视频生成单价'}},seconds:{type:'number',unit:'second',description:{en:'Video generation unit price',zh:'视频生成单价'}},resolution:{enum:[...new Set([...documented.flatMap(([, , , values])=>values),'720P','1080P','4K','4k'])],description:{en:'Requested video resolution',zh:'请求视频分辨率'}}};
-const meta={apiVersion:1,key:'fenglang_video',name:'风浪云视频',version:'2.1.10',author:{name:'TripsCoder'},icon:'text:FL',description:{en:'Video generation through the Fenglang Cloud API',zh:'通过风浪云接口生成视频'},website:'https://fenglang.cloud/',baseUrl:'https://fenglang.cloud/open/v1',auth:'api_key',models:['seedance-2.5',...Object.keys(official.modelRules)],fetchMode:'per_task',protocols:['openai_video'],modelDiscovery:{path:'/pricing',format:'fenglang_video_catalog',sourceUrl:discoverySource.url,sourceSha256:discoverySource.sha256},parameterInterfaces:{[id]:contract,[official.id]:official},usageSchema,
+const meta={apiVersion:1,key:'fenglang_video',name:'风浪云视频',version:'2.1.11',author:{name:'TripsCoder'},icon:'text:FL',description:{en:'Video generation through the Fenglang Cloud API',zh:'通过风浪云接口生成视频'},website:'https://fenglang.cloud/',baseUrl:'https://fenglang.cloud/open/v1',auth:'api_key',models:['seedance-2.5',...Object.keys(official.modelRules)],fetchMode:'per_task',protocols:['openai_video'],modelDiscovery:{path:'/pricing',format:'fenglang_video_catalog',sourceUrl:discoverySource.url,sourceSha256:discoverySource.sha256},parameterInterfaces:{[id]:contract,[official.id]:official},usageSchema,
   usageProfiles:Object.entries(official.modelRules).map(([model,rule])=>({models:[model],schema:{tokens:{type:'number',unit:'token',description:{en:'Video generation token unit price',zh:'视频生成 Token 单价'}},resolution:{enum:rule.parameters.resolution.enum,description:{en:'Output video resolution',zh:'输出视频分辨率'}},video_input:{enum:['none','video'],description:{en:'Reference video input',zh:'参考视频输入'}}},examples:[{label:'720p · 4s',facts:{tokens:86400,resolution:'720p',video_input:'none'}}]})),
 };
 // The configuration UI consumes both the execution interface and its source
