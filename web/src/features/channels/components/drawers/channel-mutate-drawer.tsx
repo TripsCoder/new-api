@@ -807,18 +807,6 @@ export function ChannelMutateDrawer({
     [allModelsData]
   )
 
-  // Get basic models for the current channel type
-  const basicModels = useMemo(() => {
-    if (!allModelsList.length) return []
-    // Filter models based on common patterns for specific types
-    if (currentType === 1) {
-      return allModelsList.filter(
-        (model) => model.startsWith('gpt-') || model.startsWith('text-')
-      )
-    }
-    return allModelsList
-  }, [allModelsList, currentType])
-
   // Get prefill groups
   const prefillGroups = useMemo(
     () => prefillGroupsData?.data || [],
@@ -874,6 +862,21 @@ export function ChannelMutateDrawer({
           (item) => item.key === currentTaskPluginKey
         )
       : undefined
+  // Get basic models for the current channel type
+  const basicModels = useMemo(() => {
+    if (currentType === CHANNEL_TYPE_TASK_PLUGIN) {
+      return boundTaskPlugin?.models ?? []
+    }
+    if (!allModelsList.length) return []
+    // Filter models based on common patterns for specific types
+    if (currentType === 1) {
+      return allModelsList.filter(
+        (model) => model.startsWith('gpt-') || model.startsWith('text-')
+      )
+    }
+    return allModelsList
+  }, [allModelsList, boundTaskPlugin, currentType])
+
   const providerLabel =
     boundTaskPlugin?.name ||
     (currentType === CHANNEL_TYPE_TASK_PLUGIN && currentTaskPluginKey) ||
@@ -889,10 +892,15 @@ export function ChannelMutateDrawer({
     !form.formState.dirtyFields.task_plugin_key
       ? channelId
       : null
+  const pluginFields = boundTaskPlugin?.channelConfig?.properties
   const pluginConfigSchema =
-    boundTaskPlugin?.channelConfig &&
-    Object.keys(boundTaskPlugin.channelConfig.properties ?? {}).length > 0
-      ? boundTaskPlugin.channelConfig
+    pluginFields &&
+    Object.keys(pluginFields).some(
+      (key) =>
+        key !== 'taskProtocolModel' ||
+        pluginFields[key].additionalProperties?.enum?.length !== 1
+    )
+      ? boundTaskPlugin?.channelConfig
       : undefined
   const pluginKeyHint = resolveLocalizedText(
     boundTaskPlugin?.keyHint,
@@ -1107,7 +1115,9 @@ export function ChannelMutateDrawer({
       modelMappingGuardrail.entries.map((entry) => [entry.source, entry.target])
     )
     const allModels = new Set([
-      ...(boundTaskPlugin?.requiresModelDiscovery ? [] : allModelsList),
+      ...(boundTaskPlugin?.requiresModelDiscovery
+        ? []
+        : (boundTaskPlugin?.models ?? allModelsList)),
       ...currentModelsArray,
       ...pluginExtensions.flatMap((plugin) => plugin.models),
     ])
@@ -1123,7 +1133,7 @@ export function ChannelMutateDrawer({
     })
   }, [
     allModelsList,
-    boundTaskPlugin?.requiresModelDiscovery,
+    boundTaskPlugin,
     currentModelsArray,
     pluginExtensions,
     modelMappingGuardrail.entries,
@@ -1343,7 +1353,8 @@ export function ChannelMutateDrawer({
   const supportsManualDiscovery =
     modelFetchable ||
     (currentType === CHANNEL_TYPE_TASK_PLUGIN && (isEditing || !pluginLogin))
-  const previewKey = isEditing ? undefined : currentKey
+  const builtinModelList = boundTaskPlugin?.builtinModelList === true
+  const previewKey = isEditing || builtinModelList ? undefined : currentKey
   const previewRequest = useMemo<ChannelModelDiscoveryRequest>(
     () => ({
       kind: 'preview',
@@ -1412,6 +1423,7 @@ export function ChannelMutateDrawer({
     }
     if (
       !isEditing &&
+      !builtinModelList &&
       type !== CHANNEL_TYPE_ADVANCED_CUSTOM &&
       !form.getValues('key')?.trim()
     ) {
@@ -1427,6 +1439,7 @@ export function ChannelMutateDrawer({
   }, [
     isEditing,
     canDiscoverModels,
+    builtinModelList,
     supportsManualDiscovery,
     form,
     t,
@@ -1440,11 +1453,15 @@ export function ChannelMutateDrawer({
       toast.info(t('No related models available for this channel type'))
       return
     }
-    updateModels(basicModels)
+    updateModels(
+      boundTaskPlugin
+        ? [...new Set([...currentModelsArray, ...basicModels])]
+        : basicModels
+    )
     toast.success(
       t('Filled {{count}} related model(s)', { count: basicModels.length })
     )
-  }, [basicModels, boundTaskPlugin?.requiresModelDiscovery, updateModels, t])
+  }, [basicModels, boundTaskPlugin, currentModelsArray, updateModels, t])
 
   const handleClearModels = useCallback(() => {
     form.setValue('models', '')
@@ -3567,7 +3584,11 @@ export function ChannelMutateDrawer({
                   discovery.models.length === 0 && (
                     <EmptyState
                       className='min-h-0 p-3'
-                      title={t('No models returned by the upstream')}
+                      title={
+                        builtinModelList
+                          ? t('No models available')
+                          : t('No models returned by the upstream')
+                      }
                       description={t(
                         'You can add models manually or try fetching again.'
                       )}
@@ -3697,7 +3718,9 @@ export function ChannelMutateDrawer({
                       }
                     >
                       <Sparkles className='mr-2 h-4 w-4' aria-hidden='true' />
-                      {t('Fetch from Upstream')}
+                      {builtinModelList
+                        ? t('Fetch Models')
+                        : t('Fetch from Upstream')}
                     </Button>
                     {!canDiscoverModels && (
                       <span className='text-muted-foreground basis-full text-xs'>

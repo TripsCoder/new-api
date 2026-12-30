@@ -499,6 +499,28 @@ test('model mapping help supports keyboard activation and wraps long model names
   expect(trigger).toHaveAttribute('aria-expanded', 'false')
 })
 
+test('a plugin without a listing endpoint keeps a fetch button and uses its own models', async () => {
+  pluginOptions = [{ ...plugins[0], builtinModelList: true }]
+  vi.spyOn(api, 'post').mockResolvedValue({
+    data: {
+      success: true,
+      data: ['video-a-1'],
+      discovery: {
+        source: 'plugin',
+        models: [{ id: 'video-a-1', adapted: true }],
+      },
+    },
+  })
+  const user = userEvent.setup()
+  render(<ConfigurationHarness />)
+  await user.click(await screen.findByRole('option', { name: /Video A/ }))
+  await user.click(screen.getByRole('button', { name: 'Fill Related Models' }))
+  expect(screen.queryByText('custom-model')).not.toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'Fetch Models' }))
+  expect(await screen.findByText(/Built-in plugin models/)).toBeVisible()
+  expect(screen.getByRole('checkbox', { name: 'video-a-1' })).toBeChecked()
+})
+
 test('document-driven plugins use upstream discovery instead of model metadata presets', async () => {
   pluginOptions = [{ ...plugins[0], requiresModelDiscovery: true }]
   vi.spyOn(api, 'post').mockResolvedValue({

@@ -11,6 +11,7 @@ import (
 	"github.com/QuantumNous/new-api/common"
 	"github.com/QuantumNous/new-api/constant"
 	"github.com/QuantumNous/new-api/pkg/jsplugin"
+	"github.com/QuantumNous/new-api/pkg/modelconfig"
 	"github.com/QuantumNous/new-api/relaykit/dto"
 )
 
@@ -100,10 +101,52 @@ func channelProtocolModels(ch *Channel, p *jsplugin.LoadedPlugin, options []stri
 	return result, nil
 }
 
+// FixedTaskCatalog applies only when all task protocols explicitly limit their
+// models and the plugin offers no other generation route or extension contract.
+func FixedTaskCatalog(p *jsplugin.LoadedPlugin) bool {
+	if p == nil || !p.Meta.HasTaskPart() || p.Meta.ChannelConfigurationOnly ||
+		len(p.Meta.Protocols) == 0 || len(p.Meta.ParameterInterfaces) > 0 || p.Meta.ModelDiscovery != nil ||
+		modelconfig.LegacyParameterVersion(p.Meta.Key, p.Meta.Version) || len(taskProtocolOptions(p)) > 0 {
+		return false
+	}
+	for _, route := range p.Meta.Relay {
+		if route.IncomingPath != dto.AdvancedCustomModelListPath {
+			return false
+		}
+	}
+	for _, claim := range p.Meta.Protocols {
+		if len(claim.Models) == 0 {
+			return false
+		}
+	}
+	return true
+}
+
 // ValidateTaskProtocolModels rejects missing or conflicting contracts at save time.
 func ValidateTaskProtocolModels(ch *Channel, p *jsplugin.LoadedPlugin, config []byte) error {
 	options := taskProtocolOptions(p)
 	if len(options) == 0 {
+		if !FixedTaskCatalog(p) {
+			return nil
+		}
+		mapping := map[string]string{}
+		if raw := ch.GetModelMapping(); raw != "" {
+			if err := common.UnmarshalJsonStr(raw, &mapping); err != nil {
+				return err
+			}
+		}
+		for _, name := range ch.GetModels() {
+			if name == "" {
+				continue
+			}
+			target, cyclic := followChannelModelMapping(mapping, name)
+			if cyclic {
+				return fmt.Errorf("channel model mapping contains a cycle")
+			}
+			if _, ok := p.Meta.CanonicalModel(target); !ok {
+				return fmt.Errorf("model %q is outside the fixed catalog of plugin %q", target, p.Meta.Key)
+			}
+		}
 		return nil
 	}
 	bindings, err := channelProtocolModels(ch, p, options, config)

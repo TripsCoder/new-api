@@ -1177,9 +1177,43 @@ func TestStandalonePluginDiscoveryOnlyOffersDeclaredModelsManually(t *testing.T)
 	require.NoError(t, err)
 	channel := &model.Channel{Type: constant.ChannelTypeTaskPlugin}
 	channel.SetSetting(dto.ChannelSettings{TaskPluginKey: key})
-	ids, _, err := fetchPluginModels(channel, true)
+	ids, details, err := fetchPluginModels(channel, true)
 	require.NoError(t, err)
 	require.Equal(t, []string{"doc-1"}, ids)
+	require.Equal(t, "plugin", details.(gin.H)["source"])
 	_, _, err = fetchPluginModels(channel, false)
 	require.ErrorContains(t, err, "no verified upstream")
+}
+
+func TestStandalonePluginFixedCatalogWithModelList(t *testing.T) {
+	setupTaskPluginDiscoveryTestDB(t)
+	const key = "test-fixed-list"
+	source := strings.Replace(taskPluginControllerTestSource(key, "1.0.0"), "fetchMode:", `protocols:[{name:"openai_image",models:["doc-1"]}],relay:[{incoming_path:"/v1/models",upstream_path:"/v1/models"}],fetchMode:`, 1) + `
+ export const protocols={openai_image:{decodeRequest:function(ctx){return {requestBody:ctx.body.value}},render:function(){return {data:[]}}}};`
+	p, err := jsplugin.DefaultRegistry.Register(source, jsplugin.Options{})
+	require.NoError(t, err)
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		assert.Equal(t, "/v1/models", r.URL.Path)
+		if r.Header.Get("Authorization") == "Bearer unavailable" {
+			w.WriteHeader(http.StatusBadGateway)
+			return
+		}
+		_, _ = w.Write([]byte(`{"data":[{"id":"doc-1"},{"id":"doc-2"}]}`))
+	}))
+	defer server.Close()
+	ch := &model.Channel{Type: constant.ChannelTypeTaskPlugin, Key: "fixture", BaseURL: &server.URL, Models: "doc-2"}
+	ch.SetSetting(dto.ChannelSettings{TaskPluginKey: key})
+	ids, _, err := fetchPluginModels(ch, true)
+	require.NoError(t, err)
+	assert.Equal(t, []string{"doc-1"}, ids)
+	require.ErrorContains(t, normalizePluginConfig(ch, p), "fixed catalog")
+	mapping := `{"alias":"doc-1"}`
+	ch.ModelMapping = &mapping
+	ch.Models = "alias"
+	require.NoError(t, normalizePluginConfig(ch, p))
+	ch.Key = "unavailable"
+	ids, _, err = fetchPluginModels(ch, true)
+	require.Error(t, err)
+	assert.Empty(t, ids)
+	assert.Equal(t, "alias", ch.Models)
 }

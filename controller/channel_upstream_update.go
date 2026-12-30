@@ -497,22 +497,22 @@ func fetchPluginModels(channel *model.Channel, manual bool) ([]string, any, erro
 	meta := plugin.Meta
 	if _, hasRoute := meta.ModelListRoute(); hasRoute {
 		ids, err := fetchProviderPluginUpstreamModelIDs(channel, plugin)
+		if err == nil && model.FixedTaskCatalog(plugin) {
+			ids = intersectModelNames(ids, meta.Models)
+		}
 		return ids, nil, err
 	}
 	// A v1 driver declares routable models. Never guess an upstream URL
 	// from the key of a previous version or list unsupported account models.
-	if meta.HasTaskPart() && meta.ModelDiscovery == nil && len(meta.ParameterInterfaces) == 0 && !modelconfig.LegacyParameterVersion(meta.Key, meta.Version) {
-		if !manual && !meta.HasProviderPart() {
+	if usesBuiltinTaskModelList(meta) {
+		if !manual {
 			return nil, nil, errors.New("This plugin has no verified upstream model-list endpoint; configure models manually")
 		}
-		return normalizeModelNames(meta.Models), nil, nil
+		ids := normalizeModelNames(meta.Models)
+		return ids, taskPluginDiscoveryDetails(channel, plugin, ids), nil
 	}
 	if meta.HasProviderPart() && meta.ModelDiscovery == nil && !modelconfig.SupportedProvider(meta.Key) {
 		return normalizeModelNames(meta.Models), nil, nil
-	}
-	if manual && usesFixedTaskPluginModels(meta) {
-		ids := normalizeModelNames(meta.Models)
-		return ids, taskPluginDiscoveryDetails(channel, plugin, ids), nil
 	}
 	ids, err := fetchTaskPluginUpstreamModels(channel, meta)
 	if !manual || err != nil {
@@ -521,9 +521,13 @@ func fetchPluginModels(channel *model.Channel, manual bool) ([]string, any, erro
 	return ids, taskPluginDiscoveryDetails(channel, plugin, ids), nil
 }
 
-func usesFixedTaskPluginModels(meta jsplugin.Meta) bool {
-	// Kuaizi's reviewed contract has two documented models and no discovery endpoint.
-	return meta.Key == "kuaizi_video" && meta.ModelDiscovery == nil
+func usesBuiltinTaskModelList(meta jsplugin.Meta) bool {
+	if _, ok := meta.ModelListRoute(); ok || meta.ModelDiscovery != nil {
+		return false
+	}
+	// Older Kuaizi versions also shipped without an upstream listing API.
+	return meta.Key == "kuaizi_video" || (meta.HasTaskPart() && !meta.HasProviderPart() &&
+		len(meta.ParameterInterfaces) == 0 && !modelconfig.LegacyParameterVersion(meta.Key, meta.Version))
 }
 
 // Discovery never executes generation hooks or falls back to meta.models.
@@ -534,7 +538,7 @@ func fetchTaskPluginUpstreamModels(channel *model.Channel, meta jsplugin.Meta) (
 	discoveryPath := "/v1/models"
 	if meta.ModelDiscovery != nil {
 		discoveryPath = meta.ModelDiscovery.Path
-	} else if usesFixedTaskPluginModels(meta) || !modelconfig.SupportedProvider(meta.Key) {
+	} else if usesBuiltinTaskModelList(meta) || !modelconfig.SupportedProvider(meta.Key) {
 		return nil, errors.New("This plugin has no verified upstream model-list endpoint; configure models manually")
 	}
 	if err := jsplugin.ValidateV1Meta(meta); err != nil {
@@ -875,7 +879,7 @@ func taskPluginDiscoveryDetails(channel *model.Channel, plugin *jsplugin.LoadedP
 		models = append(models, gin.H{"id": id, "adapted": taskPluginAdaptsChannelModel(channel, meta, id), "configured": slices.Contains(channel.GetModels(), id), "pricing_status": "not_checked"})
 	}
 	source, sourceURL, sourceSHA, method := "upstream", strings.TrimSuffix(strings.TrimRight(channel.GetBaseURL(), "/"), "/v1")+"/v1/models", "", "standard_openai_probe"
-	if usesFixedTaskPluginModels(meta) {
+	if usesBuiltinTaskModelList(meta) {
 		source, sourceURL, sourceSHA, method = "plugin", meta.Website, plugin.SourceSHA256, "plugin_model_declaration"
 	} else if meta.ModelDiscovery != nil {
 		sourceURL = meta.ModelDiscovery.SourceURL
@@ -1108,7 +1112,7 @@ scanLoop:
 			}
 			if channel.Type == constant.ChannelTypeTaskPlugin {
 				plugin, ok := jsplugin.DefaultRegistry.Get(channel.GetSetting().TaskPluginKey)
-				if ok && usesFixedTaskPluginModels(plugin.Meta) {
+				if ok && usesBuiltinTaskModelList(plugin.Meta) {
 					continue
 				}
 			}

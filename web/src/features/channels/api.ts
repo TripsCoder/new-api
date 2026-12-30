@@ -93,6 +93,7 @@ export async function getInferenceStatus(
 
 export type TaskPluginOption = {
   requiresModelDiscovery?: boolean
+  builtinModelList?: boolean
   legacyParameterEditor?: boolean
   savedModelPricing?: boolean
   sortPriority?: number
